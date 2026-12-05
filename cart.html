@@ -12,16 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
-        /* ✅ الألوان الفاتحة الناعمة (خمري وذهبي) */
+        /* ✅ الألوان الأصلية الفخمة (عنابي داكن وذهبي) */
         :root {
-            --bg-page: #f7f4f1;        
+            --bg-page: #f4f6f9;        
             --bg-invoice: #ffffff;     
-            --wine-light: #8c2d38;     
-            --wine-ultra-light: #f9ecee; 
-            --gold-light: #d4b573;     
-            --gold-ultra-light: #faf5eb; 
-            --text-dark: #3e2e22;      
-            --text-muted: #88776a;     
+            
+            --wine-light: #4a1118;     /* اللون العنابي الداكن الأصلي */
+            --wine-ultra-light: #f4ecee; /* لمسة خمرية خفيفة جداً */
+            
+            --gold-light: #c9a45c;     /* اللون الذهبي الأصلي */
+            --gold-ultra-light: #faf8f3; /* لمسة ذهبية خفيفة جداً */
+            
+            --text-dark: #292321;      
+            --text-muted: #777;     
         }
 
         body { 
@@ -143,7 +146,7 @@
         .login-alert { background-color: #fff3cd; color: #856404; padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffeeba; text-align: center; font-weight: bold; line-height: 1.6; }
         .btn-login-now { background-color: var(--wine-light); color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
         
-        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(140, 45, 56, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px); }
+        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(74, 17, 24, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px); }
         .modal-image-content { background: #fff; padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--gold-light); border-radius: 5px; }
         
@@ -303,7 +306,6 @@
             إرسال الطلب لوسام على الواتساب
         </button>
 
-        <!-- تم إضافة event هنا لكي يعمل الإشعار -->
         <button onclick="generateImage(event)" class="btn btn-edit" style="border-color: #25D366; color: #25D366;">
             📸 عرض وحفظ صورة الفاتورة
         </button>
@@ -407,7 +409,6 @@
             }
         }
 
-        // 🍏 دالة إظهار إشعار الآيفون
         function showToast(message) {
             const toast = document.getElementById('iosNotification');
             const toastMsg = document.getElementById('notifMessage');
@@ -483,7 +484,6 @@
             const btn = event.target;
             const originalText = btn.innerHTML;
             
-            // استدعاء إشعار الآيفون
             showToast('جاري إنشاء صورة الفاتورة...');
             
             btn.innerHTML = "جاري التجهيز...";
