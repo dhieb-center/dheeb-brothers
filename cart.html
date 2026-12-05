@@ -9,23 +9,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
-        /* ✅ الألوان الفخمة (خمري غامق جداً + ذهبي ملكي) */
+        /* ✅ ألوان الموقع بالضبط (خمري غامق جداً + ذهبي) - بدون أي أبيض */
         :root {
-            --bg-page: #f4f6f9;        
-            --bg-invoice: #ffffff;     
-            
-            --wine-dark: #3d0c13;      /* الخمري الغامق الفخم (للعناوين والجدول) */
-            --wine-bg: #f9f0f1;        /* لمسة خمرية خفيفة جداً للخلفيات */
-            
-            --gold-dark: #c99b3b;      /* الذهبي الملكي (للإطارات والتفاصيل) */
-            --gold-bg: #fcfaf5;        /* لمسة ذهبية خفيفة جداً للخلفيات */
-            
-            --text-dark: #292321;      
-            --text-muted: #777777;     
+            --bg-main: #4a1118;        /* لون خلفية الموقع الأساسي */
+            --bg-darker: #350b10;      /* خمري أغمق للصناديق والجداول */
+            --gold: #c9a45c;           /* الذهبي الأساسي */
+            --gold-light: #ead8ad;     /* الذهبي الفاتح للنصوص */
+            --border-color: #c9a45c;   
         }
 
         body { 
-            background-color: var(--bg-invoice);
+            background-color: var(--bg-main);
+            color: var(--gold-light);
             font-family: 'Cairo', sans-serif; 
             margin: 0; padding: 0; 
             display: flex; flex-direction: column; align-items: center; 
@@ -33,92 +28,94 @@
         }
         
         .invoice-box { 
-            background-color: var(--bg-invoice); width: 100%; max-width: 100%; padding: 30px 20px; 
+            background-color: var(--bg-main); 
+            width: 100%; max-width: 100%; padding: 30px 20px; 
             box-sizing: border-box; border-radius: 0; box-shadow: none; position: relative; 
-            border-top: 6px solid var(--wine-dark); /* الحد العلوي خمري غامق */
+            border-top: 6px solid var(--gold); 
         }
         
         /* --- رأس الفاتورة --- */
-        .invoice-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px dashed var(--gold-dark); padding-bottom: 20px; margin-bottom: 25px; }
+        .invoice-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px dashed var(--gold); padding-bottom: 20px; margin-bottom: 25px; }
         .invoice-logo img { width: 100px; height: auto; }
-        .invoice-info h1 { color: var(--wine-dark); font-size: 26px; margin: 0 0 5px 0; font-weight: 900; }
-        .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--text-muted); font-weight: 600; }
+        .invoice-info h1 { color: var(--gold); font-size: 26px; margin: 0 0 5px 0; font-weight: 900; }
+        .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--gold-light); font-weight: 600; }
         
         .commercial-name { 
             font-family: 'Aref Ruqaa', serif; 
-            color: var(--gold-dark); 
+            color: var(--gold); 
             font-size: 18px; 
             margin-top: 5px; margin-bottom: 5px;
         }
 
-        .invoice-title { font-size: 20px; color: var(--wine-dark); font-weight: 900; margin-top: 10px; letter-spacing: normal !important; }
+        .invoice-title { font-size: 20px; color: var(--gold); font-weight: 900; margin-top: 10px; letter-spacing: normal !important; }
 
         /* --- تفاصيل الزبون --- */
         .invoice-details-grid { 
             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;
             margin-bottom: 25px; 
-            background-color: var(--wine-bg); /* خلفية خمرية فاتحة جداً */
+            background-color: var(--bg-darker); 
             padding: 15px; border-radius: 6px; 
-            border-right: 5px solid var(--wine-dark); 
+            border-right: 5px solid var(--gold); 
         }
-        .detail-col p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
-        .detail-col strong { color: var(--wine-dark); font-weight: 700; }
+        .detail-col p { margin: 5px 0; font-size: 14px; color: var(--gold-light); }
+        .detail-col strong { color: var(--gold); font-weight: 700; }
 
         /* --- الجدول --- */
         .table-responsive { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
-        th { background-color: var(--wine-dark); color: #ffffff; padding: 12px 10px; font-size: 15px; font-weight: 700; text-align: right; }
-        td { padding: 12px 10px; border-bottom: 1px solid #f0e6d6; font-size: 14px; color: var(--text-dark); font-weight: 600; }
-        tr:nth-child(even) { background-color: #fcfcfc; }
-        .item-name { font-weight: 700; color: var(--wine-dark); }
-        .item-qty { font-weight: 700; color: var(--wine-dark); text-align: center; }
+        th { background-color: var(--bg-darker); color: var(--gold); padding: 12px 10px; font-size: 15px; font-weight: 700; text-align: right; border-bottom: 2px solid var(--gold); }
+        td { padding: 12px 10px; border-bottom: 1px solid #5c1a22; font-size: 14px; color: var(--gold-light); font-weight: 600; }
+        .item-name { font-weight: 700; color: var(--gold); }
+        .item-qty { font-weight: 700; color: var(--gold); text-align: center; }
 
         /* --- صناديق الاستلام والملاحظات --- */
         .extra-info { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 15px; flex-wrap: wrap; }
-        .info-box { flex: 1; min-width: 100%; border: 1px solid var(--gold-dark); border-radius: 6px; padding: 15px; background: var(--gold-bg); box-sizing: border-box; }
-        .info-box h4 { color: var(--wine-dark); margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--gold-dark); padding-bottom: 5px; }
-        .info-box p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
+        .info-box { flex: 1; min-width: 100%; border: 1px solid var(--gold); border-radius: 6px; padding: 15px; background: var(--bg-darker); box-sizing: border-box; }
+        .info-box h4 { color: var(--gold); margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--gold); padding-bottom: 5px; }
+        .info-box p { margin: 5px 0; font-size: 14px; color: var(--gold-light); }
         
-        .notes-input, .address-input { width: 100%; padding: 10px; border: 1px solid var(--gold-dark); border-radius: 4px; font-family: 'Cairo', sans-serif; box-sizing: border-box; font-size: 14px; background-color: #fff; }
-        .notes-input:focus, .address-input:focus { outline: none; border-color: var(--wine-dark); }
+        /* حقول الكتابة صارت خمرية غامقة وخطها ذهبي */
+        .notes-input, .address-input { width: 100%; padding: 10px; border: 1px solid var(--gold); border-radius: 4px; font-family: 'Cairo', sans-serif; box-sizing: border-box; font-size: 14px; background-color: var(--bg-main); color: var(--gold-light); }
+        .notes-input:focus, .address-input:focus { outline: none; border-color: var(--gold-light); box-shadow: 0 0 5px rgba(201, 164, 92, 0.5); }
+        .notes-input::placeholder, .address-input::placeholder { color: #888; }
         
         .radio-group { display: flex; gap: 15px; margin-bottom: 10px; flex-wrap: wrap; }
-        .radio-label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-dark); font-size: 14px; cursor: pointer;}
-        .radio-label input { accent-color: var(--wine-dark); }
+        .radio-label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--gold-light); font-size: 14px; cursor: pointer;}
+        .radio-label input { accent-color: var(--gold); }
 
         /* --- التذييل --- */
-        .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed var(--gold-dark); padding-top: 20px; margin-top: 20px; flex-wrap: wrap; gap: 15px;}
-        .footer-text p { font-size: 13px; color: var(--text-muted); margin: 5px 0; font-weight: 600; }
-        .footer-text .thanks { font-size: 17px; color: var(--wine-dark); font-weight: 900; }
-        .signature { text-align: center; font-size: 14px; color: var(--text-dark); font-weight: 600;}
-        .signature-line { width: 120px; border-bottom: 1px solid var(--wine-dark); margin-top: 25px; }
+        .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed var(--gold); padding-top: 20px; margin-top: 20px; flex-wrap: wrap; gap: 15px;}
+        .footer-text p { font-size: 13px; color: var(--gold-light); margin: 5px 0; font-weight: 600; }
+        .footer-text .thanks { font-size: 17px; color: var(--gold); font-weight: 900; }
+        .signature { text-align: center; font-size: 14px; color: var(--gold-light); font-weight: 600;}
+        .signature-line { width: 120px; border-bottom: 1px solid var(--gold); margin-top: 25px; }
 
         /* --- الأزرار --- */
-        .actions { display: flex; gap: 10px; margin-top: 0; padding: 20px; width: 100%; box-sizing: border-box; flex-direction: column; background-color: var(--bg-page); border-top: 1px solid var(--gold-dark); }
+        .actions { display: flex; gap: 10px; margin-top: 0; padding: 20px; width: 100%; box-sizing: border-box; flex-direction: column; background-color: var(--bg-darker); border-top: 1px solid var(--gold); }
         .btn { padding: 14px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: 0.3s; border: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
         
         .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); font-size: 16px; }
-        .btn-edit { background-color: transparent; border: 2px solid var(--wine-dark); color: var(--wine-dark); font-size: 15px; }
-        .btn-edit:hover { background-color: var(--wine-dark); color: #fff; }
+        .btn-edit { background-color: transparent; border: 2px solid var(--gold); color: var(--gold); font-size: 15px; }
+        .btn-edit:hover { background-color: var(--gold); color: var(--bg-main); }
         
-        .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 18px; font-weight: 600;}
+        .empty-msg { text-align: center; color: var(--gold-light); padding: 40px 0; font-size: 18px; font-weight: 600;}
 
-        .login-alert { background-color: #fff3cd; color: #856404; padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffeeba; text-align: center; font-weight: bold; line-height: 1.6; }
-        .btn-login-now { background-color: var(--wine-dark); color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
+        .login-alert { background-color: #5c1a22; color: var(--gold-light); padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--gold); text-align: center; font-weight: bold; line-height: 1.6; }
+        .btn-login-now { background-color: var(--gold); color: var(--bg-main); text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
         
-        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(61, 12, 19, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px); }
-        .modal-image-content { background: #fff; padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--gold-dark); border-radius: 5px; }
+        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px); }
+        .modal-image-content { background: var(--bg-darker); padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid var(--gold); }
+        .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--gold); border-radius: 5px; }
         
-        .ios-notification { position: fixed; top: -150px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 380px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0,0,0,0.1); z-index: 10000; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-family: 'Cairo', sans-serif; direction: rtl; opacity: 0; pointer-events: none; border: 1px solid rgba(255,255,255,0.5); }
+        .ios-notification { position: fixed; top: -150px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 380px; background: rgba(53, 11, 16, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); z-index: 10000; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-family: 'Cairo', sans-serif; direction: rtl; opacity: 0; pointer-events: none; border: 1px solid var(--gold); }
         .ios-notification.show { top: 20px; opacity: 1; pointer-events: auto; }
-        .ios-notification .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--wine-dark); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; font-size: 20px; }
+        .ios-notification .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--gold); display: flex; align-items: center; justify-content: center; color: var(--bg-main); flex-shrink: 0; font-size: 20px; }
         .ios-notification .content { flex: 1; text-align: right; }
-        .ios-notification .title { font-weight: 800; font-size: 14px; color: #000; margin: 0 0 2px 0; }
-        .ios-notification .message { font-size: 13px; color: #333; margin: 0; line-height: 1.4; }
+        .ios-notification .title { font-weight: 800; font-size: 14px; color: var(--gold); margin: 0 0 2px 0; }
+        .ios-notification .message { font-size: 13px; color: var(--gold-light); margin: 0; line-height: 1.4; }
         
         @media print {
-            body { background-color: #fff; padding: 0; }
+            body { background-color: var(--bg-main); padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .invoice-box { box-shadow: none; border: none; max-width: 100%; padding: 0; }
             .actions { display: none; }
             #invoiceBody button { display: none; }
@@ -221,11 +218,11 @@
 
     <div id="imageModal" class="modal-image-overlay">
         <div class="modal-image-content">
-            <h3 style="color: var(--wine-dark); margin: 0 0 10px 0; font-size: 16px;">صورة الفاتورة</h3>
-            <p style="font-size: 12px; color: #d9534f; margin-bottom: 10px; font-weight: bold;">(اضغط مطولاً على الصورة واختر "حفظ الصورة")</p>
+            <h3 style="color: var(--gold); margin: 0 0 10px 0; font-size: 16px;">صورة الفاتورة</h3>
+            <p style="font-size: 12px; color: #ff6b6b; margin-bottom: 10px; font-weight: bold;">(اضغط مطولاً على الصورة واختر "حفظ الصورة")</p>
             <img id="generatedImage" src="" alt="الفاتورة">
         </div>
-        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: #fff; color: var(--wine-dark); padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px; font-weight:bold;">
+        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: var(--bg-main); color: var(--gold); padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px; font-weight:bold; border: 1px solid var(--gold);">
             إغلاق الصورة
         </button>
     </div>
@@ -303,7 +300,7 @@
                     <td style="text-align: center;">${item.unit}</td>
                     <td class="item-qty">${item.quantity}</td>
                     <td style="text-align: center;">
-                        <button onclick="removeItem(${index})" style="background:none; border:none; color:#dc3545; cursor:pointer; font-weight:900; font-size: 18px;">✖</button>
+                        <button onclick="removeItem(${index})" style="background:none; border:none; color:#ff6b6b; cursor:pointer; font-weight:900; font-size: 18px;">✖</button>
                     </td>
                 `;
                 invoiceBody.appendChild(row);
@@ -326,7 +323,6 @@
             setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
 
-        // 🔥 حفظ الطلب ثم إرساله
         window.saveAndSendOrder = async function() {
             if (!auth.currentUser && !localStorage.getItem('customerPhone')) {
                 alert("⚠️ عذراً، يجب عليك تسجيل الدخول أولاً.");
@@ -433,7 +429,7 @@
             const addressInput = document.getElementById('deliveryAddress').value;
             const notesInput = document.getElementById('orderNotes').value;
             
-            let summaryHTML = `<div class="info-box" style="flex: 100%; border-color: var(--gold-dark);">
+            let summaryHTML = `<div class="info-box" style="flex: 100%; border-color: var(--gold);">
                 <h4>تفاصيل الاستلام:</h4>
                 <p><strong>الطريقة:</strong> ${isDelivery ? 'توصيل (دليفري)' : 'استلام من المركز'}</p>
                 ${isDelivery ? `<p><strong>العنوان:</strong> ${addressInput}</p>` : ''}
@@ -442,7 +438,8 @@
             
             extraInfo.innerHTML = summaryHTML;
 
-            html2canvas(invoiceBox, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false }).then(canvas => {
+            // تغيير لون خلفية الصورة إلى الخمري بدل الأبيض
+            html2canvas(invoiceBox, { scale: 2, backgroundColor: '#4a1118', useCORS: true, logging: false }).then(canvas => {
                 const imgData = canvas.toDataURL('image/png');
                 
                 extraInfo.innerHTML = originalHTML;
