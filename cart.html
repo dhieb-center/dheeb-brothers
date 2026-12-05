@@ -4,78 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الفاتورة - سنتر الذيب</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء الخطوط: Cairo للنصوص العادية، و Aref Ruqaa للنص المزخرف -->
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     
     <!-- مكتبة تحويل التصميم إلى صورة -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
-        /* ✅ الألوان (نمط القرطاسية - بيج فاتح وغامق) */
+        /* ✅ الألوان الجديدة (هوية سنتر الذيب: عنابي وذهبي) */
         :root {
-            --bg-page: #f2ece4;       
-            --bg-invoice: #fdfcf9;    
-            --beige-dark: #6d5843;    
-            --beige-medium: #c8b69b;  
-            --beige-light: #ece4d9;   
-            --text-dark: #3e2e22;     
-            --text-muted: #7a6e63;    
+            --bg-page: #f4f0ea;       /* خلفية الصفحة (بيج فاتح جداً) */
+            --bg-invoice: #ffffff;    /* خلفية الفاتورة (أبيض نقي للطباعة) */
+            --wine: #4a1118;          /* العنابي الداكن (للعناوين والجدول) */
+            --gold: #c9a45c;          /* الذهبي (للإطارات والتفاصيل) */
+            --gold-light: #ead8ad;    /* ذهبي فاتح (للخلفيات) */
+            --text-dark: #292321;     /* لون النص الأساسي */
+            --text-muted: #777777;    /* لون النص الثانوي */
         }
 
         body { background-color: var(--bg-page); font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
         
         .invoice-box { 
             background-color: var(--bg-invoice); width: 100%; max-width: 700px; padding: 40px; 
-            border-radius: 4px; box-shadow: 0 8px 30px rgba(109, 88, 67, 0.15); 
-            position: relative; border: 1px solid var(--beige-medium);
+            border-radius: 8px; box-shadow: 0 8px 30px rgba(74, 17, 24, 0.15); 
+            position: relative; border-top: 8px solid var(--wine); border-left: 1px solid var(--gold-light); border-right: 1px solid var(--gold-light); border-bottom: 1px solid var(--gold-light);
         }
         
-        .invoice-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--beige-medium); padding-bottom: 20px; margin-bottom: 30px; }
+        .invoice-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--gold); padding-bottom: 20px; margin-bottom: 30px; }
         .invoice-logo img { width: 110px; height: auto; }
-        .invoice-info h1 { color: var(--beige-dark); font-size: 28px; margin: 0 0 5px 0; font-weight: 900; }
-        .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--text-muted); font-weight: 600; }
-        .invoice-title { font-size: 22px; color: var(--beige-dark); font-weight: 700; margin-top: 10px; letter-spacing: 1px; }
+        .invoice-info h1 { color: var(--wine); font-size: 28px; margin: 0 0 5px 0; font-weight: 900; }
+        .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--text-muted); font-weight: 600; letter-spacing: normal; }
+        
+        /* ✨ النص المزخرف الجديد */
+        .commercial-name { 
+            font-family: 'Aref Ruqaa', serif; 
+            color: var(--gold); 
+            font-size: 20px; 
+            margin-top: 5px; 
+            margin-bottom: 5px;
+        }
 
-        .invoice-details-grid { display: flex; justify-content: space-between; margin-bottom: 30px; background-color: var(--beige-light); padding: 15px 20px; border-radius: 4px; border-right: 5px solid var(--beige-dark); }
+        /* إصلاح تفكك الحروف هنا (حذف letter-spacing) */
+        .invoice-title { font-size: 22px; color: var(--wine); font-weight: 900; margin-top: 10px; letter-spacing: normal !important; }
+
+        .invoice-details-grid { display: flex; justify-content: space-between; margin-bottom: 30px; background-color: var(--gold-light); padding: 15px 20px; border-radius: 6px; border-right: 5px solid var(--wine); }
         .detail-col p { margin: 5px 0; font-size: 15px; color: var(--text-dark); }
-        .detail-col strong { color: var(--beige-dark); font-weight: 700; }
+        .detail-col strong { color: var(--wine); font-weight: 700; }
 
         table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
-        th { background-color: var(--beige-dark); color: var(--bg-invoice); padding: 12px; font-size: 15px; font-weight: 700; text-align: right; }
-        td { padding: 12px; border-bottom: 1px solid var(--beige-medium); font-size: 15px; color: var(--text-dark); font-weight: 600; }
-        tr:nth-child(even) { background-color: var(--bg-page); }
-        .item-name { font-weight: 700; color: var(--beige-dark); }
-        .item-qty { font-weight: 700; color: var(--beige-dark); text-align: center; }
+        th { background-color: var(--wine); color: var(--gold); padding: 12px; font-size: 16px; font-weight: 700; text-align: right; }
+        td { padding: 12px; border-bottom: 1px solid var(--gold-light); font-size: 15px; color: var(--text-dark); font-weight: 600; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+        .item-name { font-weight: 700; color: var(--wine); }
+        .item-qty { font-weight: 700; color: var(--wine); text-align: center; }
 
         .extra-info { display: flex; justify-content: space-between; margin-bottom: 30px; gap: 20px; flex-wrap: wrap; }
-        .info-box { flex: 1; min-width: 200px; border: 1px solid var(--beige-medium); border-radius: 4px; padding: 15px; background: #fff; }
-        .info-box h4 { color: var(--beige-dark); margin: 0 0 10px 0; font-size: 16px; border-bottom: 1px solid var(--beige-light); padding-bottom: 5px; }
+        .info-box { flex: 1; min-width: 200px; border: 1px solid var(--gold); border-radius: 6px; padding: 15px; background: #fff; }
+        .info-box h4 { color: var(--wine); margin: 0 0 10px 0; font-size: 16px; border-bottom: 1px solid var(--gold-light); padding-bottom: 5px; }
         .info-box p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
-        .notes-input, .address-input { width: 100%; padding: 10px; border: 1px solid var(--beige-medium); border-radius: 4px; font-family: 'Cairo', sans-serif; box-sizing: border-box; font-size: 14px; background-color: var(--bg-invoice); }
+        
+        .notes-input, .address-input { width: 100%; padding: 10px; border: 1px solid var(--gold); border-radius: 4px; font-family: 'Cairo', sans-serif; box-sizing: border-box; font-size: 14px; background-color: var(--bg-invoice); }
+        .notes-input:focus, .address-input:focus { outline: none; border-color: var(--wine); }
+        
         .radio-group { display: flex; gap: 15px; margin-bottom: 10px; }
         .radio-label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-dark); font-size: 14px; cursor: pointer;}
-        .radio-label input { accent-color: var(--beige-dark); }
+        .radio-label input { accent-color: var(--wine); }
 
-        .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed var(--beige-medium); padding-top: 20px; margin-top: 20px; }
+        .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed var(--gold); padding-top: 20px; margin-top: 20px; }
         .footer-text p { font-size: 14px; color: var(--text-muted); margin: 5px 0; font-weight: 600; }
-        .footer-text .thanks { font-size: 18px; color: var(--beige-dark); font-weight: 900; }
-        .signature { text-align: center; font-size: 14px; color: var(--text-dark); }
-        .signature-line { width: 150px; border-bottom: 1px solid var(--beige-dark); margin-top: 30px; }
+        .footer-text .thanks { font-size: 18px; color: var(--wine); font-weight: 900; }
+        .signature { text-align: center; font-size: 14px; color: var(--text-dark); font-weight: 600;}
+        .signature-line { width: 150px; border-bottom: 1px solid var(--wine); margin-top: 30px; }
 
         .actions { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; width: 100%; max-width: 700px; flex-direction: column; }
         .btn { padding: 16px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; text-align: center; text-decoration: none; transition: 0.3s; border: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
         
         .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); font-size: 18px; }
-        .btn-edit { background-color: transparent; border: 2px solid var(--beige-dark); color: var(--beige-dark); font-size: 15px; padding: 12px; }
-        .btn-edit:hover { background-color: var(--beige-dark); color: #fff; }
+        .btn-edit { background-color: transparent; border: 2px solid var(--wine); color: var(--wine); font-size: 15px; padding: 12px; }
+        .btn-edit:hover { background-color: var(--wine); color: #fff; }
         
         .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 18px; font-weight: 600;}
 
         .login-alert { background-color: #fff3cd; color: #856404; padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffeeba; text-align: center; font-weight: bold; line-height: 1.6; }
-        .btn-login-now { background-color: var(--beige-dark); color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
+        .btn-login-now { background-color: var(--wine); color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
         
-        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(62, 46, 34, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; }
+        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(74, 17, 24, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; }
         .modal-image-content { background: #fff; padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; }
-        .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--beige-medium); border-radius: 5px; }
+        .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--gold); border-radius: 5px; }
         
         @media print {
             body { background-color: #fff; padding: 0; }
@@ -95,6 +111,9 @@
             <div class="invoice-info" style="text-align: left;">
                 <h1>سنتر الذيب</h1>
                 <p>AL-DHEEB CENTER</p>
+                <!-- النص المزخرف الجديد -->
+                <div class="commercial-name">مجموعة ذيب إخوان التجارية</div>
+                <!-- تم إصلاح تفكك الحروف هنا -->
                 <div class="invoice-title">فاتورة مبيعات</div>
             </div>
         </div>
@@ -169,11 +188,11 @@
 
     <div id="imageModal" class="modal-image-overlay">
         <div class="modal-image-content">
-            <h3 style="color: var(--beige-dark); margin: 0 0 10px 0; font-size: 16px;">صورة الفاتورة</h3>
+            <h3 style="color: var(--wine); margin: 0 0 10px 0; font-size: 16px;">صورة الفاتورة</h3>
             <p style="font-size: 12px; color: #d9534f; margin-bottom: 10px; font-weight: bold;">(اضغط مطولاً على الصورة واختر "حفظ الصورة")</p>
             <img id="generatedImage" src="" alt="الفاتورة">
         </div>
-        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: #fff; color: #333; padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px;">
+        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: #fff; color: var(--wine); padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px; font-weight:bold;">
             إغلاق الصورة
         </button>
     </div>
@@ -341,7 +360,7 @@
             const addressInput = document.getElementById('deliveryAddress').value;
             const notesInput = document.getElementById('orderNotes').value;
             
-            let summaryHTML = `<div class="info-box" style="flex: 100%;">
+            let summaryHTML = `<div class="info-box" style="flex: 100%; border-color: var(--wine);">
                 <h4>تفاصيل الاستلام:</h4>
                 <p><strong>الطريقة:</strong> ${isDelivery ? 'توصيل (دليفري)' : 'استلام من المركز'}</p>
                 ${isDelivery ? `<p><strong>العنوان:</strong> ${addressInput}</p>` : ''}
