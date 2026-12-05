@@ -6,7 +6,6 @@
     <title>سنتر الذيب</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- خط عربي مزخرف وفخم -->
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
@@ -28,9 +27,9 @@
             padding: 40px 20px; overflow-x: hidden; position: relative;
         }
 
-        /* شريط حالة الزبون (فوق عاليسار) */
+        /* شريط حالة الزبون */
         .user-status-bar {
-            position: absolute; top: 20px; left: 20px;
+            position: absolute; top: 60px; left: 20px;
             background-color: rgba(255, 255, 255, 0.1); border: 1px solid var(--gold);
             padding: 8px 15px; border-radius: 30px; display: none; align-items: center; gap: 8px;
             color: var(--white); font-weight: bold; font-size: 14px; z-index: 1000;
@@ -40,16 +39,45 @@
         .header-badge { width: 18px; height: 18px; display: inline-flex; justify-content: center; align-items: center; }
         .header-badge svg { width: 100%; height: 100%; fill: #28a745; }
 
-        /* زر سعر الصرف */
-        .exchange-rate-btn {
-            position: absolute; top: 20px; right: 20px;
-            background-color: var(--gold); border: 2px solid var(--gold-light);
-            border-radius: 50%; width: 45px; height: 45px; cursor: pointer;
-            display: flex; justify-content: center; align-items: center; z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
+        /* --- تعديل حاوية سعر الصرف --- */
+        .exchange-rate-container {
+            position: absolute; 
+            top: 20px; 
+            right: 20px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            z-index: 1000;
         }
-        .exchange-rate-btn:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.05); }
+
+        .exchange-rate-btn {
+            background-color: var(--gold); 
+            border: 2px solid var(--gold-light);
+            border-radius: 50%; 
+            width: 45px; 
+            height: 45px; 
+            cursor: pointer;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+            transition: 0.3s;
+        }
+        .exchange-rate-btn:hover { 
+            background-color: var(--gold-light); 
+            transform: translateY(-3px) scale(1.05); 
+        }
         .exchange-rate-btn img { width: 28px; height: 28px; object-fit: contain; }
+
+        /* تنسيق الخط الصغير تحت الزر */
+        .exchange-rate-text {
+            font-size: 12px; /* خط صغير */
+            color: var(--gold-light); /* لون ذهبي فاتح */
+            font-weight: 700;
+            margin-top: 5px; /* مسافة بين الزر والكتابة */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            white-space: nowrap;
+        }
 
         /* قسم اللوغو والأزرار */
         .hero-section {
@@ -63,7 +91,6 @@
             100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
-        /* الحفاظ على اللوجو */
         .logo img { 
             width: 180px; height: auto; object-fit: contain; margin-bottom: 20px;
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
@@ -81,7 +108,6 @@
         .brand h1 { font-size: 48px; font-weight: 900; color: var(--gold); text-shadow: 2px 2px 5px rgba(0,0,0,0.5); margin-bottom: 5px; }
         .brand p { font-size: 16px; color: var(--gold-light); letter-spacing: 3px; font-weight: 600; margin-bottom: 10px; }
 
-        /* النص المزخرف الجديد */
         .commercial-name {
             font-family: 'Aref Ruqaa', serif;
             font-size: 26px;
@@ -90,50 +116,29 @@
             text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
         }
 
-        /* تعديل ترتيب الأزرار لتكون بجانب بعضها */
         .actions { 
-            display: flex; 
-            flex-direction: row; /* جعل الأزرار بجانب بعضها */
-            flex-wrap: wrap; /* السماح بالانتقال لسطر جديد إذا كانت الشاشة صغيرة */
-            gap: 15px; 
-            justify-content: center; 
-            width: 100%; 
-            max-width: 600px; 
+            display: flex; flex-direction: row; flex-wrap: wrap; gap: 15px; 
+            justify-content: center; width: 100%; max-width: 600px; 
         }
 
         .btn {
             background-color: transparent; color: var(--gold); border: 2px solid var(--gold);
-            padding: 12px 30px; /* زيادة العرض قليلاً */
-            border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif;
+            padding: 12px 30px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif;
             font-weight: 700; font-size: 16px; transition: all 0.3s ease; text-decoration: none;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            /* إزالة width: 100% لكي لا يأخذ كل سطر */
         }
         .btn:hover { background-color: var(--gold); color: var(--wine); transform: translateY(-3px); }
         
-        /* الزر البارز للزبون */
         .btn-primary { background-color: var(--gold); color: var(--wine); box-shadow: 0 4px 15px rgba(201, 164, 92, 0.3); }
         .btn-primary:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.02); }
 
-        /* زر الإدارة في الزاوية (تكبير الحجم قليلاً) */
+        /* زر الإدارة */
         .btn-admin { 
-            position: fixed; 
-            bottom: 20px; 
-            left: 20px; 
-            width: auto;
-            padding: 10px 20px; /* تكبير المساحة الداخلية */
-            font-size: 14px; /* تكبير الخط */
-            border-color: #a39a94; 
-            color: #a39a94; 
-            opacity: 0.8; /* زيادة الوضوح */
-            z-index: 1000;
+            position: absolute; top: 20px; left: 20px; width: auto;
+            padding: 6px 15px; font-size: 12px; border-color: #a39a94; color: #a39a94; 
+            opacity: 0.8; z-index: 1000; border-radius: 20px;
         }
-        .btn-admin:hover { 
-            opacity: 1; 
-            background-color: #a39a94; 
-            color: white; 
-            transform: translateY(-2px); 
-        }
+        .btn-admin:hover { opacity: 1; background-color: #a39a94; color: white; transform: translateY(-2px); }
 
         /* قسم التغريدات */
         .tweets-section {
@@ -176,18 +181,20 @@
         .like-btn.liked { color: #e0245e; font-weight: bold; }
         .like-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
-        /* تعديل بسيط للهواتف الصغيرة جداً */
         @media (max-width: 400px) {
-            .actions {
-                flex-direction: column; /* إذا كانت الشاشة صغيرة جداً يرجعوا تحت بعض */
-            }
+            .actions { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
-    <div class="exchange-rate-btn" onclick="showExchangeRate()" title="سعر صرف الدولار اليوم">
-        <img src="https://em-content.zobj.net/source/apple/391/dollar-banknote_1f4b5.png" alt="دولار">
+    <!-- حاوية سعر الصرف الجديدة -->
+    <div class="exchange-rate-container">
+        <div class="exchange-rate-btn" onclick="showExchangeRate()" title="سعر صرف الدولار اليوم">
+            <img src="https://em-content.zobj.net/source/apple/391/dollar-banknote_1f4b5.png" alt="دولار">
+        </div>
+        <!-- النص الصغير اللي رح يظهر السعر -->
+        <div class="exchange-rate-text" id="exchangeRateText">جاري التحميل...</div>
     </div>
 
     <div class="user-status-bar" id="userStatusBar">
@@ -196,7 +203,6 @@
         <a href="customer-login.html">(تبديل)</a>
     </div>
 
-    <!-- زر الإدارة في الزاوية (مكبر قليلاً) -->
     <a href="login.html" class="btn btn-admin">دخول الإدارة</a>
 
     <div class="hero-section">
@@ -211,7 +217,6 @@
         </div>
         
         <div class="actions">
-            <!-- الأزرار بجانب بعضها -->
             <a href="customer-login.html" class="btn btn-primary">حسابي (زبون)</a>
             <a href="products.html" class="btn">استكشف المنتجات 🛒</a>
         </div>
@@ -220,9 +225,8 @@
     <div class="tweets-section" id="tweetsContainer"></div>
 
     <script type="module">
-        // ... (كود الجافاسكربت الخاص بك كما هو تماماً بدون أي تغيير) ...
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy, limit, doc, updateDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, query, orderBy, limit, doc, updateDoc, arrayUnion, arrayRemove, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -256,24 +260,34 @@
             }
         }
 
-        window.showExchangeRate = async function() {
+        // --- التعديل هنا: جلب سعر الصرف وعرضه تلقائياً ---
+        async function fetchExchangeRate() {
             try {
-                const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-                const db = getFirestore();
                 const docRef = doc(db, "settings", "exchangeRate");
                 const docSnap = await getDoc(docRef);
-                
+                const textElement = document.getElementById('exchangeRateText');
+
                 if (docSnap.exists()) {
                     const data = docSnap.data();
-                    alert(`💵 سعر صرف الدولار اليوم: ${data.rate} ل.س\n📅 تاريخ التحديث: ${data.date}`);
+                    // عرض السعر تحت الزر بخط صغير
+                    textElement.innerText = `${data.rate} ل.س`;
+                    
+                    // دالة تظهر التفاصيل عند الضغط على الزر
+                    window.showExchangeRate = function() {
+                        alert(`💵 سعر صرف الدولار اليوم: ${data.rate} ل.س\n📅 تاريخ التحديث: ${data.date}`);
+                    };
                 } else {
-                    alert("سعر الصرف غير متوفر حالياً.");
+                    textElement.innerText = "غير متوفر";
                 }
             } catch (error) {
-                console.error(error);
-                alert("حدث خطأ في جلب سعر الصرف.");
+                console.error("خطأ في جلب سعر الصرف:", error);
+                document.getElementById('exchangeRateText').innerText = "خطأ";
             }
         }
+        
+        // استدعاء الدالة فور تحميل الصفحة
+        fetchExchangeRate();
+        // -----------------------------------------------
 
         function replaceEmojisWithApple(text) {
             const emojiMap = {
