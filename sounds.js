@@ -6,8 +6,8 @@ document.addEventListener('click', function(e) {
                      e.target.classList.contains('btn');
 
     if (isButton) {
-        // مسار ملف الصوت داخل مجلد "صور"
-        const audio = new Audio('صور/click.mp3'); 
+        // رابط صوت النقر المباشر (بدون تحميل)
+        const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3'); 
         audio.volume = 0.3; 
         audio.play().catch(err => console.log("خطأ في تشغيل الصوت:", err));
     }
