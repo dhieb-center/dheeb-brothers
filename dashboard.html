@@ -408,7 +408,7 @@
 
         window.deleteCustomer = async function(customerId, isVerified, isProtected) {
             if (isProtected === 'true' || !isSuperAdmin) {
-                alert("عذراً، لا يمكنك حذف هذا الحساب (محمي).");
+                alert("عذراً، لا يمكنك حذف هذا الحساب (محمود).");
                 return;
             }
             if(confirm('هل أنت متأكد من حذف هذا الحساب نهائياً؟')) {
@@ -422,5 +422,7 @@
 
     </script>
 
+    <!-- ✅ ربط ملف الصوت بجميع الأزرار -->
+    <script src="sounds.js"></script>
 </body>
 </html>
