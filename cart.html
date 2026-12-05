@@ -24,12 +24,11 @@
             --text-muted: #88776a;     
         }
 
-        /* تعديل الجسم ليكون ملاصقاً للحواف */
         body { 
-            background-color: var(--bg-invoice); /* خلفية بيضاء عشان تندمج مع الفاتورة */
+            background-color: var(--bg-invoice);
             font-family: 'Cairo', sans-serif; 
             margin: 0; 
-            padding: 0; /* إزالة الهوامش */
+            padding: 0; 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
@@ -37,15 +36,14 @@
             min-height: 100vh;
         }
         
-        /* حاوية الفاتورة لتأخذ كامل الشاشة */
         .invoice-box { 
             background-color: var(--bg-invoice); 
             width: 100%; 
-            max-width: 100%; /* إزالة الحد الأقصى للعرض */
-            padding: 30px 20px; /* مساحات داخلية مريحة */
+            max-width: 100%; 
+            padding: 30px 20px; 
             box-sizing: border-box;
-            border-radius: 0; /* إزالة الحواف الدائرية */
-            box-shadow: none; /* إزالة الظل */
+            border-radius: 0; 
+            box-shadow: none; 
             position: relative; 
             border-top: 6px solid var(--wine-light); 
             border-left: none; 
@@ -58,7 +56,7 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            flex-wrap: wrap; /* للسماح بالالتفاف في الشاشات الصغيرة */
+            flex-wrap: wrap; 
             gap: 15px;
             border-bottom: 2px dashed var(--gold-light); 
             padding-bottom: 20px; 
@@ -68,7 +66,6 @@
         .invoice-info h1 { color: var(--wine-light); font-size: 26px; margin: 0 0 5px 0; font-weight: 900; }
         .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--text-muted); font-weight: 600; }
         
-        /* النص المزخرف */
         .commercial-name { 
             font-family: 'Aref Ruqaa', serif; 
             color: #b89552; 
@@ -83,7 +80,7 @@
         .invoice-details-grid { 
             display: flex; 
             justify-content: space-between; 
-            flex-wrap: wrap; /* التكيف مع الشاشات الصغيرة */
+            flex-wrap: wrap; 
             gap: 15px;
             margin-bottom: 25px; 
             background-color: var(--wine-ultra-light); 
@@ -95,10 +92,7 @@
         .detail-col strong { color: var(--wine-light); font-weight: 700; }
 
         /* --- الجدول --- */
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto; /* للسماح بالتمرير إذا كان الجدول عريضاً */
-        }
+        .table-responsive { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
         th { background-color: var(--wine-light); color: #ffffff; padding: 12px 10px; font-size: 15px; font-weight: 700; text-align: right; }
         td { padding: 12px 10px; border-bottom: 1px solid #f0e6d6; font-size: 14px; color: var(--text-dark); font-weight: 600; }
@@ -126,7 +120,7 @@
         .signature { text-align: center; font-size: 14px; color: var(--text-dark); font-weight: 600;}
         .signature-line { width: 120px; border-bottom: 1px solid var(--wine-light); margin-top: 25px; }
 
-        /* --- الأزرار (تأخذ كامل العرض) --- */
+        /* --- الأزرار --- */
         .actions { 
             display: flex; 
             gap: 10px; 
@@ -135,7 +129,7 @@
             width: 100%; 
             box-sizing: border-box;
             flex-direction: column; 
-            background-color: var(--bg-page); /* خلفية للأزرار لتمييزها عن الفاتورة */
+            background-color: var(--bg-page); 
             border-top: 1px solid var(--gold-light);
         }
         .btn { padding: 14px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: 0.3s; border: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
@@ -149,9 +143,68 @@
         .login-alert { background-color: #fff3cd; color: #856404; padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffeeba; text-align: center; font-weight: bold; line-height: 1.6; }
         .btn-login-now { background-color: var(--wine-light); color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
         
-        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(140, 45, 56, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; }
-        .modal-image-content { background: #fff; padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; }
+        .modal-image-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(140, 45, 56, 0.85); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px); }
+        .modal-image-content { background: #fff; padding: 15px; border-radius: 10px; max-width: 100%; max-height: 80vh; overflow: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .modal-image-content img { width: 100%; max-width: 400px; height: auto; border: 1px solid var(--gold-light); border-radius: 5px; }
+        
+        /* 🍏 تصميم إشعار الآيفون */
+        .ios-notification {
+            position: fixed;
+            top: -150px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 10000;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .ios-notification.show {
+            top: 20px; 
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .ios-notification .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--wine-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+        .ios-notification .content {
+            flex: 1;
+            text-align: right;
+        }
+        .ios-notification .title {
+            font-weight: 800;
+            font-size: 14px;
+            color: #000;
+            margin: 0 0 2px 0;
+        }
+        .ios-notification .message {
+            font-size: 13px;
+            color: #333;
+            margin: 0;
+            line-height: 1.4;
+        }
         
         /* منع الطباعة من إظهار الأزرار */
         @media print {
@@ -159,10 +212,20 @@
             .invoice-box { box-shadow: none; border: none; max-width: 100%; padding: 0; }
             .actions { display: none; }
             #invoiceBody button { display: none; }
+            .ios-notification { display: none !important; }
         }
     </style>
 </head>
 <body>
+
+    <!-- 🍏 حاوية إشعار الآيفون -->
+    <div class="ios-notification" id="iosNotification">
+        <div class="icon">📸</div>
+        <div class="content">
+            <h4 class="title">سنتر الذيب</h4>
+            <p class="message" id="notifMessage">جاري التجهيز...</p>
+        </div>
+    </div>
 
     <div class="invoice-box" id="invoiceBox">
         <div class="invoice-header">
@@ -172,7 +235,6 @@
             <div class="invoice-info" style="text-align: left;">
                 <h1>سنتر الذيب</h1>
                 <p>AL-DHEEB CENTER</p>
-                <!-- النص المزخرف -->
                 <div class="commercial-name">مجموعة ذيب إخوان التجارية</div>
                 <div class="invoice-title">فاتورة مبيعات</div>
             </div>
@@ -241,7 +303,8 @@
             إرسال الطلب لوسام على الواتساب
         </button>
 
-        <button onclick="generateImage()" class="btn btn-edit" style="border-color: #25D366; color: #25D366;">
+        <!-- تم إضافة event هنا لكي يعمل الإشعار -->
+        <button onclick="generateImage(event)" class="btn btn-edit" style="border-color: #25D366; color: #25D366;">
             📸 عرض وحفظ صورة الفاتورة
         </button>
         
@@ -344,6 +407,19 @@
             }
         }
 
+        // 🍏 دالة إظهار إشعار الآيفون
+        function showToast(message) {
+            const toast = document.getElementById('iosNotification');
+            const toastMsg = document.getElementById('notifMessage');
+            
+            toastMsg.innerText = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
         window.sendTextToWhatsApp = function() {
             if (!auth.currentUser && !localStorage.getItem('customerPhone')) {
                 alert("⚠️ عذراً، يجب عليك تسجيل الدخول أولاً.");
@@ -383,7 +459,7 @@
             window.open(waLink, '_blank');
         }
 
-        window.generateImage = function() {
+        window.generateImage = function(event) {
             if (!auth.currentUser && !localStorage.getItem('customerPhone')) {
                 alert("⚠️ عذراً، يجب عليك تسجيل الدخول أولاً.");
                 window.location.href = 'customer-login.html';
@@ -406,6 +482,10 @@
 
             const btn = event.target;
             const originalText = btn.innerHTML;
+            
+            // استدعاء إشعار الآيفون
+            showToast('جاري إنشاء صورة الفاتورة...');
+            
             btn.innerHTML = "جاري التجهيز...";
 
             const invoiceBox = document.getElementById('invoiceBox');
@@ -458,5 +538,8 @@
 
         renderInvoice();
     </script>
+
+    <!-- ✅ ربط ملف الصوت بجميع الأزرار -->
+    <script src="sounds.js"></script>
 </body>
 </html>
