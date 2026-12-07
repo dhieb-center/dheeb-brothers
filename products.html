@@ -7,8 +7,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-wine: #3d0c13; /* خلفية خمرية فخمة */
-            --card-cream: #fcf9f2; /* كروت كريمي */
+            --bg-wine: #3d0c13; 
+            --card-cream: #fcf9f2; 
             --gold: #c9a45c;
             --text-dark: #2c2c2c;
         }
@@ -25,10 +25,7 @@
         .category-btn { background-color: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
         .category-btn.active { background-color: var(--gold); color: var(--bg-wine); border-color: var(--gold); }
 
-        .brands-filter-container { margin-bottom: 20px; display: none; }
-        .brands-filter-container select { width: 100%; padding: 12px; border: 2px solid var(--gold); border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: bold; color: var(--bg-wine); background-color: var(--card-cream); font-size: 15px; outline: none; cursor: pointer;}
-
-        /* 🚀 التعديل هنا: 3 أعمدة للموبايل */
+        /* 3 أعمدة */
         .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 15px; } }
         
@@ -43,7 +40,8 @@
         .product-img { width: 100%; height: 70px; object-fit: contain; margin-bottom: 8px; border-radius: 6px; background: #fff;}
         .product-name { font-weight: 700; color: var(--bg-wine); font-size: 11px; flex-grow: 1; display: flex; align-items: center; justify-content: center; line-height: 1.3; margin-bottom: 8px; min-height: 35px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}
         
-        .product-price { font-size: 12px; font-weight: 900; color: var(--bg-wine); margin-bottom: 8px; background: #fdfaf3; padding: 4px; border-radius: 4px; border: 1px dashed var(--gold); }
+        /* السعر */
+        .product-price { font-size: 12px; font-weight: 900; color: var(--bg-wine); margin-bottom: 8px; background: #fdfaf3; padding: 4px; border-radius: 4px; border: 1px dashed var(--gold); display: none; }
         .product-price span { font-size: 9px; color: #777; font-weight: 600;}
         
         .cart-controls { display: flex; flex-direction: column; gap: 4px; }
@@ -74,12 +72,6 @@
     <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتجك المفضل...">
 
     <div class="categories-bar" id="categoriesBar"></div>
-    
-    <div class="brands-filter-container" id="brandsContainer">
-        <select id="brandsSelect" onchange="filterBrand(this.value)">
-            <option value="الكل">كل الأقسام الفرعية</option>
-        </select>
-    </div>
 
     <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
     <div class="products-grid" id="productsGrid"></div>
@@ -119,15 +111,16 @@
         let productOverrides = {};
 
         let currentCategory = 'الكل';
-        let currentBrand = 'الكل';
+
+        // قائمة التصنيفات الـ 114 لكي نتعرف عليهم من ملف الـ CSV
+        const knownCategories = ["غذائيات", "حلاوة + طحينة", "منتجات الناصر", "بسكوتات", "البساط الأخضر", "جبنة + زبدة", "حليب منوع", "بن الحموي", "بضاعة أردنية", "محارم + تواليت", "شيبسات", "زيت + سمنة", "خضراوي", "نيوبارك", "الأرجوان", "الشعلان", "دوليز", "توليدو", "سيدي هشام", "معكرونة + شعيرية", "جوليا", "هنا", "بسمة", "منتجات النخيل", "كعك النخيل 1 كغ", "كعك النخيل 400 غ", "غودي", "منتجات حليبنا", "جينا", "كامبو", "تمر", "ملح", "رز", "علكة + مصاص", "شوكولا", "مراعي", "دلة الشام", "عصير", "متة", "خميرة+فانيليلا+باكمبودر+جيليه", "راحة", "زعتر", "معلبات", "الدرة", "ميلانا ستار", "منتجات زيتونة", "هوى الشام", "خبز", "الغوطة", "بوظة", "خيرات", "كرستال", "بن المهايني", "المبخر + الوفير", "جبل الشيخ", "بافاريا", "الحاج", "مجموعة بوظة", "مجموعة شذى الشام", "مجموعة عسل رويال", "مجموعة فطائر", "حلويات رزق + حلويات العلاء", "مجموعة زهرة البستان + سوسيري", "مجموعة منتجات مشوار", "مجموعة زرزور", "منتجات مطبخ أبو المجد", "مجموعة منتجات ليو", "منتجات صحية", "منتجات المراعي", "منتجات كومات", "منتجات هاوس", "مجموعة المراعي السعودية", "عصرونية", "منظفات رئيسي", "1 حفاظات منوعة", "2 نورا+مدار+كانوكس+ماتيز+كان+جت", "3 مور+فيفو+سوبر باين", "منظفات", "متفرقات", "محارم نسائية", "محارم معطرة", "كوزماتيك", "مجموعة شمس كوزماتيك", "ليتس", "برسيل + بريل + سوليد", "جويل", "معجون أسنان", "سوبر وايت + ريتش", "برافو + سوار", "كلين اب", "سيف + ليف", "بوفالو", "عافية", "شادن", "شامبو", "بلاستك", "مجموعة عطورات", "مجموعة الشموع", "البيت الأنيق", "ازهار البتول", "مجموعة ماجيك كلين المنزلية", "مجموعة بارامونت", "منتجات بابليز", "منتجات العائلة + الفيد", "منتجات الكرمل", "مجموعة ميزان بزورات ومالح وقراميش", "بهارات", "مجموعة ميزان البان و اجبان", "معلومات جواتها (صابون زهر الزيتون مربع)", "مستلزمات مستودعية", "بضاعة أجنبية", "مواد خدمية", "1 بنزين", "2 سطل زيتون"];
 
         function applyFilters() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(product => {
                 const matchesSearch = product.name.toLowerCase().includes(searchTerm);
                 const matchesCategory = (currentCategory === 'الكل') || (product.category === currentCategory);
-                const matchesBrand = (currentBrand === 'الكل') || (product.brand === currentBrand);
-                return matchesSearch && matchesCategory && matchesBrand;
+                return matchesSearch && matchesCategory;
             });
             document.getElementById('productsGrid').innerHTML = '';
             currentIndex = 0;
@@ -139,43 +132,7 @@
             btnElement.classList.add('active');
             document.getElementById('searchInput').value = ''; 
             currentCategory = category;
-            currentBrand = 'الكل'; 
-            updateBrandsFilter();
             applyFilters();
-        }
-
-        window.filterBrand = function(brand) {
-            currentBrand = brand;
-            applyFilters();
-        }
-
-        function updateBrandsFilter() {
-            const container = document.getElementById('brandsContainer');
-            const select = document.getElementById('brandsSelect');
-            
-            if (currentCategory === 'الكل') { 
-                container.style.display = 'none'; 
-                return; 
-            }
-            
-            const productsInCategory = allProducts.filter(p => p.category === currentCategory);
-            const uniqueBrands = [...new Set(productsInCategory.map(p => p.brand).filter(b => b && b !== ''))];
-            
-            if (uniqueBrands.length <= 1) { 
-                container.style.display = 'none'; 
-                return; 
-            }
-            
-            container.style.display = 'block';
-            select.innerHTML = '<option value="الكل">كل الأقسام الفرعية</option>';
-            
-            uniqueBrands.sort().forEach(brand => {
-                const opt = document.createElement('option');
-                opt.value = brand;
-                opt.innerText = brand;
-                select.appendChild(opt);
-            });
-            select.value = 'الكل';
         }
 
         function updateCartCount() {
@@ -236,11 +193,12 @@
             
             let imageSrc = product.imageUrl ? product.imageUrl : 'https://i.ibb.co/S44qNbT8/1000119201.png'; 
             
-            let priceHTML = `<div class="product-price" style="background: #fff3cd; color: #856404; border-color: #ffeeba;">السعر قريباً</div>`;
+            // السعر يظهر فقط إذا كان موجود (ما في كلمة قريباً)
+            let priceHTML = '';
             if (product.priceUSD && product.priceUSD > 0) {
                 let priceSYP = product.priceUSD * currentExchangeRate;
                 let formattedPrice = Math.round(priceSYP).toLocaleString('en-US'); 
-                priceHTML = `<div class="product-price">${formattedPrice} <span>ل.س</span></div>`;
+                priceHTML = `<div class="product-price" style="display: block;">${formattedPrice} <span>ل.س</span></div>`;
             }
 
             const units = ['قطعة', 'كيلو', 'لتر', 'علبة', 'كيس'];
@@ -290,28 +248,31 @@
                 const rows = data.split('\n').filter(row => row.trim() !== '');
                 
                 let parsedProducts = [];
+                let currentCat = 'غير مصنف'; 
 
                 rows.forEach(row => {
                     let productName = row.replace(/,/g, '').trim();
                     if (!productName || productName === 'المادة' || productName === 'الاسم') return;
 
-                    // إذا كان المنتج مصنف من لوحة التحكم
-                    if (productOverrides[productName] && productOverrides[productName].category) {
-                        let pData = productOverrides[productName];
-                        parsedProducts.push({
-                            name: productName,
-                            category: pData.category,
-                            brand: pData.brand || '',
-                            priceUSD: pData.priceUSD || 0,
-                            imageUrl: pData.imageUrl || null
-                        });
+                    // إذا كان السطر عبارة عن تصنيف من التصنيفات المعروفة
+                    if (knownCategories.includes(productName)) {
+                        currentCat = productName;
+                        return; // لا نضيفه كمنتج
                     }
-                    // المنتجات غير المصنفة لا تظهر بالموقع (عشان الكل يكون مرتب)
+
+                    // إذا كان منتج
+                    let pData = productOverrides[productName] || {};
+                    
+                    parsedProducts.push({
+                        name: productName,
+                        category: pData.category || currentCat, // تصنيف لوحة التحكم إذا موجود، وإلا التصنيف من الملف
+                        priceUSD: pData.priceUSD || null, // سعر لوحة التحكم إذا موجود
+                        imageUrl: pData.imageUrl || null // صورة لوحة التحكم إذا موجودة
+                    });
                 });
 
                 allProducts = parsedProducts;
 
-                // بناء الأقسام الرئيسية
                 const uniqueCategories = ['الكل', ...new Set(allProducts.map(p => p.category))];
                 
                 const catBar = document.getElementById('categoriesBar');
