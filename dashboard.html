@@ -7,72 +7,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { background-color: #f4f6f9; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; }
-        
-        .header { 
-            background-color: #4a1118; color: white; padding: 15px; border-radius: 10px; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            border-bottom: 4px solid #c9a45c; margin-bottom: 30px; text-align: center;
-        }
+        .header { background-color: #4a1118; color: white; padding: 15px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-bottom: 4px solid #c9a45c; margin-bottom: 30px; text-align: center; }
         .user-info { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 20px; font-weight: bold; width: 100%; margin-bottom: 10px; }
         .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; }
         .badge { width: 24px; height: 24px; display: inline-flex; justify-content: center; align-items: center; }
-        .badge svg { width: 100%; height: 100%; }
-        .badge-blue { fill: #1877F2; } 
-        .badge-green { fill: #28a745; } 
-        
+        .badge svg { width: 100%; height: 100%; fill: #1877F2; } 
         .logout-btn { background-color: transparent; color: #c9a45c; border: 1px solid #c9a45c; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 14px; }
         .logout-btn:hover { background-color: #c9a45c; color: #4a1118; }
         .visit-btn { background-color: #c9a45c; color: #4a1118; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; font-size: 14px; }
-        
         .container { max-width: 900px; margin: 0 auto; }
         
-        .tweet-section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118; display: none; }
-        .tweet-section h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px;}
-        .tweet-input { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 16px; resize: vertical; min-height: 80px; box-sizing: border-box; margin-bottom: 10px; }
-        .tweet-input:focus { outline: none; border-color: #c9a45c; }
-        .btn-tweet { background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 25px; border-radius: 50px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.3s; font-size: 16px; }
-        .btn-tweet:hover { background-color: #6b1a24; color: white; }
-        .tweet-feed { margin-top: 20px; }
-        .tweet-card { background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: right; position: relative; }
-        .tweet-author { font-weight: bold; color: #4a1118; display: flex; align-items: center; gap: 5px; font-size: 16px;}
-        .tweet-role { font-size: 11px; color: #c9a45c; font-weight: bold; margin-bottom: 10px; display: block;}
-        .tweet-text { font-size: 15px; color: #333; line-height: 1.5; white-space: pre-wrap;}
-        .tweet-date { font-size: 11px; color: #999; margin-top: 10px; display: block; text-align: left;}
+        .section-box { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118; }
+        .section-box h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px; }
         
-        /* 🛠️ تنسيقات قسم تصحيح المنتجات */
-        .fix-product-section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #c9a45c; display: none; }
-        .fix-product-section h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px; }
-        .fix-product-box { display: flex; flex-direction: column; gap: 10px; }
-        .fix-product-box input, .fix-product-box select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo', sans-serif; box-sizing: border-box; }
-        .fix-product-box select { background-color: #f9f9f9; }
-        .btn-fix { background-color: #4a1118; color: #c9a45c; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 16px; margin-top: 10px; transition: 0.3s; }
-        .btn-fix:hover { background-color: #6b1a24; color: #fff; }
-        .search-results { max-height: 150px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; background: #fff; display: none; position: absolute; width: calc(100% - 40px); z-index: 10; }
-        .search-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; }
+        .manage-box { display: flex; flex-direction: column; gap: 15px; position: relative; }
+        .manage-box input, .manage-box select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Cairo', sans-serif; box-sizing: border-box; font-size: 15px; background-color: #fff;}
+        .manage-box label { font-weight: bold; color: #4a1118; margin-bottom: -10px; font-size: 14px;}
+        
+        .search-results { max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px; background: #fff; display: none; position: absolute; width: 100%; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.1); top: 60px;}
+        .search-item { padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 15px; }
         .search-item:hover { background-color: #f0f0f0; color: #4a1118; font-weight: bold; }
-
-        .section-title { color: #4a1118; border-bottom: 2px solid #c9a45c; padding-bottom: 10px; margin-bottom: 20px; }
-        .birthday-section { background-color: #fff3cd; border: 1px solid #ffeeba; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .birthday-section h3 { color: #856404; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #ffeeba; padding-bottom: 10px;}
-        .birthday-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #ffeeba;}
-        .birthday-item:last-child { border-bottom: none; }
-        .btn-whatsapp { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
-        .btn-whatsapp:hover { background-color: #128C7E; }
         
-        .customer-list { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
-        .customer-item:last-child { border-bottom: none; }
-        .customer-info { display: flex; flex-direction: column; gap: 5px; width: 100%; }
-        .customer-name { font-weight: bold; color: #333; font-size: 18px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .customer-details { font-size: 14px; color: #777; }
-        .action-buttons { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn { border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 13px; }
-        .btn-verify { background-color: #28a745; color: white; }
-        .btn-unverify { background-color: #ffc107; color: #333; }
-        .btn-delete { background-color: #dc3545; color: white; }
-        .empty-msg { text-align: center; color: #777; padding: 20px; font-style: italic; }
-        .loading { text-align: center; color: #4a1118; font-weight: bold; padding: 20px; }
-        .protected-text { color: #dc3545; font-size: 12px; font-weight: bold; }
+        .btn-save { background-color: #28a745; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 16px; margin-top: 10px; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;}
+        .btn-save:hover { background-color: #218838; }
+        
+        .image-upload-area { margin-top: 10px; padding: 15px; border: 2px dashed #c9a45c; border-radius: 8px; background: #fdfaf3; text-align: center;}
+        .btn-upload { background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; font-family:'Cairo';}
     </style>
 </head>
 <body>
@@ -80,7 +40,7 @@
     <div class="header">
         <div class="user-info">
             <span id="adminNameDisplay">جاري التحميل...</span>
-            <span class="badge badge-blue" title="مدير موثق"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>
+            <span class="badge" title="مدير موثق"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>
         </div>
         <div class="header-buttons">
             <a href="index.html" class="visit-btn">زيارة الموقع 🏠</a>
@@ -89,93 +49,52 @@
     </div>
 
     <div class="container">
-        <!-- قسم التغريدات -->
-        <div class="tweet-section" id="tweetSection">
-            <h3>📢 شارك إعلان أو تغريدة للزبائن</h3>
-            <textarea id="tweetInput" class="tweet-input" placeholder="اكتب رسالتك أو عرضك هنا... (ستظهر لجميع الزبائن)"></textarea>
-            <button class="btn-tweet" onclick="postTweet()" id="postBtn">نشر التغريدة</button>
-            <div class="tweet-feed" id="tweetFeed"></div>
-        </div>
-
-        <!-- ✅ قسم تصحيح تصنيف المنتجات (جديد ومحمي) -->
-        <div class="fix-product-section" id="fixProductSection">
-            <h3>🛠️ تصحيح تصنيف المنتجات (تعديل يدوي)</h3>
-            <p style="font-size: 14px; color: #777;">ابحث عن اسم المنتج، اختر التصنيف والشركة الصحيحة، ثم احفظ التعديل. هذا التعديل سيتفوق على التصنيف التلقائي.</p>
+        <div class="section-box" id="productManageSection" style="display: none; border-right-color: #c9a45c;">
+            <h3>📦 إدارة وتصنيف المنتجات</h3>
+            <p style="color: #777; font-size: 14px; margin-bottom: 20px;">ابحث عن المنتج، واختر القسم والشركة والسعر من القوائم لضمان عدم حدوث أخطاء.</p>
             
-            <div class="fix-product-box" style="position: relative;">
-                <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج هنا..." onkeyup="searchProducts()" autocomplete="off">
+            <div class="manage-box">
+                <label>1. ابحث عن المنتج:</label>
+                <input type="text" id="searchProductInput" placeholder="اكتب اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
                 <div id="searchResults" class="search-results"></div>
 
-                <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
-                    <p style="font-weight: bold; color: #4a1118; margin: 0 0 10px 0;">المنتج المحدد: <span id="selectedProductName" style="color: #c9a45c;"></span></p>
+                <div id="editFields" style="display: none; margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 20px;">
+                    <p style="font-weight: bold; color: #4a1118; font-size: 18px; margin-bottom: 15px; background: #fdfaf3; padding: 10px; border-radius: 5px;">المنتج المحدد: <span id="selectedProductName" style="color: #c9a45c;"></span></p>
                     
-                    <label style="font-size: 13px; font-weight: bold;">التصنيف الصحيح:</label>
-                    <select id="newCategory">
-                        <option value="معلبات">معلبات</option>
-                        <option value="حبوب وبقوليات">حبوب وبقوليات</option>
-                        <option value="بهارات و مكسرات">بهارات و مكسرات</option>
-                        <option value="حلويات">حلويات</option>
-                        <option value="بسكويت">بسكويت</option>
-                        <option value="البان و اجبان">البان و اجبان</option>
-                        <option value="مشروبات ساخنة">مشروبات ساخنة</option>
-                        <option value="عصائر">عصائر</option>
+                    <label>2. القسم الرئيسي:</label>
+                    <select id="inputCategory" onchange="updateBrandsDropdown()">
+                        <option value="">-- اختر القسم الرئيسي --</option>
+                        <option value="غذائيات">غذائيات</option>
+                        <option value="شيبسات">شيبسات</option>
                         <option value="منظفات">منظفات</option>
-                        <option value="أخرى">أخرى</option>
+                        <option value="كوزماتيك وعناية شخصية">كوزماتيك وعناية شخصية</option>
+                        <option value="حفاظات وأطفال">حفاظات وأطفال</option>
+                        <option value="متفرقات ومواد خدمية">متفرقات ومواد خدمية</option>
                     </select>
-
-                    <label style="font-size: 13px; font-weight: bold; margin-top: 10px; display: block;">الشركة الصحيحة:</label>
-                    <select id="newBrand">
-                        <option value="سيدي هشام">سيدي هشام</option>
-                        <option value="مدار">مدار</option>
-                        <option value="نورا">نورا</option>
-                        <option value="ليتس">ليتس</option>
-                        <option value="جت">جت</option>
-                        <option value="بينار">بينار</option>
-                        <option value="الشرق">الشرق</option>
-                        <option value="الغد">الغد</option>
-                        <option value="الوطنية">الوطنية</option>
-                        <option value="هدى">هدى</option>
-                        <option value="لونا">لونا</option>
-                        <option value="ديتول">ديتول</option>
-                        <option value="فاين">فاين</option>
-                        <option value="كلور">كلور</option>
-                        <option value="نستله">نستله</option>
-                        <option value="نسلة">نسلة</option>
-                        <option value="الأمين">الأمين</option>
-                        <option value="أخرى">أخرى</option>
+                    
+                    <label>3. القسم الفرعي / الشركة:</label>
+                    <select id="inputBrand">
+                        <option value="">-- اختر القسم الرئيسي أولاً --</option>
                     </select>
+                    
+                    <label>4. السعر بالدولار ($):</label>
+                    <input type="number" id="inputPrice" placeholder="مثال: 2.5" step="0.01" min="0">
 
-                    <button class="btn-fix" onclick="saveProductFix()">حفظ التصحيح 💾</button>
+                    <label>5. صورة المنتج (سيتم تفعيلها بالخطوة القادمة):</label>
+                    <div class="image-upload-area">
+                        <p style="color:#777; font-size:13px; margin:0;">قريباً...</p>
+                    </div>
+
+                    <button class="btn-save" onclick="saveProductData()">حفظ بيانات المنتج 💾</button>
                 </div>
             </div>
-        </div>
-
-        <div class="birthday-section">
-            <h3>🎉 أعياد ميلاد اليوم</h3>
-            <div id="birthdayList">
-                <p style="color: #856404; margin: 0;">جاري البحث عن أعياد الميلاد... ⏳</p>
-            </div>
-        </div>
-
-        <h3 class="section-title">الزبائن المسجلين</h3>
-        <div class="customer-list" id="customerList">
-            <div class="loading">جاري تحميل الزبائن... ⏳</div>
-        </div>
-
-        <div class="exchange-rate-section" id="exchangeRateSection" style="display: none; background: white; border-radius: 10px; padding: 20px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118;">
-            <h3 style="color: #4a1118; margin-top: 0;">💵 تعديل سعر صرف الدولار اليوم</h3>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
-                <input type="number" id="exchangeInput" placeholder="سعر الدولار بالليرة..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo', sans-serif;">
-                <button onclick="updateExchangeRate()" style="background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer;">حفظ السعر</button>
-            </div>
-            <p id="currentRateText" style="font-size: 14px; color: #777; margin-top: 10px;">سعر الصرف الحالي غير محدد.</p>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g",
@@ -192,73 +111,87 @@
         const db = getFirestore(app);
 
         const allowedEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com']; 
-        let isSuperAdmin = false; 
         let allProducts = []; 
         let selectedProductName = "";
 
-        // تحميل المنتجات للبحث
+        // 🗺️ خريطة الأقسام (الـ 81 مجموعة مقسمة بدون أي خطأ)
+        const categoryMap = {
+            "غذائيات": [
+                "حلاوة + طحينة", "منتجات الناصر", "بسكوتات", "البساط الأخضر", "جبنة + زبدة", "حليب منوع", "بن الحموي", "بضاعة أردنية", "زيت + سمنة", "خضراوي", "نيوبارك", "الأرجوان", "الشعلان", "دوليز", "توليدو", "سيدي هشام", "معكرونة + شعيرية", "جوليا", "هنا", "بسمة", "منتجات النخيل", "كعك النخيل 1 كغ", "كعك النخيل 400 غ", "غودي", "منتجات حليبنا", "جينا", "كامبو", "تمر", "ملح", "رز", "علكة + مصاص", "شوكولا", "مراعي", "دلة الشام", "عصير", "متة", "خميرة+فانيليلا+باكمبودر+جيليه", "راحة", "زعتر", "معلبات", "الدرة", "ميلانا ستار", "منتجات زيتونة", "هوى الشام", "خبز", "الغوطة", "بوظة", "خيرات", "كرستال", "بن المهايني", "المبخر + الوفير", "جبل الشيخ", "بافاريا", "الحاج", "مجموعة بوظة", "مجموعة شذى الشام", "مجموعة عسل رويال", "مجموعة فطائر", "حلويات رزق + حلويات العلاء", "مجموعة زهرة البستان + سوسيري", "مجموعة منتجات مشوار", "مجموعة زرزور", "منتجات مطبخ أبو المجد", "مجموعة منتجات ليو", "منتجات صحية", "منتجات المراعي", "منتجات كومات", "مجموعة المراعي السعودية", "عصرونية", "مجموعة ميزان بزورات ومالح وقراميش", "بهارات", "مجموعة ميزان البان و اجبان"
+            ],
+            "شيبسات": [
+                "شيبسات"
+            ],
+            "منظفات": [
+                "منظفات رئيسي", "ليتس", "برسيل + بريل + سوليد", "جويل", "سوبر وايت + ريتش", "برافو + سوار", "كلين اب", "سيف + ليف", "بوفالو", "عافية", "شادن", "مجموعة ماجيك كلين المنزلية", "مجموعة بارامونت", "منتجات هاوس", "منظفات"
+            ],
+            "كوزماتيك وعناية شخصية": [
+                "محارم + تواليت", "محارم نسائية", "محارم معطرة", "كوزماتيك", "مجموعة شمس كوزماتيك", "معجون أسنان", "شامبو", "مجموعة عطورات", "مجموعة الشموع", "البيت الأنيق", "ازهار البتول", "منتجات بابليز", "منتجات العائلة + الفيد", "منتجات الكرمل", "معلومات جواتها (صابون زهر الزيتون مربع)"
+            ],
+            "حفاظات وأطفال": [
+                "1 حفاظات منوعة", "2 نورا+مدار+كانوكس+ماتيز+كان+جت", "3 مور+فيفو+سوبر باين"
+            ],
+            "متفرقات ومواد خدمية": [
+                "متفرقات", "بلاستك", "مستلزمات مستودعية", "بضاعة أجنبية", "مواد خدمية", "1 بنزين", "2 سطل زيتون"
+            ]
+        };
+
+        // دالة تحديث القائمة الفرعية بناءً على القسم الرئيسي
+        window.updateBrandsDropdown = function() {
+            const cat = document.getElementById('inputCategory').value;
+            const brandSelect = document.getElementById('inputBrand');
+            brandSelect.innerHTML = '<option value="">-- اختر القسم الفرعي --</option>';
+            
+            if (cat && categoryMap[cat]) {
+                categoryMap[cat].forEach(brand => {
+                    const opt = document.createElement('option');
+                    opt.value = brand;
+                    opt.innerText = brand;
+                    brandSelect.appendChild(opt);
+                });
+            }
+        }
+
         async function loadProductsForAdmin() {
             try {
                 const response = await fetch('products.csv');
                 const data = await response.text();
                 const rows = data.split('\n').filter(row => row.trim() !== '');
-                
-                allProducts = rows.slice(1).map(row => {
-                    const cols = row.split(',');
-                    let name = cols.length >= 3 ? cols[2].trim() : row.trim();
+                allProducts = rows.map(row => {
+                    let name = row.replace(/,/g, '').trim(); 
                     return { name: name };
-                }).filter(p => p.name !== '' && p.name !== 'الاسم' && p.name !== 'غذائيات');
+                }).filter(p => p.name !== '' && p.name !== 'المادة' && p.name !== 'الاسم');
             } catch (error) { console.error("خطأ في تحميل المنتجات", error); }
         }
         loadProductsForAdmin();
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // 🔒 التحقق الصارم
                 if (allowedEmails.includes(user.email)) {
-                    document.getElementById('tweetSection').style.display = 'block';
-                    document.getElementById('exchangeRateSection').style.display = 'block';
-                    document.getElementById('fixProductSection').style.display = 'block'; // إظهار قسم التصحيح
-                    loadCurrentRate();
-                    
-                    if (user.email === 'admin@dheeb.com') {
-                        document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان";
-                        isSuperAdmin = true; 
-                    } else if (user.email === 'wesam@dheeb.com') {
-                        document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; 
-                        isSuperAdmin = false; 
-                    } else if (user.email === 'hatem@dheeb.com') {
-                        document.getElementById('adminNameDisplay').innerText = "حاتم ذيب (صاحب المركز)";
-                        isSuperAdmin = false; 
-                    }
-                    loadTweets(); 
+                    document.getElementById('productManageSection').style.display = 'block';
+                    document.getElementById('adminNameDisplay').innerText = user.email.split('@')[0];
                 } else {
-                    // ⛔ طرد الزبائن العاديين
-                    alert("⚠️ عذراً، لا تملك صلاحية الوصول للوحة التحكم.");
+                    alert("⚠️ عذراً، لا تملك صلاحية الوصول.");
                     window.location.href = 'index.html';
                 }
-                loadCustomers();
-            } else {
-                window.location.href = 'login.html';
-            }
+            } else { window.location.href = 'login.html'; }
         });
 
         document.getElementById('logoutBtn').addEventListener('click', () => {
             signOut(auth).then(() => window.location.href = 'login.html');
         });
 
-        // --- 🛠️ دوال تصحيح المنتجات ---
         window.searchProducts = function() {
             const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
             const resultsBox = document.getElementById('searchResults');
             
-            if (input.length < 2) {
-                resultsBox.style.display = 'none';
-                document.getElementById('editFields').style.display = 'none';
-                return;
+            if (input.length < 2) { 
+                resultsBox.style.display = 'none'; 
+                document.getElementById('editFields').style.display = 'none'; 
+                return; 
             }
 
-            const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 10); 
+            const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 15); 
             
             if (matches.length > 0) {
                 resultsBox.style.display = 'block';
@@ -267,190 +200,68 @@
                     const div = document.createElement('div');
                     div.className = 'search-item';
                     div.innerText = match.name;
-                    div.onclick = () => selectProductForFix(match.name);
+                    div.onclick = () => selectProductForEdit(match.name);
                     resultsBox.appendChild(div);
                 });
-            } else {
-                resultsBox.style.display = 'none';
-            }
+            } else { resultsBox.style.display = 'none'; }
         }
 
-        window.selectProductForFix = function(productName) {
+        window.selectProductForEdit = async function(productName) {
             selectedProductName = productName;
             document.getElementById('searchProductInput').value = productName;
             document.getElementById('selectedProductName').innerText = productName;
             document.getElementById('searchResults').style.display = 'none';
             document.getElementById('editFields').style.display = 'block';
-        }
 
-        window.saveProductFix = async function() {
-            if (!selectedProductName) return;
-            
-            const newCat = document.getElementById('newCategory').value;
-            const newBrand = document.getElementById('newBrand').value;
+            // تصفير الحقول
+            document.getElementById('inputCategory').value = '';
+            document.getElementById('inputBrand').innerHTML = '<option value="">-- اختر القسم الرئيسي أولاً --</option>';
+            document.getElementById('inputPrice').value = '';
 
+            // جلب البيانات السابقة
             try {
-                // حفظ في مجموعة product_overrides باستخدام اسم المنتج كمعرف
-                await setDoc(doc(db, "product_overrides", selectedProductName), {
-                    category: newCat,
-                    brand: newBrand
-                });
-                
-                alert('✅ تم حفظ التصحيح بنجاح! سيظهر في صفحة المنتجات فوراً.');
-                document.getElementById('editFields').style.display = 'none';
-                document.getElementById('searchProductInput').value = '';
-            } catch (error) {
-                alert('حدث خطأ أثناء الحفظ: ' + error.message);
-            }
-        }
-        // ---------------------------------
-
-        window.updateExchangeRate = async function() {
-            const rateInput = document.getElementById('exchangeInput').value;
-            if (!rateInput || rateInput <= 0) { alert("الرجاء إدخال سعر صرف صحيح."); return; }
-            try {
-                const today = new Date().toLocaleDateString('ar-EG');
-                await setDoc(doc(db, "settings", "exchangeRate"), { rate: rateInput, date: today });
-                alert("تم حفظ سعر الصرف بنجاح! سيظهر للزبائن فوراً.");
-                document.getElementById('exchangeInput').value = '';
-                document.getElementById('currentRateText').innerText = `السعر الحالي: ${rateInput} ل.س (تم التحديث: ${today})`;
-            } catch (error) { console.error(error); alert("حدث خطأ أثناء حفظ السعر: " + error.message); }
-        }
-
-        async function loadCurrentRate() {
-            try {
-                const docRef = doc(db, "settings", "exchangeRate");
+                const docRef = doc(db, "product_overrides", productName);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();
-                    document.getElementById('currentRateText').innerText = `السعر الحالي: ${data.rate} ل.س (آخر تحديث: ${data.date})`;
-                    document.getElementById('exchangeInput').value = data.rate;
+                    if(data.category) {
+                        document.getElementById('inputCategory').value = data.category;
+                        updateBrandsDropdown(); // تحديث القائمة الفرعية
+                        if(data.brand) document.getElementById('inputBrand').value = data.brand;
+                    }
+                    if(data.priceUSD) document.getElementById('inputPrice').value = data.priceUSD;
                 }
-            } catch (error) { console.error(error); }
+            } catch(e) { console.log("منتج جديد"); }
         }
 
-        window.postTweet = async function() {
-            const text = document.getElementById('tweetInput').value.trim();
-            const btn = document.getElementById('postBtn');
-            const currentName = document.getElementById('adminNameDisplay').innerText;
-            if (!text) { alert('الرجاء كتابة نص التغريدة أولاً.'); return; }
-            btn.innerText = 'جاري النشر...'; btn.disabled = true;
-            try {
-                await addDoc(collection(db, "announcements"), { text: text, author: currentName, role: "مهندس الموقع", createdAt: serverTimestamp() });
-                document.getElementById('tweetInput').value = ''; loadTweets(); 
-            } catch (error) { alert('حدث خطأ أثناء النشر: ' + error.message); } finally { btn.innerText = 'نشر التغريدة'; btn.disabled = false; }
-        }
+        window.saveProductData = async function() {
+            if (!selectedProductName) return;
+            
+            const cat = document.getElementById('inputCategory').value;
+            const brand = document.getElementById('inputBrand').value;
+            const price = document.getElementById('inputPrice').value;
 
-        window.deleteTweet = async function(tweetId) {
-            if(confirm('هل أنت متأكد من حذف هذه التغريدة؟')) {
-                try {
-                    await deleteDoc(doc(db, "announcements", tweetId));
-                    alert('تم حذف التغريدة بنجاح!'); loadTweets(); 
-                } catch (error) { alert('حدث خطأ أثناء الحذف: ' + error.message); }
+            if (cat === '') {
+                alert("الرجاء اختيار القسم الرئيسي."); return;
             }
-        }
 
-        async function loadTweets() {
-            const feed = document.getElementById('tweetFeed'); if(!feed) return;
+            const btn = document.querySelector('.btn-save');
+            btn.innerHTML = "جاري الحفظ..."; btn.disabled = true;
+
             try {
-                const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
-                const querySnapshot = await getDocs(q); feed.innerHTML = '';
-                if (querySnapshot.empty) { feed.innerHTML = '<p class="empty-msg">لا يوجد تغريدات منشورة بعد.</p>'; return; }
-                querySnapshot.forEach(async (docSnap) => {
-                    const tweet = docSnap.data();
-                    if (tweet.createdAt) {
-                        const now = new Date(); const tweetDate = tweet.createdAt.toDate();
-                        const diffInHours = (now - tweetDate) / (1000 * 60 * 60);
-                        if (diffInHours > 24) { await deleteDoc(doc(db, "announcements", docSnap.id)); return; }
-                    }
-                    const div = document.createElement('div'); div.className = 'tweet-card';
-                    let dateStr = ''; if (tweet.createdAt) { dateStr = tweet.createdAt.toDate().toLocaleString('ar-EG'); }
-                    div.innerHTML = `
-                        <div class="tweet-author">${tweet.author}<span class="badge badge-blue" title="موثق" style="width:16px; height:16px;"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span></div>
-                        <span class="tweet-role">${tweet.role}</span><div class="tweet-text">${tweet.text}</div><span class="tweet-date">${dateStr}</span>
-                        <button onclick="deleteTweet('${docSnap.id}')" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: bold; margin-top: 10px; display: block;">حذف 🗑️</button>
-                    `;
-                    feed.appendChild(div);
-                });
-            } catch (error) { feed.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
-        }
+                await setDoc(doc(db, "product_overrides", selectedProductName), {
+                    category: cat,
+                    brand: brand,
+                    priceUSD: price ? parseFloat(price) : 0
+                }, { merge: true });
 
-        function checkBirthdays(customersData) {
-            const today = new Date(); const todayMonth = today.getMonth() + 1; const todayDay = today.getDate();
-            const birthdayContainer = document.getElementById('birthdayList'); if(!birthdayContainer) return;
-            birthdayContainer.innerHTML = ''; let hasBirthday = false;
-            customersData.forEach(customer => {
-                if (!customer.dob) return;
-                const dobParts = customer.dob.split('-');
-                if (dobParts.length === 3) {
-                    const dobMonth = parseInt(dobParts[1]); const dobDay = parseInt(dobParts[2]);
-                    if (dobMonth === todayMonth && dobDay === todayDay) {
-                        hasBirthday = true; let phone = customer.phone;
-                        if (phone.startsWith('0')) phone = '963' + phone.substring(1);
-                        const message = encodeURIComponent(`كل عام وأنت بخير يا ${customer.fullName}! 🎂 نتمنى لك عاماً سعيداً ومليء بالبركة من سنتر الذيب.`);
-                        const waLink = `https://wa.me/${phone}?text=${message}`;
-                        const div = document.createElement('div'); div.className = 'birthday-item';
-                        div.innerHTML = `<div><strong style="color: #4a1118; font-size: 16px;">🎈 ${customer.fullName}</strong><span style="color: #777; font-size: 14px;"> (${customer.phone})</span></div><a href="${waLink}" target="_blank" class="btn-whatsapp">إرسال تهنئة 💬</a>`;
-                        birthdayContainer.appendChild(div);
-                    }
-                }
-            });
-            if (!hasBirthday) birthdayContainer.innerHTML = '<p style="color: #856404; margin: 0;">لا يوجد أعياد ميلاد اليوم. 🍃</p>';
-        }
-
-        async function loadCustomers() {
-            const listContainer = document.getElementById('customerList'); if(!listContainer) return;
-            try {
-                const querySnapshot = await getDocs(collection(db, "customers")); listContainer.innerHTML = ''; 
-                if (querySnapshot.empty) { listContainer.innerHTML = '<div class="empty-msg">لا يوجد زبائن مسجلين حالياً.</div>'; checkBirthdays([]); return; }
-                let customersArray = [];
-                querySnapshot.forEach((docSnap) => {
-                    const customer = docSnap.data(); const customerId = docSnap.id; customersArray.push(customer);
-                    const div = document.createElement('div'); div.className = 'customer-item'; let actionButtonsHTML = '';
-                    const isTargetingSuperAdmin = (customer.fullName === 'شهاب الحمدان' || customer.email === 'admin@dheeb.com');
-                    const isTargetingAdmin = (customer.email === 'wesam@dheeb.com' || customer.email === 'hatem@dheeb.com');
-
-                    if (isSuperAdmin) {
-                        if (customer.isVerified) {
-                            actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-unverify" onclick="toggleVerify('${customerId}', false, '${isTargetingSuperAdmin}')">إلغاء التوثيق</button>${!isTargetingSuperAdmin ? `<button class="btn btn-delete" onclick="deleteCustomer('${customerId}', true, '${isTargetingSuperAdmin}')">حذف الحساب</button>` : ''}</div>`;
-                        } else {
-                            actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-verify" onclick="toggleVerify('${customerId}', true, '${isTargetingSuperAdmin}')">توثيق الحساب</button>${!isTargetingSuperAdmin ? `<button class="btn btn-delete" onclick="deleteCustomer('${customerId}', false, '${isTargetingSuperAdmin}')">حذف الحساب</button>` : ''}</div>`;
-                        }
-                    } else {
-                        if (isTargetingSuperAdmin || isTargetingAdmin) {
-                            actionButtonsHTML = `<span class="protected-text">(محمي)</span>`;
-                        } else {
-                            if (customer.isVerified) {
-                                actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-unverify" onclick="toggleVerify('${customerId}', false, '${isTargetingSuperAdmin}')">إلغاء التوثيق</button><button class="btn btn-delete" onclick="deleteCustomer('${customerId}', true, '${isTargetingSuperAdmin}')">حذف الحساب</button></div>`;
-                            } else {
-                                actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-verify" onclick="toggleVerify('${customerId}', true, '${isTargetingSuperAdmin}')">توثيق الحساب</button><button class="btn btn-delete" onclick="deleteCustomer('${customerId}', false, '${isTargetingSuperAdmin}')">حذف الحساب</button></div>`;
-                            }
-                        }
-                    }
-                    const verificationBadge = customer.isVerified ? `<span class="badge badge-green" title="زبون موثق"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>` : '';
-                    div.innerHTML = `<div class="customer-info"><span class="customer-name">${customer.fullName}${verificationBadge}</span><span class="customer-details">📞 ${customer.phone} | 🎂 ${customer.dob}</span></div><div>${actionButtonsHTML}</div>`;
-                    listContainer.appendChild(div);
-                });
-                checkBirthdays(customersArray);
-            } catch (error) { listContainer.innerHTML = `<div class="error-msg">حدث خطأ في تحميل البيانات: ${error.message}</div>`; }
-        }
-
-        window.toggleVerify = async function(customerId, isVerified, isProtected) {
-            if (!isSuperAdmin) { alert("عذراً، لا تملك صلاحية توثيق أو إلغاء توثيق الحسابات."); return; }
-            const actionText = isVerified ? 'توثيق' : 'إلغاء توثيق';
-            if(confirm(`هل أنت متأكد من ${actionText} هذا الزبون؟`)) {
-                try { await updateDoc(doc(db, "customers", customerId), { isVerified: isVerified }); alert(`تم ${actionText} الزبون بنجاح!`); loadCustomers(); } catch (error) { alert('حدث خطأ: ' + error.message); }
-            }
-        }
-
-        window.deleteCustomer = async function(customerId, isVerified, isProtected) {
-            if (isProtected === 'true' || !isSuperAdmin) { alert("عذراً، لا يمكنك حذف هذا الحساب (محمي)."); return; }
-            if(confirm('هل أنت متأكد من حذف هذا الحساب نهائياً؟')) {
-                try { await deleteDoc(doc(db, "customers", customerId)); alert('تم حذف الحساب بنجاح!'); loadCustomers(); } catch (error) { alert('حدث خطأ أثناء الحذف: ' + error.message); }
-            }
+                alert('✅ تم حفظ التصنيف والسعر بنجاح!');
+                document.getElementById('editFields').style.display = 'none';
+                document.getElementById('searchProductInput').value = '';
+            } catch (error) { alert('حدث خطأ أثناء الحفظ: ' + error.message); } 
+            finally { btn.innerHTML = "حفظ بيانات المنتج 💾"; btn.disabled = false; }
         }
     </script>
-
     <script src="sounds.js"></script>
 </body>
 </html>
