@@ -37,7 +37,7 @@
         }
         .user-status-bar a { color: var(--gold); text-decoration: none; font-size: 12px; margin-right: 5px; }
         .header-badge { width: 18px; height: 18px; display: inline-flex; justify-content: center; align-items: center; }
-        .header-badge svg { width: 100%; height: 100%; fill: #28a745; }
+        .header-badge svg { width: 100%; height: 100%; fill: #28a745; } /* اللون الافتراضي (أخضر للزبائن) */
 
         /* --- تعديل حاوية سعر الصرف --- */
         .exchange-rate-container {
@@ -188,12 +188,11 @@
 </head>
 <body>
 
-    <!-- حاوية سعر الصرف الجديدة -->
+    <!-- حاوية سعر الصرف -->
     <div class="exchange-rate-container">
         <div class="exchange-rate-btn" onclick="showExchangeRate()" title="سعر صرف الدولار اليوم">
             <img src="https://em-content.zobj.net/source/apple/391/dollar-banknote_1f4b5.png" alt="دولار">
         </div>
-        <!-- النص الصغير اللي رح يظهر السعر -->
         <div class="exchange-rate-text" id="exchangeRateText">جاري التحميل...</div>
     </div>
 
@@ -252,15 +251,24 @@
         const headerUserName = document.getElementById('headerUserName');
         const headerBadge = document.getElementById('headerBadge');
 
+        // ✅ تعديل العلامة: إذا كان اسم الزبون من الإدارة، بتصير العلامة زرقاء
         if (customerName) {
             statusBar.style.display = 'flex';
             headerUserName.innerText = customerName;
+            
             if (isVerified === 'true') {
-                headerBadge.innerHTML = `<svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+                const adminNames = ['شهاب الحمدان', 'وسام ذيب', 'حاتم ذيب'];
+                if (adminNames.includes(customerName)) {
+                    // علامة زرقاء للإدارة
+                    headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #1877F2;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+                } else {
+                    // علامة خضراء للزبائن
+                    headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #28a745;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+                }
             }
         }
 
-        // --- التعديل هنا: جلب سعر الصرف وعرضه تلقائياً ---
+        // --- دالة جلب سعر الصرف وعرضه تلقائياً ---
         async function fetchExchangeRate() {
             try {
                 const docRef = doc(db, "settings", "exchangeRate");
@@ -269,10 +277,8 @@
 
                 if (docSnap.exists()) {
                     const data = docSnap.data();
-                    // عرض السعر تحت الزر بخط صغير
                     textElement.innerText = `${data.rate} ل.س`;
                     
-                    // دالة تظهر التفاصيل عند الضغط على الزر
                     window.showExchangeRate = function() {
                         alert(`💵 سعر صرف الدولار اليوم: ${data.rate} ل.س\n📅 تاريخ التحديث: ${data.date}`);
                     };
@@ -285,9 +291,7 @@
             }
         }
         
-        // استدعاء الدالة فور تحميل الصفحة
         fetchExchangeRate();
-        // -----------------------------------------------
 
         function replaceEmojisWithApple(text) {
             const emojiMap = {
