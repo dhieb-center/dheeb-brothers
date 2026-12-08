@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -24,7 +25,7 @@
 
         body { 
             background-color: var(--wine); 
-            /* ✅ الزخرفة الدمشقية الشفافة */
+            /* ✅ الزخرفة الدمشقية الشفافة في الخلفية */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.35' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Cpolygon points='80,35 110,50 110,110 80,125 50,110 50,50'/%3E%3Cpolygon points='80,60 90,70 100,80 90,90 80,100 70,90 60,80 70,70'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3Cpath d='M0,0 L30,30 M160,0 L130,30 M0,160 L30,130 M160,160 L130,130'/%3E%3Ccircle cx='0' cy='0' r='30'/%3E%3Ccircle cx='160' cy='0' r='30'/%3E%3Ccircle cx='0' cy='160' r='30'/%3E%3Ccircle cx='160' cy='160' r='30'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 160px 160px;
             background-attachment: fixed;
@@ -112,7 +113,7 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* ✅ المخدة الخمرية الداخلية */
+        /* ✅ المخدة الخمرية النظيفة (بدون زخارف داخلية) */
         .logo-inner {
             position: relative;
             width: 310px; 
@@ -123,16 +124,12 @@
                 15px 15px 30px rgba(0,0,0,0.8), 
                 -10px -10px 25px rgba(255,255,255,0.05),
                 inset 5px 5px 15px rgba(255,255,255,0.1),
-                inset -5px -5px 15px rgba(0,0,0,0.9),
-                inset 0 0 0 4px var(--wine),
-                inset 0 0 0 6px var(--gold); /* الحلقة الذهبية الداخلية */
-            
+                inset -5px -5px 15px rgba(0,0,0,0.9);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 2;
-            overflow: hidden;
+            overflow: hidden; /* لضمان بقاء الصورة داخل الدائرة */
             animation: popIn 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
         }
 
@@ -142,52 +139,12 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        /* ✅ زخرفة النجمة الإسلامية خلف صورة الذئب */
-        .logo-inner::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 230px; height: 230px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' opacity='0.3'%3E%3Cpolygon points='50,5 65,25 90,25 75,45 90,65 65,65 50,85 35,65 10,65 25,45 10,25 35,25'/%3E%3Ccircle cx='50' cy='50' r='30' stroke-dasharray='2 2'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            z-index: 1;
-        }
-
-        /* ✅ إطار الذئب المزخرف */
-        .wolf-frame {
-            position: relative;
-            width: 240px;
-            height: 240px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(201, 164, 92, 0.6); /* إطار منقط ذهبي */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-            background: radial-gradient(circle, rgba(74, 17, 24, 0.5) 0%, rgba(74, 17, 24, 0) 70%);
-        }
-
-        /* ✅ صورة الذئب مع التوهج */
+        /* ✅ صورة الذئب الكبيرة جداً (أقل من المخدة بشوي لتترك هامشاً أنيقاً) */
         .logo-wolf { 
-            width: 190px; 
+            width: 270px; /* المخدة 310، الصورة 270 لتبدو ضخمة ومتناسقة */
             height: auto; 
             object-fit: contain; 
-            filter: drop-shadow(0px 10px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 15px rgba(201, 164, 92, 0.5)); 
-            z-index: 3;
-        }
-
-        /* ✅ نص أسفل الذئب داخل المخدة */
-        .logo-subtext {
-            position: absolute;
-            bottom: 25px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 11px;
-            color: var(--gold-light);
-            letter-spacing: 3px;
-            font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.9)); 
             z-index: 3;
         }
         
@@ -290,8 +247,7 @@
             .actions { flex-direction: column; }
             .logo-container { width: 300px; height: 300px; }
             .logo-inner { width: 240px; height: 240px; }
-            .wolf-frame { width: 180px; height: 180px; }
-            .logo-wolf { width: 140px; }
+            .logo-wolf { width: 200px; }
             .brand h1 { font-size: 40px; }
         }
     </style>
@@ -316,12 +272,9 @@
     <div class="hero-section">
         <div class="logo-container">
             <div class="botanical-frame"></div>
+            <!-- ✅ المخدة الخمرية النظيفة مع صورة الذئب الكبيرة -->
             <div class="logo-inner">
-                <!-- ✅ صورة الذئب الأصلية مع الإطار المزخرف -->
-                <div class="wolf-frame">
-                    <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
-                </div>
-                <span class="logo-subtext">AL-DHEEB CENTER</span>
+                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
             </div>
         </div>
         
