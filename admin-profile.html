@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ملف الإدارة - سنتر الذيب</title>
+    <title>إدارة الحسابات - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --wine:#4a1118; --gold:#c9a45c; --gold-light:#ead8ad; --card-cream:#fcf9f2; --text-dark:#2c2c2c; --text-muted:#777; }
@@ -20,89 +20,69 @@
         .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 15px 20px; border-radius: 12px; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
         .header h1 { margin: 0; font-size: 18px; font-weight: 900; font-family: 'Reem Kufi', sans-serif; }
         .header a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; }
-        .admin-card { background: var(--card-cream); border-radius: 12px; border: 1.5px solid var(--gold); border-top: 4px solid var(--wine); box-shadow: 0 6px 20px rgba(61,12,19,0.25); padding: 25px 20px; text-align: center; position: relative; }
-        .admin-card::before, .admin-card::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--gold); }
-        .admin-card::before { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
-        .admin-card::after { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
-        .avatar-container { position: relative; display: inline-block; margin-bottom: 15px; cursor: pointer; }
-        .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(145deg, #5c161e, #380b10); color: var(--gold); display: flex; justify-content: center; align-items: center; font-size: 50px; border: 3px solid var(--gold); box-shadow: 0 6px 15px rgba(0,0,0,0.3); overflow: hidden; transition: 0.3s; }
-        .avatar:hover { transform: scale(1.05); }
-        .avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .camera-badge { position: absolute; bottom: 0; left: 0; background: var(--gold); color: var(--wine); width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; border: 2px solid var(--wine); pointer-events: none; }
-        .admin-card h2 { margin: 0; color: var(--wine); font-family: 'Reem Kufi', sans-serif; font-size: 24px; }
-        .admin-card p { margin: 5px 0 0 0; color: var(--text-muted); font-size: 14px; font-weight: 600; }
-        .logout-btn { margin-top: 15px; background: transparent; border: 1.5px solid var(--wine); color: var(--wine); padding: 8px 22px; border-radius: 50px; cursor: pointer; font-family: 'Cairo'; font-size: 13px; font-weight: 700; transition: 0.3s; }
-        .logout-btn:hover { background: var(--wine); color: var(--gold); }
         .section-title { color: var(--gold); font-family: 'Reem Kufi', sans-serif; margin: 10px 0 15px 0; font-size: 20px; padding-bottom: 8px; border-bottom: 2px dashed var(--gold); }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .stat-card { background: var(--card-cream); border-radius: 12px; border: 1.5px solid var(--gold); border-top: 3px solid var(--wine); box-shadow: 0 4px 15px rgba(61,12,19,0.2); padding: 20px 12px; text-align: center; }
-        .stat-icon { font-size: 32px; margin-bottom: 10px; }
-        .stat-value { font-size: 22px; font-weight: 900; color: var(--wine); margin-bottom: 5px; font-family: 'Reem Kufi', sans-serif; }
-        .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 700; }
-        .admin-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-        .admin-btn { background: var(--card-cream); color: var(--wine); text-decoration: none; padding: 16px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1.5px solid var(--gold); border-right: 5px solid var(--wine); transition: 0.3s; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(61,12,19,0.15); }
-        .admin-btn:hover { background: var(--wine); color: var(--gold); border-right-color: var(--gold); transform: translateX(-5px); }
-        .admin-btn .btn-icon { font-size: 22px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; background: var(--wine); color: var(--gold); border-radius: 50%; transition: 0.3s; }
-        .admin-btn:hover .btn-icon { background: var(--gold); color: var(--wine); }
-        .admin-btn .btn-text { flex: 1; text-align: right; padding: 0 12px; }
-        @media (max-width: 500px) { .avatar { width: 85px; height: 85px; font-size: 42px; } .stat-value { font-size: 18px; } }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+        .tab-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid var(--gold); background: var(--card-cream); color: var(--wine); font-family: 'Cairo'; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.3s; }
+        .tab-btn.active { background: var(--wine); color: var(--gold); }
+
+        .search-box { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1.5px solid var(--gold); font-family: 'Cairo'; font-size: 14px; background: var(--card-cream); color: var(--text-dark); box-sizing: border-box; margin-bottom: 15px; }
+        .search-box:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(201,164,92,0.3); }
+        
+        .customer-card { background: var(--card-cream); border-radius: 12px; margin-bottom: 12px; border: 1.5px solid var(--gold); border-top: 3px solid var(--wine); box-shadow: 0 4px 15px rgba(61,12,19,0.2); overflow: hidden; }
+        .customer-header { display: flex; align-items: center; gap: 15px; padding: 15px; cursor: pointer; transition: 0.3s; }
+        .customer-header:hover { background: #fdfaf3; }
+        .cust-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(145deg, #5c161e, #380b10); color: var(--gold); display: flex; justify-content: center; align-items: center; font-size: 30px; border: 2px solid var(--gold); overflow: hidden; flex-shrink: 0; }
+        .cust-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .cust-info { flex: 1; text-align: right; }
+        .cust-name { font-weight: 900; color: var(--wine); font-size: 16px; margin-bottom: 3px; }
+        .cust-phone { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+        .cust-stats { text-align: left; font-size: 12px; }
+        .cust-stats .stat-line { color: var(--text-muted); margin-bottom: 3px; }
+        .cust-stats .stat-line strong { color: var(--wine); font-size: 14px; }
+        .expand-icon { font-size: 18px; color: var(--gold); transition: 0.3s; }
+        .customer-card.expanded .expand-icon { transform: rotate(180deg); }
+        
+        .customer-details { display: none; padding: 0 15px 15px 15px; border-top: 1px dashed var(--gold); }
+        .customer-card.expanded .customer-details { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .orders-list { margin-top: 15px; }
+        .mini-order { background: #fdfaf3; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; border-right: 3px solid var(--gold); font-size: 13px; }
+        .mini-order .row1 { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 700; color: var(--wine); }
+        .mini-order .row2 { color: var(--text-muted); font-size: 12px; }
+        .mini-order .row2 strong { color: var(--wine); }
+        .status-badge { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 900; border: 1px solid; margin-top: 5px; }
+        .status-new { background: #fff3cd; color: #856404; border-color: #ffeeba; }
+        .status-completed { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+        
+        .empty-state { text-align: center; color: var(--gold-light); padding: 40px 20px; font-weight: bold; font-size: 15px; background: rgba(74,17,24,0.5); border-radius: 12px; border: 1.5px dashed var(--gold); }
+        .loading-spinner { text-align: center; color: var(--gold); font-weight: bold; padding: 30px; font-size: 16px; }
     </style>
 </head>
 <body>
 
     <div class="profile-container">
         <div class="header">
-            <h1>لوحة الإدارة 👑</h1>
-            <a href="index.html">الرئيسية 🏠</a>
+            <h1>إدارة الحسابات 👥</h1>
+            <a href="admin-profile.html">رجوع ⬅</a>
         </div>
 
-        <div class="admin-card">
-            <div class="avatar-container" onclick="document.getElementById('avatarInput').click()">
-                <div class="avatar" id="avatarDisplay">
-                    <span id="avatarIcon">👑</span>
-                    <img id="avatarImg" src="" style="display: none;">
-                </div>
-                <div class="camera-badge">📷</div>
-            </div>
-            <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
-            
-            <h2 id="adminNameDisplay">مرحباً، المدير</h2>
-            <p>إدارة متجر سنتر الذيب</p>
-            <button class="logout-btn" onclick="logout()">🚪 تسجيل الخروج</button>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('customers', this)">👥 الزبائن</button>
+            <button class="tab-btn" onclick="switchTab('admins', this)">👑 حسابات الإدارة</button>
         </div>
 
-        <h3 class="section-title">📊 نظرة سريعة</h3>
-        <div class="stats-grid">
-            <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value" id="totalOrders">...</div><div class="stat-label">إجمالي الطلبات</div></div>
-            <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" id="totalRevenue">...</div><div class="stat-label">إجمالي المبيعات (ل.س)</div></div>
-            <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-value" id="pendingOrders">...</div><div class="stat-label">قيد الانتظار</div></div>
-            <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value" id="totalCustomers">...</div><div class="stat-label">عدد الزبائن</div></div>
-        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث بالاسم..." oninput="filterCards()">
 
-        <h3 class="section-title">⚡ وصول سريع</h3>
-        <div class="admin-actions">
-            <a href="admin-customers.html" class="admin-btn">
-                <span class="btn-icon">👥</span>
-                <span class="btn-text">إدارة الزبائن وطلباتهم</span>
-            </a>
-            <a href="dashboard.html" class="admin-btn">
-                <span class="btn-icon">🛠️</span>
-                <span class="btn-text">إدارة المنتجات</span>
-            </a>
-            <a href="products.html" class="admin-btn">
-                <span class="btn-icon">🛒</span>
-                <span class="btn-text">تصفح المنتجات كزبون</span>
-            </a>
-            <a href="index.html" class="admin-btn">
-                <span class="btn-icon">🏠</span>
-                <span class="btn-text">الصفحة الرئيسية</span>
-            </a>
+        <div id="customersContainer">
+            <div class="loading-spinner">جاري جلب البيانات... ⏳</div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g",
@@ -116,80 +96,129 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // تحميل صورة الأدمن
-        async function loadAdminAvatar() {
+        let allData = { customers: [], admins: [] };
+        let currentTab = 'customers';
+        let avatarsMap = {};
+
+        async function loadData() {
+            const container = document.getElementById('customersContainer');
             try {
-                const docSnap = await getDoc(doc(db, "settings", "adminProfile"));
-                if (docSnap.exists() && docSnap.data().avatar) applyAvatar(docSnap.data().avatar);
-                else { const local = localStorage.getItem('adminAvatar'); if (local) applyAvatar(local); }
-            } catch (err) { console.error(err); }
-        }
+                // جلب صور الزبائن
+                const custSnapshot = await getDocs(collection(db, "customers"));
+                custSnapshot.forEach(doc => { avatarsMap[doc.id] = doc.data().avatar; });
 
-        function applyAvatar(base64) {
-            document.getElementById('avatarIcon').style.display = 'none';
-            const img = document.getElementById('avatarImg');
-            img.src = base64; img.style.display = 'block';
-        }
+                // جلب الفواتير
+                const invSnapshot = await getDocs(collection(db, "invoices"));
+                const customersMap = {};
 
-        window.handleAvatarUpload = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            if (file.size > 5 * 1024 * 1024) { alert('الصورة كبيرة جداً (أقل من 5MB)'); return; }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = async function() {
-                    const canvas = document.createElement('canvas');
-                    const maxSize = 250;
-                    let w = img.width, h = img.height;
-                    if (w > h) { if (w > maxSize) { h *= maxSize / w; w = maxSize; } }
-                    else { if (h > maxSize) { w *= maxSize / h; h = maxSize; } }
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const base64 = canvas.toDataURL('image/jpeg', 0.75);
-                    try {
-                        await setDoc(doc(db, "settings", "adminProfile"), { avatar: base64, updatedAt: new Date() }, { merge: true });
-                        localStorage.setItem('adminAvatar', base64);
-                        applyAvatar(base64);
-                        alert('✅ تم حفظ صورتك!');
-                    } catch (err) { console.error(err); alert('حدث خطأ في الحفظ'); }
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        window.logout = function() {
-            localStorage.removeItem('customerName');
-            localStorage.removeItem('customerPhone');
-            localStorage.removeItem('isVerified');
-            window.location.href = 'login.html';
-        }
-
-        async function loadAdminStats() {
-            try {
-                const snapshot = await getDocs(collection(db, "invoices"));
-                let totalOrders = 0, totalRevenue = 0, pending = 0;
-                const uniqueCustomers = new Set();
-                snapshot.forEach(doc => {
+                invSnapshot.forEach(doc => {
                     const data = doc.data();
-                    totalOrders++;
-                    if (data.customerPhone) uniqueCustomers.add(data.customerPhone);
-                    if (data.status === 'جديد' || data.status === 'قيد التجهيز' || !data.status) pending++;
-                    if (data.items) data.items.forEach(i => totalRevenue += (i.priceSYP || 0) * i.quantity);
+                    const phone = data.customerPhone;
+                    if (!phone) return;
+
+                    if (!customersMap[phone]) {
+                        customersMap[phone] = { phone, name: data.customerName || 'غير معروف', orders: [], totalSpent: 0 };
+                    }
+                    let orderTotal = 0;
+                    if (data.items) data.items.forEach(i => orderTotal += (i.priceSYP || 0) * i.quantity);
+                    const orderDate = data.createdAt ? data.createdAt.toMillis() : 0;
+                    customersMap[phone].orders.push({ ...data, total: orderTotal, _ts: orderDate });
+                    customersMap[phone].totalSpent += orderTotal;
                 });
-                document.getElementById('totalOrders').innerText = totalOrders;
-                document.getElementById('pendingOrders').innerText = pending;
-                document.getElementById('totalCustomers').innerText = uniqueCustomers.size;
-                document.getElementById('totalRevenue').innerText = Math.round(totalRevenue).toLocaleString('en-US');
+
+                Object.values(customersMap).forEach(cust => cust.orders.sort((a, b) => b._ts - a._ts));
+                allData.customers = Object.values(customersMap).sort((a, b) => b.totalSpent - a.totalSpent);
+
+                // حسابات الإدارة الثابتة
+                allData.admins = [
+                    { name: 'شهاب الحمدان', phone: 'مدير النظام' },
+                    { name: 'وسام ذيب', phone: 'مدير النظام' },
+                    { name: 'حاتم ذيب', phone: 'مدير النظام' }
+                ];
+
+                renderTab();
+
             } catch (err) {
                 console.error(err);
-                alert("خطأ في جلب الإحصائيات");
+                container.innerHTML = '<div class="empty-state" style="color:#ff6b6b;">حدث خطأ في تحميل البيانات.</div>';
             }
         }
 
-        loadAdminAvatar();
-        loadAdminStats();
+        window.switchTab = function(tab, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentTab = tab;
+            renderTab();
+        }
+
+        function renderTab() {
+            const container = document.getElementById('customersContainer');
+            container.innerHTML = '';
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            if (currentTab === 'customers') {
+                const filtered = allData.customers.filter(c => c.name.toLowerCase().includes(searchTerm) || c.phone.includes(searchTerm));
+                if (filtered.length === 0) { container.innerHTML = '<div class="empty-state">لا يوجد زبائن مطابقين للبحث.</div>'; return; }
+                
+                filtered.forEach(cust => {
+                    const avatar = avatarsMap[cust.phone];
+                    const avatarHTML = avatar ? `<img src="${avatar}" alt="">` : '👤';
+                    let ordersHTML = '';
+                    cust.orders.forEach(order => {
+                        const statusClass = (order.status === 'مكتمل' || order.status === 'تم التوصيل') ? 'status-completed' : 'status-new';
+                        ordersHTML += `
+                            <div class="mini-order">
+                                <div class="row1"><span>${order.invoiceNumber}</span><span>${order.date}</span></div>
+                                <div class="row2"><strong>${order.items ? order.items.length : 0}</strong> منتج | <strong>${Math.round(order.total).toLocaleString('en-US')}</strong> ل.س | ${order.deliveryMethod || 'استلام'}</div>
+                                <span class="status-badge ${statusClass}">${order.status || 'جديد'}</span>
+                            </div>
+                        `;
+                    });
+
+                    const card = document.createElement('div');
+                    card.className = 'customer-card';
+                    card.innerHTML = `
+                        <div class="customer-header" onclick="this.parentElement.classList.toggle('expanded')">
+                            <div class="cust-avatar">${avatarHTML}</div>
+                            <div class="cust-info">
+                                <div class="cust-name">${cust.name}</div>
+                                <div class="cust-phone">📱 ${cust.phone}</div>
+                            </div>
+                            <div class="cust-stats">
+                                <div class="stat-line"><strong>${cust.orders.length}</strong> طلب</div>
+                                <div class="stat-line"><strong>${Math.round(cust.totalSpent).toLocaleString('en-US')}</strong> ل.س</div>
+                            </div>
+                            <div class="expand-icon">▼</div>
+                        </div>
+                        <div class="customer-details"><h4 style="color:var(--wine); margin:10px 0; font-size:14px;">📋 سجل الطلبات:</h4><div class="orders-list">${ordersHTML}</div></div>
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                // تبويب الإدارة
+                const filtered = allData.admins.filter(a => a.name.toLowerCase().includes(searchTerm));
+                if (filtered.length === 0) { container.innerHTML = '<div class="empty-state">لا يوجد مدراء مطابقين للبحث.</div>'; return; }
+
+                filtered.forEach(admin => {
+                    const card = document.createElement('div');
+                    card.className = 'customer-card';
+                    card.innerHTML = `
+                        <div class="customer-header" style="cursor:default;">
+                            <div class="cust-avatar" style="background:var(--gold); color:var(--wine);">👑</div>
+                            <div class="cust-info">
+                                <div class="cust-name">${admin.name}</div>
+                                <div class="cust-phone">${admin.phone}</div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        window.filterCards = function() { renderTab(); }
+
+        loadData();
     </script>
 </body>
 </html>
