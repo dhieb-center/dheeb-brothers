@@ -18,9 +18,14 @@
 
         body { 
             background-color: var(--bg-cream);
-            /* نقش نجمة ثمانية خمرية خفيفة */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233d0c13' stroke-width='0.8' opacity='0.07'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 120px 120px;
+            /* زخرفة إسلامية: نجوم ثمانية ذهبية صغيرة + نجوم خمرية أكبر */
+            background-image: 
+                /* نجوم ذهبية صغيرة (متداخلة بين النجوم الخمرية) */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='0.8' opacity='0.24'%3E%3Crect x='19' y='19' width='22' height='22'/%3E%3Crect x='19' y='19' width='22' height='22' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E"),
+                /* نجوم خمرية أكبر */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%233d0c13' stroke-width='1.1' opacity='0.15'%3E%3Crect x='13' y='13' width='34' height='34'/%3E%3Crect x='13' y='13' width='34' height='34' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 60px 60px, 60px 60px;
+            background-position: 30px 30px, 0 0;
             font-family: 'Cairo', sans-serif; 
             margin: 0; 
             padding: 15px; 
@@ -81,16 +86,18 @@
         .search-box:focus { outline: none; border-color: var(--bg-wine); box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.3); }
         
         .categories-bar { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--gold);}
-        .category-btn { background-color: transparent; color: var(--bg-wine); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
+        .category-btn { background-color: var(--card-cream); color: var(--bg-wine); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
         .category-btn.active { background-color: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
 
-        /* 3 أعمدة موبايل / 4 تابلت / 8 كومبيوتر */
-        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
-        @media(min-width: 1024px) { .products-grid { grid-template-columns: repeat(8, 1fr); gap: 10px; } }
+        /* 3 أعمدة موبايل / 4 تابلت / 8 كومبيوتر — عرض متساوي بـ minmax(0, 1fr) */
+        .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+        @media(min-width: 1024px) { .products-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; } }
         
         .product-card { 
             position: relative;
+            min-width: 0;
+            overflow: hidden;
             background: var(--card-cream); 
             border-radius: 10px; 
             box-shadow: 0 4px 15px rgba(61, 12, 19, 0.15); 
@@ -145,7 +152,7 @@
             border: 1px solid rgba(201, 164, 92, 0.4);
             box-sizing: border-box;
         }
-        .product-name { font-weight: 700; color: var(--bg-wine); font-size: 11px; flex-grow: 1; display: flex; align-items: center; justify-content: center; line-height: 1.3; margin-bottom: 8px; min-height: 35px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}
+        .product-name { font-weight: 700; color: var(--bg-wine); font-size: 11px; flex-grow: 1; display: flex; align-items: center; justify-content: center; line-height: 1.3; margin-bottom: 8px; min-height: 35px; overflow: hidden; text-overflow: ellipsis; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}
         
         /* السعر */
         .product-price { font-size: 12px; font-weight: 900; color: var(--bg-wine); margin-bottom: 8px; background: #fdfaf3; padding: 4px; border-radius: 4px; border: 1px dashed var(--gold); display: none; }
