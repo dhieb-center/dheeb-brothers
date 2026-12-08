@@ -3,302 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سنتر الذيب</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- ✅ خطوط الموقع -->
+    <title>ملفي الشخصي - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-    
     <style>
-        :root {
-            --wine: #4a1118;
-            --gold: #c9a45c;
-            --gold-light: #ead8ad;
-            --white: #ffffff;
-            --card-bg: #ffffff;
-            --text-dark: #292321;
-            --text-muted: #777;
+        :root { --wine:#4a1118; --gold:#c9a45c; --gold-light:#ead8ad; --card-cream:#fcf9f2; --text-dark:#2c2c2c; --text-muted:#777; }
+        html { background-color: var(--wine); }
+        body {
+            background-color: var(--wine);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 160px 160px; background-attachment: fixed;
+            font-family: 'Cairo', sans-serif; margin: 0; padding: 15px; padding-bottom: 60px;
+            color: var(--text-dark); min-height: 100vh; box-sizing: border-box;
+            display: flex; flex-direction: column; align-items: center;
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body { 
-            background-color: var(--wine); 
-            /* ✅ الزخرفة الدمشقية الشفافة في الخلفية */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.35' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Cpolygon points='80,35 110,50 110,110 80,125 50,110 50,50'/%3E%3Cpolygon points='80,60 90,70 100,80 90,90 80,100 70,90 60,80 70,70'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3Cpath d='M0,0 L30,30 M160,0 L130,30 M0,160 L30,130 M160,160 L130,130'/%3E%3Ccircle cx='0' cy='0' r='30'/%3E%3Ccircle cx='160' cy='0' r='30'/%3E%3Ccircle cx='0' cy='160' r='30'/%3E%3Ccircle cx='160' cy='160' r='30'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 160px 160px;
-            background-attachment: fixed;
-            
-            font-family: 'Cairo', sans-serif; color: var(--white);
-            min-height: 100vh; display: flex; flex-direction: column; align-items: center; text-align: center;
-            padding: 40px 20px; overflow-x: hidden; position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 35%, rgba(74, 17, 24, 1) 0%, rgba(74, 17, 24, 0.95) 20%, rgba(74, 17, 24, 0) 55%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .user-status-bar, .exchange-rate-container, .btn-admin, .hero-section, .tweets-section {
-            position: relative;
-            z-index: 10;
-        }
-
-        /* شريط حالة الزبون */
-        .user-status-bar {
-            position: absolute; top: 60px; left: 20px;
-            background-color: rgba(255, 255, 255, 0.1); border: 1px solid var(--gold);
-            padding: 8px 15px; border-radius: 30px; display: none; align-items: center; gap: 8px;
-            color: var(--white); font-weight: bold; font-size: 14px; z-index: 1000;
-            backdrop-filter: blur(5px);
-        }
-        .user-status-bar a { color: var(--gold); text-decoration: none; font-size: 12px; margin-right: 5px; }
-        .user-status-bar a:hover { color: var(--gold-light); text-decoration: underline; }
-        .header-badge { width: 18px; height: 18px; display: inline-flex; justify-content: center; align-items: center; }
-        .header-badge svg { width: 100%; height: 100%; fill: #28a745; }
-
-        /* حاوية سعر الصرف */
-        .exchange-rate-container {
-            position: absolute; top: 20px; right: 20px;
-            display: flex; flex-direction: column; align-items: center; z-index: 1000;
-        }
-
-        .exchange-rate-btn {
-            background-color: var(--gold); border: 2px solid var(--gold-light);
-            border-radius: 50%; width: 45px; height: 45px; cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
-        }
-        .exchange-rate-btn:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.05); }
-        .exchange-rate-btn img { width: 28px; height: 28px; object-fit: contain; }
-
-        .exchange-rate-text {
-            font-size: 12px; color: var(--gold-light); font-weight: 700;
-            margin-top: 5px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); white-space: nowrap;
-        }
-
-        /* قسم اللوغو والأزرار */
-        .hero-section {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            min-height: 80vh; width: 100%; padding-top: 60px; 
-        }
-
-        .logo-container {
-            position: relative;
-            width: 380px; 
-            height: 380px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 40px;
-            z-index: 20;
-        }
-
-        /* ✅ الإطار النباتي الدوار الخارجي */
-        .botanical-frame {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 50%;
-            filter: drop-shadow(0 0 8px rgba(201, 164, 92, 0.4));
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.2'%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1' stroke-dasharray='2 8'/%3E%3Ccircle cx='200' cy='200' r='185' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='200' r='172' stroke-width='1'/%3E%3Cpath d='M200 28 C 260 60, 340 140, 372 200 C 340 260, 260 340, 200 372 C 140 340, 60 260, 28 200 C 60 140, 140 60, 200 28 Z'/%3E%3Cpath d='M200 45 C 250 75, 325 150, 355 200 C 325 250, 250 325, 200 355 C 150 325, 75 250, 45 200 C 75 150, 150 75, 200 45 Z'/%3E%3Cg%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(45 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(90 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(135 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(180 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(225 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(270 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(315 200 200)'/%3E%3C/g%3E%3Ccircle cx='200' cy='200' r='140' stroke-width='1.5' stroke-dasharray='10 5'/%3E%3Ccircle cx='200' cy='200' r='130' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: cover;
-            animation: spinContinuous 20s linear infinite;
-        }
-
-        @keyframes spinContinuous {
-            100% { transform: rotate(360deg); }
-        }
-
-        /* ✅ المخدة الخمرية النظيفة (بدون زخارف داخلية) */
-        .logo-inner {
-            position: relative;
-            width: 310px; 
-            height: 310px;
-            border-radius: 50%;
+        .profile-container { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; }
+        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 15px 20px; border-radius: 12px; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
+        .header h1 { margin: 0; font-size: 18px; font-weight: 900; font-family: 'Reem Kufi', sans-serif; }
+        .header a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; }
+        .user-card { background: var(--card-cream); border-radius: 12px; border: 1.5px solid var(--gold); border-top: 4px solid var(--wine); box-shadow: 0 6px 20px rgba(61,12,19,0.25); padding: 25px 20px; text-align: center; position: relative; }
+        .user-card::before, .user-card::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--gold); }
+        .user-card::before { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+        .user-card::after { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+        
+        /* ✅ الأفاتار مع إمكانية الرفع */
+        .avatar-container { position: relative; display: inline-block; margin-bottom: 15px; cursor: pointer; }
+        .avatar {
+            width: 100px; height: 100px; border-radius: 50%;
             background: linear-gradient(145deg, #5c161e, #380b10);
-            box-shadow: 
-                15px 15px 30px rgba(0,0,0,0.8), 
-                -10px -10px 25px rgba(255,255,255,0.05),
-                inset 5px 5px 15px rgba(255,255,255,0.1),
-                inset -5px -5px 15px rgba(0,0,0,0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-            overflow: hidden; /* لضمان بقاء الصورة داخل الدائرة */
-            animation: popIn 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+            color: var(--gold); display: flex; justify-content: center; align-items: center;
+            font-size: 50px; border: 3px solid var(--gold);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3); overflow: hidden; transition: 0.3s;
         }
-
-        @keyframes popIn {
-            0% { transform: scale(0); opacity: 0; }
-            60% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
+        .avatar:hover { transform: scale(1.05); }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .camera-badge {
+            position: absolute; bottom: 0; left: 0;
+            background: var(--gold); color: var(--wine);
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 14px; border: 2px solid var(--wine); pointer-events: none;
         }
-
-        /* ✅ صورة الذئب الكبيرة جداً (أقل من المخدة بشوي لتترك هامشاً أنيقاً) */
-        .logo-wolf { 
-            width: 270px; /* المخدة 310، الصورة 270 لتبدو ضخمة ومتناسقة */
-            height: auto; 
-            object-fit: contain; 
-            filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.9)); 
-            z-index: 3;
-        }
-        
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .brand { animation: fadeInUp 1s ease-out 2.2s forwards; opacity: 0; }
-        .actions { animation: fadeInUp 1s ease-out 2.7s forwards; opacity: 0; }
-
-        /* ✅ النص الخارجي (سنتر الذيب) */
-        .brand h1 { 
-            font-family: 'Reem Kufi', sans-serif; 
-            font-size: 52px; 
-            font-weight: 600; 
-            color: var(--gold); 
-            text-shadow: 0 0 15px rgba(201, 164, 92, 0.4), 2px 2px 5px rgba(0,0,0,0.8); 
-            margin-bottom: 5px; 
-        }
-        .brand p { font-size: 18px; color: var(--gold-light); letter-spacing: 4px; font-weight: 600; margin-bottom: 10px; }
-
-        .commercial-name {
-            font-family: 'Aref Ruqaa', serif;
-            font-size: 28px;
-            color: var(--gold-light);
-            margin-bottom: 40px;
-            text-shadow: 0 0 10px rgba(234, 216, 173, 0.3), 1px 1px 4px rgba(0,0,0,0.8);
-        }
-
-        .actions { 
-            display: flex; flex-direction: row; flex-wrap: wrap; gap: 15px; 
-            justify-content: center; width: 100%; max-width: 600px; 
-        }
-
-        .btn {
-            background-color: rgba(74, 17, 24, 0.8);
-            color: var(--gold); border: 2px solid var(--gold);
-            padding: 12px 30px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif;
-            font-weight: 700; font-size: 16px; transition: all 0.3s ease; text-decoration: none;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            backdrop-filter: blur(4px);
-        }
-        .btn:hover { background-color: var(--gold); color: var(--wine); transform: translateY(-3px); }
-        
-        .btn-primary { background-color: var(--gold); color: var(--wine); box-shadow: 0 4px 15px rgba(201, 164, 92, 0.3); }
-        .btn-primary:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.02); }
-
-        /* زر الإدارة */
-        .btn-admin { 
-            position: absolute; top: 20px; left: 20px; width: auto;
-            padding: 6px 15px; font-size: 12px; border-color: #a39a94; color: #a39a94; 
-            opacity: 0.8; z-index: 1000; border-radius: 20px; background: transparent;
-        }
-        .btn-admin:hover { opacity: 1; background-color: #a39a94; color: white; transform: translateY(-2px); }
-
-        /* قسم التغريدات */
-        .tweets-section {
-            width: 100%; max-width: 520px; margin-top: 40px;
-            display: flex; flex-direction: column; gap: 12px; opacity: 0; 
-        }
-
-        @keyframes slideFromRight {
-            0% { opacity: 0; transform: translateX(100px); }
-            100% { opacity: 1; transform: translateX(0); }
-        }
-
-        .tweet-card {
-            background-color: var(--card-bg); color: var(--text-dark); 
-            border-radius: 12px; padding: 15px; text-align: right; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid #e1e8ed; 
-            animation: slideFromRight 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            display: flex; flex-direction: column; gap: 8px; transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .tweet-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
-
-        .tweet-card.admin-tweet { background: linear-gradient(135deg, #ffffff 0%, #faf8f3 100%); border: 2px solid var(--gold); box-shadow: 0 5px 15px rgba(201, 164, 92, 0.2); }
-
-        .admin-badge { background-color: var(--wine); color: var(--gold); font-size: 10px; padding: 2px 8px; border-radius: 12px; font-weight: bold; margin-right: 5px; border: 1px solid var(--gold); }
-
-        .apple-emoji { width: 20px; height: 20px; vertical-align: middle; margin: 0 2px; }
-
-        .tweet-header { display: flex; align-items: center; gap: 10px; }
-        .tweet-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; background-color: var(--wine); padding: 2px; border: 2px solid var(--gold); }
-        .tweet-user-info { display: flex; flex-direction: column; align-items: flex-start; }
-        .tweet-name-row { display: flex; align-items: center; gap: 4px; font-weight: bold; color: var(--wine); font-size: 15px; flex-wrap: wrap; }
-        .twitter-badge { width: 16px; height: 16px; fill: #1DA1F2; }
-        .tweet-role { font-size: 11px; color: var(--text-muted); }
-        .tweet-body { font-size: 15px; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; word-break: break-word; padding-top: 5px; }
-        .tweet-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 8px; margin-top: 5px; }
-        .tweet-date { font-size: 11px; color: var(--text-muted); }
-        
-        .like-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 5px; font-family: 'Cairo', sans-serif; font-size: 13px; color: #999; transition: 0.2s; }
-        .like-btn:hover { color: #e0245e; }
-        .like-btn.liked { color: #e0245e; font-weight: bold; }
-        .like-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
-        /* تجاوب الشاشات الصغيرة */
-        @media (max-width: 400px) {
-            .actions { flex-direction: column; }
-            .logo-container { width: 300px; height: 300px; }
-            .logo-inner { width: 240px; height: 240px; }
-            .logo-wolf { width: 200px; }
-            .brand h1 { font-size: 40px; }
-        }
+        .user-card h2 { margin: 0; color: var(--wine); font-family: 'Reem Kufi', sans-serif; font-size: 24px; }
+        .user-card p { margin: 5px 0 0 0; color: var(--text-muted); font-size: 14px; font-weight: 600; }
+        .logout-btn { margin-top: 15px; background: transparent; border: 1.5px solid var(--wine); color: var(--wine); padding: 8px 22px; border-radius: 50px; cursor: pointer; font-family: 'Cairo'; font-size: 13px; font-weight: 700; transition: 0.3s; }
+        .logout-btn:hover { background: var(--wine); color: var(--gold); }
+        .orders-section h3 { color: var(--gold); font-family: 'Reem Kufi', sans-serif; margin: 10px 0 15px 0; font-size: 20px; padding-bottom: 8px; border-bottom: 2px dashed var(--gold); }
+        .order-card { background: var(--card-cream); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; border: 1.5px solid var(--gold); border-top: 3px solid var(--wine); box-shadow: 0 4px 15px rgba(61,12,19,0.2); }
+        .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 5px; }
+        .order-num { font-weight: 900; color: var(--wine); font-size: 15px; background: #fdfaf3; padding: 4px 12px; border-radius: 6px; border: 1px dashed var(--gold); }
+        .order-date { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .order-status { display: inline-block; padding: 5px 14px; border-radius: 50px; font-size: 12px; font-weight: 900; margin-bottom: 12px; border: 1px solid; }
+        .status-new { background: #fff3cd; color: #856404; border-color: #ffeeba; }
+        .status-completed { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .order-details { font-size: 14px; color: var(--text-dark); margin-bottom: 12px; line-height: 1.8; padding: 10px; background: #fdfaf3; border-radius: 8px; border-right: 3px solid var(--gold); }
+        .order-details strong { color: var(--wine); }
+        .order-total { font-weight: 900; color: var(--wine); font-size: 16px; text-align: left; border-top: 1px dashed var(--gold); padding-top: 10px; }
+        .order-total span { color: var(--gold); font-size: 14px; }
+        .empty-state { text-align: center; color: var(--gold-light); padding: 40px 20px; font-weight: bold; font-size: 15px; background: rgba(74,17,24,0.5); border-radius: 12px; border: 1.5px dashed var(--gold); }
+        .loading-spinner { text-align: center; color: var(--gold); font-weight: bold; padding: 30px; font-size: 16px; }
+        @media (max-width: 500px) { .avatar { width: 85px; height: 85px; font-size: 42px; } .user-card h2 { font-size: 20px; } }
     </style>
 </head>
 <body>
 
-    <div class="exchange-rate-container">
-        <div class="exchange-rate-btn" onclick="showExchangeRate()" title="سعر صرف الدولار اليوم">
-            <img src="https://em-content.zobj.net/source/apple/391/dollar-banknote_1f4b5.png" alt="دولار">
+    <div class="profile-container">
+        <div class="header">
+            <h1>ملفي الشخصي</h1>
+            <a href="index.html">الرئيسية 🏠</a>
         </div>
-        <div class="exchange-rate-text" id="exchangeRateText">جاري التحميل...</div>
-    </div>
 
-    <!-- ✅ تم التعديل: إضافة رابط الملف الشخصي وزر الخروج -->
-    <div class="user-status-bar" id="userStatusBar">
-        <span id="headerUserName"></span>
-        <span class="header-badge" id="headerBadge"></span>
-        <a href="customer-profile.html">(ملفي)</a> | 
-        <a href="#" onclick="logout()">(خروج)</a>
-    </div>
+        <div class="user-card">
+            <div class="avatar-container" onclick="document.getElementById('avatarInput').click()">
+                <div class="avatar" id="avatarDisplay">
+                    <span id="avatarIcon">👤</span>
+                    <img id="avatarImg" src="" style="display: none;">
+                </div>
+                <div class="camera-badge">📷</div>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+            
+            <h2 id="userNameDisplay">جاري التحميل...</h2>
+            <p id="userPhoneDisplay">-</p>
+            <button class="logout-btn" onclick="logout()">🚪 تسجيل الخروج</button>
+        </div>
 
-    <a href="login.html" class="btn btn-admin">دخول الإدارة</a>
-
-    <div class="hero-section">
-        <div class="logo-container">
-            <div class="botanical-frame"></div>
-            <!-- ✅ المخدة الخمرية النظيفة مع صورة الذئب الكبيرة -->
-            <div class="logo-inner">
-                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
+        <div class="orders-section">
+            <h3>📦 طلباتي السابقة</h3>
+            <div id="ordersContainer">
+                <div class="loading-spinner">جاري جلب طلباتك... ⏳</div>
             </div>
         </div>
-        
-        <div class="brand">
-            <h1>سنتر الذيب</h1>
-            <p>AL-DHEEB CENTER</p>
-            <div class="commercial-name">مجموعة ذيب إخوان التجارية</div>
-        </div>
-        
-        <div class="actions">
-            <!-- ✅ تم التعديل: إضافة id للزر ليتغير مساره تلقائياً -->
-            <a href="customer-login.html" id="myAccountBtn" class="btn btn-primary">حسابي (زبون) 👤</a>
-            <a href="products.html" class="btn">استكشف المنتجات 🛒</a>
-        </div>
     </div>
-
-    <div class="tweets-section" id="tweetsContainer"></div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy, limit, doc, updateDoc, arrayUnion, arrayRemove, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g",
@@ -306,189 +105,134 @@
             projectId: "dheeb-brothers",
             storageBucket: "dheeb-brothers.firebasestorage.app",
             messagingSenderId: "419429945832",
-            appId: "1:419429945832:web:6cf5bc22ec496db576945d",
-            measurementId: "G-GBRL9YKWKE"
+            appId: "1:419429945832:web:6cf5bc22ec496db576945d"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const auth = getAuth(app);
-        const container = document.getElementById('tweetsContainer');
 
         const customerName = localStorage.getItem('customerName');
         const customerPhone = localStorage.getItem('customerPhone');
-        const isVerified = localStorage.getItem('isVerified');
 
-        const statusBar = document.getElementById('userStatusBar');
-        const headerUserName = document.getElementById('headerUserName');
-        const headerBadge = document.getElementById('headerBadge');
-
-        // ✅ تم التعديل: تغيير مسار زر "حسابي" إذا كان الزبون مسجل دخول
-        if (customerPhone) {
-            const accBtn = document.getElementById('myAccountBtn');
-            if (accBtn) accBtn.href = 'customer-profile.html';
+        if (!customerPhone) {
+            alert("يجب تسجيل الدخول أولاً!");
+            window.location.href = 'customer-login.html';
         }
 
-        // ✅ تم التعديل: دالة تسجيل الخروج
+        document.getElementById('userNameDisplay').innerText = customerName || 'زبون';
+        document.getElementById('userPhoneDisplay').innerText = customerPhone;
+
+        // ✅ تحميل الصورة الشخصية من Firestore
+        async function loadAvatar() {
+            try {
+                const docSnap = await getDoc(doc(db, "customers", customerPhone));
+                if (docSnap.exists() && docSnap.data().avatar) {
+                    applyAvatar(docSnap.data().avatar);
+                } else {
+                    const localAvatar = localStorage.getItem('customerAvatar');
+                    if (localAvatar) applyAvatar(localAvatar);
+                }
+            } catch (err) { console.error("Avatar load error:", err); }
+        }
+
+        function applyAvatar(base64) {
+            document.getElementById('avatarIcon').style.display = 'none';
+            const img = document.getElementById('avatarImg');
+            img.src = base64;
+            img.style.display = 'block';
+        }
+
+        // ✅ رفع صورة جديدة
+        window.handleAvatarUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) { alert('الصورة كبيرة جداً، يرجى اختيار صورة أقل من 5MB'); return; }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 250;
+                    let width = img.width, height = img.height;
+                    if (width > height) { if (width > maxSize) { height *= maxSize / width; width = maxSize; } }
+                    else { if (height > maxSize) { width *= maxSize / height; height = maxSize; } }
+                    canvas.width = width; canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    const base64 = canvas.toDataURL('image/jpeg', 0.75);
+
+                    try {
+                        await setDoc(doc(db, "customers", customerPhone), {
+                            name: customerName,
+                            phone: customerPhone,
+                            avatar: base64,
+                            updatedAt: new Date()
+                        }, { merge: true });
+                        localStorage.setItem('customerAvatar', base64);
+                        applyAvatar(base64);
+                        alert('✅ تم حفظ صورتك بنجاح!');
+                    } catch (err) {
+                        console.error(err);
+                        alert('حدث خطأ في حفظ الصورة');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         window.logout = function() {
             localStorage.removeItem('customerName');
             localStorage.removeItem('customerPhone');
             localStorage.removeItem('isVerified');
-            window.location.reload(); // تحديث الصفحة لإعادة تعيين الحالة
+            localStorage.removeItem('customerAvatar');
+            window.location.href = 'index.html';
         }
 
-        if (customerName) {
-            statusBar.style.display = 'flex';
-            headerUserName.innerText = customerName;
-            
-            if (isVerified === 'true') {
-                const adminNames = ['شهاب الحمدان', 'وسام ذيب', 'حاتم ذيب'];
-                if (adminNames.includes(customerName)) {
-                    headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #1877F2;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
-                } else {
-                    headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #28a745;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
-                }
-            }
-        }
-
-        async function fetchExchangeRate() {
+        async function loadMyOrders() {
+            const container = document.getElementById('ordersContainer');
             try {
-                const docRef = doc(db, "settings", "exchangeRate");
-                const docSnap = await getDoc(docRef);
-                const textElement = document.getElementById('exchangeRateText');
-
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    textElement.innerText = `${data.rate} ل.س`;
-                    
-                    window.showExchangeRate = function() {
-                        alert(`💵 سعر صرف الدولار اليوم: ${data.rate} ل.س\n📅 تاريخ التحديث: ${data.date}`);
-                    };
-                } else {
-                    textElement.innerText = "غير متوفر";
-                }
-            } catch (error) {
-                console.error("خطأ في جلب سعر الصرف:", error);
-                document.getElementById('exchangeRateText').innerText = "خطأ";
-            }
-        }
-        
-        fetchExchangeRate();
-
-        function replaceEmojisWithApple(text) {
-            const emojiMap = {
-                '😊': 'smiling-face-with-smiling-eyes_1f60a.png',
-                '😂': 'face-with-tears-of-joy_1f602.png',
-                '❤️': 'red-heart_2764-fe0f.png',
-                '🔥': 'fire_1f525.png',
-                '🎉': 'party-popper_1f389.png',
-                '✨': 'sparkles_2728.png',
-                '👑': 'crown_1f451.png',
-                '🚀': 'rocket_1f680.png',
-                '👍': 'thumbs-up_1f44d.png',
-                '🛒': 'shopping-cart_1f6d2.png',
-                '💯': 'hundred-points_1f4af.png',
-                '🌟': 'glowing-star_1f31f.png',
-                '🎁': 'wrapped-gift_1f381.png',
-                '💎': 'gem-stone_1f48e.png'
-            };
-            
-            let newText = text;
-            for (const [emoji, fileName] of Object.entries(emojiMap)) {
-                const imgTag = `<img src="https://em-content.zobj.net/source/apple/391/${fileName}" class="apple-emoji" alt="${emoji}">`;
-                newText = newText.split(emoji).join(imgTag);
-            }
-            return newText;
-        }
-
-        async function loadTweets() {
-            try {
-                const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"), limit(5));
+                const q = query(collection(db, "invoices"), where("customerPhone", "==", customerPhone));
                 const querySnapshot = await getDocs(q);
-
                 if (querySnapshot.empty) {
-                    container.style.display = 'none';
+                    container.innerHTML = '<div class="empty-state">لا يوجد لديك طلبات سابقة حتى الآن.</div>';
                     return;
                 }
-
-                container.style.display = 'flex';
-                container.style.opacity = '1';
-                container.innerHTML = ''; 
-
-                querySnapshot.forEach((docSnap, index) => {
-                    const tweet = docSnap.data();
-                    const tweetId = docSnap.id;
-                    
-                    const isAdmin = tweet.author === "شهاب الحمدان" || tweet.author === "وسام ذيب" || tweet.author === "صاحب المركز";
-                    const cardClass = isAdmin ? 'tweet-card admin-tweet' : 'tweet-card';
-
-                    let dateStr = '';
-                    if (tweet.createdAt) {
-                        const date = tweet.createdAt.toDate();
-                        dateStr = date.toLocaleString('ar-EG', { hour: '2-digit', minute:'2-digit', year: 'numeric', month: 'short', day: 'numeric' });
-                    }
-
-                    const likesCount = tweet.likes ? tweet.likes.length : 0;
-                    const isLiked = customerPhone && tweet.likes ? tweet.likes.includes(customerPhone) : false;
-
-                    const formattedText = replaceEmojisWithApple(tweet.text);
-
+                let orders = [];
+                querySnapshot.forEach((doc) => { orders.push(doc.data()); });
+                orders.sort((a, b) => {
+                    if (!a.createdAt || !b.createdAt) return 0;
+                    return b.createdAt.toMillis() - a.createdAt.toMillis();
+                });
+                container.innerHTML = '';
+                orders.forEach(order => {
+                    let total = 0;
+                    if (order.items) order.items.forEach(i => total += (i.priceSYP || 0) * i.quantity);
+                    const statusClass = (order.status === 'مكتمل' || order.status === 'تم التوصيل') ? 'status-completed' : 'status-new';
                     const card = document.createElement('div');
-                    card.className = cardClass;
-                    card.style.animationDelay = `${index * 0.15}s`; 
-                    
+                    card.className = 'order-card';
                     card.innerHTML = `
-                        <div class="tweet-header">
-                            <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="Profile" class="tweet-avatar">
-                            <div class="tweet-user-info">
-                                <div class="tweet-name-row">
-                                    ${tweet.author}
-                                    <svg class="twitter-badge" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
-                                    ${isAdmin ? '<span class="admin-badge">👑 الإدارة</span>' : ''}
-                                </div>
-                                <span class="tweet-role">${tweet.role}</span>
-                            </div>
+                        <div class="order-header">
+                            <span class="order-num">${order.invoiceNumber}</span>
+                            <span class="order-date">${order.date}</span>
                         </div>
-                        <div class="tweet-body">${formattedText}</div>
-                        <div class="tweet-footer">
-                            <span class="tweet-date">${dateStr}</span>
-                            <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${tweetId}', ${isLiked})">
-                                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                                <span>${likesCount}</span>
-                            </button>
+                        <div class="order-status ${statusClass}">${order.status || 'جديد'}</div>
+                        <div class="order-details">
+                            <strong>عدد المنتجات:</strong> ${order.items ? order.items.length : 0} منتج<br>
+                            <strong>طريقة الاستلام:</strong> ${order.deliveryMethod}
                         </div>
+                        <div class="order-total">الإجمالي: ${Math.round(total).toLocaleString('en-US')} <span>ل.س</span></div>
                     `;
                     container.appendChild(card);
                 });
-
-            } catch (error) {
-                console.error("خطأ في جلب التغريدات:", error);
-                container.style.display = 'none'; 
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<div class="empty-state" style="color:#ff6b6b;">حدث خطأ في تحميل الطلبات.</div>';
             }
         }
 
-        window.toggleLike = async function(tweetId, isCurrentlyLiked) {
-            if (!customerPhone) {
-                alert('يجب عليك تسجيل الدخول كزبون أولاً لتتمكن من التفاعل!');
-                return;
-            }
-
-            try {
-                const tweetRef = doc(db, "announcements", tweetId);
-                if (isCurrentlyLiked) {
-                    await updateDoc(tweetRef, { likes: arrayRemove(customerPhone) });
-                } else {
-                    await updateDoc(tweetRef, { likes: arrayUnion(customerPhone) });
-                }
-                loadTweets(); 
-            } catch (error) {
-                alert('حدث خطأ أثناء التفاعل: ' + error.message);
-            }
-        }
-
-        loadTweets();
+        loadAvatar();
+        loadMyOrders();
     </script>
-
-    <script src="sounds.js"></script>
 </body>
 </html>
