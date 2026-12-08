@@ -12,15 +12,14 @@
             --gold: #c9a45c;
             --text-dark: #2c2c2c;
             --bg-wine: #3d0c13;
-            --turquoise: #2a9d8f; /* اللون الفيروزي */
         }
 
         html { background-color: var(--bg-cream); }
 
         body { 
             background-color: var(--bg-cream);
-            /* زخرفة إسلامية: خمري + ذهبي + لمسات فيروزية */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233d0c13' stroke-width='0.8' opacity='0.15'%3E%3Cpath d='M120 20 L120 220 M20 120 L220 120'/%3E%3Cpath d='M40 40 L200 200 M200 40 L40 200'/%3E%3Cpath d='M120 40 L135 75 L170 90 L135 105 L120 140 L105 105 L70 90 L105 75 Z'/%3E%3Cpath d='M120 40 L150 40 L170 90 L200 90 L200 120 L170 120 L150 170 L120 170 L90 170 L70 120 L40 120 L40 90 L70 90 L90 40 Z'/%3E%3Cpolygon points='120,60 180,120 120,180 60,120'/%3E%3Cpolygon points='80,80 160,80 160,160 80,160'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.2' opacity='0.35'%3E%3Cpath d='M120 10 L135 45 L170 30 L155 65 L190 80 L155 95 L170 130 L135 115 L120 150 L105 115 L70 130 L85 95 L50 80 L85 65 L70 30 L105 45 Z'/%3E%3Cpath d='M10 120 L45 105 L30 70 L65 85 L80 50 L95 85 L130 70 L115 105 L150 120 L115 135 L130 170 L95 155 L80 190 L65 155 L30 170 L45 135 Z'/%3E%3Ccircle cx='120' cy='120' r='40'/%3E%3Ccircle cx='120' cy='120' r='28'/%3E%3C/g%3E%3Cg fill='%232a9d8f' opacity='0.8'%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3Ccircle cx='10' cy='10' r='4'/%3E%3Ccircle cx='230' cy='10' r='4'/%3E%3Ccircle cx='10' cy='230' r='4'/%3E%3Ccircle cx='230' cy='230' r='4'/%3E%3Ccircle cx='120' cy='10' r='4'/%3E%3Ccircle cx='120' cy='230' r='4'/%3E%3Ccircle cx='10' cy='120' r='4'/%3E%3Ccircle cx='230' cy='120' r='4'/%3E%3Ccircle cx='80' cy='80' r='2.5'/%3E%3Ccircle cx='160' cy='80' r='2.5'/%3E%3Ccircle cx='80' cy='160' r='2.5'/%3E%3Ccircle cx='160' cy='160' r='2.5'/%3E%3C/g%3E%3Cg fill='%232a9d8f' opacity='0.5'%3E%3Cpolygon points='120,10 125,15 120,20 115,15'/%3E%3Cpolygon points='120,220 125,225 120,230 115,225'/%3E%3Cpolygon points='10,120 15,115 20,120 15,125'/%3E%3Cpolygon points='220,120 225,115 230,120 225,125'/%3E%3C/g%3E%3C/svg%3E");
+            /* زخرفة إسلامية هندسية دقيقة (نجوم عشرية) بخط خمري فقط تشبه الصورة */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233d0c13' stroke-width='1.2' opacity='0.15' stroke-linejoin='round' stroke-linecap='round'%3E%3C!-- Central 10-pointed star --%3E%3Cpolygon points='120,15 142,50 180,40 170,75 210,85 180,110 210,140 170,145 180,180 142,170 120,210 98,170 60,180 70,145 30,140 60,110 30,85 70,75 60,40 98,50'/%3E%3C!-- Inner 10-pointed star --%3E%3Cpolygon points='120,50 130,80 160,70 150,100 180,110 150,120 160,150 130,140 120,170 110,140 80,150 90,120 60,110 90,100 80,70 110,80'/%3E%3C!-- Inner dodecagon --%3E%3Cpolygon points='120,80 135,95 130,115 110,120 95,105 90,85'/%3E%3C!-- Elongated hexagons (top, bottom, left, right) --%3E%3Cpolygon points='120,15 120,-15 160,-15 180,40 142,50'/%3E%3Cpolygon points='120,15 120,-15 80,-15 60,40 98,50'/%3E%3Cpolygon points='120,210 120,240 160,240 180,195 142,185'/%3E%3Cpolygon points='120,210 120,240 80,240 60,195 98,185'/%3E%3Cpolygon points='30,85 0,85 0,140 30,140 60,110'/%3E%3Cpolygon points='30,140 0,140 0,195 60,180 70,145'/%3E%3Cpolygon points='210,85 240,85 240,140 210,140 180,110'/%3E%3Cpolygon points='210,140 240,140 240,195 180,180 170,145'/%3E%3C!-- Corner polygons --%3E%3Cpolygon points='0,0 40,0 20,20'/%3E%3Cpolygon points='240,0 200,0 220,20'/%3E%3Cpolygon points='0,240 40,240 20,220'/%3E%3Cpolygon points='240,240 200,240 220,220'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 240px 240px;
             background-attachment: fixed;
             font-family: 'Cairo', sans-serif; 
@@ -86,7 +85,7 @@
         .category-btn { background-color: var(--card-cream); color: var(--bg-wine); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
         .category-btn.active { background-color: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
 
-        /* 3 أعمدة موبايل / 4 تابلت / 8 كومبيوتر - minmax(0, 1fr) يثبّت العرض ويمنع التمدد */
+        /* تثبيت عرض الأعمدة بدقة عبر minmax(0, 1fr) */
         .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
         @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
         @media(min-width: 1024px) { .products-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; } }
@@ -108,7 +107,7 @@
             overflow: hidden;
         }
         
-        /* زخرفة الزوايا الذهبية */
+        /* زخرفة الزوايا الذهبية للبطاقة */
         .product-card::before {
             content: '';
             position: absolute;
