@@ -113,10 +113,10 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* ✅ المخدة الخمرية (تكبير بسيط ليعطي هامش للوغو) */
+        /* ✅ المخدة الخمرية */
         .logo-inner {
             position: relative;
-            width: 310px; /* تكبير المخدة */
+            width: 310px; 
             height: 310px;
             border-radius: 50%;
             background: linear-gradient(145deg, #5c161e, #380b10);
@@ -138,12 +138,12 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        /* ✅ صورة اللوغو (أقل من حجم المخدة بشوي ليكون واضح وهامشه مريح) */
+        /* ✅ تكبير صورة الذئب لتملأ المخدة بشكل متناسق وفخم */
         .logo-inner img { 
-            width: 180px; /* تصغير طفيف جداً مقارنة بالمخدة ليعطي إحساس العمق */
+            width: 230px; /* كان 180 - تم التكبير ليكون متناسقاً مع المخدة */
             height: auto; 
             object-fit: contain; 
-            filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.9)) drop-shadow(0px -3px 5px rgba(255,255,255,0.2)); 
+            filter: drop-shadow(0px 12px 12px rgba(0,0,0,0.9)) drop-shadow(0px -4px 6px rgba(255,255,255,0.2)); 
         }
         
         @keyframes fadeInUp {
@@ -247,7 +247,7 @@
             .actions { flex-direction: column; }
             .logo-container { width: 300px; height: 300px; }
             .logo-inner { width: 240px; height: 240px; }
-            .logo-inner img { width: 140px; }
+            .logo-inner img { width: 180px; } /* تعديل حجم صورة الذئب للموبايل لتبقى متناسقة */
             .brand h1 { font-size: 40px; }
         }
     </style>
