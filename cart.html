@@ -145,8 +145,8 @@
     <div class="invoice-box" id="invoiceBox">
         <div class="invoice-header">
             <div class="invoice-logo">
-                <!-- ✅ إضافة crossorigin="anonymous" لحل مشكلة اختفاء اللوغو في أندرويد -->
-                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوجو سنتر الذيب" crossorigin="anonymous" id="invoiceLogo">
+                <!-- ✅ دمج اللوغو باستخدام وسيط آمن (weserv) لضمان ظهوره دائماً في الصورة بدون مشاكل CORS -->
+                <img src="https://images.weserv.nl/?url=i.ibb.co/S44qNbT8/1000119201.png" alt="لوجو سنتر الذيب" crossorigin="anonymous" id="invoiceLogo">
             </div>
             <div class="invoice-info" style="text-align: left;">
                 <h1>سنتر الذيب</h1>
@@ -454,7 +454,7 @@
             const originalText = btn.innerHTML;
             btn.innerHTML = "جاري التجهيز...";
             
-            // ✅ انتظار تحميل اللوغو بشكل صارم (لحل مشكلة أندرويد)
+            // ✅ انتظار تحميل اللوغو (لضمان ظهوره في الصورة)
             const logoImg = document.getElementById('invoiceLogo');
             if (logoImg && !logoImg.complete) {
                 showToast('جاري تحميل اللوغو...');
@@ -464,7 +464,7 @@
                 });
             }
             
-            // ✅ إعطاء المتصفح وقتاً إضافياً لإنهاء الرسم
+            // إعطاء المتصفح وقتاً إضافياً لإنهاء الرسم
             await new Promise(r => setTimeout(r, 500));
             showToast('جاري إنشاء الصورة...');
 
@@ -488,15 +488,15 @@
             
             extraInfo.innerHTML = summaryHTML;
 
-            // ✅ التقاط الصورة بجودة 1.5 (لحل مشكلة الآيفون)
+            // ✅ التقاط الصورة بجودة آمنة لجميع الأجهزة (1.5) لمنع انهيار سفاري
             html2canvas(invoiceBox, { 
                 scale: 1.5, 
                 backgroundColor: '#fdfaf3', 
                 useCORS: true, 
-                allowTaint: true, // السماح بالصور الخارجية
+                allowTaint: true,
                 logging: false 
             }).then(canvas => {
-                // ✅ تحويل الصورة إلى صيغة JPEG لتقليل الحجم (لحل مشكلة سفاري)
+                // تحويل الصورة إلى صيغة JPEG لتقليل الحجم ومنع مشاكل الذاكرة في سفاري
                 const imgData = canvas.toDataURL('image/jpeg', 0.9);
                 
                 extraInfo.innerHTML = originalHTML;
