@@ -51,9 +51,18 @@
         /* التغريدات */
         .tweet-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-bottom: 10px; border-right: 3px solid var(--gold); display: flex; gap: 10px; align-items: flex-start; }
         .tweet-card img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--gold); object-fit: cover; }
+
+        /* إشعارات الرسائل */
+        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; animation: slideDown 0.5s ease-out; }
+        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
     </style>
 </head>
 <body>
+
+    <!-- ✅ إشعارات الرسائل الجديدة -->
+    <div id="adminMsgToast" class="msg-toast">
+        💬 رسالة جديدة!
+    </div>
 
     <div class="container">
         <div class="header">
@@ -65,7 +74,7 @@
             </div>
         </div>
 
-        <!-- 1. الطلبات (أول شي بالصفحة) -->
+        <!-- 1. الطلبات -->
         <div class="section-box" style="border-top-color: #25D366;">
             <h3>🛒 طلبات الزبائن (الأوردرات)</h3>
             <div id="ordersContainer"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
@@ -128,7 +137,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
         const app = initializeApp(firebaseConfig);
@@ -140,6 +149,9 @@
         let allProducts = []; 
         let selectedProductName = "";
         let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+        
+        // طلب إذن الإشعارات من المتصفح فور فتح لوحة التحكم
+        if ("Notification" in window) Notification.requestPermission();
 
         async function loadProductsForAdmin() {
             try {
@@ -162,6 +174,7 @@
                 } catch(e) {}
 
                 loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
+                listenForNewMessages(user.email); // ✅ تشغيل مستمع الرسائل الجديدة
             } else {
                 window.location.href = 'login.html';
             }
@@ -169,7 +182,42 @@
 
         document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
 
-        // --- دالة الطلبات (تفتح وتظهر مباشرة) ---
+        // ✅ دالة الاستماع للرسائل الجديدة وإظهار إشعار
+        function listenForNewMessages(adminEmail) {
+            let isFirstLoad = true;
+            
+            onSnapshot(collection(db, "messages"), (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        const msg = change.doc.data();
+                        
+                        // إذا كانت الرسالة موجهة للإدارة والوقت مش وقت تحميل أولي
+                        if (msg.senderType === 'customer' && msg.receiver === adminEmail && !isFirstLoad) {
+                            // إظهار إشعار منبثق
+                            const toast = document.getElementById('adminMsgToast');
+                            toast.innerHTML = `💬 رسالة من ${msg.senderName}:<br><span style="font-size:14px; color:#fff;">${msg.text}</span>`;
+                            toast.style.display = 'block';
+                            
+                            // إخفاء الإشعار بعد 5 ثواني
+                            setTimeout(() => toast.style.display = 'none', 5000);
+                            
+                            // إظهار إشعار المتصفح (النظام) إذا وافق الإداري
+                            if (Notification.permission === "granted") {
+                                new Notification("رسالة جديدة من " + msg.senderName, { 
+                                    body: msg.text,
+                                    icon: 'https://i.ibb.co/S44qNbT8/1000119201.png'
+                                });
+                            }
+                        }
+                    }
+                });
+                
+                // إيقاف الإشعارات للرسائل القديمة بعد أول 3 ثواني من فتح الصفحة
+                setTimeout(() => { isFirstLoad = false; }, 3000);
+            });
+        }
+
+        // --- دالة الطلبات ---
         async function loadOrders() {
             const container = document.getElementById('ordersContainer');
             try {
@@ -223,7 +271,7 @@
             if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); loadOrders(); }
         }
 
-        // --- دالة الزبائن (مع زر الحذف) ---
+        // --- دالة الزبائن ---
         async function loadCustomers() {
             const listContainer = document.getElementById('customerList');
             try {
@@ -238,7 +286,10 @@
                             <div class="customer-name">${customer.fullName}</div>
                             <div class="customer-details">📞 ${customer.phone}</div>
                         </div>
-                        ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
+                        <div style="display:flex; gap:5px;">
+                            <a href="chat.html?with=${customer.phone}&name=${encodeURIComponent(customer.fullName)}" class="btn-chat" style="padding: 8px 15px; font-size:13px;">💬 محادثة</a>
+                            ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
+                        </div>
                     `;
                     listContainer.appendChild(div);
                 });
@@ -271,7 +322,7 @@
         window.postTweet = async function() {
             const text = document.getElementById('tweetInput').value.trim();
             if (!text) return;
-            const btn = document.querySelector('.btn-main'); btn.disabled = true;
+            const btn = document.querySelectorAll('.btn-main')[1]; btn.disabled = true;
             try {
                 await addDoc(collection(db, "announcements"), { text: text, author: document.getElementById('adminNameDisplay').innerText, avatar: currentAdminAvatar, role: "مهندس الموقع", createdAt: serverTimestamp() });
                 document.getElementById('tweetInput').value = ''; loadTweets(); 
