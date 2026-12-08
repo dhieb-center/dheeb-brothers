@@ -8,24 +8,32 @@
     <style>
         body { background-color: #f4f6f9; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; }
         .header { background-color: #4a1118; color: white; padding: 15px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-bottom: 4px solid #c9a45c; margin-bottom: 30px; text-align: center; }
-        .user-info { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; margin-bottom: 10px; }
-        .admin-name { font-size: 20px; font-weight: bold; }
-        .admin-role { font-size: 13px; color: #c9a45c; font-weight: bold; letter-spacing: 1px; }
+        
+        .user-info { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-bottom: 15px; }
+        .name-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .admin-name { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; }
+        .admin-role { font-size: 13px; color: #c9a45c; font-weight: 600; margin-top: 2px; opacity: 0.9; }
+        
         .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; }
-        .badge { width: 24px; height: 24px; display: inline-flex; justify-content: center; align-items: center; }
-        .badge svg { width: 100%; height: 100%; fill: #1877F2; } 
+        .badge { width: 20px; height: 20px; display: inline-flex; justify-content: center; align-items: center; }
+        .badge svg { width: 100%; height: 100%; }
+        .badge-blue { fill: #1877F2; } 
         .badge-green { fill: #28a745; } 
+        
         .logout-btn { background-color: transparent; color: #c9a45c; border: 1px solid #c9a45c; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 14px; }
         .logout-btn:hover { background-color: #c9a45c; color: #4a1118; }
         .visit-btn { background-color: #c9a45c; color: #4a1118; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; font-size: 14px; }
+        
         .container { max-width: 900px; margin: 0 auto; }
         
-        .tweet-section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118; display: none; }
-        .tweet-section h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px;}
+        .section-box { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118; }
+        .section-box h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px; }
+        
         .tweet-input { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 16px; resize: vertical; min-height: 80px; box-sizing: border-box; margin-bottom: 10px; }
         .btn-tweet { background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 25px; border-radius: 50px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.3s; font-size: 16px; }
+        
         .tweet-feed { margin-top: 20px; }
-        .tweet-card { background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: right; }
+        .tweet-card { background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: right; position: relative; }
         .tweet-author { font-weight: bold; color: #4a1118; display: flex; align-items: center; gap: 5px; font-size: 16px;}
         .tweet-text { font-size: 15px; color: #333; line-height: 1.5; white-space: pre-wrap;}
         
@@ -38,7 +46,7 @@
         .customer-list { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
         .customer-info { display: flex; flex-direction: column; gap: 5px; width: 100%; }
-        .customer-name { font-weight: bold; color: #333; font-size: 18px; display: flex; align-items: center; }
+        .customer-name { font-weight: bold; color: #333; font-size: 18px; display: flex; align-items: center; gap: 5px;}
         .customer-details { font-size: 14px; color: #777; }
         .action-buttons { display: flex; gap: 8px; flex-shrink: 0; }
         .btn { border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 13px; }
@@ -64,8 +72,13 @@
 
     <div class="header">
         <div class="user-info">
-            <span class="admin-name" id="adminNameDisplay">جاري التحميل...</span>
-            <span class="admin-role" id="adminRoleDisplay">مهندس الموقع</span>
+            <div class="name-row">
+                <span class="admin-name" id="adminNameDisplay">جاري التحميل...</span>
+                <span class="badge badge-blue" id="adminBlueBadge" style="display:none;">
+                    <svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+                </span>
+            </div>
+            <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
         </div>
         <div class="header-buttons">
             <a href="index.html" class="visit-btn">زيارة الموقع 🏠</a>
@@ -74,14 +87,14 @@
     </div>
 
     <div class="container">
-        <div class="tweet-section" id="tweetSection">
+        <div class="section-box" id="tweetSection" style="display: none;">
             <h3>📢 شارك إعلان أو تغريدة للزبائن</h3>
             <textarea id="tweetInput" class="tweet-input" placeholder="اكتب رسالتك أو عرضك هنا..."></textarea>
             <button class="btn-tweet" onclick="postTweet()" id="postBtn">نشر التغريدة</button>
             <div class="tweet-feed" id="tweetFeed"></div>
         </div>
 
-        <div class="fix-product-section" id="productManageSection" style="display: none; background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #c9a45c;">
+        <div class="section-box" id="productManageSection" style="display: none; border-right-color: #c9a45c;">
             <h3>📦 إدارة وتصنيف المنتجات</h3>
             <div class="fix-product-box">
                 <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
@@ -231,8 +244,8 @@
         <h3 class="section-title">الزبائن المسجلين</h3>
         <div class="customer-list" id="customerList"><div class="loading">جاري تحميل الزبائن...</div></div>
 
-        <div class="exchange-rate-section" id="exchangeRateSection" style="display: none; background: white; border-radius: 10px; padding: 20px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118;">
-            <h3 style="color: #4a1118; margin-top: 0;">💵 تعديل سعر صرف الدولار اليوم</h3>
+        <div class="section-box" id="exchangeRateSection" style="display: none; margin-top: 30px;">
+            <h3>💵 تعديل سعر صرف الدولار اليوم</h3>
             <div style="display: flex; gap: 10px; margin-top: 15px;">
                 <input type="number" id="exchangeInput" placeholder="سعر الدولار بالليرة..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo', sans-serif;">
                 <button onclick="updateExchangeRate()" style="background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer;">حفظ السعر</button>
@@ -290,14 +303,17 @@
                     if (user.email === 'admin@dheeb.com') {
                         document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان";
                         document.getElementById('adminRoleDisplay').innerText = "مهندس الموقع";
+                        document.getElementById('adminBlueBadge').style.display = 'inline-flex';
                         isSuperAdmin = true; 
                     } else if (user.email === 'wesam@dheeb.com') {
                         document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; 
-                        document.getElementById('adminRoleDisplay').innerText = "إدارة";
+                        document.getElementById('adminRoleDisplay').innerText = "مدير السنتر";
+                        document.getElementById('adminBlueBadge').style.display = 'inline-flex';
                         isSuperAdmin = false; 
                     } else if (user.email === 'hatem@dheeb.com') {
                         document.getElementById('adminNameDisplay').innerText = "حاتم ذيب";
-                        document.getElementById('adminRoleDisplay').innerText = "صاحب المركز";
+                        document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر";
+                        document.getElementById('adminBlueBadge').style.display = 'inline-flex';
                         isSuperAdmin = false; 
                     }
                     loadTweets(); 
