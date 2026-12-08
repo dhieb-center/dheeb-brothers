@@ -4,107 +4,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة التحكم - سنتر الذيب</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #f4f6f9; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; }
-        .header { background-color: #4a1118; color: white; padding: 15px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-bottom: 4px solid #c9a45c; margin-bottom: 30px; text-align: center; }
+        :root {
+            --wine: #4a1118;
+            --gold: #c9a45c;
+            --gold-light: #ead8ad;
+            --card-cream: #fcf9f2;
+            --text-dark: #2c2c2c;
+            --text-muted: #777;
+        }
+
+        html { background-color: var(--wine); }
+
+        body { 
+            background-color: var(--wine); 
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 160px 160px;
+            background-attachment: fixed;
+            font-family: 'Cairo', sans-serif; 
+            margin: 0; padding: 20px; 
+            color: var(--text-dark);
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        .container { max-width: 900px; margin: 0 auto; }
+
+        /* ✅ هيدر فخم متناسق مع الموقع */
+        .header { 
+            background: linear-gradient(135deg, var(--card-cream), #f5efdf); 
+            color: var(--wine); 
+            padding: 20px; 
+            border-radius: 12px; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            border: 1.5px solid var(--gold);
+            border-bottom: 4px solid var(--wine); 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 15px rgba(61,12,19,0.18); 
+            position: relative;
+        }
         
         .user-info { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-bottom: 15px; }
         .name-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .admin-name { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; }
-        .admin-role { font-size: 13px; color: #c9a45c; font-weight: 600; margin-top: 2px; opacity: 0.9; }
+        .admin-name { font-family: 'Reem Kufi', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: 0.5px; }
+        .admin-role { font-size: 14px; color: var(--wine); font-weight: 700; margin-top: 5px; opacity: 0.8; }
         
         .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; }
-        .badge { width: 20px; height: 20px; display: inline-flex; justify-content: center; align-items: center; }
+        .badge { width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; }
         .badge svg { width: 100%; height: 100%; }
         .badge-blue { fill: #1877F2; } 
         .badge-green { fill: #28a745; } 
         
-        .logout-btn { background-color: transparent; color: #c9a45c; border: 1px solid #c9a45c; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 14px; }
-        .logout-btn:hover { background-color: #c9a45c; color: #4a1118; }
-        .visit-btn { background-color: #c9a45c; color: #4a1118; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; font-size: 14px; }
+        .btn-header { 
+            background-color: transparent; color: var(--wine); border: 1.5px solid var(--wine); 
+            padding: 8px 18px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif; 
+            font-weight: 700; transition: 0.3s; font-size: 14px; text-decoration: none; 
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .btn-header:hover { background-color: var(--wine); color: var(--gold); }
         
-        .container { max-width: 900px; margin: 0 auto; }
+        .btn-visit { background-color: var(--wine); color: var(--gold); border-color: var(--wine); }
+        .btn-visit:hover { background-color: var(--gold); color: var(--wine); border-color: var(--gold); }
+
+        /* ✅ صندوق الأقسام الفخم */
+        .section-box { 
+            background: var(--card-cream); 
+            border-radius: 12px; 
+            padding: 25px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 6px 20px rgba(61,12,19,0.2); 
+            border: 1.5px solid var(--gold); 
+            border-top: 4px solid var(--wine); 
+            position: relative;
+        }
+        .section-box::before, .section-box::after { content: ''; position: absolute; width: 12px; height: 12px; border-color: var(--gold); }
+        .section-box::before { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+        .section-box::after { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+
+        .section-box h3 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; margin-top: 0; margin-bottom: 20px; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; font-size: 20px; }
         
-        .section-box { background: white; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 4px solid #4a1118; }
-        .section-box h3 { color: #4a1118; margin-top: 0; margin-bottom: 15px; }
+        /* ✅ التغريدات بخط الآيفون */
+        .tweet-input { 
+            width: 100%; padding: 15px; border: 1.5px solid var(--gold); border-radius: 8px; 
+            font-family: 'Cairo', sans-serif; font-size: 16px; resize: vertical; 
+            min-height: 80px; box-sizing: border-box; margin-bottom: 15px; 
+            background: #fdfaf3; color: var(--text-dark); 
+        }
+        .tweet-input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 5px rgba(74,17,24,0.3); }
         
-        .tweet-input { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 16px; resize: vertical; min-height: 80px; box-sizing: border-box; margin-bottom: 10px; }
-        .btn-tweet { background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 25px; border-radius: 50px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.3s; font-size: 16px; }
+        .btn-tweet { background-color: var(--wine); color: var(--gold); border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.3s; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-tweet:hover { background-color: var(--gold); color: var(--wine); }
         
-        .tweet-feed { margin-top: 20px; }
-        .tweet-card { background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: right; position: relative; }
-        .tweet-author { font-weight: bold; color: #4a1118; display: flex; align-items: center; gap: 5px; font-size: 16px;}
-        .tweet-text { font-size: 15px; color: #333; line-height: 1.5; white-space: pre-wrap;}
+        .tweet-feed { margin-top: 25px; }
+        .tweet-card { background: #fff; border: 1.5px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 15px; text-align: right; position: relative; border-right: 4px solid var(--gold); }
+        .tweet-author { font-weight: 900; color: var(--wine); display: flex; align-items: center; gap: 5px; font-size: 16px; margin-bottom: 8px;}
+        .tweet-text { 
+            font-size: 16px; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; 
+            /* خط الآيفون للأيموجي والنصوص */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; 
+        }
+
+        /* ✅ إدارة المنتجات */
+        .fix-product-box { display: flex; flex-direction: column; gap: 15px; position: relative; }
+        .fix-product-box input, .fix-product-box select { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; box-sizing: border-box; background: #fff; }
+        .fix-product-box input:focus { outline: none; border-color: var(--gold); }
         
-        .section-title { color: #4a1118; border-bottom: 2px solid #c9a45c; padding-bottom: 10px; margin-bottom: 20px; }
-        .birthday-section { background-color: #fff3cd; border: 1px solid #ffeeba; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .birthday-section h3 { color: #856404; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #ffeeba; padding-bottom: 10px;}
-        .birthday-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #ffeeba;}
+        .btn-fix { background-color: var(--wine); color: var(--gold); border: 1.5px solid var(--gold); padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 16px; margin-top: 10px; width: 100%; transition: 0.3s; }
+        .btn-fix:hover { background-color: var(--gold); color: var(--wine); }
+
+        .search-results { max-height: 180px; overflow-y: auto; border: 1.5px solid var(--gold); border-radius: 8px; background: #fff; display: none; position: absolute; width: 100%; z-index: 10; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .search-item { padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; transition: 0.2s; }
+        .search-item:hover { background-color: #fdfaf3; color: var(--wine); font-weight: bold; }
+        
+        .image-upload-area { margin-top: 10px; padding: 20px; border: 2px dashed var(--gold); border-radius: 10px; background: #fdfaf3; text-align: center;}
+        .image-upload-area input { border: none; background: transparent; margin: 0; padding: 0; }
+        .btn-upload { background-color: var(--wine); color: var(--gold); border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; margin-top: 10px; font-family:'Cairo'; transition: 0.3s; }
+        .btn-upload:hover { background-color: var(--gold); color: var(--wine); }
+
+        /* ✅ أعياد الميلاد */
+        .birthday-section { background-color: var(--card-cream); border: 1.5px solid var(--gold); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(61,12,19,0.15); border-top: 4px solid #ffc107; }
+        .birthday-section h3 { color: var(--wine); margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid var(--gold); padding-bottom: 10px;}
+        .birthday-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--gold);}
+        .birthday-item strong { color: var(--wine); }
         .btn-whatsapp { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
-        
-        .customer-list { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+        /* ✅ قائمة الزبائن */
+        .customer-list { background: var(--card-cream); border-radius: 12px; padding: 20px; box-shadow: 0 6px 20px rgba(61,12,19,0.15); border: 1.5px solid var(--gold); border-top: 4px solid var(--wine); }
         .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
         .customer-info { display: flex; flex-direction: column; gap: 5px; width: 100%; }
-        .customer-name { font-weight: bold; color: #333; font-size: 18px; display: flex; align-items: center; gap: 5px;}
-        .customer-details { font-size: 14px; color: #777; }
+        .customer-name { font-weight: 900; color: var(--wine); font-size: 18px; display: flex; align-items: center; gap: 5px;}
+        .customer-details { font-size: 14px; color: var(--text-muted); }
+        
         .action-buttons { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn { border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 13px; }
+        .btn { border: none; padding: 8px 15px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; transition: 0.3s; font-size: 13px; }
         .btn-verify { background-color: #28a745; color: white; }
         .btn-unverify { background-color: #ffc107; color: #333; }
         .btn-delete { background-color: #dc3545; color: white; }
-        .empty-msg { text-align: center; color: #777; padding: 20px; font-style: italic; }
-        .loading { text-align: center; color: #4a1118; font-weight: bold; padding: 20px; }
-        .protected-text { color: #dc3545; font-size: 12px; font-weight: bold; }
+        
+        .empty-msg { text-align: center; color: var(--text-muted); padding: 20px; font-style: italic; }
+        .loading { text-align: center; color: var(--wine); font-weight: bold; padding: 20px; }
+        .protected-text { color: #dc3545; font-size: 13px; font-weight: bold; background: #ffe6e6; padding: 5px 10px; border-radius: 5px; }
 
-        .fix-product-box { display: flex; flex-direction: column; gap: 10px; position: relative; }
-        .fix-product-box input, .fix-product-box select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo', sans-serif; box-sizing: border-box; }
-        .btn-fix { background-color: #4a1118; color: #c9a45c; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 16px; margin-top: 10px; }
-        .search-results { max-height: 150px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; background: #fff; display: none; position: absolute; width: 100%; z-index: 10; }
-        .search-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; }
-        .search-item:hover { background-color: #f0f0f0; color: #4a1118; font-weight: bold; }
-        .image-upload-area { margin-top: 10px; padding: 15px; border: 2px dashed #c9a45c; border-radius: 8px; background: #fdfaf3; text-align: center;}
-        .image-upload-area input { border: none; background: transparent; margin: 0;}
-        .btn-upload { background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; font-family:'Cairo';}
+        @media (max-width: 500px) {
+            .section-box, .birthday-section { padding: 15px; }
+            .customer-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .action-buttons { width: 100%; justify-content: flex-start; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="user-info">
-            <div class="name-row">
-                <span class="admin-name" id="adminNameDisplay">جاري التحميل...</span>
-                <span class="badge badge-blue" id="adminBlueBadge" style="display:none;">
-                    <svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
-                </span>
-            </div>
-            <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
-        </div>
-        <div class="header-buttons">
-            <a href="index.html" class="visit-btn">زيارة الموقع 🏠</a>
-            <button class="logout-btn" id="logoutBtn">تسجيل خروج</button>
-        </div>
-    </div>
-
     <div class="container">
+        <div class="header">
+            <div class="user-info">
+                <div class="name-row">
+                    <span class="admin-name" id="adminNameDisplay">جاري التحميل...</span>
+                    <span class="badge badge-blue" id="adminBlueBadge" style="display:none;">
+                        <svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+                    </span>
+                </div>
+                <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
+            </div>
+            <div class="header-buttons">
+                <a href="admin-profile.html" class="btn-header">👤 ملفي الشخصي</a>
+                <a href="admin-customers.html" class="btn-header">👥 الزبائن</a>
+                <a href="index.html" class="btn-header btn-visit">زيارة الموقع 🏠</a>
+                <button class="btn-header" id="logoutBtn">🚪 خروج</button>
+            </div>
+        </div>
+
+        <!-- التغريدات -->
         <div class="section-box" id="tweetSection" style="display: none;">
             <h3>📢 شارك إعلان أو تغريدة للزبائن</h3>
             <textarea id="tweetInput" class="tweet-input" placeholder="اكتب رسالتك أو عرضك هنا..."></textarea>
-            <button class="btn-tweet" onclick="postTweet()" id="postBtn">نشر التغريدة</button>
+            <button class="btn-tweet" onclick="postTweet()" id="postBtn">نشر التغريدة 🚀</button>
             <div class="tweet-feed" id="tweetFeed"></div>
         </div>
 
-        <div class="section-box" id="productManageSection" style="display: none; border-right-color: #c9a45c;">
+        <!-- إدارة المنتجات -->
+        <div class="section-box" id="productManageSection" style="display: none;">
             <h3>📦 إدارة وتصنيف المنتجات</h3>
             <div class="fix-product-box">
                 <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
                 <div id="searchResults" class="search-results"></div>
 
                 <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
-                    <p style="font-weight: bold; color: #4a1118; margin: 0 0 10px 0;">المنتج: <span id="selectedProductName" style="color: #c9a45c;"></span></p>
+                    <p style="font-weight: bold; color: #4a1118; margin: 0 0 10px 0;">المنتج المحدد: <span id="selectedProductName" style="color: #c9a45c;"></span></p>
                     
-                    <label style="font-size: 13px; font-weight: bold;">التصنيف:</label>
-                    <input type="text" id="inputCategory" list="allCategories" placeholder="اختر أو اكتب المجموعة...">
+                    <label style="font-size: 14px; font-weight: bold; color: #4a1118;">التصنيف:</label>
+                    <input type="text" id="inputCategory" list="allCategories" placeholder="اختر أو اكتب المجموعة..." style="margin-bottom: 15px;">
                     <datalist id="allCategories">
                         <option value="غذائيات"></option>
                         <option value="حلاوة + طحينة"></option>
@@ -222,35 +311,39 @@
                         <option value="2 سطل زيتون"></option>
                     </datalist>
 
-                    <label style="font-size: 13px; font-weight: bold; margin-top: 10px; display: block;">السعر بالدولار:</label>
-                    <input type="number" id="inputPrice" placeholder="مثال: 2.5" step="0.01">
+                    <label style="font-size: 14px; font-weight: bold; color: #4a1118;">السعر بالدولار:</label>
+                    <input type="number" id="inputPrice" placeholder="مثال: 2.5" step="0.01" style="margin-bottom: 15px;">
 
-                    <label style="font-size: 13px; font-weight: bold; margin-top: 10px; display: block;">صورة المنتج:</label>
+                    <label style="font-size: 14px; font-weight: bold; color: #4a1118;">صورة المنتج:</label>
                     <div class="image-upload-area">
                         <input type="file" id="imageFileInput" accept="image/*">
+                        <br>
                         <button class="btn-upload" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
                     </div>
 
-                    <button class="btn-fix" onclick="saveProductData()" style="margin-top: 10px;">حفظ التعديلات 💾</button>
+                    <button class="btn-fix" onclick="saveProductData()">حفظ التعديلات 💾</button>
                 </div>
             </div>
         </div>
 
+        <!-- أعياد الميلاد -->
         <div class="birthday-section">
             <h3>🎉 أعياد ميلاد اليوم</h3>
             <div id="birthdayList"><p style="color: #856404; margin: 0;">جاري البحث...</p></div>
         </div>
 
-        <h3 class="section-title">الزبائن المسجلين</h3>
-        <div class="customer-list" id="customerList"><div class="loading">جاري تحميل الزبائن...</div></div>
+        <!-- الزبائن -->
+        <h3 class="section-title" style="color: var(--gold); font-family: 'Reem Kufi'; margin-bottom: 15px; padding-right: 10px;">قائمة الزبائن المسجلين</h3>
+        <div class="customer-list" id="customerList"><div class="loading">جاري تحميل الزبائن... ⏳</div></div>
 
+        <!-- سعر الصرف -->
         <div class="section-box" id="exchangeRateSection" style="display: none; margin-top: 30px;">
             <h3>💵 تعديل سعر صرف الدولار اليوم</h3>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
-                <input type="number" id="exchangeInput" placeholder="سعر الدولار بالليرة..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo', sans-serif;">
-                <button onclick="updateExchangeRate()" style="background-color: #4a1118; color: #c9a45c; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer;">حفظ السعر</button>
+            <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                <input type="number" id="exchangeInput" placeholder="سعر الدولار بالليرة..." style="flex: 1; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; background: #fff;">
+                <button onclick="updateExchangeRate()" style="background-color: var(--wine); color: var(--gold); border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; font-family: 'Cairo', sans-serif; cursor: pointer; transition: 0.3s;">حفظ السعر</button>
             </div>
-            <p id="currentRateText" style="font-size: 14px; color: #777; margin-top: 10px;">سعر الصرف الحالي غير محدد.</p>
+            <p id="currentRateText" style="font-size: 14px; color: var(--wine); font-weight: bold; margin-top: 15px; background: #fdfaf3; padding: 10px; border-radius: 8px; border: 1px dashed var(--gold);">سعر الصرف الحالي غير محدد.</p>
         </div>
     </div>
 
@@ -449,7 +542,7 @@
             try {
                 await addDoc(collection(db, "announcements"), { text: text, author: currentName, role: "مهندس الموقع", createdAt: serverTimestamp() });
                 document.getElementById('tweetInput').value = ''; loadTweets(); 
-            } catch (error) { alert('حدث خطأ أثناء النشر: ' + error.message); } finally { btn.innerText = 'نشر التغريدة'; btn.disabled = false; }
+            } catch (error) { alert('حدث خطأ أثناء النشر: ' + error.message); } finally { btn.innerText = 'نشر التغريدة 🚀'; btn.disabled = false; }
         }
 
         window.deleteTweet = async function(tweetId) {
@@ -471,7 +564,7 @@
                     if (tweet.createdAt && (new Date() - tweet.createdAt.toDate()) / 3600000 > 24) { await deleteDoc(doc(db, "announcements", docSnap.id)); return; }
                     const div = document.createElement('div'); div.className = 'tweet-card';
                     let dateStr = ''; if (tweet.createdAt) { dateStr = tweet.createdAt.toDate().toLocaleString('ar-EG'); }
-                    div.innerHTML = `<div class="tweet-author">${tweet.author}</div><div class="tweet-text">${tweet.text}</div><button onclick="deleteTweet('${docSnap.id}')" style="background:#dc3545; color:white; border:none; padding:5px 10px; border-radius:5px; margin-top:10px; cursor:pointer; font-family:'Cairo';">حذف</button>`;
+                    div.innerHTML = `<div class="tweet-author">${tweet.author}</div><div class="tweet-text">${tweet.text}</div><button onclick="deleteTweet('${docSnap.id}')" style="background:#dc3545; color:white; border:none; padding:6px 12px; border-radius:5px; margin-top:15px; cursor:pointer; font-family:'Cairo'; font-size:12px;">حذف</button>`;
                     feed.appendChild(div);
                 });
             } catch (error) { feed.innerHTML = `<p>خطأ: ${error.message}</p>`; }
@@ -486,11 +579,11 @@
                     hasBirthday = true; let phone = customer.phone; if (phone.startsWith('0')) phone = '963' + phone.substring(1);
                     const message = encodeURIComponent(`كل عام وأنت بخير يا ${customer.fullName}! 🎂 من سنتر الذيب.`);
                     const div = document.createElement('div'); div.className = 'birthday-item';
-                    div.innerHTML = `<div><strong style="color: #4a1118;">🎈 ${customer.fullName}</strong></div><a href="https://wa.me/${phone}?text=${message}" target="_blank" class="btn-whatsapp">تهنئة 💬</a>`;
+                    div.innerHTML = `<div><strong>🎈 ${customer.fullName}</strong></div><a href="https://wa.me/${phone}?text=${message}" target="_blank" class="btn-whatsapp">تهنئة 💬</a>`;
                     birthdayContainer.appendChild(div);
                 }
             });
-            if (!hasBirthday) birthdayContainer.innerHTML = '<p style="color: #856404; margin: 0;">لا يوجد أعياد ميلاد اليوم. 🍃</p>';
+            if (!hasBirthday) birthdayContainer.innerHTML = '<p style="color: var(--wine); margin: 0; font-weight: bold;">لا يوجد أعياد ميلاد اليوم. 🍃</p>';
         }
 
         async function loadCustomers() {
@@ -505,17 +598,19 @@
                     const isTargetingSuperAdmin = (customer.fullName === 'شهاب الحمدان' || customer.email === 'admin@dheeb.com');
                     const isTargetingAdmin = (customer.email === 'wesam@dheeb.com' || customer.email === 'hatem@dheeb.com');
 
+                    // 🔒 حماية حسابك من باقي المدراء
                     if (isSuperAdmin) {
                         if (customer.isVerified) { actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-unverify" onclick="toggleVerify('${customerId}', false, '${isTargetingSuperAdmin}')">إلغاء التوثيق</button>${!isTargetingSuperAdmin ? `<button class="btn btn-delete" onclick="deleteCustomer('${customerId}', true, '${isTargetingSuperAdmin}')">حذف</button>` : ''}</div>`;
                         } else { actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-verify" onclick="toggleVerify('${customerId}', true, '${isTargetingSuperAdmin}')">توثيق</button>${!isTargetingSuperAdmin ? `<button class="btn btn-delete" onclick="deleteCustomer('${customerId}', false, '${isTargetingSuperAdmin}')">حذف</button>` : ''}</div>`; }
                     } else {
-                        if (isTargetingSuperAdmin || isTargetingAdmin) { actionButtonsHTML = `<span class="protected-text">(محمي)</span>`; } 
+                        if (isTargetingSuperAdmin || isTargetingAdmin) { actionButtonsHTML = `<span class="protected-text">🔒 محمي</span>`; } 
                         else {
                             if (customer.isVerified) { actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-unverify" onclick="toggleVerify('${customerId}', false, '${isTargetingSuperAdmin}')">إلغاء التوثيق</button><button class="btn btn-delete" onclick="deleteCustomer('${customerId}', true, '${isTargetingSuperAdmin}')">حذف</button></div>`;
                             } else { actionButtonsHTML = `<div class="action-buttons"><button class="btn btn-verify" onclick="toggleVerify('${customerId}', true, '${isTargetingSuperAdmin}')">توثيق</button><button class="btn btn-delete" onclick="deleteCustomer('${customerId}', false, '${isTargetingSuperAdmin}')">حذف</button></div>`; }
                         }
                     }
                     const verificationBadge = customer.isVerified ? `<span class="badge badge-green" title="زبون موثق"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>` : '';
+                    
                     div.innerHTML = `<div class="customer-info"><span class="customer-name">${customer.fullName}${verificationBadge}</span><span class="customer-details">📞 ${customer.phone}</span></div><div>${actionButtonsHTML}</div>`;
                     listContainer.appendChild(div);
                 });
