@@ -11,16 +11,16 @@
     <style>
         /* ✅ ألوان الفاتورة (بيج + خمري) */
         :root {
-            --bg-main: #fdfaf3;        /* بيج فاتح للورق */
-            --bg-darker: #f4ecd8;      /* بيج غامق للخلفيات */
-            --wine: #4a1118;           /* اللون الخمري الأساسي */
-            --gold: #c9a45c;           /* ذهبي للتفاصيل */
-            --text-dark: #2c2c2c;      /* نص غامق للقراءة */
-            --text-red: #e63946;       /* أحمر للحذف */
+            --bg-main: #fdfaf3;        
+            --bg-darker: #f4ecd8;      
+            --wine: #4a1118;           
+            --gold: #c9a45c;           
+            --text-dark: #2c2c2c;      
+            --text-red: #e63946;       
         }
 
         body { 
-            background-color: #efe7d6; /* خلفية الصفحة بيج غامق قليلاً */
+            background-color: #efe7d6; 
             color: var(--text-dark);
             font-family: 'Cairo', sans-serif; 
             margin: 0; padding: 0; 
@@ -28,10 +28,9 @@
             width: 100%; min-height: 100vh;
         }
         
-        /* ✅ ورقة الفاتورة مع الزخرفة الخمرية الواضحة */
+        /* ✅ ورقة الفاتورة مع الزخرفة الخمرية */
         .invoice-box { 
             background-color: var(--bg-main); 
-            /* الزخرفة الإسلامية الهندسية باللون الخمري */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%234a1118' stroke-width='1.5' stroke-opacity='0.15' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='60,10 75,30 100,25 90,50 115,60 90,70 100,95 75,90 60,110 45,90 20,95 30,70 5,60 30,50 20,25 45,30'/%3E%3Crect x='25' y='25' width='70' height='70'/%3E%3Crect x='25' y='25' width='70' height='70' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Cpath d='M0,0 L25,25 M120,0 L95,25 M0,120 L25,95 M120,120 L95,95'/%3E%3Ccircle cx='0' cy='0' r='20'/%3E%3Ccircle cx='120' cy='0' r='20'/%3E%3Ccircle cx='0' cy='120' r='20'/%3E%3Ccircle cx='120' cy='120' r='20'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 120px 120px;
             
@@ -45,38 +44,26 @@
         /* --- رأس الفاتورة --- */
         .invoice-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid var(--wine); padding-bottom: 20px; margin-bottom: 25px; }
         
-        /* ✅ اللوغو بدون إطار أو خلفية */
+        /* ✅ اللوغو */
         .invoice-logo img { 
-            width: 110px; 
-            height: auto; 
-            object-fit: contain; 
+            width: 110px; height: auto; object-fit: contain; 
             filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));
         }
         
         .invoice-info h1 { color: var(--wine); font-size: 28px; margin: 0 0 5px 0; font-weight: 900; }
         .invoice-info p { margin: 3px 0; font-size: 14px; color: var(--text-dark); font-weight: 600; }
         
-        .commercial-name { 
-            font-family: 'Aref Ruqaa', serif; 
-            color: var(--wine); 
-            font-size: 20px; 
-            margin-top: 5px; margin-bottom: 5px;
-        }
+        .commercial-name { font-family: 'Aref Ruqaa', serif; color: var(--wine); font-size: 20px; margin-top: 5px; margin-bottom: 5px; }
 
-        .invoice-title { 
-            font-size: 18px; color: var(--bg-main); background-color: var(--wine); 
-            font-weight: 900; margin-top: 10px; 
-            padding: 3px 15px; border-radius: 20px; display: inline-block;
-        }
+        .invoice-title { font-size: 18px; color: var(--bg-main); background-color: var(--wine); font-weight: 900; margin-top: 10px; padding: 3px 15px; border-radius: 20px; display: inline-block; }
 
         /* --- تفاصيل الزبون --- */
         .invoice-details-grid { 
             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;
             margin-bottom: 25px; 
-            background-color: rgba(244, 236, 216, 0.9); /* بيج شفاف قليلاً ليظهر فوق الزخرفة */
+            background-color: rgba(244, 236, 216, 0.9); 
             padding: 15px; border-radius: 6px; 
-            border: 1px solid var(--wine);
-            border-right: 5px solid var(--wine); 
+            border: 1px solid var(--wine); border-right: 5px solid var(--wine); 
         }
         .detail-col p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
         .detail-col strong { color: var(--wine); font-weight: 700; }
@@ -90,20 +77,11 @@
         .item-qty { font-weight: 700; color: var(--wine); text-align: center; }
 
         /* ✅ صف المجموع الكلي */
-        tfoot td {
-            background-color: rgba(244, 236, 216, 0.95);
-            border: 1px solid var(--wine);
-            font-size: 16px;
-            font-weight: 900;
-            color: var(--wine);
-        }
+        tfoot td { background-color: rgba(244, 236, 216, 0.95); border: 1px solid var(--wine); font-size: 16px; font-weight: 900; color: var(--wine); }
 
         /* --- صناديق الاستلام والملاحظات --- */
         .extra-info { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 15px; flex-wrap: wrap; }
-        .info-box { 
-            flex: 1; min-width: 100%; border: 1px solid var(--wine); border-radius: 6px; 
-            padding: 15px; background: rgba(244, 236, 216, 0.95); box-sizing: border-box; 
-        }
+        .info-box { flex: 1; min-width: 100%; border: 1px solid var(--wine); border-radius: 6px; padding: 15px; background: rgba(244, 236, 216, 0.95); box-sizing: border-box; }
         .info-box h4 { color: var(--wine); margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--wine); padding-bottom: 5px; }
         .info-box p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
         
@@ -123,25 +101,13 @@
         .signature-line { width: 120px; border-bottom: 1px solid var(--wine); margin-top: 25px; }
 
         /* --- الأزرار --- */
-        .actions { 
-            display: flex; gap: 12px; margin-top: 0; padding: 20px; width: 100%; 
-            box-sizing: border-box; flex-direction: column; align-items: center; 
-            background-color: var(--bg-darker); border-top: 2px solid var(--wine); 
-        }
-        
-        .btn { 
-            padding: 12px 20px; border-radius: 50px; font-family: 'Cairo', sans-serif; 
-            font-weight: 700; font-size: 15px; cursor: pointer; text-align: center; 
-            text-decoration: none; transition: 0.3s; border: none; 
-            display: inline-flex; justify-content: center; align-items: center; gap: 8px; 
-            width: 90%; max-width: 320px; 
-        }
-        
+        .actions { display: flex; gap: 12px; margin-top: 0; padding: 20px; width: 100%; box-sizing: border-box; flex-direction: column; align-items: center; background-color: var(--bg-darker); border-top: 2px solid var(--wine); }
+        .btn { padding: 12px 20px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: 0.3s; border: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 90%; max-width: 320px; }
         .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); font-size: 15px; }
         .btn-edit { background-color: transparent; border: 2px solid var(--wine); color: var(--wine); font-size: 14px; }
         .btn-edit:hover { background-color: var(--wine); color: var(--bg-main); }
         
-        .empty-msg { text-align: center; color: var(--wine); padding: 40px 0; font-size: 18px; font-weight: 600;}
+        .empty-msg { text-align: center; color: var(--wine); padding: 40px 0; font-size: 18px; font-weight: 600; }
 
         .login-alert { background-color: var(--bg-darker); color: var(--wine); padding: 20px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--wine); text-align: center; font-weight: bold; line-height: 1.6; }
         .btn-login-now { background-color: var(--wine); color: var(--bg-main); text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; display: block; }
@@ -176,12 +142,11 @@
         </div>
     </div>
 
-    <!-- ✅ ورقة الفاتورة المزخرفة -->
     <div class="invoice-box" id="invoiceBox">
         <div class="invoice-header">
             <div class="invoice-logo">
-                <!-- ✅ اللوغو بدون إطار -->
-                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوجو سنتر الذيب">
+                <!-- ✅ إضافة crossorigin="anonymous" لحل مشكلة اختفاء اللوغو في أندرويد -->
+                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوجو سنتر الذيب" crossorigin="anonymous" id="invoiceLogo">
             </div>
             <div class="invoice-info" style="text-align: left;">
                 <h1>سنتر الذيب</h1>
@@ -215,7 +180,6 @@
                     </tr>
                 </thead>
                 <tbody id="invoiceBody"></tbody>
-                <!-- ✅ صف المجموع الكلي -->
                 <tfoot>
                     <tr>
                         <td colspan="4" style="text-align: left;">المجموع الكلي:</td>
@@ -488,19 +452,21 @@
 
             const btn = event.target;
             const originalText = btn.innerHTML;
+            btn.innerHTML = "جاري التجهيز...";
             
-            // ✅ انتظار تحميل اللوغو لحل مشكلة تأخره
-            const logoImg = document.querySelector('.invoice-logo img');
+            // ✅ انتظار تحميل اللوغو بشكل صارم (لحل مشكلة أندرويد)
+            const logoImg = document.getElementById('invoiceLogo');
             if (logoImg && !logoImg.complete) {
-                showToast('جاري تحميل اللوغو لتجهيز الصورة...');
+                showToast('جاري تحميل اللوغو...');
                 await new Promise((resolve) => {
                     logoImg.onload = resolve;
                     logoImg.onerror = resolve;
                 });
             }
-
-            showToast('جاري إنشاء صورة الفاتورة...');
-            btn.innerHTML = "جاري التجهيز...";
+            
+            // ✅ إعطاء المتصفح وقتاً إضافياً لإنهاء الرسم
+            await new Promise(r => setTimeout(r, 500));
+            showToast('جاري إنشاء الصورة...');
 
             const invoiceBox = document.getElementById('invoiceBox');
             const deleteButtons = document.querySelectorAll('#invoiceBody button');
@@ -522,9 +488,16 @@
             
             extraInfo.innerHTML = summaryHTML;
 
-            // ✅ تغيير لون خلفية الصورة للبيج لتظهر الزخرفة
-            html2canvas(invoiceBox, { scale: 2, backgroundColor: '#fdfaf3', useCORS: true, logging: false }).then(canvas => {
-                const imgData = canvas.toDataURL('image/png');
+            // ✅ التقاط الصورة بجودة 1.5 (لحل مشكلة الآيفون)
+            html2canvas(invoiceBox, { 
+                scale: 1.5, 
+                backgroundColor: '#fdfaf3', 
+                useCORS: true, 
+                allowTaint: true, // السماح بالصور الخارجية
+                logging: false 
+            }).then(canvas => {
+                // ✅ تحويل الصورة إلى صيغة JPEG لتقليل الحجم (لحل مشكلة سفاري)
+                const imgData = canvas.toDataURL('image/jpeg', 0.9);
                 
                 extraInfo.innerHTML = originalHTML;
                 window.toggleAddress = function() {
