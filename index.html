@@ -39,7 +39,7 @@
             content: '';
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 35%, rgba(74, 17, 24, 1) 0%, rgba(74, 17, 24, 1) 15%, rgba(74, 17, 24, 0) 50%);
+            background: radial-gradient(circle at 50% 35%, rgba(74, 17, 24, 1) 0%, rgba(74, 17, 24, 1) 15%, rgba(74, 17, 24, 0) 55%);
             z-index: 0;
             pointer-events: none;
         }
@@ -90,37 +90,37 @@
         /* ✅ حاوية اللوغو الكبيرة مع الإطار النباتي */
         .logo-container {
             position: relative;
-            width: 320px;
-            height: 320px;
+            width: 380px; /* تكبير الحاوية */
+            height: 380px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
             z-index: 20;
         }
 
-        /* ✅ الإطار النباتي الدقيق (Botanical Frame) */
+        /* ✅ الإطار النباتي الدقيق (Botanical Frame) مع الدوران المستمر */
         .botanical-frame {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             border-radius: 50%;
-            /* رسم أغصان وأوراق نباتية متشابكة بدقة */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='2'%3E%3C!-- الحلقات الخارجية --%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1.5' stroke-dasharray='2 6'/%3E%3Ccircle cx='200' cy='200' r='185' stroke-width='2.5'/%3E%3Ccircle cx='200' cy='200' r='172' stroke-width='1.5'/%3E%3C!-- نمط الأغصان المتشابكة --%3E%3Cpath d='M200 28 C 260 60, 340 140, 372 200 C 340 260, 260 340, 200 372 C 140 340, 60 260, 28 200 C 60 140, 140 60, 200 28 Z'/%3E%3Cpath d='M200 45 C 250 75, 325 150, 355 200 C 325 250, 250 325, 200 355 C 150 325, 75 250, 45 200 C 75 150, 150 75, 200 45 Z'/%3E%3C!-- الأوراق النباتية (8 أوراق) --%3E%3Cg%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(45 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(90 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(135 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(180 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(225 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(270 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(315 200 200)'/%3E%3C/g%3E%3C!-- دوائر داخلية مزخرفة --%3E%3Ccircle cx='200' cy='200' r='140' stroke-width='2' stroke-dasharray='10 5'/%3E%3Ccircle cx='200' cy='200' r='130' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+            /* تخفيف حدية الخطوط وتوهج ناعم */
+            filter: drop-shadow(0 0 8px rgba(201, 164, 92, 0.4));
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.2'%3E%3C!-- الحلقات الخارجية (أنحف) --%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1' stroke-dasharray='2 8'/%3E%3Ccircle cx='200' cy='200' r='185' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='200' r='172' stroke-width='1'/%3E%3C!-- نمط الأغصان المتشابكة --%3E%3Cpath d='M200 28 C 260 60, 340 140, 372 200 C 340 260, 260 340, 200 372 C 140 340, 60 260, 28 200 C 60 140, 140 60, 200 28 Z'/%3E%3Cpath d='M200 45 C 250 75, 325 150, 355 200 C 325 250, 250 325, 200 355 C 150 325, 75 250, 45 200 C 75 150, 150 75, 200 45 Z'/%3E%3C!-- الأوراق النباتية (8 أوراق) --%3E%3Cg%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(45 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(90 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(135 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(180 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(225 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(270 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(315 200 200)'/%3E%3C/g%3E%3C!-- دوائر داخلية مزخرفة --%3E%3Ccircle cx='200' cy='200' r='140' stroke-width='1.5' stroke-dasharray='10 5'/%3E%3Ccircle cx='200' cy='200' r='130' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
             background-size: cover;
-            /* حركة التحميل: دوران وتكبير ثم تثبيت */
-            animation: loadSpin 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+            /* ✅ دوران مستمر وبطيء */
+            animation: spinContinuous 20s linear infinite;
         }
 
-        @keyframes loadSpin {
-            0% { transform: rotate(-180deg) scale(0.3); opacity: 0; }
-            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        @keyframes spinContinuous {
+            100% { transform: rotate(360deg); }
         }
 
         /* ✅ اللوغو النافر 3D */
         .logo-inner {
             position: relative;
-            width: 240px;
-            height: 240px;
+            width: 290px; /* تكبير اللوغو الداخلي */
+            height: 290px;
             border-radius: 50%;
             /* تأثير النافر المعدني */
             background: linear-gradient(145deg, #5c161e, #380b10);
@@ -144,7 +144,7 @@
         }
 
         .logo-inner img { 
-            width: 150px; 
+            width: 190px; /* تكبير صورة الذئب */
             height: auto; 
             object-fit: contain; 
             filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.9)) drop-shadow(0px -3px 5px rgba(255,255,255,0.2)); 
@@ -158,23 +158,26 @@
         .brand { animation: fadeInUp 1s ease-out 2.2s forwards; opacity: 0; }
         .actions { animation: fadeInUp 1s ease-out 2.7s forwards; opacity: 0; }
 
-        /* ✅ الخط الكوفي */
+        /* ✅ الخط الكوفي مع تخفيف الحدية (توهج ناعم) */
         .brand h1 { 
             font-family: 'Reem Kufi', sans-serif; 
-            font-size: 48px; 
-            font-weight: 700; 
+            font-size: 52px; /* تكبير الخط قليلاً ليتناسب مع اللوغو */
+            font-weight: 600; /* تخفيف سماكة الخط */
             color: var(--gold); 
-            text-shadow: 2px 2px 5px rgba(0,0,0,0.8); 
+            /* توهج ناعم حول الخط لتخفيف حديته */
+            text-shadow: 
+                0 0 15px rgba(201, 164, 92, 0.4), 
+                2px 2px 5px rgba(0,0,0,0.8); 
             margin-bottom: 5px; 
         }
-        .brand p { font-size: 16px; color: var(--gold-light); letter-spacing: 3px; font-weight: 600; margin-bottom: 10px; }
+        .brand p { font-size: 18px; color: var(--gold-light); letter-spacing: 4px; font-weight: 600; margin-bottom: 10px; }
 
         .commercial-name {
             font-family: 'Aref Ruqaa', serif;
-            font-size: 26px;
+            font-size: 28px;
             color: var(--gold-light);
             margin-bottom: 40px;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            text-shadow: 0 0 10px rgba(234, 216, 173, 0.3), 1px 1px 4px rgba(0,0,0,0.8);
         }
 
         .actions { 
@@ -247,10 +250,10 @@
         /* تجاوب الشاشات الصغيرة */
         @media (max-width: 400px) {
             .actions { flex-direction: column; }
-            .logo-container { width: 260px; height: 260px; }
-            .logo-inner { width: 190px; height: 190px; }
-            .logo-inner img { width: 120px; }
-            .brand h1 { font-size: 36px; }
+            .logo-container { width: 300px; height: 300px; }
+            .logo-inner { width: 230px; height: 230px; }
+            .logo-inner img { width: 150px; }
+            .brand h1 { font-size: 40px; }
         }
     </style>
 </head>
@@ -272,7 +275,7 @@
     <a href="login.html" class="btn btn-admin">دخول الإدارة</a>
 
     <div class="hero-section">
-        <!-- ✅ اللوغو الكبير مع الإطار النباتي -->
+        <!-- ✅ اللوغو الكبير مع الإطار النباتي الدوار -->
         <div class="logo-container">
             <div class="botanical-frame"></div>
             <div class="logo-inner">
