@@ -51,12 +51,9 @@
         .search-box { width: 100%; padding: 14px; margin-bottom: 15px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 15px; box-sizing: border-box; background: #fff; color: var(--text-dark); box-shadow: 0 2px 10px rgba(61, 12, 19, 0.08); }
         .search-box:focus { outline: none; border-color: var(--bg-wine); box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.3); }
         
-        /* شريط المجموعات الرئيسية والفرعية */
-        .main-categories-bar { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); scrollbar-width: none; }
+        /* شريط المجموعات الرئيسية فقط */
+        .main-categories-bar { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); scrollbar-width: none; }
         .main-categories-bar::-webkit-scrollbar { display: none; }
-        
-        .categories-bar { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--gold); scrollbar-width: none; }
-        .categories-bar::-webkit-scrollbar { display: none; }
         
         .category-btn { background-color: var(--card-cream); color: var(--bg-wine); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
         .category-btn.active { background-color: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
@@ -78,7 +75,7 @@
         
         .product-img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: contain; margin-bottom: 8px; border-radius: 6px; background: #fff; border: 1px solid rgba(201, 164, 92, 0.4); box-sizing: border-box; }
         
-        /* زر التعديل السريع للإداري */
+        /* زر التعديل السريع يظهر فقط للإداري */
         .edit-btn {
             position: absolute; top: 8px; left: 8px; background: rgba(252, 249, 242, 0.9);
             border: 1.5px solid var(--bg-wine); border-radius: 50%; width: 28px; height: 28px;
@@ -121,10 +118,8 @@
 
     <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتجك المفضل...">
 
-    <!-- شريط المجموعات الرئيسية -->
+    <!-- شريط المجموعات الرئيسية فقط -->
     <div class="main-categories-bar" id="mainCategoriesBar"></div>
-    <!-- شريط المجموعات الفرعية (يظهر فقط عند اختيار مجموعة رئيسية) -->
-    <div class="categories-bar" id="categoriesBar" style="display: none;"></div>
 
     <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
     <div class="products-grid" id="productsGrid"></div>
@@ -147,7 +142,7 @@
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">السعر بالدولار:</label>
             <input type="number" id="editPriceInput" step="0.01" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1.5px solid var(--gold); box-sizing:border-box;">
             
-            <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">المجموعة (التصنيف):</label>
+            <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">المجموعة الفرعية (التصنيف):</label>
             <select id="editCategoryInput" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1.5px solid var(--gold); box-sizing:border-box; font-family:'Cairo';"></select>
             
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">صورة المنتج (اختياري):</label>
@@ -190,30 +185,55 @@
         let productOverrides = {};
 
         let currentMainCategory = 'الكل';
-        let currentSubCategory = 'الكل';
         let editingProductName = "";
 
-        // المجموعات الرئيسية والفرعية
+        // ✅ التقسيم الجديد والمنطقي (كل المجموعات الفرعية تم توزيعها بذكاء)
         const mainCategoriesObj = {
-            'غذائيات': ["غذائيات", "حلاوة + طحينة", "منتجات الناصر", "بسكوتات", "البساط الأخضر", "جبنة + زبدة", "حليب منوع", "بضاعة أردنية", "شيبسات", "زيت + سمنة", "خضراوي", "نيوبارك", "الأرجوان", "الشعلان", "دوليز", "توليدو", "سيدي هشام", "معكرونة + شعيرية", "جوليا", "هنا", "بسمة", "منتجات النخيل", "كعك النخيل 1 كغ", "كعك النخيل 400 غ", "غودي", "منتجات حليبنا", "كامبو", "تمر", "ملح", "رز", "علكة + مصاص", "شوكولا", "مراعي", "خميرة+فانيليلا+باكمبودر+جيليه", "راحة", "زعتر", "معلبات", "الدرة", "ميلانا ستار", "منتجات زيتونة", "هوى الشام", "خبز", "الغوطة", "بوظة", "خيرات", "كرستال", "المبخر + الوفير", "جبل الشيخ", "بافاريا", "الحاج", "مجموعة بوظة", "مجموعة شذى الشام", "مجموعة عسل رويال", "مجموعة فطائر", "حلويات رزق + حلويات العلاء", "مجموعة زهرة البستان + سوسيري", "مجموعة منتجات مشوار", "مجموعة زرزور", "منتجات مطبخ أبو المجد", "مجموعة منتجات ليو", "منتجات صحية", "منتجات المراعي", "منتجات كومات", "منتجات هاوس", "مجموعة المراعي السعودية", "عصرونية", "مجموعة ميزان البان و اجبان", "بهارات"],
-            'مشروبات': ["عصير", "متة", "بن الحموي", "دلة الشام", "بن المهايني", "جينا"],
-            'مواد خدمية ومنظفات': ["منظفات رئيسي", "1 حفاظات منوعة", "2 نورا+مدار+كانوكس+ماتيز+كان+جت", "3 مور+فيفو+سوبر باين", "منظفات", "متفرقات", "محارم نسائية", "محارم معطرة", "كوزماتيك", "مجموعة شمس كوزماتيك", "ليتس", "برسيل + بريل + سوليد", "جويل", "معجون أسنان", "سوبر وايت + ريتش", "برافو + سوار", "كلين اب", "سيف + ليف", "بوفالو", "عافية", "شادن", "شامبو", "بلاستك", "مجموعة عطورات", "مجموعة الشموع", "البيت الأنيق", "ازهار البتول", "مجموعة ماجيك كلين المنزلية", "مجموعة بارامونت", "منتجات بابليز", "منتجات العائلة + الفيد", "منتجات الكرمل", "مجموعة ميزان بزورات ومالح وقراميش", "معلومات جواتها (صابون زهر الزيتون مربع)", "مستلزمات مستودعية", "بضاعة أجنبية", "مواد خدمية", "1 بنزين", "2 سطل زيتون", "محارم + تواليت"]
+            'غذائيات': [
+                "غذائيات", "حلاوة + طحينة", "منتجات الناصر", "بسكوتات", "البساط الأخضر", "جبنة + زبدة", 
+                "حليب منوع", "بضاعة أردنية", "شيبسات", "زيت + سمنة", "خضراوي", "نيوبارك", "الأرجوان", 
+                "الشعلان", "دوليز", "توليدو", "سيدي هشام", "معكرونة + شعيرية", "جوليا", "هنا", "بسمة", 
+                "منتجات النخيل", "كعك النخيل 1 كغ", "كعك النخيل 400 غ", "غودي", "منتجات حليبنا", "كامبو", 
+                "تمر", "ملح", "رز", "علكة + مصاص", "شوكولا", "مراعي", "خميرة+فانيليلا+باكمبودر+جيليه", 
+                "راحة", "زعتر", "معلبات", "الدرة", "ميلانا ستار", "منتجات زيتونة", "هوى الشام", "خبز", 
+                "الغوطة", "بوظة", "خيرات", "كرستال", "المبخر + الوفير", "جبل الشيخ", "بافاريا", "الحاج", 
+                "مجموعة بوظة", "مجموعة شذى الشام", "مجموعة عسل رويال", "مجموعة فطائر", "حلويات رزق + حلويات العلاء", 
+                "مجموعة زهرة البستان + سوسيري", "مجموعة منتجات مشوار", "مجموعة زرزور", "منتجات مطبخ أبو المجد", 
+                "مجموعة منتجات ليو", "منتجات صحية", "منتجات المراعي", "منتجات كومات", "منتجات هاوس", 
+                "مجموعة المراعي السعودية", "عصرونية", "مجموعة ميزان البان و اجبان", "بهارات"
+            ],
+            'مشروبات': [
+                "عصير", "متة", "بن الحموي", "دلة الشام", "بن المهايني", "جينا"
+            ],
+            'منظفات وكوزماتيك': [
+                "منظفات رئيسي", "1 حفاظات منوعة", "2 نورا+مدار+كانوكس+ماتيز+كان+جت", 
+                "3 مور+فيفو+سوبر باين", "منظفات", "محارم نسائية", "محارم معطرة", "كوزماتيك", 
+                "مجموعة شمس كوزماتيك", "ليتس", "برسيل + بريل + سوليد", "جويل", "معجون أسنان", 
+                "سوبر وايت + ريتش", "برافو + سوار", "كلين اب", "سيف + ليف", "بوفالو", "عافية", 
+                "شادن", "شامبو", "مجموعة عطورات", "مجموعة الشموع", "البيت الأنيق", "ازهار البتول", 
+                "مجموعة ماجيك كلين المنزلية", "مجموعة بارامونت", "منتجات بابليز", 
+                "معلومات جواتها (صابون زهر الزيتون مربع)", "محارم + تواليت"
+            ],
+            'مواد خدمية ومتفرقات': [
+                "متفرقات", "بلاستك", "منتجات العائلة + الفيد", "منتجات الكرمل", 
+                "مجموعة ميزان بزورات ومالح وقراميش", "مستلزمات مستودعية", "بضاعة أجنبية", 
+                "مواد خدمية", "1 بنزين", "2 سطل زيتون"
+            ]
         };
 
-        // قراءة قائمة التصنيفات للاستخدام في النافذة المنبثقة
-        const knownCategories = Object.values(mainCategoriesObj).flat();
+        // نضع كل التصنيفات الفرعية بمصفوفة واحدة عشان نستخدمها بنافذة التعديل
+        const allSubCategories = Object.values(mainCategoriesObj).flat();
 
-        // فحص الإداري
         onAuthStateChanged(auth, (user) => {
             if (user && allowedAdmins.includes(user.email)) {
                 isAdminUser = true;
-                if (allProducts.length > 0) applyFilters(); // إعادة رسم لإظهار أزرار التعديل
+                if (allProducts.length > 0) applyFilters(); 
             } else {
                 isAdminUser = false;
             }
         });
 
-        // رسم الأزرار الرئيسية
+        // رسم الأزرار الرئيسية فقط
         function renderMainCategories() {
             const mainBar = document.getElementById('mainCategoriesBar');
             mainBar.innerHTML = '';
@@ -224,35 +244,10 @@
                 btn.innerText = cat;
                 btn.onclick = () => {
                     currentMainCategory = cat;
-                    currentSubCategory = 'الكل';
                     renderMainCategories();
-                    renderSubCategories();
                     applyFilters();
                 };
                 mainBar.appendChild(btn);
-            });
-        }
-
-        // رسم الأزرار الفرعية
-        function renderSubCategories() {
-            const subBar = document.getElementById('categoriesBar');
-            subBar.innerHTML = '';
-            if (currentMainCategory === 'الكل') {
-                subBar.style.display = 'none';
-                return;
-            }
-            subBar.style.display = 'flex';
-            const subs = ['الكل', ...mainCategoriesObj[currentMainCategory]];
-            subs.forEach(sub => {
-                const btn = document.createElement('button');
-                btn.className = (sub === currentSubCategory) ? 'category-btn active' : 'category-btn';
-                btn.innerText = sub;
-                btn.onclick = () => {
-                    currentSubCategory = sub;
-                    renderSubCategories();
-                    applyFilters();
-                };
-                subBar.appendChild(btn);
             });
         }
 
@@ -265,11 +260,8 @@
                 if (currentMainCategory === 'الكل') {
                     matchesCategory = true;
                 } else {
-                    if (currentSubCategory === 'الكل') {
-                        matchesCategory = mainCategoriesObj[currentMainCategory].includes(product.category);
-                    } else {
-                        matchesCategory = (product.category === currentSubCategory);
-                    }
+                    // يجلب المنتج إذا كان تصنيفه الفرعي موجود ضمن المجموعة الرئيسية المختارة
+                    matchesCategory = mainCategoriesObj[currentMainCategory].includes(product.category);
                 }
                 return matchesSearch && matchesCategory;
             });
@@ -406,7 +398,8 @@
                     let productName = row.replace(/,/g, '').trim();
                     if (!productName || productName === 'المادة' || productName === 'الاسم') return;
 
-                    if (knownCategories.includes(productName)) {
+                    // إذا كان السطر عبارة عن تصنيف فرعي، نغيره ونكمل
+                    if (allSubCategories.includes(productName)) {
                         currentCat = productName;
                         return;
                     }
@@ -422,9 +415,9 @@
                 });
 
                 allProducts = parsedProducts;
-                renderMainCategories(); // عرض الأزرار الرئيسية
+                renderMainCategories(); 
                 document.getElementById('loading').style.display = 'none';
-                applyFilters(); // عرض المنتجات
+                applyFilters(); 
             } catch (error) {
                 document.getElementById('loading').innerText = "حدث خطأ في تحميل المنتجات.";
                 console.error(error);
@@ -440,10 +433,10 @@
             document.getElementById('editProductNameDisplay').innerText = productName;
             document.getElementById('editPriceInput').value = product.priceUSD || '';
             
-            // تعبئة قائمة التصنيفات
+            // تعبئة قائمة التصنيفات الفرعية
             const catSelect = document.getElementById('editCategoryInput');
             catSelect.innerHTML = '';
-            knownCategories.forEach(cat => {
+            allSubCategories.forEach(cat => {
                 const opt = document.createElement('option');
                 opt.value = cat;
                 opt.innerText = cat;
@@ -473,7 +466,6 @@
                     category: category
                 };
                 
-                // رفع الصورة إذا تم اختيارها
                 if (imageFile) {
                     const formData = new FormData(); formData.append('image', imageFile);
                     const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
@@ -483,10 +475,8 @@
                     }
                 }
                 
-                // حفظ في Firebase
                 await setDoc(doc(db, "product_overrides", editingProductName), updateData, { merge: true });
                 
-                // تحديث البيانات محلياً
                 const product = allProducts.find(p => p.name === editingProductName);
                 if (product) {
                     if (updateData.priceUSD !== undefined) product.priceUSD = updateData.priceUSD;
@@ -496,7 +486,7 @@
                 
                 alert("✅ تم حفظ التعديلات بنجاح!");
                 closeEditModal();
-                applyFilters(); // إعادة رسم المنتجات لتظهر التعديلات
+                applyFilters(); 
                 
             } catch (err) {
                 alert("حدث خطأ: " + err.message);
