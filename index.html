@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -58,6 +57,7 @@
             backdrop-filter: blur(5px);
         }
         .user-status-bar a { color: var(--gold); text-decoration: none; font-size: 12px; margin-right: 5px; }
+        .user-status-bar a:hover { color: var(--gold-light); text-decoration: underline; }
         .header-badge { width: 18px; height: 18px; display: inline-flex; justify-content: center; align-items: center; }
         .header-badge svg { width: 100%; height: 100%; fill: #28a745; }
 
@@ -261,10 +261,12 @@
         <div class="exchange-rate-text" id="exchangeRateText">جاري التحميل...</div>
     </div>
 
+    <!-- ✅ تم التعديل: إضافة رابط الملف الشخصي وزر الخروج -->
     <div class="user-status-bar" id="userStatusBar">
         <span id="headerUserName"></span>
         <span class="header-badge" id="headerBadge"></span>
-        <a href="customer-login.html">(تبديل)</a>
+        <a href="customer-profile.html">(ملفي)</a> | 
+        <a href="#" onclick="logout()">(خروج)</a>
     </div>
 
     <a href="login.html" class="btn btn-admin">دخول الإدارة</a>
@@ -285,7 +287,8 @@
         </div>
         
         <div class="actions">
-            <a href="customer-login.html" class="btn btn-primary">حسابي (زبون)</a>
+            <!-- ✅ تم التعديل: إضافة id للزر ليتغير مساره تلقائياً -->
+            <a href="customer-login.html" id="myAccountBtn" class="btn btn-primary">حسابي (زبون) 👤</a>
             <a href="products.html" class="btn">استكشف المنتجات 🛒</a>
         </div>
     </div>
@@ -319,6 +322,20 @@
         const statusBar = document.getElementById('userStatusBar');
         const headerUserName = document.getElementById('headerUserName');
         const headerBadge = document.getElementById('headerBadge');
+
+        // ✅ تم التعديل: تغيير مسار زر "حسابي" إذا كان الزبون مسجل دخول
+        if (customerPhone) {
+            const accBtn = document.getElementById('myAccountBtn');
+            if (accBtn) accBtn.href = 'customer-profile.html';
+        }
+
+        // ✅ تم التعديل: دالة تسجيل الخروج
+        window.logout = function() {
+            localStorage.removeItem('customerName');
+            localStorage.removeItem('customerPhone');
+            localStorage.removeItem('isVerified');
+            window.location.reload(); // تحديث الصفحة لإعادة تعيين الحالة
+        }
 
         if (customerName) {
             statusBar.style.display = 'flex';
