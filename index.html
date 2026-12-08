@@ -23,9 +23,9 @@
 
         body { 
             background-color: var(--wine); 
-            /* ✅ إضافة الزخرفة الذهبية الإسلامية خلف اللوغو وكامل الصفحة */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.5' opacity='0.15' stroke-linejoin='round'%3E%3Cpolygon points='100,10 120,40 160,30 150,70 180,100 150,130 160,170 120,160 100,190 80,160 40,170 50,130 20,100 50,70 40,30 80,40'/%3E%3Crect x='50' y='50' width='100' height='100'/%3E%3Crect x='50' y='50' width='100' height='100' transform='rotate(45 100 100)'/%3E%3Cpolygon points='100,45 135,65 135,135 100,155 65,135 65,65'/%3E%3Ccircle cx='100' cy='100' r='12'/%3E%3Cpath d='M0,0 L200,200 M200,0 L0,200' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 200px 200px;
+            /* ✅ الزخرفة الجديدة: مالية للصفحة، خطوط واضحة، وشفافية عالية جداً */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='2.5' opacity='0.06'%3E%3C!-- النجمة الثمانية الرئيسية --%3E%3Cpolygon points='40,11.7 51.7,28.3 60,20 68.3,40 60,51.7 68.3,60 51.7,60 40,68.3 28.3,60 20,68.3 11.7,51.7 20,60 11.7,40 20,28.3 11.7,20 28.3,28.3'/%3E%3C!-- الثماني الداخلي --%3E%3Cpolygon points='40,25 51.7,31.7 55.5,40 51.7,48.3 40,55 28.3,48.3 24.5,40 28.3,31.7'/%3E%3C!-- نجمة داخلية صغيرة --%3E%3Cpolygon points='40,32.5 44,36 47.5,40 44,44 40,47.5 36,44 32.5,40 36,36'/%3E%3C!-- خطوط الربط للتبليط بدون فراغات --%3E%3Cpath d='M20,0 L20,20 M60,0 L60,20 M20,80 L20,60 M60,80 L60,60'/%3E%3Cpath d='M0,20 L20,20 M0,60 L20,60 M80,20 L60,20 M80,60 L60,60'/%3E%3Cpath d='M40,0 L40,11.7 M40,80 L40,68.3 M0,40 L11.7,40 M80,40 L68.3,40'/%3E%3Cpath d='M11.7,20 L11.7,40 M68.3,20 L68.3,40 M11.7,60 L11.7,40 M68.3,60 L68.3,40'/%3E%3Cpath d='M20,11.7 L40,11.7 M60,11.7 L40,11.7 M20,68.3 L40,68.3 M60,68.3 L40,68.3'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px; /* حجم صغير لضمان كثافة الزخرفة وعدم وجود فراغات */
             background-attachment: fixed;
             
             font-family: 'Cairo', sans-serif; color: var(--white);
@@ -98,7 +98,7 @@
 
         .logo img { 
             width: 180px; height: auto; object-fit: contain; margin-bottom: 20px;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)); /* تكبير الظل ليبرز اللوغو فوق الزخرفة */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)); 
             animation: wolfEntrance 2s ease-out forwards; 
         }
         
@@ -127,7 +127,7 @@
         }
 
         .btn {
-            background-color: rgba(74, 17, 24, 0.6); /* خلفية شبه شفافة للزر ليتناسب مع الزخرفة */
+            background-color: rgba(74, 17, 24, 0.7);
             color: var(--gold); border: 2px solid var(--gold);
             padding: 12px 30px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif;
             font-weight: 700; font-size: 16px; transition: all 0.3s ease; text-decoration: none;
