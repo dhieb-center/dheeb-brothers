@@ -8,8 +8,8 @@
     <style>
         :root { --wine: #4a1118; --gold: #c9a45c; --gold-light: #ead8ad; --card-cream: #fcf9f2; --text-dark: #2c2c2c; --text-muted: #777; }
         html { background-color: var(--wine); }
-        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
-        .container { max-width: 900px; margin: 0 auto; }
+        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; margin: 0; padding: 20px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
+        .container { max-width: 1000px; margin: 0 auto; }
         .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 30px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
         .admin-name { font-family: 'Reem Kufi', sans-serif; font-size: 24px; font-weight: 900; }
         .admin-role { font-size: 14px; color: var(--wine); font-weight: 700; margin-top: 5px; }
@@ -23,7 +23,7 @@
         .section-box::after { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
         .section-box h3 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; margin-top: 0; margin-bottom: 20px; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; font-size: 20px; }
 
-        /* الطلبات (شكل الفاتورة) */
+        /* ✅ 1. الطلبات (شكل فاتورة واضحة) */
         .order-card { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .order-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
         .order-customer { font-weight: 900; color: var(--wine); font-size: 18px; }
@@ -36,22 +36,21 @@
         .invoice-table tr:nth-child(even) { background: #fdfaf3; }
         
         .order-footer { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
-        .order-total { font-weight: 900; color: var(--wine); font-size: 18px; }
+        .order-total { font-weight: 900; color: var(--wine); font-size: 18px; background: var(--wine); color: var(--gold); padding: 5px 15px; border-radius: 5px; }
         .btn-chat { background-color: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.3s; }
         .btn-chat:hover { background-color: #1ebe5d; transform: scale(1.05); }
 
-        /* الزبائن */
+        /* ✅ 2. الزبائن (زر الحذف) */
         .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
         .customer-info { flex: 1; }
         .customer-name { font-weight: 900; color: var(--wine); font-size: 18px; }
         .customer-details { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
-        
         .action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-delete { background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: 900; font-size: 14px; transition: 0.3s; box-shadow: 0 2px 5px rgba(220,53,69,0.3); }
         .btn-delete:hover { background-color: #c82333; transform: translateY(-2px); }
         .protected-text { color: #dc3545; font-weight: bold; background: #ffe6e6; padding: 10px 20px; border-radius: 50px; font-size: 14px; border: 1px solid #ffcccc; }
 
-        /* باقي الأقسام */
+        /* ✅ 3. التغريدات (مع الصورة) */
         .tweet-input { width: 100%; padding: 15px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 16px; resize: vertical; min-height: 80px; box-sizing: border-box; margin-bottom: 15px; background: #fdfaf3; }
         .btn-tweet { background-color: var(--wine); color: var(--gold); border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 16px; }
         .btn-tweet:hover { background-color: var(--gold); color: var(--wine); }
@@ -60,6 +59,7 @@
         .tweet-content { flex: 1; }
         .tweet-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; white-space: pre-wrap; }
 
+        /* المنتجات */
         .fix-product-box input { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; box-sizing: border-box; }
         .search-results { max-height: 150px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px; position: absolute; width: 90%; z-index: 10; }
         .search-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
@@ -166,6 +166,7 @@
                 else if (user.email === 'wesam@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; document.getElementById('adminRoleDisplay').innerText = "مدير السنتر"; }
                 else if (user.email === 'hatem@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "حاتم ذيب"; document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر"; }
                 
+                // جلب الصورة الشخصية عشان تطلع بالتغريدة
                 try {
                     const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
                     if(adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
@@ -182,7 +183,7 @@
 
         document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
 
-        // ✅ دالة جلب الطلبات (تم تعديلها لتكون مثل الفاتورة)
+        // 1. الطلبات (الفاتورة)
         async function loadOrders() {
             const container = document.getElementById('ordersContainer');
             try {
@@ -268,7 +269,7 @@
             }
         }
 
-        // ✅ دالة عرض الزبائن (تم تعديل شكل زر الحذف ليكون واضح جداً)
+        // 2. الزبائن (الحذف)
         async function loadCustomers() {
             const listContainer = document.getElementById('customerList');
             try {
@@ -318,13 +319,19 @@
             }
         }
 
-        // التغريدات والمنتجات (كما هي)
+        // 3. التغريدات (الصورة)
         window.postTweet = async function() {
             const text = document.getElementById('tweetInput').value.trim();
             if (!text) return;
             const btn = document.querySelector('.btn-tweet'); btn.disabled = true;
             try {
-                await addDoc(collection(db, "announcements"), { text: text, author: document.getElementById('adminNameDisplay').innerText, avatar: currentAdminAvatar, role: "مهندس الموقع", createdAt: serverTimestamp() });
+                await addDoc(collection(db, "announcements"), { 
+                    text: text, 
+                    author: document.getElementById('adminNameDisplay').innerText, 
+                    avatar: currentAdminAvatar, 
+                    role: "مهندس الموقع", 
+                    createdAt: serverTimestamp() 
+                });
                 document.getElementById('tweetInput').value = ''; loadTweets(); 
             } catch (error) { alert('خطأ: ' + error.message); } finally { btn.disabled = false; }
         }
@@ -346,6 +353,7 @@
         }
         window.deleteTweet = async function(id) { if(confirm('حذف التغريدة؟')) { await deleteDoc(doc(db, "announcements", id)); loadTweets(); } }
 
+        // باقي الدوال...
         window.searchProducts = function() {
             const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
             const resultsBox = document.getElementById('searchResults');
