@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحادثة - سنتر الذيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #4a1118;
+            --wine-dark: #350b10;
+            --wine-light: #8a2534; /* خمري فاتح للمرسل */
+            --gold: #c9a45c;
+            --gold-light: #ead8ad;
+            --beige: #fcf9f2; /* بيج فاتح للمستقبل */
+            --text-dark: #2c2c2c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: var(--wine-dark); 
+            height: 100vh; display: flex; justify-content: center; overflow: hidden;
+        }
+
+        .chat-container {
+            width: 100%; max-width: 600px; height: 100%; display: flex; flex-direction: column;
+            background-color: var(--beige); 
+            position: relative;
+            /* خلفية مزخرفة إسلامية خمرية على بيج */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%234a1118' stroke-width='1.5' stroke-opacity='0.1' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='60,10 75,30 100,25 90,50 115,60 90,70 100,95 75,90 60,110 45,90 20,95 30,70 5,60 30,50 20,25 45,30'/%3E%3Crect x='25' y='25' width='70' height='70'/%3E%3Crect x='25' y='25' width='70' height='70' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3C/g%3E%3C/svg%3E");
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* الهيدر */
+        .chat-header {
+            background: linear-gradient(135deg, var(--wine), var(--wine-dark)); 
+            color: var(--gold);
+            padding: 15px 20px; display: flex; align-items: center; gap: 15px;
+            border-bottom: 3px solid var(--gold); z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .back-btn { 
+            color: var(--gold); text-decoration: none; font-size: 24px; font-weight: bold; 
+            background: rgba(255,255,255,0.1); width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; border-radius: 50%;
+        }
+        .chat-title { font-family: 'Reem Kufi', sans-serif; font-weight: 900; font-size: 20px; display: flex; flex-direction: column; }
+        .chat-title span { font-size: 12px; color: var(--gold-light); font-weight: 600; font-family: 'Cairo'; margin-top: 2px; }
+
+        /* صندوق الرسائل */
+        .chat-box {
+            flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
+        }
+
+        /* فقاعات الرسائل */
+        .msg {
+            max-width: 80%; padding: 10px 15px; border-radius: 12px; font-size: 16px;
+            position: relative; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            line-height: 1.5; word-wrap: break-word;
+        }
+        
+        /* رسالتي أنا (خمري فاتح مع خط ذهبي) */
+        .msg-sent {
+            background-color: var(--wine-light); 
+            color: var(--gold-light);
+            align-self: flex-start;
+            border-top-left-radius: 0;
+            border: 1.5px solid var(--gold);
+        }
+        
+        /* رسالة الطرف الآخر (بيج فاتح مع حدود خفيفة) */
+        .msg-received {
+            background-color: #ffffff; 
+            color: var(--text-dark);
+            align-self: flex-end;
+            border-top-right-radius: 0;
+            border: 1.5px solid var(--gold);
+        }
+
+        .msg-time {
+            font-size: 11px; display: block; text-align: left; margin-top: 5px;
+        }
+        .msg-sent .msg-time { color: #e0d4c3; }
+        .msg-received .msg-time { color: #888; }
+        
+        .msg-sender-name {
+            font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; font-family: 'Reem Kufi';
+        }
+        .msg-received .msg-sender-name { color: var(--wine); }
+        .msg-sent .msg-sender-name { color: #fff; }
+
+        /* شريط الكتابة */
+        .chat-input-area {
+            background-color: var(--wine); padding: 15px; display: flex; gap: 10px; align-items: center;
+            border-top: 3px solid var(--gold);
+        }
+        .chat-input {
+            flex: 1; padding: 12px 20px; border: 2px solid var(--gold); border-radius: 30px;
+            font-family: inherit; font-size: 16px; outline: none; background: var(--beige);
+            color: var(--text-dark); box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .send-btn {
+            background-color: var(--gold); color: var(--wine); border: none;
+            border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;
+            font-size: 22px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .send-btn:hover { transform: scale(1.1); background-color: var(--gold-light); }
+
+        /* إشعارات منبثقة */
+        .toast-notification {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--wine); color: var(--gold); padding: 15px 25px;
+            border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            font-family: 'Cairo'; font-weight: bold; z-index: 9999; display: none; text-align: center;
+            animation: slideDown 0.5s ease-out;
+        }
+        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="toast-notification" id="toastNotif">💬 رسالة جديدة!</div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <a href="javascript:history.back()" class="back-btn">⬅</a>
+            <div class="chat-title" id="chatTitle">
+                جاري التحميل...
+                <span id="chatStatus">متصل الآن</span>
+            </div>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="chat-input-area">
+            <input type="text" id="messageInput" class="chat-input" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // طلب إذن الإشعارات من المتصفح
+        if ("Notification" in window) {
+            Notification.requestPermission();
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const otherPhone = urlParams.get('with'); 
+        let otherName = urlParams.get('name') || 'زبون';
+
+        const adminEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+        let myId = ''; let myName = ''; let myType = '';
+
+        const chatBox = document.getElementById('chatBox');
+        const msgInput = document.getElementById('messageInput');
+        
+        onAuthStateChanged(auth, (user) => {
+            if (user && adminEmails.includes(user.email)) {
+                myType = 'admin'; myId = user.email;
+                myName = user.email === 'admin@dheeb.com' ? 'شهاب (الإدارة)' : (user.email === 'wesam@dheeb.com' ? 'وسام (الإدارة)' : 'حاتم (الإدارة)');
+                document.getElementById('chatTitle').innerHTML = `${otherName} <span>زبون</span>`;
+                loadMessages();
+            } else {
+                const customerPhone = localStorage.getItem('customerPhone');
+                if (customerPhone) {
+                    myType = 'customer'; myId = customerPhone;
+                    myName = localStorage.getItem('customerName') || 'زبون';
+                    document.getElementById('chatTitle').innerHTML = `الإدارة <span>سنتر الذيب</span>`;
+                    loadMessages();
+                } else {
+                    alert("يجب تسجيل الدخول أولاً!"); window.location.href = 'index.html';
+                }
+            }
+        });
+
+        let isInitialLoad = true;
+
+        function loadMessages() {
+            const messagesRef = collection(db, "messages");
+            const q = query(messagesRef, orderBy("createdAt", "asc"));
+            
+            onSnapshot(q, (snapshot) => {
+                chatBox.innerHTML = '';
+                let hasMessages = false;
+
+                snapshot.forEach((doc) => {
+                    const msg = doc.data();
+                    const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
+                    
+                    if (isBetweenUs) {
+                        hasMessages = true;
+                        const isMe = (msg.sender === myId);
+                        
+                        // إظهار إشعار إذا كانت الرسالة واردة وجديدة
+                        if (!isMe && !isInitialLoad && msg.createdAt) {
+                            const toast = document.getElementById('toastNotif');
+                            toast.innerText = `💬 رسالة من ${msg.senderName}`;
+                            toast.style.display = 'block';
+                            setTimeout(() => toast.style.display = 'none', 4000);
+                            
+                            if (Notification.permission === "granted") {
+                                new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text });
+                            }
+                        }
+
+                        const div = document.createElement('div');
+                        div.className = `msg ${isMe ? 'msg-sent' : 'msg-received'}`;
+                        
+                        let timeStr = msg.createdAt ? msg.createdAt.toDate().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+                        let senderHTML = !isMe ? `<span class="msg-sender-name">${msg.senderName}</span>` : '';
+                        
+                        div.innerHTML = `${senderHTML}${msg.text}<span class="msg-time">${timeStr}</span>`;
+                        chatBox.appendChild(div);
+                    }
+                });
+
+                if (!hasMessages) {
+                    chatBox.innerHTML = '<div style="text-align:center; color:var(--wine); font-weight:bold; margin-top:20px;">لا توجد رسائل سابقة، ابدأ المحادثة الآن!</div>';
+                }
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+            
+            // بعد أول تحميل نغير الحالة
+            setTimeout(() => { isInitialLoad = false; }, 2000);
+        }
+
+        window.sendMessage = async function() {
+            const text = msgInput.value.trim();
+            if (!text) return;
+            msgInput.value = ''; 
+            try {
+                await addDoc(collection(db, "messages"), {
+                    text: text, sender: myId, senderName: myName, receiver: otherPhone, senderType: myType, createdAt: serverTimestamp()
+                });
+            } catch (error) { alert("خطأ: " + error.message); }
+        }
+
+        msgInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') window.sendMessage(); });
+    </script>
+</body>
+</html>
