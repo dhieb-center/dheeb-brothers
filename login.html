@@ -79,7 +79,8 @@
                     } else {
                         localStorage.setItem('role', 'user'); 
                     }
-                    window.location.href = 'dashboard.html';
+                    // ✅ تم التعديل هنا: التحويل إلى ملف الإدارة الشخصي
+                    window.location.href = 'admin-profile.html'; 
                 })
                 .catch((error) => {
                     errorMsg.style.display = 'block';
