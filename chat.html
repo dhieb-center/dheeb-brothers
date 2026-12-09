@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>محادثة - سنتر الذيب</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --wine: #4a1118; --wine-dark: #350b10; --wine-light: #6e1824;
@@ -12,9 +12,7 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         
-        body { 
-            background-color: var(--wine-dark); height: 100vh; display: flex; justify-content: center; overflow: hidden;
-        }
+        body { background-color: var(--wine-dark); height: 100vh; display: flex; justify-content: center; overflow: hidden; }
 
         .chat-container {
             width: 100%; max-width: 800px; height: 100%; display: flex; flex-direction: column;
@@ -24,7 +22,6 @@
             background-size: 200px 200px; box-shadow: 0 0 30px rgba(0,0,0,0.8);
         }
 
-        /* الهيدر */
         .chat-header {
             background: linear-gradient(135deg, var(--wine), var(--wine-dark)); color: var(--gold);
             padding: 15px 20px; display: flex; align-items: center; gap: 15px;
@@ -36,13 +33,20 @@
         }
         .back-btn:hover { background: var(--gold); color: var(--wine); }
         
-        .chat-title { font-family: 'Reem Kufi', sans-serif; font-weight: 900; font-size: 20px; display: flex; flex-direction: column; flex: 1;}
-        .chat-title span { font-size: 13px; color: var(--gold-light); font-weight: 600; font-family: 'Cairo'; margin-top: 2px; }
+        .header-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+        
+        /* خط الآيفون الفخم للعناوين */
+        .chat-title { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            font-weight: 600; font-size: 20px; display: flex; flex-direction: column; flex: 1;
+            letter-spacing: -0.5px; color: var(--gold-light);
+        }
+        .chat-title span { 
+            font-size: 13px; color: var(--gold); font-weight: 600; font-family: 'Cairo'; margin-top: 2px; 
+        }
 
-        /* صندوق الرسائل */
         .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
 
-        /* فقاعات الرسائل */
         .msg {
             max-width: 80%; padding: 12px 18px; border-radius: 15px; font-size: 16px;
             position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.1); line-height: 1.6; word-wrap: break-word;
@@ -52,7 +56,6 @@
             background: linear-gradient(135deg, var(--wine-light), var(--wine)); color: var(--gold-light);
             align-self: flex-start; border-top-left-radius: 0; border: 1px solid var(--gold);
         }
-        
         .msg-received {
             background-color: #ffffff; color: var(--text-dark);
             align-self: flex-end; border-top-right-radius: 0; border: 1px solid var(--gold-light);
@@ -62,38 +65,29 @@
         .msg-sent .msg-time { color: #e0d4c3; }
         .msg-received .msg-time { color: #888; }
         
-        .msg-sender-name { font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; font-family: 'Reem Kufi'; }
+        .msg-sender-name { font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; }
         .msg-received .msg-sender-name { color: var(--wine); }
         .msg-sent .msg-sender-name { color: #fff; }
 
-        /* ستيكرات آيفون */
+        /* ستيكرات الآيفون */
         .apple-emoji { width: 24px; height: 24px; vertical-align: middle; margin: 0 2px; }
-        
-        /* تنسيق الصور المرفقة */
-        .msg-image {
-            max-width: 100%; border-radius: 10px; margin-top: 5px; display: block; border: 2px solid var(--gold-light);
-        }
+        .msg-image { max-width: 100%; border-radius: 10px; margin-top: 5px; display: block; border: 2px solid var(--gold-light); }
 
-        /* شريط الكتابة */
         .chat-input-area {
             background-color: var(--wine); padding: 15px; display: flex; gap: 10px; align-items: center;
             border-top: 3px solid var(--gold);
         }
-        
-        /* زر إرفاق الصور */
         .attach-btn {
             background: transparent; color: var(--gold); border: 2px solid var(--gold); 
             border-radius: 50%; width: 45px; height: 45px; font-size: 20px; 
             cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.3s;
         }
         .attach-btn:hover { background: var(--gold); color: var(--wine); }
-
         .chat-input {
             flex: 1; padding: 12px 20px; border: 2px solid var(--gold-light); border-radius: 30px;
             font-family: inherit; font-size: 16px; outline: none; background: var(--beige); color: var(--text-dark); transition: 0.3s;
         }
         .chat-input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(201,164,92,0.3); }
-        
         .send-btn {
             background-color: var(--gold); color: var(--wine); border: none;
             border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;
@@ -101,44 +95,30 @@
         }
         .send-btn:hover { transform: scale(1.1); background-color: var(--gold-light); }
 
-        /* إشعارات */
         .toast-notification {
             position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
             background: var(--wine); color: var(--gold); padding: 15px 25px;
             border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             font-family: 'Cairo'; font-weight: bold; z-index: 9999; display: none; text-align: center;
         }
-
-        /* قائمة الزبائن (للأدمن) */
-        .customer-list-view { padding: 15px; overflow-y: auto; height: 100%; background: var(--beige); }
-        .customer-item-card {
-            display: flex; align-items: center; gap: 15px; background: #fff; padding: 15px; margin-bottom: 10px;
-            border-radius: 12px; border: 1px solid var(--gold-light); text-decoration: none; color: var(--text-dark);
-            box-shadow: 0 3px 8px rgba(0,0,0,0.05); transition: 0.3s;
-        }
-        .customer-item-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-        .customer-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
     </style>
 </head>
 <body>
 
     <div class="toast-notification" id="toastNotif">💬 رسالة جديدة!</div>
-
-    <div class="chat-container" id="mainContainer">
-        <!-- سيتم بناء المحتوى هنا بالجافاسكريبت -->
-    </div>
+    <div class="chat-container" id="mainContainer"></div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, doc, getDoc, getDocs, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
         const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
-        const storage = getStorage(app);
+
+        const IMGBB_API_KEY = "6d23416befb7bae71648bf72fcbfea8b"; 
 
         if ("Notification" in window) Notification.requestPermission();
 
@@ -148,87 +128,73 @@
         let isListView = (!otherPhone);
 
         const adminEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+        
         const adminInfoMap = {
-            'admin@dheeb.com': { name: 'شهاب الحمدان', role: 'مهندس الموقع' },
-            'hatem@dheeb.com': { name: 'حاتم ذيب', role: 'صاحب السنتر' },
-            'wesam@dheeb.com': { name: 'وسام ذيب', role: 'مدير السنتر' }
+            'admin@dheeb.com': { name: 'شهاب الحمدان', role: 'مهندس الموقع', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' },
+            'hatem@dheeb.com': { name: 'حاتم ذيب', role: 'صاحب السنتر', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' },
+            'wesam@dheeb.com': { name: 'وسام ذيب', role: 'مدير السنتر', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' }
         };
 
         let myId = ''; let myName = ''; let myType = '';
+        let otherAvatarUrl = 'https://i.ibb.co/S44qNbT8/1000119201.png';
         const mainContainer = document.getElementById('mainContainer');
 
-        function replaceEmojisWithApple(text) {
-            const emojiMap = {
-                '😊': 'smiling-face-with-smiling-eyes_1f60a.png', '😂': 'face-with-tears-of-joy_1f602.png',
-                '❤️': 'red-heart_2764-fe0f.png', '🔥': 'fire_1f525.png', '🎉': 'party-popper_1f389.png',
-                '✨': 'sparkles_2728.png', '👑': 'crown_1f451.png', '🚀': 'rocket_1f680.png',
-                '👍': 'thumbs-up_1f44d.png', '🛒': 'shopping-cart_1f6d2.png', '💯': 'hundred-points_1f4af.png',
-                '🌟': 'glowing-star_1f31f.png', '🎁': 'wrapped-gift_1f381.png', '💎': 'gem-stone_1f48e.png'
-            };
-            let newText = text;
-            for (const [emoji, fileName] of Object.entries(emojiMap)) {
-                const imgTag = `<img src="https://em-content.zobj.net/source/apple/391/${fileName}" class="apple-emoji" alt="${emoji}">`;
-                newText = newText.split(emoji).join(imgTag);
-            }
-            return newText;
+        // ✅ الدالة السحرية لتحويل "كل" الإيموجيات لستيكرات آيفون
+        function replaceAllEmojisWithApple(text) {
+            // تعبير نمطي (Regex) بيلقط أي إيموجي بالعالم
+            const emojiRegex = /(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu;
+            
+            return text.replace(emojiRegex, (match) => {
+                // تحويل الإيموجي لرمز يونيكود (Hexadecimal) عشان المكتبة تفهمه
+                const codePoints = Array.from(match).map(char => char.codePointAt(0).toString(16));
+                const unicodeStr = codePoints.join('-');
+                
+                // رابط مكتبة ستيكرات الآيفون الرسمية
+                const imgUrl = `https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/${unicodeStr}.png`;
+                
+                return `<img src="${imgUrl}" class="apple-emoji" alt="${match}">`;
+            });
         }
 
         onAuthStateChanged(auth, async (user) => {
             if (user && adminEmails.includes(user.email)) {
-                myType = 'admin'; myId = user.email;
-                myName = adminInfoMap[user.email].name + ' (الإدارة)';
-                
-                if (isListView) {
-                    renderCustomerList();
-                } else {
-                    renderChatView();
-                    loadMessages();
+                myType = 'admin'; myId = user.email; myName = adminInfoMap[user.email].name + ' (الإدارة)';
+                if (isListView) { renderCustomerList(); } else { 
+                    const q = query(collection(db, "customers"), where("phone", "==", otherPhone));
+                    const snap = await getDocs(q);
+                    if(!snap.empty && snap.docs[0].data().avatar) { otherAvatarUrl = snap.docs[0].data().avatar; }
+                    renderChatView(); loadMessages(); 
                 }
             } else {
                 const customerPhone = localStorage.getItem('customerPhone');
                 if (customerPhone) {
-                    myType = 'customer'; myId = customerPhone;
-                    myName = localStorage.getItem('customerName') || 'زبون';
+                    myType = 'customer'; myId = customerPhone; myName = localStorage.getItem('customerName') || 'زبون';
+                    if (isListView) { alert("غير مصرح لك بالدخول هنا."); window.location.href = 'index.html'; return; }
                     
-                    if (isListView) {
-                        alert("غير مصرح لك بالدخول هنا."); window.location.href = 'index.html'; return;
-                    }
-
-                    if (!otherPhone || otherPhone === 'null') {
-                        otherPhone = 'admin@dheeb.com';
-                        otherName = 'شهاب الحمدان';
-                    }
+                    if (!otherPhone || otherPhone === 'null') { otherPhone = 'admin@dheeb.com'; otherName = 'شهاب الحمدان'; }
+                    if(adminInfoMap[otherPhone]) { otherAvatarUrl = adminInfoMap[otherPhone].avatar; }
                     
-                    renderChatView();
-                    loadMessages();
-                } else {
-                    alert("يجب تسجيل الدخول أولاً!"); window.location.href = 'index.html';
-                }
+                    renderChatView(); loadMessages();
+                } else { alert("يجب تسجيل الدخول أولاً!"); window.location.href = 'index.html'; }
             }
         });
 
-        // --- قائمة الزبائن للأدمن ---
         async function renderCustomerList() {
             mainContainer.innerHTML = `
                 <div class="chat-header">
                     <a href="index.html" class="back-btn">⬅</a>
                     <div class="chat-title">قائمة الزبائن <span>اختر زبون للتواصل</span></div>
                 </div>
-                <div class="customer-list-view" id="listView"></div>
+                <div style="padding: 15px; overflow-y: auto; height: 100%; background: var(--beige);" id="listView"></div>
             `;
             const listView = document.getElementById('listView');
             const querySnapshot = await getDocs(collection(db, "customers"));
-            
-            if (querySnapshot.empty) {
-                listView.innerHTML = '<p style="text-align:center; margin-top:20px; font-weight:bold; color:var(--wine);">لا يوجد زبائن مسجلين حالياً.</p>'; return;
-            }
-
+            if (querySnapshot.empty) { listView.innerHTML = '<p style="text-align:center; font-weight:bold; color:var(--wine);">لا يوجد زبائن.</p>'; return; }
             querySnapshot.forEach((docSnap) => {
-                const c = docSnap.data();
-                const avatar = c.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                const c = docSnap.data(); const avatar = c.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
                 listView.innerHTML += `
-                    <a href="chat.html?with=${c.phone}&name=${encodeURIComponent(c.fullName)}" class="customer-item-card">
-                        <img src="${avatar}" class="customer-avatar">
+                    <a href="chat.html?with=${c.phone}&name=${encodeURIComponent(c.fullName)}" style="display:flex; align-items:center; gap:15px; background:#fff; padding:15px; margin-bottom:10px; border-radius:12px; border:1px solid var(--gold-light); text-decoration:none; color:var(--text-dark); box-shadow:0 3px 8px rgba(0,0,0,0.05);">
+                        <img src="${avatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
                         <div style="flex:1;">
                             <div style="font-weight:bold; color:var(--wine); font-size:16px;">${c.fullName}</div>
                             <div style="font-size:13px; color:#777;">📞 ${c.phone}</div>
@@ -239,80 +205,58 @@
             });
         }
 
-        // --- واجهة الشات ---
         async function renderChatView() {
             let headerName = '';
-            if (myType === 'admin') {
-                headerName = `${otherName} <span>زبون - ${otherPhone}</span>`;
-            } else {
-                const targetAdmin = adminInfoMap[otherPhone] || { name: otherName, role: 'الإدارة' };
-                headerName = `${targetAdmin.name} <span>${targetAdmin.role}</span>`;
+            if (myType === 'admin') { 
+                headerName = `${otherName} <span>زبون - ${otherPhone}</span>`; 
+            } else { 
+                const targetAdmin = adminInfoMap[otherPhone] || { name: otherName, role: 'الإدارة' }; 
+                headerName = `${targetAdmin.name} <span>${targetAdmin.role}</span>`; 
             }
 
             mainContainer.innerHTML = `
                 <div class="chat-header">
                     <a href="javascript:history.back()" class="back-btn">⬅</a>
+                    <img src="${otherAvatarUrl}" class="header-avatar" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
                     <div class="chat-title">${headerName}</div>
                 </div>
                 <div class="chat-box" id="chatBox"></div>
                 <div class="chat-input-area">
-                    <!-- ✅ زر إرفاق الصور -->
                     <button class="attach-btn" onclick="document.getElementById('chatImageInput').click()" title="إرفاق صورة">📎</button>
                     <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="sendImage(event)">
-                    
                     <input type="text" id="messageInput" class="chat-input" placeholder="اكتب رسالتك هنا..." autocomplete="off">
                     <button class="send-btn" onclick="sendMessage()">➤</button>
                 </div>
             `;
-
-            document.getElementById('messageInput').addEventListener('keypress', (e) => { 
-                if (e.key === 'Enter') window.sendMessage(); 
-            });
+            document.getElementById('messageInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') window.sendMessage(); });
         }
 
         let isInitialLoad = true;
-
         function loadMessages() {
             if(!otherPhone) return;
-            const messagesRef = collection(db, "messages");
-            const q = query(messagesRef, orderBy("createdAt", "asc"));
-            
+            const q = query(collection(db, "messages"), orderBy("createdAt", "asc"));
             onSnapshot(q, (snapshot) => {
-                const chatBox = document.getElementById('chatBox');
-                if(!chatBox) return;
-                chatBox.innerHTML = '';
-                let hasMessages = false;
-
+                const chatBox = document.getElementById('chatBox'); if(!chatBox) return;
+                chatBox.innerHTML = ''; let hasMessages = false;
                 snapshot.forEach((doc) => {
                     const msg = doc.data();
-                    const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
-                    
-                    if (isBetweenUs) {
-                        hasMessages = true;
-                        const isMe = (msg.sender === myId);
-                        const div = document.createElement('div');
-                        div.className = `msg ${isMe ? 'msg-sent' : 'msg-received'}`;
-                        
+                    if ((msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId)) {
+                        hasMessages = true; const isMe = (msg.sender === myId);
+                        const div = document.createElement('div'); div.className = `msg ${isMe ? 'msg-sent' : 'msg-received'}`;
                         let timeStr = msg.createdAt ? msg.createdAt.toDate().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
                         let senderHTML = !isMe ? `<span class="msg-sender-name">${msg.senderName}</span>` : '';
-                        
-                        // معالجة النص والصورة
                         let contentHTML = '';
-                        if (msg.text) {
-                            contentHTML += replaceEmojisWithApple(msg.text);
-                        }
-                        if (msg.imageUrl) {
-                            contentHTML += `<img src="${msg.imageUrl}" class="msg-image" onclick="window.open(this.src)" style="cursor:pointer;">`;
-                        }
+                        
+                        // ✅ استخدام الدالة الجديدة لتحويل كل الإيموجيات
+                        if (msg.text) contentHTML += replaceAllEmojisWithApple(msg.text);
+                        
+                        if (msg.imageUrl) contentHTML += `<img src="${msg.imageUrl}" class="msg-image" onclick="window.open(this.src)" style="cursor:pointer;">`;
                         
                         div.innerHTML = `${senderHTML}${contentHTML}<span class="msg-time">${timeStr}</span>`;
                         chatBox.appendChild(div);
                     }
                 });
-
-                if (!hasMessages) {
-                    chatBox.innerHTML = '<div style="text-align:center; color:var(--wine); font-weight:bold; margin-top:20px;">لا توجد رسائل سابقة، ابدأ المحادثة الآن!</div>';
-                }
+                if (!hasMessages) chatBox.innerHTML = '<div style="text-align:center; color:var(--wine); font-weight:bold; margin-top:20px;">لا توجد رسائل سابقة.</div>';
                 chatBox.scrollTop = chatBox.scrollHeight;
                 
                 if (!isInitialLoad) {
@@ -321,73 +265,66 @@
                             const msg = change.doc.data();
                             if (msg.receiver === myId && msg.sender !== myId && msg.createdAt) {
                                 const toast = document.getElementById('toastNotif');
-                                if(toast) {
-                                    toast.innerText = `💬 رسالة جديدة من ${msg.senderName}`;
-                                    toast.style.display = 'block';
-                                    setTimeout(() => toast.style.display = 'none', 4000);
-                                }
-                                if (Notification.permission === "granted") {
-                                    new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text || "📷 أرسل صورة" });
-                                }
+                                if(toast) { toast.innerText = `💬 رسالة جديدة من ${msg.senderName}`; toast.style.display = 'block'; setTimeout(() => toast.style.display = 'none', 4000); }
+                                if (Notification.permission === "granted") new Notification("رسالة من " + msg.senderName, { body: msg.text || "📷 صورة" });
                             }
                         }
                     });
                 }
             });
-            
             setTimeout(() => { isInitialLoad = false; }, 2000);
         }
 
-        // ✅ إرسال رسالة نصية
         window.sendMessage = async function() {
-            const input = document.getElementById('messageInput');
-            if(!input) return;
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = ''; 
+            const input = document.getElementById('messageInput'); if(!input) return;
+            const text = input.value.trim(); if (!text) return; input.value = ''; 
             try {
-                await addDoc(collection(db, "messages"), {
-                    text: text, sender: myId, senderName: myName, receiver: otherPhone, senderType: myType, createdAt: serverTimestamp()
-                });
-            } catch (error) { alert("خطأ: " + error.message); }
+                await addDoc(collection(db, "messages"), { text: text, sender: myId, senderName: myName, receiver: otherPhone, senderType: myType, createdAt: serverTimestamp() });
+            } catch (error) {
+                alert("حدث خطأ أثناء الإرسال. " + error.message);
+            }
         }
 
-        // ✅ إرسال صورة
+        // ✅ دالة إرسال الصور باستخدام ImgBB (مجاني 100%)
         window.sendImage = async function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+            const file = event.target.files[0]; if (!file) return;
+            if (file.size > 5 * 1024 * 1024) { alert("⚠️ الصورة كبيرة جداً (أقصى حد 5 ميجا)."); return; }
             
-            // التحقق من حجم الصورة (بحد أقصى 5 ميجا)
-            if (file.size > 5 * 1024 * 1024) {
-                alert("⚠️ حجم الصورة كبير جداً. يرجى اختيار صورة أقل من 5 ميجابايت.");
-                return;
-            }
-
             const chatBox = document.getElementById('chatBox');
-            // إضافة رسالة مؤقتة "جاري الرفع..."
-            const tempDiv = document.createElement('div');
-            tempDiv.className = 'msg msg-sent';
-            tempDiv.innerHTML = `<span style="color:#e0d4c3;">⏳ جاري رفع الصورة...</span>`;
-            chatBox.appendChild(tempDiv);
-            chatBox.scrollTop = chatBox.scrollHeight;
+            const tempDiv = document.createElement('div'); tempDiv.className = 'msg msg-sent'; tempDiv.innerHTML = `<span style="color:#e0d4c3;">⏳ جاري رفع الصورة...</span>`;
+            chatBox.appendChild(tempDiv); chatBox.scrollTop = chatBox.scrollHeight;
 
             try {
-                const storageRef = ref(storage, `chats/${Date.now()}_${file.name}`);
-                await uploadBytes(storageRef, file);
-                const imageUrl = await getDownloadURL(storageRef);
+                const formData = new FormData();
+                formData.append('image', file);
 
-                await addDoc(collection(db, "messages"), {
-                    imageUrl: imageUrl, 
-                    sender: myId, senderName: myName, receiver: otherPhone, senderType: myType, createdAt: serverTimestamp()
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+                    method: 'POST',
+                    body: formData
                 });
-                
-                tempDiv.remove(); // إزالة الرسالة المؤقتة
-            } catch (error) {
+                const data = await response.json();
+
+                if (data.success) {
+                    const imageUrl = data.data.url;
+                    await addDoc(collection(db, "messages"), { 
+                        imageUrl: imageUrl, 
+                        sender: myId, 
+                        senderName: myName, 
+                        receiver: otherPhone, 
+                        senderType: myType, 
+                        createdAt: serverTimestamp() 
+                    });
+                    tempDiv.remove();
+                } else {
+                    alert("❌ فشل رفع الصورة على ImgBB.");
+                    tempDiv.remove();
+                }
+            } catch (error) { 
                 console.error(error);
-                alert("❌ فشل رفع الصورة. تأكد من تفعيل Firebase Storage والصلاحيات.");
-                tempDiv.remove();
-            } finally {
-                event.target.value = ''; // تفريغ حقل الملف
+                alert("❌ حدث خطأ أثناء رفع الصورة."); 
+                tempDiv.remove(); 
+            } finally { 
+                event.target.value = ''; 
             }
         }
     </script>
