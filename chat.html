@@ -154,8 +154,8 @@
             Notification.requestPermission();
         }
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const otherPhone = urlParams.get('with'); 
+        let urlParams = new URLSearchParams(window.location.search);
+        let otherPhone = urlParams.get('with'); 
         let otherName = urlParams.get('name') || 'زبون';
 
         const adminEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
@@ -175,6 +175,11 @@
                 if (customerPhone) {
                     myType = 'customer'; myId = customerPhone;
                     myName = localStorage.getItem('customerName') || 'زبون';
+                    
+                    // ✅ إصلاح: الزبون يراسل الإدارة الرئيسية دايماً
+                    otherPhone = 'admin@dheeb.com'; 
+                    otherName = 'الإدارة';
+                    
                     document.getElementById('chatTitle').innerHTML = `الإدارة <span>سنتر الذيب</span>`;
                     loadMessages();
                 } else {
@@ -193,6 +198,7 @@
                 chatBox.innerHTML = '';
                 let hasMessages = false;
 
+                // عرض الرسائل
                 snapshot.forEach((doc) => {
                     const msg = doc.data();
                     const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
@@ -201,18 +207,6 @@
                         hasMessages = true;
                         const isMe = (msg.sender === myId);
                         
-                        // إظهار إشعار إذا كانت الرسالة واردة وجديدة
-                        if (!isMe && !isInitialLoad && msg.createdAt) {
-                            const toast = document.getElementById('toastNotif');
-                            toast.innerText = `💬 رسالة من ${msg.senderName}`;
-                            toast.style.display = 'block';
-                            setTimeout(() => toast.style.display = 'none', 4000);
-                            
-                            if (Notification.permission === "granted") {
-                                new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text });
-                            }
-                        }
-
                         const div = document.createElement('div');
                         div.className = `msg ${isMe ? 'msg-sent' : 'msg-received'}`;
                         
@@ -228,6 +222,28 @@
                     chatBox.innerHTML = '<div style="text-align:center; color:var(--wine); font-weight:bold; margin-top:20px;">لا توجد رسائل سابقة، ابدأ المحادثة الآن!</div>';
                 }
                 chatBox.scrollTop = chatBox.scrollHeight;
+                
+                // ✅ إصلاح الإشعارات: بس للرسائل الجديدة اللي بتوصل
+                if (!isInitialLoad) {
+                    snapshot.docChanges().forEach((change) => {
+                        if (change.type === "added") {
+                            const msg = change.doc.data();
+                            const isMe = (msg.sender === myId);
+                            const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
+                            
+                            if (isBetweenUs && !isMe && msg.createdAt) {
+                                const toast = document.getElementById('toastNotif');
+                                toast.innerText = `💬 رسالة من ${msg.senderName}`;
+                                toast.style.display = 'block';
+                                setTimeout(() => toast.style.display = 'none', 4000);
+                                
+                                if (Notification.permission === "granted") {
+                                    new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text });
+                                }
+                            }
+                        }
+                    });
+                }
             });
             
             // بعد أول تحميل نغير الحالة
@@ -240,7 +256,12 @@
             msgInput.value = ''; 
             try {
                 await addDoc(collection(db, "messages"), {
-                    text: text, sender: myId, senderName: myName, receiver: otherPhone, senderType: myType, createdAt: serverTimestamp()
+                    text: text, 
+                    sender: myId, 
+                    senderName: myName, 
+                    receiver: otherPhone, 
+                    senderType: myType, 
+                    createdAt: serverTimestamp()
                 });
             } catch (error) { alert("خطأ: " + error.message); }
         }
