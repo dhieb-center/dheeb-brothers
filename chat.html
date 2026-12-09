@@ -17,7 +17,7 @@
         .chat-container {
             width: 100%; max-width: 800px; height: 100%; display: flex; flex-direction: column;
             background-color: var(--beige); position: relative;
-            /* خلفية أرابيسك هندسية ونباتية فخمة ومتصلة */
+            /* خلفية أرابيسك فخمة */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.5' stroke-opacity='0.15'%3E%3Cpath d='M100 0 L120 30 L160 20 L150 60 L180 80 L150 100 L180 120 L150 140 L160 180 L120 170 L100 200 L80 170 L40 180 L50 140 L20 120 L50 100 L20 80 L50 60 L40 20 L80 30 Z'/%3E%3Ccircle cx='100' cy='100' r='40'/%3E%3Ccircle cx='100' cy='100' r='30' stroke-dasharray='4 4'/%3E%3Cpath d='M60 60 L80 80 M140 60 L120 80 M60 140 L80 120 M140 140 L120 120'/%3E%3Cpath d='M100 50 Q120 70 100 90 Q80 70 100 50 Z'/%3E%3Cpath d='M100 150 Q120 130 100 110 Q80 130 100 150 Z'/%3E%3Cpath d='M50 100 Q70 120 90 100 Q70 80 50 100 Z'/%3E%3Cpath d='M150 100 Q130 120 110 100 Q130 80 150 100 Z'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 200px 200px; box-shadow: 0 0 30px rgba(0,0,0,0.8);
         }
@@ -35,7 +35,6 @@
         
         .header-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
         
-        /* خط الآيفون الفخم للعناوين */
         .chat-title { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
             font-weight: 600; font-size: 20px; display: flex; flex-direction: column; flex: 1;
@@ -45,32 +44,43 @@
             font-size: 13px; color: var(--gold); font-weight: 600; font-family: 'Cairo'; margin-top: 2px; 
         }
 
-        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+        /* ✅ تصميم فقاعات الرسائل مع الصورة الشخصية */
+        .msg-row {
+            display: flex; align-items: flex-end; gap: 8px; width: 100%;
+        }
+        .msg-row.sent { flex-direction: row-reverse; } /* رسائلي تظهر عاليمين */
+        .msg-row.received { flex-direction: row; } /* رسائل الطرف الآخر عاليسار */
+
+        .msg-avatar {
+            width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold);
+            flex-shrink: 0; margin-bottom: 5px;
+        }
 
         .msg {
-            max-width: 80%; padding: 12px 18px; border-radius: 15px; font-size: 16px;
+            max-width: 75%; padding: 12px 18px; border-radius: 15px; font-size: 16px;
             position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.1); line-height: 1.6; word-wrap: break-word;
         }
         
         .msg-sent {
             background: linear-gradient(135deg, var(--wine-light), var(--wine)); color: var(--gold-light);
-            align-self: flex-start; border-top-left-radius: 0; border: 1px solid var(--gold);
+            border-top-right-radius: 0; border: 1px solid var(--gold);
         }
         .msg-received {
             background-color: #ffffff; color: var(--text-dark);
-            align-self: flex-end; border-top-right-radius: 0; border: 1px solid var(--gold-light);
+            border-top-left-radius: 0; border: 1px solid var(--gold-light);
         }
 
         .msg-time { font-size: 11px; display: block; text-align: left; margin-top: 5px; }
         .msg-sent .msg-time { color: #e0d4c3; }
         .msg-received .msg-time { color: #888; }
         
-        .msg-sender-name { font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; }
+        .msg-sender-name { font-size: 12px; font-weight: bold; margin-bottom: 3px; display: block; color: var(--gold); }
         .msg-received .msg-sender-name { color: var(--wine); }
-        .msg-sent .msg-sender-name { color: #fff; }
 
         /* ستيكرات الآيفون */
-        .apple-emoji { width: 24px; height: 24px; vertical-align: middle; margin: 0 2px; }
+        .apple-emoji { width: 26px; height: 26px; vertical-align: middle; margin: 0 2px; }
         .msg-image { max-width: 100%; border-radius: 10px; margin-top: 5px; display: block; border: 2px solid var(--gold-light); }
 
         .chat-input-area {
@@ -119,6 +129,7 @@
         const auth = getAuth(app);
 
         const IMGBB_API_KEY = "6d23416befb7bae71648bf72fcbfea8b"; 
+        const defaultAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
 
         if ("Notification" in window) Notification.requestPermission();
 
@@ -130,36 +141,42 @@
         const adminEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
         
         const adminInfoMap = {
-            'admin@dheeb.com': { name: 'شهاب الحمدان', role: 'مهندس الموقع', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' },
-            'hatem@dheeb.com': { name: 'حاتم ذيب', role: 'صاحب السنتر', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' },
-            'wesam@dheeb.com': { name: 'وسام ذيب', role: 'مدير السنتر', avatar: 'https://i.ibb.co/S44qNbT8/1000119201.png' }
+            'admin@dheeb.com': { name: 'شهاب الحمدان', role: 'مهندس الموقع' },
+            'hatem@dheeb.com': { name: 'حاتم ذيب', role: 'صاحب السنتر' },
+            'wesam@dheeb.com': { name: 'وسام ذيب', role: 'مدير السنتر' }
         };
 
         let myId = ''; let myName = ''; let myType = '';
-        let otherAvatarUrl = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+        let myAvatarUrl = defaultAvatar; 
+        let otherAvatarUrl = defaultAvatar;
+        
         const mainContainer = document.getElementById('mainContainer');
 
-        // ✅ الدالة السحرية لتحويل "كل" الإيموجيات لستيكرات آيفون
+        // دالة تحويل الإيموجيات لستيكرات آيفون
         function replaceAllEmojisWithApple(text) {
-            // تعبير نمطي (Regex) بيلقط أي إيموجي بالعالم
             const emojiRegex = /(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu;
-            
             return text.replace(emojiRegex, (match) => {
-                // تحويل الإيموجي لرمز يونيكود (Hexadecimal) عشان المكتبة تفهمه
                 const codePoints = Array.from(match).map(char => char.codePointAt(0).toString(16));
                 const unicodeStr = codePoints.join('-');
-                
-                // رابط مكتبة ستيكرات الآيفون الرسمية
                 const imgUrl = `https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/${unicodeStr}.png`;
-                
-                return `<img src="${imgUrl}" class="apple-emoji" alt="${match}">`;
+                return `<img src="${imgUrl}" class="apple-emoji" alt="${match}" onerror="this.style.display='none'">`;
             });
         }
 
         onAuthStateChanged(auth, async (user) => {
             if (user && adminEmails.includes(user.email)) {
                 myType = 'admin'; myId = user.email; myName = adminInfoMap[user.email].name + ' (الإدارة)';
-                if (isListView) { renderCustomerList(); } else { 
+                
+                // جلب صورة الأدمن من الداتابيس
+                try {
+                    const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
+                    if(adminDoc.exists() && adminDoc.data().avatar) { myAvatarUrl = adminDoc.data().avatar; }
+                } catch(e) { console.log("لا توجد صورة مخصصة للأدمن"); }
+
+                if (isListView) { 
+                    renderCustomerList(); 
+                } else { 
+                    // جلب صورة الزبون اللي بتحكي معه
                     const q = query(collection(db, "customers"), where("phone", "==", otherPhone));
                     const snap = await getDocs(q);
                     if(!snap.empty && snap.docs[0].data().avatar) { otherAvatarUrl = snap.docs[0].data().avatar; }
@@ -172,7 +189,11 @@
                     if (isListView) { alert("غير مصرح لك بالدخول هنا."); window.location.href = 'index.html'; return; }
                     
                     if (!otherPhone || otherPhone === 'null') { otherPhone = 'admin@dheeb.com'; otherName = 'شهاب الحمدان'; }
-                    if(adminInfoMap[otherPhone]) { otherAvatarUrl = adminInfoMap[otherPhone].avatar; }
+                    
+                    // جلب صورة الزبون نفسه
+                    const q = query(collection(db, "customers"), where("phone", "==", myId));
+                    const snap = await getDocs(q);
+                    if(!snap.empty && snap.docs[0].data().avatar) { myAvatarUrl = snap.docs[0].data().avatar; }
                     
                     renderChatView(); loadMessages();
                 } else { alert("يجب تسجيل الدخول أولاً!"); window.location.href = 'index.html'; }
@@ -191,7 +212,7 @@
             const querySnapshot = await getDocs(collection(db, "customers"));
             if (querySnapshot.empty) { listView.innerHTML = '<p style="text-align:center; font-weight:bold; color:var(--wine);">لا يوجد زبائن.</p>'; return; }
             querySnapshot.forEach((docSnap) => {
-                const c = docSnap.data(); const avatar = c.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                const c = docSnap.data(); const avatar = c.avatar || defaultAvatar;
                 listView.innerHTML += `
                     <a href="chat.html?with=${c.phone}&name=${encodeURIComponent(c.fullName)}" style="display:flex; align-items:center; gap:15px; background:#fff; padding:15px; margin-bottom:10px; border-radius:12px; border:1px solid var(--gold-light); text-decoration:none; color:var(--text-dark); box-shadow:0 3px 8px rgba(0,0,0,0.05);">
                         <img src="${avatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
@@ -217,7 +238,7 @@
             mainContainer.innerHTML = `
                 <div class="chat-header">
                     <a href="javascript:history.back()" class="back-btn">⬅</a>
-                    <img src="${otherAvatarUrl}" class="header-avatar" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                    <img src="${otherAvatarUrl}" class="header-avatar" onerror="this.src='${defaultAvatar}'">
                     <div class="chat-title">${headerName}</div>
                 </div>
                 <div class="chat-box" id="chatBox"></div>
@@ -241,19 +262,29 @@
                 snapshot.forEach((doc) => {
                     const msg = doc.data();
                     if ((msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId)) {
-                        hasMessages = true; const isMe = (msg.sender === myId);
-                        const div = document.createElement('div'); div.className = `msg ${isMe ? 'msg-sent' : 'msg-received'}`;
+                        hasMessages = true; 
+                        const isMe = (msg.sender === myId);
+                        const avatarToShow = isMe ? myAvatarUrl : otherAvatarUrl;
+                        
+                        const row = document.createElement('div'); 
+                        row.className = `msg-row ${isMe ? 'sent' : 'received'}`;
+                        
                         let timeStr = msg.createdAt ? msg.createdAt.toDate().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
                         let senderHTML = !isMe ? `<span class="msg-sender-name">${msg.senderName}</span>` : '';
                         let contentHTML = '';
                         
-                        // ✅ استخدام الدالة الجديدة لتحويل كل الإيموجيات
                         if (msg.text) contentHTML += replaceAllEmojisWithApple(msg.text);
-                        
                         if (msg.imageUrl) contentHTML += `<img src="${msg.imageUrl}" class="msg-image" onclick="window.open(this.src)" style="cursor:pointer;">`;
                         
-                        div.innerHTML = `${senderHTML}${contentHTML}<span class="msg-time">${timeStr}</span>`;
-                        chatBox.appendChild(div);
+                        // ✅ إضافة صورة المرسل جنب الرسالة
+                        row.innerHTML = `
+                            <img src="${avatarToShow}" class="msg-avatar" onerror="this.src='${defaultAvatar}'">
+                            <div class="msg ${isMe ? 'msg-sent' : 'msg-received'}">
+                                ${senderHTML}${contentHTML}
+                                <span class="msg-time">${timeStr}</span>
+                            </div>
+                        `;
+                        chatBox.appendChild(row);
                     }
                 });
                 if (!hasMessages) chatBox.innerHTML = '<div style="text-align:center; color:var(--wine); font-weight:bold; margin-top:20px;">لا توجد رسائل سابقة.</div>';
@@ -285,13 +316,14 @@
             }
         }
 
-        // ✅ دالة إرسال الصور باستخدام ImgBB (مجاني 100%)
         window.sendImage = async function(event) {
             const file = event.target.files[0]; if (!file) return;
             if (file.size > 5 * 1024 * 1024) { alert("⚠️ الصورة كبيرة جداً (أقصى حد 5 ميجا)."); return; }
             
             const chatBox = document.getElementById('chatBox');
-            const tempDiv = document.createElement('div'); tempDiv.className = 'msg msg-sent'; tempDiv.innerHTML = `<span style="color:#e0d4c3;">⏳ جاري رفع الصورة...</span>`;
+            const tempDiv = document.createElement('div'); 
+            tempDiv.className = 'msg-row sent'; 
+            tempDiv.innerHTML = `<img src="${myAvatarUrl}" class="msg-avatar"><div class="msg msg-sent"><span style="color:#e0d4c3;">⏳ جاري رفع الصورة...</span></div>`;
             chatBox.appendChild(tempDiv); chatBox.scrollTop = chatBox.scrollHeight;
 
             try {
