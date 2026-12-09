@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - سنتر الذيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --wine: #4a1118; --gold: #c9a45c; --gold-light: #ead8ad; --card-cream: #fcf9f2; --text-dark: #2c2c2c; --text-muted: #777; }
+        html { background-color: var(--wine); }
+        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', -apple-system, sans-serif; margin: 0; padding: 15px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* الهيدر */
+        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
+        .admin-name { font-family: 'Reem Kufi', sans-serif; font-size: 24px; font-weight: 900; }
+        .admin-role { font-size: 14px; color: var(--wine); font-weight: 700; margin-top: 5px; }
+        .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+        .btn-header { background-color: transparent; color: var(--wine); border: 1.5px solid var(--wine); padding: 8px 18px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; transition: 0.3s; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-header:hover { background-color: var(--wine); color: var(--gold); }
+
+        /* الصناديق */
+        .section-box { background: var(--card-cream); border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(61,12,19,0.2); border: 1.5px solid var(--gold); border-top: 5px solid var(--wine); }
+        .section-box h3 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; margin-top: 0; margin-bottom: 15px; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+
+        /* الطلبات */
+        .order-card { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 3px 8px rgba(0,0,0,0.05); }
+        .order-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed var(--gold); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .order-customer { font-weight: 900; color: var(--wine); font-size: 16px; }
+        .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 13px; }
+        .invoice-table th { background: var(--wine); color: var(--gold); padding: 8px; border: 1px solid var(--wine); }
+        .invoice-table td { padding: 8px; border: 1px solid #ddd; font-weight: 600; }
+        .order-footer { display: flex; justify-content: space-between; align-items: center; background: #fdfaf3; padding: 10px; border-radius: 8px; border: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
+        .order-total { font-weight: 900; color: var(--gold); font-size: 16px; background: var(--wine); padding: 5px 15px; border-radius: 5px; }
+        
+        /* الأزرار */
+        .btn-chat { background-color: #25D366; color: white; border: none; padding: 8px 15px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-delete { background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        
+        /* المدخلات */
+        input[type="text"], input[type="number"], input[type="file"], textarea { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; box-sizing: border-box; background: #fff; }
+        .btn-main { background-color: var(--wine); color: var(--gold); border: 1.5px solid var(--gold); padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-family: 'Cairo'; font-size: 16px; transition: 0.3s; }
+        .btn-main:hover { background-color: var(--gold); color: var(--wine); }
+        
+        /* الزبائن */
+        .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
+        .customer-name { font-weight: 900; color: var(--wine); font-size: 16px; }
+        .customer-details { font-size: 13px; color: var(--text-muted); }
+        .protected-text { color: #dc3545; font-weight: bold; background: #ffe6e6; padding: 5px 15px; border-radius: 50px; font-size: 13px; }
+        
+        /* التغريدات */
+        .tweet-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-bottom: 10px; border-right: 3px solid var(--gold); display: flex; gap: 10px; align-items: flex-start; }
+        .tweet-card img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--gold); object-fit: cover; }
+
+        /* إشعارات الرسائل */
+        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; animation: slideDown 0.5s ease-out; }
+        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ إشعارات الرسائل الجديدة -->
+    <div id="adminMsgToast" class="msg-toast">
+        💬 رسالة جديدة!
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="admin-name" id="adminNameDisplay">جاري التحميل...</div>
+            <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
+            <div class="header-buttons">
+                <a href="index.html" class="btn-header">🏠 زيارة الموقع</a>
+                <button class="btn-header" id="logoutBtn">🚪 خروج</button>
+            </div>
+        </div>
+
+        <!-- 1. الطلبات -->
+        <div class="section-box" style="border-top-color: #25D366;">
+            <h3>🛒 طلبات الزبائن (الأوردرات)</h3>
+            <div id="ordersContainer"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
+        </div>
+
+        <!-- 2. إضافة عرض -->
+        <div class="section-box" style="border-top-color: #dc3545;">
+            <h3>🔥 إضافة عرض جديد للواجهة</h3>
+            <p style="font-size:13px; color:#777; margin-bottom:15px;">سيظهر هذا العرض في صندوق مستقل بالصفحة الرئيسية.</p>
+            <input type="text" id="offerTitle" placeholder="اسم العرض (مثال: عرض على زيت الزيتون)">
+            <input type="text" id="offerDesc" placeholder="وصف قصير للعرض (مثال: خصم 20% لليوم فقط)">
+            <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج:</label>
+            <input type="file" id="offerImageInput" accept="image/*">
+            <button class="btn-main" onclick="publishOffer(event)" style="background-color: #dc3545; border-color: #dc3545;">نشر العرض 🚀</button>
+        </div>
+
+        <!-- 3. الزبائن والحذف -->
+        <div class="section-box">
+            <h3>👥 قائمة الزبائن المسجلين</h3>
+            <div id="customerList"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
+        </div>
+
+        <!-- 4. التغريدات -->
+        <div class="section-box">
+            <h3>📢 نشر تغريدة للزبائن</h3>
+            <textarea id="tweetInput" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+            <button class="btn-main" onclick="postTweet()">نشر التغريدة 🚀</button>
+            <div id="tweetFeed" style="margin-top:15px;"></div>
+        </div>
+
+        <!-- 5. إدارة المنتجات -->
+        <div class="section-box">
+            <h3>📦 إدارة المنتجات والأسعار</h3>
+            <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
+            <div id="searchResults" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px;"></div>
+            <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
+                <p style="font-weight: bold; color: var(--wine);">المنتج: <span id="selectedProductName"></span></p>
+                <label>التصنيف:</label>
+                <input type="text" id="inputCategory" list="allCategories">
+                <datalist id="allCategories"><option value="غذائيات"></option><option value="منظفات"></option></datalist>
+                <label>السعر بالدولار:</label>
+                <input type="number" id="inputPrice" step="0.01">
+                <label>صورة المنتج:</label>
+                <input type="file" id="imageFileInput" accept="image/*">
+                <button class="btn-main" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
+                <button class="btn-main" onclick="saveProductData()" style="margin-top: 10px;">حفظ التعديلات 💾</button>
+            </div>
+        </div>
+
+        <!-- 6. سعر الصرف -->
+        <div class="section-box">
+            <h3>💵 تعديل سعر صرف الدولار</h3>
+            <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
+            <button class="btn-main" onclick="updateExchangeRate()">حفظ السعر</button>
+            <p id="currentRateText" style="font-weight: bold; margin-top: 15px; color:var(--wine);"></p>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const IMGBB_API_KEY = "6d23416befb7bae71648bf72fcbfea8b"; 
+        const allowedEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com']; 
+        let allProducts = []; 
+        let selectedProductName = "";
+        let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+        
+        // طلب إذن الإشعارات من المتصفح فور فتح لوحة التحكم
+        if ("Notification" in window) Notification.requestPermission();
+
+        async function loadProductsForAdmin() {
+            try {
+                const response = await fetch('products.csv');
+                const data = await response.text();
+                allProducts = data.split('\n').filter(r => r.trim() !== '').map(r => ({ name: r.replace(/,/g, '').trim() })).filter(p => p.name !== '' && p.name !== 'المادة' && p.name !== 'الاسم');
+            } catch (e) { console.error(e); }
+        }
+        loadProductsForAdmin();
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && allowedEmails.includes(user.email)) {
+                if (user.email === 'admin@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان"; document.getElementById('adminRoleDisplay').innerText = "مهندس الموقع"; }
+                else if (user.email === 'wesam@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; document.getElementById('adminRoleDisplay').innerText = "مدير السنتر"; }
+                else if (user.email === 'hatem@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "حاتم ذيب"; document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر"; }
+                
+                try {
+                    const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
+                    if(adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
+                } catch(e) {}
+
+                loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
+                listenForNewMessages(user.email); // ✅ تشغيل مستمع الرسائل الجديدة
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
+
+        // ✅ دالة الاستماع للرسائل الجديدة وإظهار إشعار
+        function listenForNewMessages(adminEmail) {
+            let isFirstLoad = true;
+            
+            onSnapshot(collection(db, "messages"), (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        const msg = change.doc.data();
+                        
+                        // إذا كانت الرسالة موجهة للإدارة والوقت مش وقت تحميل أولي
+                        if (msg.senderType === 'customer' && msg.receiver === adminEmail && !isFirstLoad) {
+                            // إظهار إشعار منبثق
+                            const toast = document.getElementById('adminMsgToast');
+                            toast.innerHTML = `💬 رسالة من ${msg.senderName}:<br><span style="font-size:14px; color:#fff;">${msg.text}</span>`;
+                            toast.style.display = 'block';
+                            
+                            // إخفاء الإشعار بعد 5 ثواني
+                            setTimeout(() => toast.style.display = 'none', 5000);
+                            
+                            // إظهار إشعار المتصفح (النظام) إذا وافق الإداري
+                            if (Notification.permission === "granted") {
+                                new Notification("رسالة جديدة من " + msg.senderName, { 
+                                    body: msg.text,
+                                    icon: 'https://i.ibb.co/S44qNbT8/1000119201.png'
+                                });
+                            }
+                        }
+                    }
+                });
+                
+                // إيقاف الإشعارات للرسائل القديمة بعد أول 3 ثواني من فتح الصفحة
+                setTimeout(() => { isFirstLoad = false; }, 3000);
+            });
+        }
+
+        // --- دالة الطلبات ---
+        async function loadOrders() {
+            const container = document.getElementById('ordersContainer');
+            try {
+                const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) { container.innerHTML = '<p style="text-align:center; font-weight:bold;">لا يوجد طلبات حتى الآن.</p>'; return; }
+                container.innerHTML = '';
+                snapshot.forEach(docSnap => {
+                    const order = docSnap.data(); const orderId = docSnap.id;
+                    let rowsHTML = ''; let total = 0;
+                    if (order.items && Array.isArray(order.items)) {
+                        order.items.forEach(item => {
+                            const price = item.priceSYP || 0; const itemTotal = price * item.quantity; total += itemTotal;
+                            rowsHTML += `<tr><td>${item.name}</td><td style="text-align:center;">${item.quantity} ${item.unit}</td><td style="text-align:left;">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</td></tr>`;
+                        });
+                    }
+                    let phone = order.customerPhone; if (phone && phone.startsWith('0')) phone = '963' + phone.substring(1);
+                    
+                    const div = document.createElement('div');
+                    div.className = 'order-card';
+                    div.innerHTML = `
+                        <div class="order-header">
+                            <div>
+                                <div class="order-customer">👤 ${order.customerName}</div>
+                                <div style="font-size:13px;">📱 ${order.customerPhone}</div>
+                            </div>
+                            <div style="text-align:left; font-size:12px;">📅 ${order.date}<br>فاتورة: ${order.invoiceNumber || '-'}</div>
+                        </div>
+                        <table class="invoice-table">
+                            <thead><tr><th>المنتج</th><th style="text-align:center;">الكمية</th><th style="text-align:left;">الإجمالي</th></tr></thead>
+                            <tbody>${rowsHTML}</tbody>
+                        </table>
+                        <div style="font-size:12px; background:#f9f9f9; padding:8px; border-radius:5px; margin-bottom:10px;">
+                            <b>الاستلام:</b> ${order.deliveryMethod || 'غير محدد'} 
+                            ${order.address ? `<br><b>العنوان:</b> ${order.address}` : ''}
+                            ${order.notes ? `<br><b>ملاحظات:</b> ${order.notes}` : ''}
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-total">المجموع: ${Math.round(total).toLocaleString('en-US')} ل.س</span>
+                            <div style="display:flex; gap:5px;">
+                                <a href="https://wa.me/${phone}" target="_blank" class="btn-chat">💬 واتساب</a>
+                                <button onclick="deleteOrder('${orderId}')" class="btn-delete">حذف 🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
+        }
+        window.deleteOrder = async function(id) {
+            if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); loadOrders(); }
+        }
+
+        // --- دالة الزبائن ---
+        async function loadCustomers() {
+            const listContainer = document.getElementById('customerList');
+            try {
+                const querySnapshot = await getDocs(collection(db, "customers")); listContainer.innerHTML = ''; 
+                if (querySnapshot.empty) { listContainer.innerHTML = '<p>لا يوجد زبائن.</p>'; return; }
+                querySnapshot.forEach((docSnap) => {
+                    const customer = docSnap.data(); const customerId = docSnap.id;
+                    const isProtected = (customer.fullName === 'شهاب الحمدان' || customer.email === 'admin@dheeb.com' || customer.email === 'wesam@dheeb.com' || customer.email === 'hatem@dheeb.com');
+                    const div = document.createElement('div'); div.className = 'customer-item';
+                    div.innerHTML = `
+                        <div>
+                            <div class="customer-name">${customer.fullName}</div>
+                            <div class="customer-details">📞 ${customer.phone}</div>
+                        </div>
+                        <div style="display:flex; gap:5px;">
+                            <a href="chat.html?with=${customer.phone}&name=${encodeURIComponent(customer.fullName)}" class="btn-chat" style="padding: 8px 15px; font-size:13px;">💬 محادثة</a>
+                            ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
+                        </div>
+                    `;
+                    listContainer.appendChild(div);
+                });
+            } catch (error) { listContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
+        }
+        window.deleteCustomer = async function(id) {
+            if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); }
+        }
+
+        // --- دالة العروض (تم تحديثها) ---
+        window.publishOffer = async function(event) {
+            const title = document.getElementById('offerTitle').value.trim();
+            const desc = document.getElementById('offerDesc').value.trim();
+            const file = document.getElementById('offerImageInput').files[0];
+            
+            if (!title || !file) { 
+                alert("⚠️ الرجاء كتابة اسم العرض واختيار صورة."); 
+                return; 
+            }
+            
+            const btn = event.target; 
+            btn.innerText = "جاري النشر..."; 
+            btn.disabled = true;
+            
+            const formData = new FormData(); 
+            formData.append('image', file);
+            
+            try {
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
+                const data = await response.json();
+                
+                if (data.success) {
+                    // حفظ العرض في قاعدة البيانات باسم مجموعة offers
+                    await addDoc(collection(db, "offers"), { 
+                        title: title, 
+                        desc: desc, 
+                        imageUrl: data.data.url, 
+                        createdAt: serverTimestamp() 
+                    });
+                    
+                    alert("✅ تم نشر العرض بنجاح! سيظهر في الواجهة.");
+                    
+                    // تفريغ الحقول بعد النشر
+                    document.getElementById('offerTitle').value = ''; 
+                    document.getElementById('offerDesc').value = ''; 
+                    document.getElementById('offerImageInput').value = '';
+                } else { 
+                    alert("فشل رفع الصورة، يرجى المحاولة مرة أخرى."); 
+                }
+            } catch (error) { 
+                alert("حدث خطأ: " + error.message); 
+            } finally { 
+                btn.innerText = "نشر العرض 🚀"; 
+                btn.disabled = false; 
+            }
+        }
+
+        // --- دالة التغريدات ---
+        window.postTweet = async function() {
+            const text = document.getElementById('tweetInput').value.trim();
+            if (!text) return;
+            const btn = document.querySelectorAll('.btn-main')[1]; btn.disabled = true;
+            try {
+                await addDoc(collection(db, "announcements"), { text: text, author: document.getElementById('adminNameDisplay').innerText, avatar: currentAdminAvatar, role: "مهندس الموقع", createdAt: serverTimestamp() });
+                document.getElementById('tweetInput').value = ''; loadTweets(); 
+            } catch (error) { alert('خطأ: ' + error.message); } finally { btn.disabled = false; }
+        }
+        async function loadTweets() {
+            const feed = document.getElementById('tweetFeed');
+            try {
+                const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q); feed.innerHTML = '';
+                if (snapshot.empty) { feed.innerHTML = '<p>لا يوجد تغريدات.</p>'; return; }
+                snapshot.forEach(docSnap => {
+                    const tweet = docSnap.data(); const img = tweet.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                    const div = document.createElement('div'); div.className = 'tweet-card';
+                    div.innerHTML = `<img src="${img}"><div style="flex:1;"><div style="font-weight:bold; color:var(--wine); font-size:13px;">${tweet.author}</div><div style="font-size:13px;">${tweet.text}</div><button onclick="deleteTweet('${docSnap.id}')" style="background:#dc3545; color:white; border:none; padding:3px 8px; border-radius:5px; margin-top:5px; font-size:11px;">حذف</button></div>`;
+                    feed.appendChild(div);
+                });
+            } catch (error) {}
+        }
+        window.deleteTweet = async function(id) { if(confirm('حذف التغريدة؟')) { await deleteDoc(doc(db, "announcements", id)); loadTweets(); } }
+
+        // --- المنتجات وسعر الصرف ---
+        window.searchProducts = function() {
+            const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
+            const resultsBox = document.getElementById('searchResults');
+            if (input.length < 2) { resultsBox.style.display = 'none'; document.getElementById('editFields').style.display = 'none'; return; }
+            const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 15); 
+            if (matches.length > 0) {
+                resultsBox.style.display = 'block'; resultsBox.innerHTML = '';
+                matches.forEach(match => {
+                    const div = document.createElement('div'); div.style.cssText = 'padding:10px; border-bottom:1px solid #eee; cursor:pointer;'; div.innerText = match.name;
+                    div.onclick = () => selectProductForEdit(match.name); resultsBox.appendChild(div);
+                });
+            } else { resultsBox.style.display = 'none'; }
+        }
+        window.selectProductForEdit = async function(productName) {
+            selectedProductName = productName; document.getElementById('searchProductInput').value = productName; document.getElementById('selectedProductName').innerText = productName; document.getElementById('searchResults').style.display = 'none'; document.getElementById('editFields').style.display = 'block'; document.getElementById('inputCategory').value = ''; document.getElementById('inputPrice').value = '';
+            try { const docSnap = await getDoc(doc(db, "product_overrides", productName)); if (docSnap.exists()) { if(docSnap.data().category) document.getElementById('inputCategory').value = docSnap.data().category; if(docSnap.data().priceUSD) document.getElementById('inputPrice').value = docSnap.data().priceUSD; } } catch(e) {}
+        }
+        window.uploadProductImage = async function(event) {
+            if (!selectedProductName) return; const file = document.getElementById('imageFileInput').files[0]; if (!file) { alert("اختر صورة."); return; }
+            const btn = event.target; btn.innerText = "جاري الرفع..."; btn.disabled = true;
+            const formData = new FormData(); formData.append('image', file);
+            try { const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData }); const data = await response.json(); if (data.success) { await setDoc(doc(db, "product_overrides", selectedProductName), { imageUrl: data.data.url }, { merge: true }); alert("✅ تم الرفع!"); btn.innerText = "تم الرفع ✓"; } else { alert("فشل."); btn.innerText = "رفع الصورة 📷"; } } catch (error) { alert("خطأ."); btn.innerText = "رفع الصورة 📷"; } finally { btn.disabled = false; }
+        }
+        window.saveProductData = async function() {
+            if (!selectedProductName) return; const cat = document.getElementById('inputCategory').value.trim(); const price = document.getElementById('inputPrice').value;
+            const btn = document.querySelectorAll('.btn-main')[4]; btn.innerHTML = "جاري الحفظ..."; btn.disabled = true;
+            try { await setDoc(doc(db, "product_overrides", selectedProductName), { category: cat, priceUSD: price ? parseFloat(price) : 0 }, { merge: true }); alert('✅ تم الحفظ!'); document.getElementById('editFields').style.display = 'none'; document.getElementById('searchProductInput').value = ''; } catch (error) { alert('خطأ: ' + error.message); } finally { btn.innerHTML = "حفظ التعديلات 💾"; btn.disabled = false; }
+        }
+        window.updateExchangeRate = async function() {
+            const rateInput = document.getElementById('exchangeInput').value; if (!rateInput || rateInput <= 0) { alert("أدخل سعراً صحيحاً."); return; }
+            try { const today = new Date().toLocaleDateString('ar-EG'); await setDoc(doc(db, "settings", "exchangeRate"), { rate: rateInput, date: today }); alert("تم الحفظ!"); document.getElementById('exchangeInput').value = ''; document.getElementById('currentRateText').innerText = `السعر الحالي: ${rateInput} ل.س (${today})`; } catch (error) { alert("خطأ: " + error.message); }
+        }
+        async function loadCurrentRate() { try { const docSnap = await getDoc(doc(db, "settings", "exchangeRate")); if (docSnap.exists()) { document.getElementById('currentRateText').innerText = `السعر الحالي: ${docSnap.data().rate} ل.س (${docSnap.data().date})`; document.getElementById('exchangeInput').value = docSnap.data().rate; } } catch (error) {} }
+    </script>
+</body>
+</html>
