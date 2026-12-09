@@ -108,31 +108,62 @@
         .pwa-install-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 35px rgba(201,164,92,0.4); }
         .pwa-install-btn img { width: 30px; height: 30px; }
 
-        /* ====== العروض ====== */
-        .offers-section { width: 100%; max-width: 900px; margin: 40px auto; background: rgba(56, 11, 16, 0.65); backdrop-filter: blur(15px); border: 2px dashed var(--gold); border-radius: 30px; padding: 30px 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(201, 164, 92, 0.2); display: none; position: relative; overflow: hidden; }
-        .offers-title { font-family: 'Reem Kufi', sans-serif; color: var(--gold); font-size: 32px; font-weight: 900; margin-bottom: 20px; text-shadow: 0 0 15px rgba(201, 164, 92, 0.6); display: flex; justify-content: center; align-items: center; gap: 10px; }
-        .offers-list-grid { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 20px; overflow-x: auto; padding: 15px 5px 25px; scroll-behavior: smooth; }
+        /* ========================================== */
+        /* ✅ قسم عروض اليوم - ستيكرات آيفون فخمة */
+        /* ========================================== */
+        .offers-section { width: 100%; max-width: 950px; margin: 40px auto; background: rgba(56, 11, 16, 0.65); backdrop-filter: blur(15px); border: 2px dashed var(--gold); border-radius: 30px; padding: 30px 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(201, 164, 92, 0.2); display: none; position: relative; overflow: hidden; }
+        .offers-title { font-family: 'Reem Kufi', sans-serif; color: var(--gold); font-size: 32px; font-weight: 900; margin-bottom: 25px; text-shadow: 0 0 15px rgba(201, 164, 92, 0.6); display: flex; justify-content: center; align-items: center; gap: 10px; }
+        
+        .offers-list-grid { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 25px; overflow-x: auto; padding: 20px 10px 30px; scroll-behavior: smooth; justify-content: flex-start; align-items: stretch; scrollbar-width: thin; scrollbar-color: var(--gold) rgba(255,255,255,0.1); }
         .offers-list-grid::-webkit-scrollbar { height: 8px; }
         .offers-list-grid::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
         .offers-list-grid::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
-        .offer-card { flex: 0 0 340px; background: #ffffff; border-radius: 20px; padding: 12px; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 2px 5px rgba(0,0,0,0.2); display: flex; flex-direction: row; align-items: stretch; position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: right; }
-        .offer-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 30px rgba(201, 164, 92, 0.5); z-index: 5; }
-        .offer-ribbon { background: linear-gradient(135deg, #dc3545, #ff6b6b); color: white; font-weight: 900; font-size: 12px; padding: 5px 15px; border-radius: 20px; position: absolute; top: -12px; right: 20px; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4); z-index: 2; display: flex; align-items: center; gap: 5px; border: 2px solid #fff; }
-        .offer-img-wrapper { width: 130px; flex-shrink: 0; border-radius: 12px; overflow: hidden; margin-left: 12px; background: #fdfaf3; }
-        .offer-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+
+        /* ✅ بطاقة ملصق آيفون فخمة */
+        .offer-card { 
+            flex: 0 0 340px; 
+            background: #fffdf8; 
+            border-radius: 24px; 
+            padding: 12px; 
+            border: 5px solid #ffffff; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 0 1px rgba(201, 164, 92, 0.3); 
+            display: flex; 
+            flex-direction: row; 
+            align-items: stretch; 
+            position: relative; 
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; 
+            text-align: right;
+            transform: rotate(-1.5deg);
+        }
+        .offer-card:nth-child(even) { transform: rotate(1.5deg); }
+        .offer-card:hover { 
+            transform: rotate(0deg) translateY(-8px) scale(1.03); 
+            box-shadow: 0 25px 45px rgba(201, 164, 92, 0.3), 0 0 0 1px rgba(201, 164, 92, 0.5);
+            z-index: 5; 
+        }
+
+        .offer-ribbon { background: linear-gradient(135deg, #a81824, #dc3545); color: var(--gold-light); font-weight: 900; font-size: 12px; padding: 6px 20px; border-radius: 30px; position: absolute; top: -15px; right: 20px; box-shadow: 0 8px 15px rgba(168, 24, 36, 0.4); z-index: 2; display: flex; align-items: center; gap: 5px; border: 2px solid var(--gold); letter-spacing: 1px; }
+
+        /* إطار الصورة المزخرف */
+        .offer-img-wrapper { width: 130px; flex-shrink: 0; border-radius: 16px; padding: 4px; background: linear-gradient(135deg, var(--gold-light), var(--gold), #fff, var(--gold)); margin-left: 12px; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.2); }
+        .offer-img-wrapper::before { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; border: 1px dashed #fff; border-radius: 12px; z-index: 2; pointer-events: none; }
+        .offer-img-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; position: relative; z-index: 1; transition: transform 0.5s; }
         .offer-card:hover .offer-img-wrapper img { transform: scale(1.08); }
-        .offer-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
-        .offer-info h4 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; font-size: 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
-        .offer-info p { color: var(--text-muted); font-size: 14px; font-weight: 600; line-height: 1.5; }
-        .offer-delete-btn { position: absolute; top: -10px; left: -10px; width: 30px; height: 30px; border-radius: 50%; background: #dc3545; color: white; border: 3px solid #fff; cursor: pointer; display: none; justify-content: center; align-items: center; font-size: 16px; font-weight: bold; box-shadow: 0 3px 10px rgba(0,0,0,0.3); z-index: 10; padding: 0; transition: transform 0.2s; }
-        .offer-delete-btn:hover { transform: scale(1.15); background: #c82333; }
+
+        .offer-info { flex-grow: 1; padding-right: 10px; display: flex; flex-direction: column; justify-content: center; }
+        .offer-info h4 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; font-size: 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; line-height: 1.4; }
+        .offer-info p { color: var(--text-muted); font-size: 13px; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .offer-delete-btn { position: absolute; top: -12px; left: -12px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #dc3545, #a81824); color: white; border: 3px solid #fff; cursor: pointer; display: none; justify-content: center; align-items: center; font-size: 16px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.4); z-index: 10; padding: 0; transition: transform 0.2s; }
+        .offer-delete-btn:hover { transform: scale(1.15) rotate(90deg); background: #a81824; }
         body.is-admin .offer-delete-btn { display: flex; }
+        
         .add-offer-btn { display: none; margin: 0 auto 20px; background: var(--gold); color: var(--wine); border: 2px solid var(--gold-light); padding: 10px 25px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.3s; }
         .add-offer-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
         body.is-admin .add-offer-btn { display: inline-block; }
-        
+
         /* فورم إضافة العرض */
-        .add-offer-form { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 20px; margin: 0 auto 25px; max-width: 500px; display: none; flex-direction: column; gap: 12px; text-align: right; border: 2px solid var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .add-offer-form { background: rgba(255,255,255,0.98); border-radius: 20px; padding: 20px; margin: 0 auto 25px; max-width: 500px; display: none; flex-direction: column; gap: 12px; text-align: right; border: 2px solid var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
         .add-offer-form label { font-size: 13px; color: var(--wine); font-weight: 700; display: block; margin-bottom: 5px; }
         .add-offer-form input[type="text"], .add-offer-form textarea { width: 100%; padding: 10px; border-radius: 10px; border: 2px solid #ddd; font-family: 'Cairo', sans-serif; font-size: 14px; outline: none; }
         .add-offer-form input[type="text"]:focus, .add-offer-form textarea:focus { border-color: var(--gold); }
@@ -164,67 +195,33 @@
         /* ========================================== */
         /* ✅ بطاقة التواصل الفخمة (للزبائن فقط) */
         /* ========================================== */
-        .luxury-contact-widget {
-            position: fixed; bottom: 25px; left: 25px; z-index: 10000; font-family: 'Cairo', sans-serif;
-        }
-        .luxury-contact-btn {
-            width: 65px; height: 65px; border-radius: 50%;
-            background: linear-gradient(135deg, #4a1118, #7a1b26); border: 3px solid var(--gold);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5), 0 0 15px rgba(201,164,92,0.4);
-            cursor: pointer; display: flex; justify-content: center; align-items: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+        .luxury-contact-widget { position: fixed; bottom: 25px; left: 25px; z-index: 10000; font-family: 'Cairo', sans-serif; }
+        .luxury-contact-btn { width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, #4a1118, #7a1b26); border: 3px solid var(--gold); box-shadow: 0 8px 25px rgba(0,0,0,0.5), 0 0 15px rgba(201,164,92,0.4); cursor: pointer; display: flex; justify-content: center; align-items: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .luxury-contact-btn:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 10px 30px rgba(201,164,92,0.6); }
         .luxury-contact-btn img { width: 35px; height: 35px; object-fit: contain; }
         
-        .luxury-contact-menu {
-            position: absolute; bottom: 85px; left: 0; width: 320px;
-            background: rgba(253, 250, 243, 0.95); backdrop-filter: blur(15px);
-            border: 2px solid var(--gold); border-radius: 25px; padding: 20px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6); opacity: 0; visibility: hidden;
-            transform: translateY(20px) scale(0.9); transition: all 0.3s ease;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.2'%3E%3Ccircle cx='50' cy='50' r='40'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
-        }
+        .luxury-contact-menu { position: absolute; bottom: 85px; left: 0; width: 320px; background: rgba(253, 250, 243, 0.95); backdrop-filter: blur(15px); border: 2px solid var(--gold); border-radius: 25px; padding: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.9); transition: all 0.3s ease; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.2'%3E%3Ccircle cx='50' cy='50' r='40'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E"); }
         .luxury-contact-menu.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-        
-        .luxury-contact-title {
-            text-align: center; color: var(--wine); font-family: 'Reem Kufi', sans-serif;
-            font-weight: 900; font-size: 18px; margin-bottom: 15px;
-            border-bottom: 2px dashed var(--gold); padding-bottom: 10px;
-        }
+        .luxury-contact-title { text-align: center; color: var(--wine); font-family: 'Reem Kufi', sans-serif; font-weight: 900; font-size: 18px; margin-bottom: 15px; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; }
 
-        .luxury-admin-card {
-            display: flex; align-items: center; gap: 12px; background: #fff;
-            padding: 10px 15px; border-radius: 15px; margin-bottom: 10px;
-            text-decoration: none; border: 1.5px solid var(--gold-light);
-            transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative;
-        }
+        .luxury-admin-card { display: flex; align-items: center; gap: 12px; background: #fff; padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; text-decoration: none; border: 1.5px solid var(--gold-light); transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; }
         .luxury-admin-card:hover { transform: translateX(-5px); border-color: var(--gold); box-shadow: 0 6px 15px rgba(201,164,92,0.3); }
-        
         .luxury-avatar-container { position: relative; width: 50px; height: 50px; flex-shrink: 0; }
         .luxury-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fcf9f2; }
-        
         .luxury-verified-badge { position: absolute; bottom: 0; right: 0; width: 18px; height: 18px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         .luxury-verified-badge svg { width: 16px; height: 16px; fill: #1DA1F2; }
-
         .luxury-admin-info { flex: 1; text-align: right; }
         .luxury-admin-name { font-weight: 900; color: var(--wine); font-size: 15px; display: flex; align-items: center; gap: 5px; }
         .luxury-admin-role { font-size: 11px; color: #777; margin-top: 2px; }
 
         /* إشعار المحادثة العام */
-        #globalChatNotif {
-            display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px;
-            border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            font-family: 'Cairo', sans-serif; font-weight: bold; z-index: 99999; text-align: center; cursor: pointer;
-            animation: slideDown 0.5s ease-out;
-        }
+        #globalChatNotif { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo', sans-serif; font-weight: bold; z-index: 99999; text-align: center; cursor: pointer; animation: slideDown 0.5s ease-out; }
         @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
 
         /* متجاوب للموبايل */
         @media (max-width: 600px) {
-            .offer-card { flex: 0 0 290px; }
-            .offer-img-wrapper { width: 100px; }
+            .offer-card { flex: 0 0 310px; }
+            .offer-img-wrapper { width: 110px; }
             .logo-container { width: 300px; height: 300px; }
             .logo-inner { width: 240px; height: 240px; }
             .logo-wolf { width: 200px; }
@@ -677,14 +674,12 @@
         loadTweets();
     </script>
 
-    <!-- ✅ سكربت تشغيل التطبيق وزر التنزيل -->
+    <!-- ✅ سكربت تشغيل التطبيق وزر التنزيل (نسخة مضمونة) -->
     <script>
         // 1. تفعيل التطبيق (PWA)
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(registration => { console.log('ServiceWorker registered:', registration); })
-                    .catch(error => { console.log('ServiceWorker registration failed:', error); });
+                navigator.serviceWorker.register('sw.js').catch(err => console.log(err));
             });
         }
 
@@ -693,34 +688,37 @@
         const pwaContainer = document.getElementById('pwaInstallContainer');
         const pwaBtn = document.getElementById('pwaInstallBtn');
 
+        // ✅ إظهار الزر تلقائياً بعد ثانية ونص (عشان نضمن ظهوره مهما كان المتصفح)
+        if (pwaContainer) {
+            setTimeout(() => {
+                pwaContainer.style.display = 'block';
+            }, 1500);
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            pwaContainer.style.display = 'block'; // إظهار الزر
-
-            pwaBtn.addEventListener('click', () => {
-                pwaContainer.style.display = 'none';
-                deferredPrompt.prompt(); // فتح نافذة التثبيت
-                deferredPrompt.userChoice.then((choiceResult) => {
-                    if (choiceResult.outcome === 'accepted') {
-                        console.log('User accepted the A2HS prompt');
-                    }
-                    deferredPrompt = null;
-                });
-            });
         });
 
-        // للآيفون (iOS)
-        const isIos = () => {
-            const userAgent = window.navigator.userAgent.toLowerCase();
-            return /iphone|ipad|ipod/.test(userAgent);
-        };
-        const isInStandaloneMode = () => ('standalone' in window.navigator) && (window.navigator.standalone);
-
-        if (isIos() && !isInStandaloneMode()) {
-            pwaContainer.style.display = 'block';
+        if (pwaBtn) {
             pwaBtn.addEventListener('click', () => {
-                alert('لتنزيل التطبيق على الآيفون:\n1. اضغط على زر المشاركة (المربع اللي فيه سهم) أسفل الشاشة.\n2. اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).');
+                if (deferredPrompt) {
+                    // إذا المتصفح جاهز
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            pwaContainer.style.display = 'none';
+                        }
+                        deferredPrompt = null;
+                    });
+                } else {
+                    // إذا المتصفح ما دعم التثبيت التلقائي (مثل الآيفون أو متصفحات داخلية)
+                    if (/iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase())) {
+                        alert('لتنزيل التطبيق على الآيفون:\n1. اضغط على زر المشاركة (المربع اللي فيه سهم) أسفل الشاشة.\n2. اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).');
+                    } else {
+                        alert('لتنزيل التطبيق:\nاضغط على النقاط الثلاث (⋮) في أعلى المتصفح، ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+                    }
+                }
             });
         }
     </script>
