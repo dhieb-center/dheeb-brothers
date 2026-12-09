@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنتر الذيب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --wine: #4a1118;
+            --gold: #c9a45c;
+            --gold-light: #ead8ad;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --text-dark: #292321;
+            --text-muted: #777;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            background-color: var(--wine); 
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.35' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Cpolygon points='80,35 110,50 110,110 80,125 50,110 50,50'/%3E%3Cpolygon points='80,60 90,70 100,80 90,90 80,100 70,90 60,80 70,70'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3Cpath d='M0,0 L30,30 M160,0 L130,30 M0,160 L30,130 M160,160 L130,130'/%3E%3Ccircle cx='0' cy='0' r='30'/%3E%3Ccircle cx='160' cy='0' r='30'/%3E%3Ccircle cx='0' cy='160' r='30'/%3E%3Ccircle cx='160' cy='160' r='30'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 160px 160px;
+            background-attachment: fixed;
+            
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            color: var(--white);
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 40px 20px; overflow-x: hidden; position: relative;
+        }
+
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 35%, rgba(74, 17, 24, 1) 0%, rgba(74, 17, 24, 0.95) 20%, rgba(74, 17, 24, 0) 55%);
+            z-index: 0; pointer-events: none;
+        }
+
+        .user-status-bar, .exchange-rate-container, .btn-admin, .hero-section, .offers-section, .tweets-section { position: relative; z-index: 10; }
+
+        .user-status-bar {
+            position: absolute; top: 60px; left: 20px;
+            background-color: rgba(255, 255, 255, 0.1); border: 1px solid var(--gold);
+            padding: 8px 15px; border-radius: 30px; display: none; align-items: center; gap: 8px;
+            color: var(--white); font-weight: bold; font-size: 14px; z-index: 1000; backdrop-filter: blur(5px);
+        }
+        .user-status-bar a { color: var(--gold); text-decoration: none; font-size: 12px; margin-right: 5px; }
+        .user-status-bar a:hover { color: var(--gold-light); text-decoration: underline; }
+        .header-badge { width: 18px; height: 18px; display: inline-flex; justify-content: center; align-items: center; }
+        .header-badge svg { width: 100%; height: 100%; fill: #1877F2; }
+
+        .exchange-rate-container { position: absolute; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: center; z-index: 1000; }
+        .exchange-rate-btn { background-color: var(--gold); border: 2px solid var(--gold-light); border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s; }
+        .exchange-rate-btn:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.05); }
+        .exchange-rate-btn img { width: 28px; height: 28px; object-fit: contain; }
+        .exchange-rate-text { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-top: 5px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); white-space: nowrap; }
+
+        .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 75vh; width: 100%; padding-top: 60px; }
+        .logo-container { position: relative; width: 380px; height: 380px; display: flex; justify-content: center; align-items: center; margin-bottom: 40px; z-index: 20; }
+        .botanical-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(0 0 8px rgba(201, 164, 92, 0.4)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.2'%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1' stroke-dasharray='2 8'/%3E%3Ccircle cx='200' cy='200' r='185' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='200' r='172' stroke-width='1'/%3E%3Cpath d='M200 28 C 260 60, 340 140, 372 200 C 340 260, 260 340, 200 372 C 140 340, 60 260, 28 200 C 60 140, 140 60, 200 28 Z'/%3E%3Cpath d='M200 45 C 250 75, 325 150, 355 200 C 325 250, 250 325, 200 355 C 150 325, 75 250, 45 200 C 75 150, 150 75, 200 45 Z'/%3E%3Cg%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(45 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(90 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(135 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(180 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(225 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(270 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(315 200 200)'/%3E%3C/g%3E%3Ccircle cx='200' cy='200' r='140' stroke-width='1.5' stroke-dasharray='10 5'/%3E%3Ccircle cx='200' cy='200' r='130' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"); background-size: cover; animation: spinContinuous 20s linear infinite; }
+        @keyframes spinContinuous { 100% { transform: rotate(360deg); } }
+        
+        .logo-inner { position: relative; width: 310px; height: 310px; border-radius: 50%; background: linear-gradient(145deg, #5c161e, #380b10); box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 2; overflow: hidden; animation: popIn 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+        .logo-wolf { width: 270px; height: auto; object-fit: contain; filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.9)); z-index: 3; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .brand { animation: fadeInUp 1s ease-out 2.2s forwards; opacity: 0; }
+        .actions { animation: fadeInUp 1s ease-out 2.7s forwards; opacity: 0; }
+
+        .brand h1 { font-family: 'Reem Kufi', sans-serif; font-size: 52px; font-weight: 600; color: var(--gold); text-shadow: 0 0 15px rgba(201, 164, 92, 0.4), 2px 2px 5px rgba(0,0,0,0.8); margin-bottom: 5px; }
+        .brand p { font-size: 18px; color: var(--gold-light); letter-spacing: 4px; font-weight: 600; margin-bottom: 10px; }
+        .commercial-name { font-family: 'Aref Ruqaa', serif; font-size: 28px; color: var(--gold-light); margin-bottom: 40px; text-shadow: 0 0 10px rgba(234, 216, 173, 0.3), 1px 1px 4px rgba(0,0,0,0.8); }
+
+        .actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 15px; justify-content: center; width: 100%; max-width: 600px; }
+        .btn { background-color: rgba(74, 17, 24, 0.8); color: var(--gold); border: 2px solid var(--gold); padding: 12px 30px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 16px; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; backdrop-filter: blur(4px); }
+        .btn:hover { background-color: var(--gold); color: var(--wine); transform: translateY(-3px); }
+        
+        .btn-primary { background-color: var(--gold); color: var(--wine); box-shadow: 0 4px 15px rgba(201, 164, 92, 0.3); }
+        .btn-primary:hover { background-color: var(--gold-light); transform: translateY(-3px) scale(1.02); }
+
+        .btn-admin { position: absolute; top: 20px; left: 20px; width: auto; padding: 6px 15px; font-size: 12px; border-color: #a39a94; color: #a39a94; opacity: 0.8; z-index: 1000; border-radius: 20px; background: transparent; }
+        .btn-admin:hover { opacity: 1; background-color: #a39a94; color: white; transform: translateY(-2px); }
+
+        /* ========================================= */
+        /* ✅ قسم عروض اليوم - تصميم أفقي (عريض) وأنيق */
+        /* ========================================= */
+        .offers-section { 
+            width: 100%; max-width: 900px; margin: 40px auto; 
+            background: rgba(56, 11, 16, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px dashed var(--gold);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(201, 164, 92, 0.2);
+            display: none; position: relative; overflow: hidden;
+        }
+        
+        .offers-title { 
+            font-family: 'Reem Kufi', sans-serif; color: var(--gold); 
+            font-size: 32px; font-weight: 900; margin-bottom: 20px; 
+            text-shadow: 0 0 15px rgba(201, 164, 92, 0.6);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        .offers-list-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 15px 5px 25px;
+            scroll-behavior: smooth;
+        }
+        .offers-list-grid::-webkit-scrollbar { height: 8px; }
+        .offers-list-grid::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .offers-list-grid::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        .offer-card { 
+            flex: 0 0 340px;
+            background: #ffffff; 
+            border-radius: 20px; 
+            padding: 12px;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 2px 5px rgba(0,0,0,0.2);
+            display: flex; 
+            flex-direction: row; 
+            align-items: stretch; 
+            position: relative; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: right;
+        }
+        .offer-card:hover { 
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 15px 30px rgba(201, 164, 92, 0.5); 
+            z-index: 5;
+        }
+
+        .offer-ribbon {
+            background: linear-gradient(135deg, #dc3545, #ff6b6b); 
+            color: white; font-weight: 900; font-size: 12px;
+            padding: 5px 15px; border-radius: 20px; position: absolute;
+            top: -12px; right: 20px; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+            z-index: 2; display: flex; align-items: center; gap: 5px;
+            border: 2px solid #fff;
+        }
+
+        .offer-img-wrapper {
+            width: 130px; 
+            flex-shrink: 0; 
+            border-radius: 12px;
+            overflow: hidden;
+            margin-left: 12px;
+            background: #fdfaf3;
+        }
+        .offer-img-wrapper img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s;
+        }
+        .offer-card:hover .offer-img-wrapper img {
+            transform: scale(1.08); 
+        }
+
+        .offer-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .offer-info h4 { 
+            color: var(--wine); 
+            font-family: 'Reem Kufi', sans-serif; 
+            font-size: 18px; 
+            margin-bottom: 8px; 
+            display: flex; align-items: center; gap: 5px;
+        }
+        .offer-info p { 
+            color: var(--text-muted); 
+            font-size: 14px; 
+            font-weight: 600; 
+            line-height: 1.5; 
+        }
+
+        .offer-delete-btn {
+            position: absolute;
+            top: -10px; left: -10px;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #dc3545; color: white;
+            border: 3px solid #fff; cursor: pointer;
+            display: none; justify-content: center; align-items: center;
+            font-size: 16px; font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            z-index: 10; padding: 0;
+            transition: transform 0.2s;
+        }
+        .offer-delete-btn:hover { transform: scale(1.15); background: #c82333; }
+        body.is-admin .offer-delete-btn { display: flex; }
+
+        .add-offer-btn {
+            display: none;
+            margin: 0 auto 20px;
+            background: var(--gold);
+            color: var(--wine);
+            border: 2px solid var(--gold-light);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .add-offer-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+        body.is-admin .add-offer-btn { display: inline-block; }
+
+        .add-offer-form {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto 25px;
+            max-width: 500px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            text-align: right;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .add-offer-form label { font-size: 13px; color: var(--wine); font-weight: 700; display: block; margin-bottom: 5px; }
+        .add-offer-form input[type="text"], .add-offer-form textarea {
+            width: 100%; padding: 10px; border-radius: 10px; border: 2px solid #ddd;
+            font-family: 'Cairo', sans-serif; font-size: 14px; outline: none;
+        }
+        .add-offer-form input[type="text"]:focus, .add-offer-form textarea:focus { border-color: var(--gold); }
+        .add-offer-form textarea { min-height: 70px; resize: vertical; }
+        .add-offer-form input[type="file"] {
+            width: 100%; padding: 8px; border: 2px dashed #ddd; border-radius: 10px;
+            font-family: 'Cairo', sans-serif; font-size: 13px; cursor: pointer;
+        }
+        #offerImagePreview { display: none; max-width: 100%; height: 120px; object-fit: contain; border-radius: 10px; margin-top: 8px; background: #eee; }
+        .add-offer-form .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 5px; }
+        .add-offer-form button {
+            padding: 8px 20px; border-radius: 20px; border: none;
+            font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.2s;
+        }
+        .add-offer-form .btn-submit { background: var(--gold); color: var(--wine); }
+        .add-offer-form .btn-submit:hover { background: var(--gold-light); }
+        .add-offer-form .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+        .add-offer-form .btn-cancel { background: #ddd; color: #333; }
+        .add-offer-form .btn-cancel:hover { background: #ccc; }
+
+        /* التغريدات */
+        .tweets-section { width: 100%; max-width: 520px; margin-top: 40px; display: flex; flex-direction: column; gap: 12px; opacity: 0; }
+        @keyframes slideFromRight { 0% { opacity: 0; transform: translateX(100px); } 100% { opacity: 1; transform: translateX(0); } }
+        .tweet-card { background-color: var(--card-bg); color: var(--text-dark); border-radius: 12px; padding: 15px; text-align: right; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid #e1e8ed; animation: slideFromRight 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; display: flex; flex-direction: column; gap: 8px; transition: transform 0.3s, box-shadow 0.3s; }
+        .tweet-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+        .tweet-card.admin-tweet { background: linear-gradient(135deg, #ffffff 0%, #faf8f3 100%); border: 2px solid var(--gold); box-shadow: 0 5px 15px rgba(201, 164, 92, 0.2); }
+        .admin-badge { background-color: var(--wine); color: var(--gold); font-size: 10px; padding: 2px 8px; border-radius: 12px; font-weight: bold; margin-right: 5px; border: 1px solid var(--gold); }
+        .apple-emoji { width: 20px; height: 20px; vertical-align: middle; margin: 0 2px; }
+        .tweet-header { display: flex; align-items: center; gap: 10px; }
+        .tweet-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background-color: var(--wine); padding: 2px; border: 2px solid var(--gold); }
+        .tweet-user-info { display: flex; flex-direction: column; align-items: flex-start; }
+        .tweet-name-row { display: flex; align-items: center; gap: 4px; font-weight: bold; color: var(--wine); font-size: 15px; flex-wrap: wrap; }
+        .twitter-badge { width: 16px; height: 16px; fill: #1DA1F2; }
+        .tweet-role { font-size: 11px; color: var(--text-muted); }
+        .tweet-body { font-size: 15px; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; word-break: break-word; padding-top: 5px; }
+        .tweet-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 8px; margin-top: 5px; }
+        .tweet-date { font-size: 11px; color: var(--text-muted); }
+
+        @media (max-width: 600px) {
+            .offer-card { flex: 0 0 290px; }
+            .offer-img-wrapper { width: 100px; }
+        }
+        @media (max-width: 400px) {
+            .actions { flex-direction: column; }
+            .logo-container { width: 300px; height: 300px; }
+            .logo-inner { width: 240px; height: 240px; }
+            .logo-wolf { width: 200px; }
+            .brand h1 { font-size: 40px; }
+            .offers-section { width: 95%; padding: 20px 15px; }
+        }
+
+        /* ✅ إشعارات المحادثة العامة */
+        #globalChatNotif {
+            display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px;
+            border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            font-family: 'Cairo', sans-serif; font-weight: bold; z-index: 99999; text-align: center; cursor: pointer;
+            animation: slideDown 0.5s ease-out;
+        }
+        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ إشعار المحادثة -->
+    <div id="globalChatNotif">
+        💬 <span id="notifText">رسالة جديدة!</span>
+    </div>
+
+    <div class="exchange-rate-container">
+        <div class="exchange-rate-btn" onclick="showExchangeRate()" title="سعر صرف الدولار اليوم">
+            <img src="https://em-content.zobj.net/source/apple/391/dollar-banknote_1f4b5.png" alt="دولار">
+        </div>
+        <div class="exchange-rate-text" id="exchangeRateText">جاري التحميل...</div>
+    </div>
+
+    <div class="user-status-bar" id="userStatusBar">
+        <span id="headerUserName"></span>
+        <span class="header-badge" id="headerBadge"></span>
+        <a href="#" id="profileLink">(ملفي)</a> | 
+        <a href="#" onclick="logout()">(خروج)</a>
+    </div>
+
+    <a href="login.html" id="adminBtn" class="btn btn-admin">دخول الإدارة</a>
+
+    <div class="hero-section">
+        <div class="logo-container">
+            <div class="botanical-frame"></div>
+            <div class="logo-inner">
+                <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
+            </div>
+        </div>
+        
+        <div class="brand">
+            <h1>سنتر الذيب</h1>
+            <p>AL-DHEEB CENTER</p>
+            <div class="commercial-name">مجموعة ذيب إخوان التجارية</div>
+        </div>
+        
+        <div class="actions">
+            <a href="customer-login.html" id="myAccountBtn" class="btn btn-primary">حسابي (زبون) 👤</a>
+            <a href="products.html" class="btn">استكشف المنتجات 🛒</a>
+        </div>
+    </div>
+
+    <!-- ✅ صندوق عروض اليوم -->
+    <div class="offers-section" id="offersContainer">
+        <h2 class="offers-title">
+            <img src="https://em-content.zobj.net/source/apple/391/sparkles_2728.png" style="width:32px; height:32px;">
+            عروضنا اليومية
+            <img src="https://em-content.zobj.net/source/apple/391/fire_1f525.png" style="width:32px; height:32px;">
+        </h2>
+
+        <button class="add-offer-btn" onclick="toggleAddOfferForm()">➕ إضافة عرض جديد</button>
+
+        <div class="add-offer-form" id="addOfferForm">
+            <div>
+                <label>عنوان العرض *</label>
+                <input type="text" id="offerTitle" placeholder="مثال: خصم 20% على كل المنتجات">
+            </div>
+            <div>
+                <label>وصف العرض (اختياري)</label>
+                <textarea id="offerDesc" placeholder="تفاصيل إضافية عن العرض..."></textarea>
+            </div>
+            <div>
+                <label>صورة العرض (ارفعها من جهازك) *</label>
+                <input type="file" id="offerImage" accept="image/*" onchange="previewOfferImage(event)">
+                <img id="offerImagePreview" alt="معاينة">
+            </div>
+            <div class="form-actions">
+                <button class="btn-cancel" onclick="toggleAddOfferForm()">إلغاء</button>
+                <button class="btn-submit" onclick="submitOffer(event)">نشر العرض</button>
+            </div>
+        </div>
+
+        <div id="offersList" class="offers-list-grid"></div>
+    </div>
+
+    <div class="tweets-section" id="tweetsContainer"></div>
+
+    <!-- ========================================== -->
+    <!-- ✅ إضافات نظام المحادثة (للواجهة الرئيسية) -->
+    <!-- ========================================== -->
+
+    <!-- 1. زر التواصل العائم (للأدمن فقط) -->
+    <a href="chat.html" id="adminChatFab" style="display:none; position:fixed; bottom:30px; left:30px; background:linear-gradient(135deg, #25D366, #128C7E); color:white; width:60px; height:60px; border-radius:50%; justify-content:center; align-items:center; font-size:30px; box-shadow:0 4px 15px rgba(0,0,0,0.4); z-index:9999; text-decoration:none; border:3px solid #fff;" title="تواصل مع الزبائن">
+        💬
+    </a>
+
+    <!-- 2. صندوق التواصل (للزبائن فقط) -->
+    <div id="customerContactBox" style="display:none; max-width:600px; margin: 30px auto; background: linear-gradient(135deg, #fcf9f2, #f5efdf); border: 2px solid #c9a45c; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-family: 'Cairo', sans-serif;">
+        <h3 style="font-family: 'Reem Kufi', sans-serif; color: #4a1118; font-size: 24px; margin-bottom: 10px;">📞 تواصل معنا مباشرة</h3>
+        <p style="color: #777; font-size: 14px; margin-bottom: 20px;">لأي استفسار أو طلب، اختر الإدارة التي تود التواصل معها:</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- شهاب -->
+            <a href="chat.html?with=admin@dheeb.com&name=شهاب الحمدان" style="display: flex; align-items: center; gap: 15px; background: #fff; border: 2px solid #ead8ad; border-radius: 12px; padding: 12px 20px; text-decoration: none; color: #2c2c2c; transition: 0.3s;" onmouseover="this.style.borderColor='#c9a45c'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='#ead8ad'; this.style.transform='none'">
+                <span style="font-size: 24px; background: #4a1118; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; border-radius: 50%; color: #c9a45c;">👨‍💻</span>
+                <div style="text-align: right;">
+                    <div style="font-weight: 900; color: #4a1118; font-size: 16px;">شهاب الحمدان</div>
+                    <div style="font-size: 12px; color: #777;">مهندس الموقع</div>
+                </div>
+            </a>
+            <!-- حاتم -->
+            <a href="chat.html?with=hatem@dheeb.com&name=حاتم ذيب" style="display: flex; align-items: center; gap: 15px; background: #fff; border: 2px solid #ead8ad; border-radius: 12px; padding: 12px 20px; text-decoration: none; color: #2c2c2c; transition: 0.3s;" onmouseover="this.style.borderColor='#c9a45c'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='#ead8ad'; this.style.transform='none'">
+                <span style="font-size: 24px; background: #4a1118; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; border-radius: 50%; color: #c9a45c;">👑</span>
+                <div style="text-align: right;">
+                    <div style="font-weight: 900; color: #4a1118; font-size: 16px;">حاتم ذيب</div>
+                    <div style="font-size: 12px; color: #777;">صاحب السنتر</div>
+                </div>
+            </a>
+            <!-- وسام -->
+            <a href="chat.html?with=wesam@dheeb.com&name=وسام ذيب" style="display: flex; align-items: center; gap: 15px; background: #fff; border: 2px solid #ead8ad; border-radius: 12px; padding: 12px 20px; text-decoration: none; color: #2c2c2c; transition: 0.3s;" onmouseover="this.style.borderColor='#c9a45c'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='#ead8ad'; this.style.transform='none'">
+                <span style="font-size: 24px; background: #4a1118; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; border-radius: 50%; color: #c9a45c;">💼</span>
+                <div style="text-align: right;">
+                    <div style="font-weight: 900; color: #4a1118; font-size: 16px;">وسام ذيب</div>
+                    <div style="font-size: 12px; color: #777;">مدير السنتر</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ✅ السكربت الرئيسي -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy, limit, doc, updateDoc, arrayUnion, arrayRemove, getDoc, addDoc, deleteDoc, serverTimestamp, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g",
+            authDomain: "dheeb-brothers.firebaseapp.com",
+            projectId: "dheeb-brothers",
+            storageBucket: "dheeb-brothers.firebasestorage.app",
+            messagingSenderId: "419429945832",
+            appId: "1:419429945832:web:6cf5bc22ec496db576945d",
+            measurementId: "G-GBRL9YKWKE"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const storage = getStorage(app); 
+        const container = document.getElementById('tweetsContainer');
+
+        const customerName = localStorage.getItem('customerName');
+        const customerPhone = localStorage.getItem('customerPhone');
+        const statusBar = document.getElementById('userStatusBar');
+        const headerUserName = document.getElementById('headerUserName');
+        const headerBadge = document.getElementById('headerBadge');
+        const adminBtn = document.getElementById('adminBtn');
+        const myAccountBtn = document.getElementById('myAccountBtn');
+        const profileLink = document.getElementById('profileLink');
+
+        const allowedAdmins = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+        
+        // طلب إذن الإشعارات من المتصفح
+        if ("Notification" in window && Notification.permission !== "granted") {
+            Notification.requestPermission();
+        }
+
+        // متغيرات الإشعارات
+        let notifListenerStarted = false;
+
+        onAuthStateChanged(auth, (user) => {
+            let currentId = null;
+
+            if (user && allowedAdmins.includes(user.email)) {
+                document.body.classList.add('is-admin'); 
+                currentId = user.email;
+                
+                let adminName = "إداري";
+                if(user.email === 'admin@dheeb.com') adminName = "شهاب الحمدان";
+                else if(user.email === 'wesam@dheeb.com') adminName = "وسام ذيب";
+                else if(user.email === 'hatem@dheeb.com') adminName = "حاتم ذيب";
+
+                statusBar.style.display = 'flex';
+                headerUserName.innerText = adminName;
+                headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #1877F2;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+                
+                adminBtn.innerText = "لوحة التحكم 👑";
+                adminBtn.href = "dashboard.html";
+                adminBtn.style.color = "var(--gold)";
+                adminBtn.style.borderColor = "var(--gold)";
+                
+                myAccountBtn.innerText = "ملفي الشخصي 👤";
+                myAccountBtn.href = "admin-profile.html";
+                
+                profileLink.href = "admin-profile.html";
+
+                // إظهار زر الشات العائم للأدمن
+                document.getElementById('adminChatFab').style.display = 'flex';
+                
+            } else {
+                document.body.classList.remove('is-admin');
+                document.getElementById('adminChatFab').style.display = 'none';
+
+                if (customerName) {
+                    currentId = customerPhone;
+                    statusBar.style.display = 'flex';
+                    headerUserName.innerText = customerName;
+                    headerBadge.innerHTML = `<svg viewBox="0 0 24 24" style="fill: #28a745;"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+                    
+                    myAccountBtn.innerText = "ملفي الشخصي 👤";
+                    myAccountBtn.href = "customer-profile.html";
+                    profileLink.href = "customer-profile.html";
+
+                    // إظهار صندوق التواصل للزبائن
+                    document.getElementById('customerContactBox').style.display = 'block';
+                }
+            }
+
+            // ✅ تشغيل الإشعارات بالشاشة الرئيسية
+            if (currentId && !notifListenerStarted) {
+                notifListenerStarted = true;
+                let isFirstLoad = true;
+
+                const q = query(collection(db, "messages"), where("receiver", "==", currentId));
+                onSnapshot(q, (snapshot) => {
+                    if (isFirstLoad) { setTimeout(() => { isFirstLoad = false; }, 3000); return; }
+                    
+                    snapshot.docChanges().forEach((change) => {
+                        if (change.type === "added") {
+                            const msg = change.doc.data();
+                            const notifBox = document.getElementById('globalChatNotif');
+                            document.getElementById('notifText').innerText = `رسالة جديدة من ${msg.senderName}`;
+                            
+                            notifBox.style.display = 'block';
+                            notifBox.onclick = () => {
+                                let target = (msg.senderType === 'admin') ? msg.sender : msg.sender;
+                                window.location.href = `chat.html?with=${target}&name=${encodeURIComponent(msg.senderName)}`;
+                            };
+
+                            setTimeout(() => notifBox.style.display = 'none', 6000);
+
+                            if (Notification.permission === "granted") {
+                                new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text || "📷 صورة", icon: 'https://i.ibb.co/S44qNbT8/1000119201.png' });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+
+        window.logout = function() {
+            signOut(auth).then(() => {
+                localStorage.removeItem('customerName');
+                localStorage.removeItem('customerPhone');
+                localStorage.removeItem('isVerified');
+                window.location.reload();
+            }).catch(() => {
+                localStorage.clear();
+                window.location.reload();
+            });
+        }
+
+        async function fetchExchangeRate() {
+            try {
+                const docRef = doc(db, "settings", "exchangeRate");
+                const docSnap = await getDoc(docRef);
+                const textElement = document.getElementById('exchangeRateText');
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    textElement.innerText = `${data.rate} ل.س`;
+                    window.showExchangeRate = function() {
+                        alert(`💵 سعر صرف الدولار اليوم: ${data.rate} ل.س\n📅 تاريخ التحديث: ${data.date}`);
+                    };
+                } else {
+                    textElement.innerText = "غير متوفر";
+                }
+            } catch (error) {
+                textElement.innerText = "خطأ";
+            }
+        }
+        fetchExchangeRate();
+
+        // جلب عروض اليوم
+        async function loadOffers() {
+            try {
+                const q = query(collection(db, "offers"), orderBy("createdAt", "desc"), limit(10));
+                const snapshot = await getDocs(q);
+                const offersBox = document.getElementById('offersContainer');
+                const offersList = document.getElementById('offersList');
+
+                if (snapshot.empty) {
+                    offersBox.style.display = 'none'; 
+                    return;
+                }
+
+                offersBox.style.display = 'block';
+                offersList.innerHTML = ''; 
+
+                snapshot.forEach(docSnap => {
+                    const offer = docSnap.data();
+                    const offerId = docSnap.id;
+                    
+                    const appleDiamond = `<img src="https://em-content.zobj.net/source/apple/391/gem-stone_1f48e.png" style="width:14px; height:14px; vertical-align:middle;">`;
+                    const appleGift = `<img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" style="width:20px; height:20px; vertical-align:middle;">`;
+                    
+                    offersList.innerHTML += `
+                        <div class="offer-card">
+                            <button class="offer-delete-btn" onclick="deleteOffer('${offerId}')" title="حذف العرض">✕</button>
+                            <div class="offer-ribbon">${appleDiamond} عرض خاص ${appleDiamond}</div>
+                            <div class="offer-img-wrapper">
+                                <img src="${offer.imageUrl}" alt="${offer.title}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                            </div>
+                            <div class="offer-info">
+                                <h4>${appleGift} ${offer.title}</h4>
+                                <p>${offer.desc || 'اغتنم الفرصة، العرض متاح لفترة محدودة! ✨'}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) { console.error("خطأ في جلب العروض:", error); }
+        }
+        loadOffers();
+
+        window.toggleAddOfferForm = function() {
+            const form = document.getElementById('addOfferForm');
+            form.style.display = (form.style.display === 'flex') ? 'none' : 'flex';
+        };
+
+        window.previewOfferImage = function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('offerImagePreview');
+            if (!file) { preview.style.display = 'none'; return; }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                preview.src = ev.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.submitOffer = async function(e) {
+            if (!auth.currentUser || !allowedAdmins.includes(auth.currentUser.email)) {
+                alert('⛔ هذا الإجراء متاح للإدارة فقط.'); return;
+            }
+
+            const title = document.getElementById('offerTitle').value.trim();
+            const desc = document.getElementById('offerDesc').value.trim();
+            const file = document.getElementById('offerImage').files[0];
+
+            if (!title) { alert('⚠️ أدخل عنوان العرض'); return; }
+            if (!file) { alert('⚠️ اختر صورة العرض'); return; }
+
+            const submitBtn = e.target;
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'جاري النشر...';
+
+            try {
+                const storageRef = ref(storage, `offers/${Date.now()}_${file.name}`);
+                await uploadBytes(storageRef, file);
+                const imageUrl = await getDownloadURL(storageRef);
+
+                await addDoc(collection(db, "offers"), {
+                    title: title,
+                    desc: desc,
+                    imageUrl: imageUrl,
+                    createdAt: serverTimestamp()
+                });
+
+                document.getElementById('offerTitle').value = '';
+                document.getElementById('offerDesc').value = '';
+                document.getElementById('offerImage').value = '';
+                document.getElementById('offerImagePreview').style.display = 'none';
+                document.getElementById('addOfferForm').style.display = 'none';
+
+                await loadOffers();
+                alert('✅ تم نشر العرض بنجاح');
+            } catch (error) {
+                console.error(error);
+                alert('❌ حدث خطأ: ' + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'نشر العرض';
+            }
+        };
+
+        window.deleteOffer = async function(offerId) {
+            if (!auth.currentUser || !allowedAdmins.includes(auth.currentUser.email)) {
+                alert('⛔ هذا الإجراء متاح للإدارة فقط.'); return;
+            }
+            if (!confirm('هل أنت متأكد من حذف هذا العرض نهائياً؟')) return;
+            try {
+                await deleteDoc(doc(db, "offers", offerId));
+                await loadOffers();
+            } catch (error) {
+                console.error(error);
+                alert('❌ حدث خطأ أثناء الحذف');
+            }
+        };
+
+        function replaceEmojisWithApple(text) {
+            const emojiMap = {
+                '😊': 'smiling-face-with-smiling-eyes_1f60a.png', '😂': 'face-with-tears-of-joy_1f602.png',
+                '❤️': 'red-heart_2764-fe0f.png', '🔥': 'fire_1f525.png', '🎉': 'party-popper_1f389.png',
+                '✨': 'sparkles_2728.png', '👑': 'crown_1f451.png', '🚀': 'rocket_1f680.png',
+                '👍': 'thumbs-up_1f44d.png', '🛒': 'shopping-cart_1f6d2.png', '💯': 'hundred-points_1f4af.png',
+                '🌟': 'glowing-star_1f31f.png', '🎁': 'wrapped-gift_1f381.png', '💎': 'gem-stone_1f48e.png'
+            };
+            let newText = text;
+            for (const [emoji, fileName] of Object.entries(emojiMap)) {
+                const imgTag = `<img src="https://em-content.zobj.net/source/apple/391/${fileName}" class="apple-emoji" alt="${emoji}">`;
+                newText = newText.split(emoji).join(imgTag);
+            }
+            return newText;
+        }
+
+        async function loadTweets() {
+            try {
+                const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"), limit(5));
+                const querySnapshot = await getDocs(q);
+                if (querySnapshot.empty) { container.style.display = 'none'; return; }
+                container.style.display = 'flex'; container.style.opacity = '1'; container.innerHTML = ''; 
+
+                querySnapshot.forEach((docSnap, index) => {
+                    const tweet = docSnap.data(); const tweetId = docSnap.id;
+                    const isAdmin = tweet.author === "شهاب الحمدان" || tweet.author === "وسام ذيب" || tweet.author === "صاحب المركز";
+                    const cardClass = isAdmin ? 'tweet-card admin-tweet' : 'tweet-card';
+                    let dateStr = tweet.createdAt ? tweet.createdAt.toDate().toLocaleString('ar-EG', { hour: '2-digit', minute:'2-digit', year: 'numeric', month: 'short', day: 'numeric' }) : '';
+                    const likesCount = tweet.likes ? tweet.likes.length : 0;
+                    const isLiked = customerPhone && tweet.likes ? tweet.likes.includes(customerPhone) : false;
+                    const formattedText = replaceEmojisWithApple(tweet.text);
+
+                    const card = document.createElement('div');
+                    card.className = cardClass; card.style.animationDelay = `${index * 0.15}s`; 
+                    
+                    const tweetImage = tweet.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
+
+                    card.innerHTML = `
+                        <div class="tweet-header">
+                            <img src="${tweetImage}" alt="Profile" class="tweet-avatar">
+                            <div class="tweet-user-info">
+                                <div class="tweet-name-row">${tweet.author}<svg class="twitter-badge" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>${isAdmin ? '<span class="admin-badge">👑 الإدارة</span>' : ''}</div>
+                                <span class="tweet-role">${tweet.role}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-body">${formattedText}</div>
+                        <div class="tweet-footer">
+                            <span class="tweet-date">${dateStr}</span>
+                            <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${tweetId}', ${isLiked})">
+                                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>${likesCount}</span>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) { container.style.display = 'none'; }
+        }
+
+        window.toggleLike = async function(tweetId, isCurrentlyLiked) {
+            if (!customerPhone) { alert('يجب تسجيل الدخول كزبون أولاً!'); return; }
+            try {
+                const tweetRef = doc(db, "announcements", tweetId);
+                await updateDoc(tweetRef, { likes: isCurrentlyLiked ? arrayRemove(customerPhone) : arrayUnion(customerPhone) });
+                loadTweets(); 
+            } catch (error) { alert('حدث خطأ!'); }
+        }
+
+        loadTweets();
+    </script>
+    <script src="sounds.js"></script>
+</body>
+</html>
