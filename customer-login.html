@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حساب الزبائن - سنتر الذيب</title>
+    
+    <!-- ✅ إعدادات تطبيق الموبايل (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a1118">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="سنتر الذيب">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/S44qNbT8/1000119201.png">
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
         body { 
             background-color: #4a1118; font-family: 'Cairo', sans-serif; 
@@ -33,6 +43,23 @@
         .switch-form a { color: #4a1118; font-weight: bold; text-decoration: none; cursor: pointer;}
         .hidden { display: none; }
         #error-msg, #success-msg { margin-top: 15px; font-weight: bold; font-size: 14px; display: none; }
+
+        /* ✅ تصميم فخم لزر تحميل التطبيق */
+        .pwa-install-container { display: none; margin-top: 25px; width: 100%; }
+        .pwa-install-btn { 
+            width: 100%; padding: 12px; background: linear-gradient(135deg, #4a1118, #7a1b26); 
+            color: #c9a45c; border: 2px solid #c9a45c; border-radius: 8px; 
+            font-size: 16px; font-weight: bold; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(74,17,24,0.3);
+            font-family: 'Cairo', sans-serif;
+        }
+        .pwa-install-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(201,164,92,0.4); 
+            background: linear-gradient(135deg, #7a1b26, #4a1118);
+        }
+        .pwa-install-btn img { width: 24px; height: 24px; }
     </style>
 </head>
 <body>
@@ -81,11 +108,18 @@
             <span id="switch-text">لديك حساب بالفعل؟ </span>
             <a id="switch-link" onclick="toggleForm()">سجل دخولك من هنا</a>
         </div>
+
+        <!-- ✅ زر تحميل التطبيق -->
+        <div class="pwa-install-container" id="pwaInstallContainer">
+            <button class="pwa-install-btn" id="pwaInstallBtn">
+                <img src="https://em-content.zobj.net/source/apple/391/mobile-phone_1f4f1.png" alt="تحميل">
+                حمل تطبيق سنتر الذيب الآن!
+            </button>
+        </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        // نستخدم المصادقة عبر البريد (لكننا سنستخدم الرقم كبريد وهمي)
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
@@ -143,27 +177,23 @@
             const dob = document.getElementById('reg-dob').value;
             const password = document.getElementById('reg-password').value;
 
-            // التحقق من صحة رقم الهاتف (10 أرقام)
             if (phone.length !== 10 || isNaN(phone)) {
                 errorMsg.innerText = "الرجاء إدخال رقم هاتف صحيح مكون من 10 أرقام.";
                 errorMsg.style.display = 'block';
                 return;
             }
 
-            // إنشاء "بريد وهمي" من رقم الهاتف عشان Firebase يقبله
             const fakeEmail = phone + "@dheeb.com";
 
             try {
-                // 1. إنشاء الحساب
                 const userCredential = await createUserWithEmailAndPassword(auth, fakeEmail, password);
                 const user = userCredential.user;
 
-                // 2. حفظ بيانات الزبون بقاعدة البيانات
                 await setDoc(doc(db, "customers", user.uid), {
                     fullName: name,
                     phone: phone,
                     dob: dob,
-                    isVerified: false, // حالة التوثيق (قيد الانتظار)
+                    isVerified: false,
                     createdAt: new Date()
                 });
 
@@ -197,7 +227,6 @@
                 const userCredential = await signInWithEmailAndPassword(auth, fakeEmail, password);
                 const user = userCredential.user;
 
-                // جلب بيانات الزبون
                 const docRef = doc(db, "customers", user.uid);
                 const docSnap = await getDoc(docRef);
 
@@ -221,6 +250,45 @@
                 errorMsg.style.display = 'block';
             }
         });
+    </script>
+
+    <!-- ✅ سكربت تشغيل التطبيق وزر التنزيل -->
+    <script>
+        // 1. تفعيل التطبيق (PWA)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log(err));
+            });
+        }
+
+        // 2. كود زر تنزيل التطبيق
+        let deferredPrompt;
+        const pwaContainer = document.getElementById('pwaInstallContainer');
+        const pwaBtn = document.getElementById('pwaInstallBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            pwaContainer.style.display = 'block'; // إظهار الزر لما يكون جاهز
+            pwaBtn.addEventListener('click', () => {
+                pwaContainer.style.display = 'none';
+                deferredPrompt.prompt(); // فتح نافذة التثبيت
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                });
+            });
+        });
+
+        // للآيفون (iOS)
+        const isIos = () => /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+        const isInStandaloneMode = () => ('standalone' in window.navigator) && (window.navigator.standalone);
+
+        if (isIos() && !isInStandaloneMode()) {
+            pwaContainer.style.display = 'block';
+            pwaBtn.addEventListener('click', () => {
+                alert('لتنزيل التطبيق على الآيفون:\n1. اضغط على زر المشاركة (المربع اللي فيه سهم) أسفل الشاشة.\n2. اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).');
+            });
+        }
     </script>
 
     <!-- ✅ ربط ملف الصوت بجميع الأزرار -->
