@@ -85,52 +85,99 @@
         .btn-admin { position: absolute; top: 20px; left: 20px; width: auto; padding: 6px 15px; font-size: 12px; border-color: #a39a94; color: #a39a94; opacity: 0.8; z-index: 1000; border-radius: 20px; background: transparent; }
         .btn-admin:hover { opacity: 1; background-color: #a39a94; color: white; transform: translateY(-2px); }
 
-        /* ✅ قسم عروض اليوم المزخرف جداً */
+        /* ========================================= */
+        /* ✅ قسم عروض اليوم - ستايل أيفون مزخرف (تم تعديله فقط) */
+        /* ========================================= */
         .offers-section { 
-            width: 100%; max-width: 650px; margin: 30px auto; 
-            background: linear-gradient(145deg, #380b10, #5c161e);
-            border: 3px double var(--gold); 
-            border-radius: 20px;
-            padding: 25px 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 25px rgba(201, 164, 92, 0.2);
+            width: 100%; max-width: 900px; margin: 40px auto; 
+            background: rgba(56, 11, 16, 0.65); /* خلفية زجاجية شفافة */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px dashed var(--gold); /* إطار ذهبي متقطع مزخرف */
+            border-radius: 30px; /* حواف أيفون ناعمة */
+            padding: 30px 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(201, 164, 92, 0.2);
             display: none; position: relative; overflow: hidden;
-        }
-        /* زخرفة خلفية الصندوق */
-        .offers-section::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' opacity='0.1'%3E%3Cpolygon points='40,10 50,30 70,30 55,45 60,65 40,55 20,65 25,45 10,30 30,30'/%3E%3C/g%3E%3C/svg%3E");
-            pointer-events: none; z-index: 0;
         }
         
         .offers-title { 
             font-family: 'Reem Kufi', sans-serif; color: var(--gold); 
-            font-size: 26px; font-weight: 900; margin-bottom: 20px; 
-            text-shadow: 0 0 15px rgba(201, 164, 92, 0.8);
+            font-size: 32px; font-weight: 900; margin-bottom: 30px; 
+            text-shadow: 0 0 15px rgba(201, 164, 92, 0.6);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        .offers-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
             position: relative; z-index: 1;
         }
-        .offers-title span { color: var(--white); font-size: 20px; }
 
-        .offer-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        /* بطاقة العرض بستايل ستيكر الأيفون */
+        .offer-card { 
+            background: #ffffff; 
+            border-radius: 25px; 
+            padding: 15px;
+            border: 4px solid #fff; /* إطار أبيض سميك */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            display: flex; flex-direction: column; align-items: center; 
+            position: relative; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .offer-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 15px 35px rgba(201, 164, 92, 0.5); 
+        }
         
         /* شارة العرض */
         .offer-ribbon {
-            background: #dc3545; color: white; font-weight: 900; font-size: 14px;
-            padding: 5px 20px; border-radius: 0 0 15px 15px; position: absolute;
-            top: -25px; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.5);
-            animation: pulseRibbon 2s infinite;
+            background: linear-gradient(135deg, #dc3545, #ff6b6b); 
+            color: white; font-weight: 900; font-size: 15px;
+            padding: 8px 25px; border-radius: 30px; position: absolute;
+            top: -15px; box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+            z-index: 2; display: flex; align-items: center; gap: 5px;
+            border: 2px solid #fff;
         }
-        @keyframes pulseRibbon { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
 
+        /* تكبير الصورة جداً وإعطائها شكل ستيكر */
         .offer-img-wrapper {
-            width: 140px; height: 140px; border-radius: 50%;
-            background: var(--wine); padding: 5px;
-            border: 3px dashed var(--gold); box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            width: 100%; 
+            height: 280px; /* صورة كبيرة جداً */
+            border-radius: 18px;
+            overflow: hidden;
             margin-top: 15px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            background: #fdfaf3;
+            border: 1px solid #eee;
         }
-        .offer-img-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .offer-img-wrapper img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* لملء المساحة بشكل كامل */
+            transition: transform 0.5s;
+        }
+        .offer-card:hover .offer-img-wrapper img {
+            transform: scale(1.08); /* تكبير الصورة عند تمرير الماوس */
+        }
 
-        .offer-info h4 { color: var(--gold); font-family: 'Reem Kufi', sans-serif; font-size: 24px; margin-bottom: 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
-        .offer-info p { color: var(--gold-light); font-size: 16px; font-weight: 600; line-height: 1.6; margin: 0; }
+        .offer-info h4 { 
+            color: var(--wine); 
+            font-family: 'Reem Kufi', sans-serif; 
+            font-size: 24px; 
+            margin-bottom: 10px; 
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .offer-info p { 
+            color: var(--text-muted); 
+            font-size: 16px; 
+            font-weight: 600; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 0 10px;
+        }
 
         /* التغريدات */
         .tweets-section { width: 100%; max-width: 520px; margin-top: 40px; display: flex; flex-direction: column; gap: 12px; opacity: 0; }
@@ -158,8 +205,7 @@
             .logo-inner { width: 240px; height: 240px; }
             .logo-wolf { width: 200px; }
             .brand h1 { font-size: 40px; }
-            .offers-section { width: 95%; }
-            .offer-img-wrapper { width: 120px; height: 120px; }
+            .offers-section { width: 95%; padding: 20px 15px; }
         }
     </style>
 </head>
@@ -201,10 +247,14 @@
         </div>
     </div>
 
-    <!-- ✅ صندوق عروض اليوم (يظهر فقط إذا كان هناك عرض منشور) -->
+    <!-- ✅ صندوق عروض اليوم (تم تعديله بالكامل ليصبح ستايل أيفون) -->
     <div class="offers-section" id="offersContainer">
-        <h2 class="offers-title">✨ عروضنا اليومية <span>🔥</span> ✨</h2>
-        <div id="offersList"></div>
+        <h2 class="offers-title">
+            <img src="https://em-content.zobj.net/source/apple/391/sparkles_2728.png" style="width:32px; height:32px;">
+            عروضنا اليومية
+            <img src="https://em-content.zobj.net/source/apple/391/fire_1f525.png" style="width:32px; height:32px;">
+        </h2>
+        <div id="offersList" class="offers-list-grid"></div>
     </div>
 
     <div class="tweets-section" id="tweetsContainer"></div>
@@ -306,10 +356,10 @@
         }
         fetchExchangeRate();
 
-        // ✅ جلب عروض اليوم المزخرفة
+        // ✅ جلب عروض اليوم (تم استخدام ستيكرات أيفون داخل الكود)
         async function loadOffers() {
             try {
-                const q = query(collection(db, "offers"), orderBy("createdAt", "desc"), limit(1));
+                const q = query(collection(db, "offers"), orderBy("createdAt", "desc"), limit(10));
                 const snapshot = await getDocs(q);
                 const offersBox = document.getElementById('offersContainer');
                 const offersList = document.getElementById('offersList');
@@ -320,19 +370,24 @@
                 }
 
                 offersBox.style.display = 'block';
-                offersList.innerHTML = '';
+                offersList.innerHTML = ''; // تفريغ القائمة قبل التعبئة
 
                 snapshot.forEach(doc => {
                     const offer = doc.data();
-                    offersList.innerHTML = `
+                    
+                    // ستيكرات أيفون
+                    const appleDiamond = `<img src="https://em-content.zobj.net/source/apple/391/gem-stone_1f48e.png" style="width:20px; height:20px; vertical-align:middle;">`;
+                    const appleGift = `<img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" style="width:28px; height:28px; vertical-align:middle;">`;
+                    
+                    offersList.innerHTML += `
                         <div class="offer-card">
-                            <div class="offer-ribbon">🔥 عرض خاص 🔥</div>
+                            <div class="offer-ribbon">${appleDiamond} عرض خاص ${appleDiamond}</div>
                             <div class="offer-img-wrapper">
-                                <img src="${offer.imageUrl}" alt="${offer.title}">
+                                <img src="${offer.imageUrl}" alt="${offer.title}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
                             </div>
                             <div class="offer-info">
-                                <h4>${offer.title}</h4>
-                                <p>${offer.desc || ''}</p>
+                                <h4>${appleGift} ${offer.title}</h4>
+                                <p>${offer.desc || 'اغتنم الفرصة، العرض متاح لفترة محدودة! ✨'}</p>
                             </div>
                         </div>
                     `;
