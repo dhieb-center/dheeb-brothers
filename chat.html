@@ -155,10 +155,18 @@
         }
 
         let urlParams = new URLSearchParams(window.location.search);
-        let otherPhone = urlParams.get('with'); 
-        let otherName = urlParams.get('name') || 'زبون';
+        let otherPhone = urlParams.get('with'); // الإيميل أو رقم الزبون
+        let otherName = urlParams.get('name') || 'الطرف الآخر';
 
         const adminEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+        
+        // خريطة أسماء ووظائف المدراء
+        const adminInfoMap = {
+            'admin@dheeb.com': { name: 'شهاب الحمدان', role: 'مهندس الموقع' },
+            'hatem@dheeb.com': { name: 'حاتم ذيب', role: 'صاحب السنتر' },
+            'wesam@dheeb.com': { name: 'وسام ذيب', role: 'مدير السنتر' }
+        };
+
         let myId = ''; let myName = ''; let myType = '';
 
         const chatBox = document.getElementById('chatBox');
@@ -166,21 +174,30 @@
         
         onAuthStateChanged(auth, (user) => {
             if (user && adminEmails.includes(user.email)) {
+                // --- حالة الإدارة ---
                 myType = 'admin'; myId = user.email;
-                myName = user.email === 'admin@dheeb.com' ? 'شهاب (الإدارة)' : (user.email === 'wesam@dheeb.com' ? 'وسام (الإدارة)' : 'حاتم (الإدارة)');
+                myName = adminInfoMap[user.email].name + ' (الإدارة)';
+                
+                // الهيدر يظهر اسم الزبون
                 document.getElementById('chatTitle').innerHTML = `${otherName} <span>زبون</span>`;
                 loadMessages();
             } else {
+                // --- حالة الزبون ---
                 const customerPhone = localStorage.getItem('customerPhone');
                 if (customerPhone) {
                     myType = 'customer'; myId = customerPhone;
                     myName = localStorage.getItem('customerName') || 'زبون';
                     
-                    // ✅ إصلاح: الزبون يراسل الإدارة الرئيسية دايماً
-                    otherPhone = 'admin@dheeb.com'; 
-                    otherName = 'الإدارة';
+                    // إذا الزبون دخل بدون ما يختار أدمن، نوجهه لشهاب افتراضياً
+                    if (!otherPhone || otherPhone === 'null' || otherPhone === 'undefined') {
+                        otherPhone = 'admin@dheeb.com';
+                        otherName = 'شهاب الحمدان';
+                    }
+
+                    // الهيدر يظهر اسم ووظيفة المدير اللي اختاره الزبون
+                    const targetAdmin = adminInfoMap[otherPhone] || { name: otherName, role: 'الإدارة' };
+                    document.getElementById('chatTitle').innerHTML = `${targetAdmin.name} <span>${targetAdmin.role}</span>`;
                     
-                    document.getElementById('chatTitle').innerHTML = `الإدارة <span>سنتر الذيب</span>`;
                     loadMessages();
                 } else {
                     alert("يجب تسجيل الدخول أولاً!"); window.location.href = 'index.html';
@@ -201,6 +218,8 @@
                 // عرض الرسائل
                 snapshot.forEach((doc) => {
                     const msg = doc.data();
+                    
+                    // فلترة الرسائل: نجيب بس الرسائل اللي بيني وبين الطرف الآخر
                     const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
                     
                     if (isBetweenUs) {
@@ -223,7 +242,7 @@
                 }
                 chatBox.scrollTop = chatBox.scrollHeight;
                 
-                // ✅ إصلاح الإشعارات: بس للرسائل الجديدة اللي بتوصل
+                // إشعارات للرسائل الجديدة فقط
                 if (!isInitialLoad) {
                     snapshot.docChanges().forEach((change) => {
                         if (change.type === "added") {
@@ -231,6 +250,7 @@
                             const isMe = (msg.sender === myId);
                             const isBetweenUs = (msg.sender === myId && msg.receiver === otherPhone) || (msg.sender === otherPhone && msg.receiver === myId);
                             
+                            // إذا الرسالة جديدة، مو مني، وبيننا
                             if (isBetweenUs && !isMe && msg.createdAt) {
                                 const toast = document.getElementById('toastNotif');
                                 toast.innerText = `💬 رسالة من ${msg.senderName}`;
@@ -246,7 +266,7 @@
                 }
             });
             
-            // بعد أول تحميل نغير الحالة
+            // نعتبر التحميل الأولي خلص بعد ثانيتين (عشان ما يطلع إشعارات للرسائل القديمة)
             setTimeout(() => { isInitialLoad = false; }, 2000);
         }
 
