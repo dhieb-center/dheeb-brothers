@@ -2,7 +2,8 @@
   "name": "سنتر الذيب",
   "short_name": "الذيب",
   "description": "مجموعة ذيب إخوان التجارية",
-  "start_url": "./",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#4a1118",
   "theme_color": "#4a1118",
@@ -11,12 +12,14 @@
     {
       "src": "https://i.ibb.co/S44qNbT8/1000119201.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "https://i.ibb.co/S44qNbT8/1000119201.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
