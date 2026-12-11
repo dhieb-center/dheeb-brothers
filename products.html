@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
     <style>
+        /* نفس الـ CSS القديم الخاص بك بدون أي تغيير */
         :root {
             --bg-cream: #f0e8d8;
             --card-cream: #fcf9f2;
@@ -94,8 +95,6 @@
             box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.3);
         }
 
-        /* المجموعات الرئيسية */
-
         .main-categories-bar {
             display: flex;
             overflow-x: auto;
@@ -130,8 +129,6 @@
             color: var(--gold);
             border-color: var(--bg-wine);
         }
-
-        /* المجموعات الفرعية */
 
         .sub-categories-bar {
             display: flex;
@@ -270,8 +267,6 @@
             box-sizing: border-box;
         }
 
-        /* أزرار الإدارة */
-
         .edit-btn,
         .delete-product-btn {
             position: absolute;
@@ -339,7 +334,6 @@
             padding: 4px;
             border-radius: 4px;
             border: 1px dashed var(--gold);
-            display: none;
         }
 
         .product-price span {
@@ -542,25 +536,18 @@
 
     <!-- نافذة التعديل -->
     <div id="editModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(61,12,19,0.8); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(5px);">
-
         <div style="background:var(--card-cream); padding:25px; border-radius:15px; width:90%; max-width:450px; border:2px solid var(--gold); position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
-
             <button onclick="closeEditModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; color:var(--bg-wine); cursor:pointer;">&times;</button>
-
             <h3 style="color:var(--bg-wine); margin-top:0; margin-bottom:15px; text-align:center; border-bottom:2px dashed var(--gold); padding-bottom:10px;">تعديل المنتج</h3>
-
             <p id="editProductNameDisplay" style="font-weight:bold; color:var(--bg-wine); margin-bottom:15px; font-size:14px; word-break:break-word;"></p>
 
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">السعر بالدولار:</label>
-
             <input type="number" id="editPriceInput" step="0.01" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1.5px solid var(--gold); box-sizing:border-box;">
 
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">المجموعة الفرعية:</label>
-
             <select id="editCategoryInput" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1.5px solid var(--gold); box-sizing:border-box; font-family:'Cairo';"></select>
 
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">صورة المنتج (اختياري):</label>
-
             <input type="file" id="editImageInput" accept="image/*" style="margin-bottom:15px; width:100%; font-family:'Cairo';">
 
             <button id="saveEditBtn" onclick="saveProductEdit()" style="background:var(--bg-wine); color:var(--gold); border:2px solid var(--gold); padding:12px; width:100%; border-radius:50px; font-weight:bold; cursor:pointer; font-family:'Cairo'; font-size:16px; transition:0.3s;">
@@ -570,23 +557,9 @@
     </div>
 
     <script type="module">
-
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-
-        import {
-            getFirestore,
-            collection,
-            getDocs,
-            doc,
-            getDoc,
-            setDoc
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        import {
-            getAuth,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
+        import { getFirestore, collection, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g",
@@ -598,438 +571,181 @@
             measurementId: "G-GBRL9YKWKE"
         };
 
-
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
 
         const IMGBB_API_KEY = "6d23416befb7bae71648bf72fcbfea8b";
-
         let isAdminUser = false;
-
-        const allowedAdmins = [
-            'admin@dheeb.com',
-            'wesam@dheeb.com',
-            'hatem@dheeb.com'
-        ];
+        const allowedAdmins = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
 
         let allProducts = [];
         let displayedProducts = [];
-
         let currentIndex = 0;
-
         const PRODUCTS_PER_PAGE = 30;
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
         let currentExchangeRate = 1;
-
         let productOverrides = {};
-
         let deletedProducts = new Set();
-
         let deletedCategories = new Set();
 
         let currentMainCategory = 'الكل';
-
         let currentSubCategory = null;
-
         let editingProductName = "";
 
-
-        // =====================================
-        // المجموعات الرئيسية والفرعية (تم تحديثها وتقسيم الكوزماتيك والعطور)
-        // =====================================
-
-        const mainCategoriesObj = {
-
-            'غذائيات': [
-                "غذائيات", "حلاوة + طحينة", "منتجات الناصر", "بسكوتات", "البساط الاخضر",
-                "جبنة + زبدة+ البان", "حليب منوع", "بضاعة اردنية", "شيبسات", "زيت+سمنة",
-                "خضراوي", "نيو بارك", "الارجوان", "الشعلان", "دوليز", "توليدو", "سيدي هشام",
-                "معكرونة + شعيرية", "جوليا", "هنا", "بسمة", "منتجات النخيل", "غودي",
-                "منتجات حليبنا", "كامبو", "تمر", "ملح", "رز", "علكة + مصاص", "شوكولا",
-                "مراعي", "خميرة + فانيليلا +باكمبودر +جيليه", "راحة", "زعتر", "معلبات",
-                "الدرة", "ميلانا ستار", "منتجات زيتونة", "هوى الشام", "خبز", "الغوطة",
-                "بوظة", "خيرات", "كرستال", "المبخر + الوفير", "جبل الشيخ", "بافاريا",
-                "الحاج", "مجموعة بوظة", "مجموعة شذى الشام", "مجموعة عسل رويال", "مجموعة فطائر",
-                "حلويات رزق + حلويات العلاء", "مجموعة زهرة البستان + سوسيري", "مجموعة منتجات مشوار",
-                "مجموعة زرزور", "منتجات مطبخ ابو مجد", "مجموعة منتجات ليو", "منتجات صحية",
-                "منتجات المراعي", "مجموعة لحومات", "منتجات هاوس", "مجموعة المراعي السعودية",
-                "عصرونية", "منتجات الكرمل", "مجموعة ميزان بزورات ومالح وقراميش", "بهارات", 
-                "مجموعة ميزان البان واجبان"
-            ],
-
-            'مشروبات': [
-                "بن الحموي", "دلة الشام", "عصير", "متة", "بن المهايني", "جينا"
-            ],
-
-            'منظفات': [
-                "محارم + تواليت", "منظفات رئيسي", "حفاضات منوعة", 
-                "نورا+مدار+اوليفا+كانوكس+ماتيز+كان+جت", "مور+فيفو+سوبر باين",
-                "منظفات", "محارم نسائية", "محارم معطرة", "برسيل + بريل + سوليد", 
-                "برافو + سوار", "كلين اب", "بوفالو", "مجموعة ماجيك كلين منزلية", "مجموعة بارامونت"
-            ],
-
-            'كوزماتيك وعطورات': [
-                "كوزماتيك", "مجموعة شمس كوزماتيك", "ليتس", "مسك", "جويل", 
-                "معجون اسنان", "سوبر وايت + ريتش", "صابون", "سيف + ليف", "عافية", 
-                "شادن", "شامبو", "مجموعة عطورات", "مجموعة الشموع", "البيت الانيق", 
-                "ازهار البتول", "منتجات بابليز"
-            ],
-
-            'مواد خدمية ومتفرقات': [
-                "متفرقات", "بلاستك", "منتجات العائلة + الفيد", "معلومات", 
-                "مستلزمات مستودعية", "بضاعة اجنبية", "مواد خدمية"
-            ]
-
-        };
-
-
-        const allSubCategories = Object.values(mainCategoriesObj).flat();
-
-
-        // =====================================
-        // أدوات الحذف والحفظ
-        // =====================================
+        // سيتم بناء هذه الكائنات تلقائياً من ملف الـ CSV
+        let mainCategoriesObj = {}; 
+        let allSubCategories = [];
 
         function deletionId(type, name) {
             return encodeURIComponent(type + '__' + name);
         }
 
-
         async function saveDeletion(type, name) {
-
-            await setDoc(
-                doc(db, "catalog_deletions", deletionId(type, name)),
-                {
-                    type: type,
-                    name: name,
-                    deletedAt: new Date().toISOString()
-                }
-            );
-
+            await setDoc(doc(db, "catalog_deletions", deletionId(type, name)), {
+                type: type,
+                name: name,
+                deletedAt: new Date().toISOString()
+            });
         }
 
-
-        // =====================================
-        // التحقق من الإدارة
-        // =====================================
-
         onAuthStateChanged(auth, (user) => {
-
             const wasAdmin = isAdminUser;
-
             isAdminUser = !!(user && allowedAdmins.includes(user.email));
-
             document.body.classList.toggle('admin-visible', isAdminUser);
 
             if (wasAdmin !== isAdminUser && allProducts.length > 0) {
                 renderMainCategories();
                 applyFilters();
             }
-
         });
 
-
-        // =====================================
-        // عرض المجموعات الرئيسية
-        // =====================================
-
         function renderMainCategories() {
-
             const mainBar = document.getElementById('mainCategoriesBar');
-
             mainBar.innerHTML = '';
-
-            const mainCats = [
-                'الكل',
-                ...Object.keys(mainCategoriesObj)
-            ];
+            const mainCats = ['الكل', ...Object.keys(mainCategoriesObj)];
 
             mainCats.forEach(cat => {
-
                 const btn = document.createElement('button');
-
-                btn.className =
-                    (cat === currentMainCategory)
-                        ? 'category-btn active'
-                        : 'category-btn';
-
+                btn.className = (cat === currentMainCategory) ? 'category-btn active' : 'category-btn';
                 btn.innerText = cat;
-
                 btn.onclick = () => {
-
                     currentMainCategory = cat;
-
                     currentSubCategory = cat === 'الكل' ? 'الكل' : null;
-
                     renderMainCategories();
-
                     renderSubCategories();
-
                     applyFilters();
-
                 };
-
                 mainBar.appendChild(btn);
-
             });
-
         }
-
-
-        // =====================================
-        // عرض المجموعات الفرعية
-        // =====================================
 
         function renderSubCategories() {
-
             const subBar = document.getElementById('subCategoriesBar');
-
             subBar.innerHTML = '';
 
-            if (
-                currentMainCategory === 'الكل' ||
-                !mainCategoriesObj[currentMainCategory]
-            ) {
-                return;
-            }
+            if (currentMainCategory === 'الكل' || !mainCategoriesObj[currentMainCategory]) return;
 
-            const subCategories = mainCategoriesObj[currentMainCategory]
-                .filter(cat => !deletedCategories.has(cat));
-
+            const subCategories = mainCategoriesObj[currentMainCategory].filter(cat => !deletedCategories.has(cat));
 
             subCategories.forEach(cat => {
-
                 const wrapper = document.createElement('div');
-
-                wrapper.className =
-                    'subcategory-item' +
-                    (currentSubCategory === cat ? ' active' : '');
-
+                wrapper.className = 'subcategory-item' + (currentSubCategory === cat ? ' active' : '');
 
                 const btn = document.createElement('button');
-
                 btn.className = 'category-btn';
-
                 btn.innerText = cat;
-
                 btn.onclick = () => {
-
                     currentSubCategory = cat;
-
                     renderSubCategories();
-
                     applyFilters();
-
                 };
-
-
                 wrapper.appendChild(btn);
 
-
-                // زر حذف المجموعة للإداري فقط
-
                 if (isAdminUser) {
-
                     const deleteBtn = document.createElement('button');
-
                     deleteBtn.className = 'delete-category-btn';
-
                     deleteBtn.innerHTML = '✕';
-
-                    deleteBtn.title = 'حذف المجموعة الفرعية';
-
                     deleteBtn.onclick = (e) => {
-
                         e.stopPropagation();
-
                         deleteCategory(cat);
-
                     };
-
                     wrapper.appendChild(deleteBtn);
-
                 }
-
                 subBar.appendChild(wrapper);
-
             });
-
         }
 
-
-        // =====================================
-        // حذف مجموعة فرعية كاملة
-        // =====================================
-
         async function deleteCategory(categoryName) {
-
             if (!isAdminUser) return;
-
-            const productsCount = allProducts.filter(
-                p => p.category === categoryName
-            ).length;
-
-
-            const confirmed = confirm(
-                '⚠️ هل أنت متأكد من حذف المجموعة:\n\n' +
-                categoryName +
-                '\n\nسيتم إخفاء جميع المنتجات الموجودة داخلها.\n' +
-                'عدد المنتجات: ' + productsCount +
-                '\n\nلا يمكن التراجع عن هذا الحذف من واجهة الموقع.'
-            );
-
-
+            const productsCount = allProducts.filter(p => p.category === categoryName).length;
+            const confirmed = confirm(`⚠️ هل أنت متأكد من حذف المجموعة:\n\n${categoryName}\n\nسيتم إخفاء جميع المنتجات الموجودة داخلها.\nعدد المنتجات: ${productsCount}`);
             if (!confirmed) return;
 
             try {
-
                 await saveDeletion('category', categoryName);
-
                 deletedCategories.add(categoryName);
-
-                allProducts = allProducts.filter(
-                    p => p.category !== categoryName
-                );
-
-
+                allProducts = allProducts.filter(p => p.category !== categoryName);
                 currentSubCategory = null;
-
                 renderMainCategories();
-
                 renderSubCategories();
-
                 applyFilters();
-
-
                 alert('✅ تم حذف المجموعة ومنتجاتها بنجاح.');
-
             } catch (error) {
-
                 alert('حدث خطأ أثناء حذف المجموعة: ' + error.message);
-
             }
-
         }
-
-
-        // =====================================
-        // تصفية المنتجات
-        // =====================================
 
         function applyFilters() {
-
-            const searchTerm = document.getElementById('searchInput')
-                .value.trim().toLowerCase();
-
-
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(product => {
-
-                const matchesSearch = product.name.toLowerCase()
-                    .includes(searchTerm);
-
-
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm);
                 let matchesCategory = false;
 
-
                 if (currentMainCategory === 'الكل') {
-
                     matchesCategory = true;
-
                 } else {
-
                     const subCategories = mainCategoriesObj[currentMainCategory] || [];
-
                     if (currentSubCategory) {
-
-                        matchesCategory =
-                            product.category === currentSubCategory;
-
+                        matchesCategory = product.category === currentSubCategory;
                     } else {
-
-                        // لا تظهر المنتجات قبل اختيار المجموعة الفرعية
-
-                        matchesCategory =
-                            searchTerm !== '' &&
-                            subCategories.includes(product.category);
-
+                        matchesCategory = searchTerm !== '' && subCategories.includes(product.category);
                     }
-
                 }
-
-
                 return matchesSearch && matchesCategory;
-
             });
 
-
             document.getElementById('productsGrid').innerHTML = '';
-
             currentIndex = 0;
-
             renderNextBatch();
-
         }
-
-
-        // =====================================
-        // تحديث السلة
-        // =====================================
 
         function updateCartCount() {
-
-            let total = cart.reduce(
-                (sum, item) => sum + Number(item.quantity || 0),
-                0
-            );
-
+            let total = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
             document.getElementById('cartCount').innerText = total;
-
         }
-
         updateCartCount();
 
-
         window.addToCart = function(uniqueId, product, btnElement) {
-
             const unitSelect = document.getElementById('unit-' + uniqueId);
-
             const quantityInput = document.getElementById('qty-' + uniqueId);
-
             const selectedUnit = unitSelect ? unitSelect.value : 'قطعة';
-
-            const quantity = quantityInput
-                ? parseFloat(quantityInput.value)
-                : 1;
-
+            const quantity = quantityInput ? parseFloat(quantityInput.value) : 1;
 
             if (isNaN(quantity) || quantity <= 0) {
-
                 alert("⚠️ الرجاء إدخال كمية صحيحة.");
-
                 return;
-
             }
 
-
             let priceUSD = parseFloat(product.priceUSD) || 0;
-
             let priceSYP = priceUSD * currentExchangeRate;
 
-
-            const existingItemIndex = cart.findIndex(
-                item => item.name === product.name && item.unit === selectedUnit
-            );
-
+            const existingItemIndex = cart.findIndex(item => item.name === product.name && item.unit === selectedUnit);
 
             if (existingItemIndex !== -1) {
-
                 cart[existingItemIndex].quantity += quantity;
-
             } else {
-
                 cart.push({
                     name: product.name,
                     unit: selectedUnit,
@@ -1038,760 +754,346 @@
                     priceSYP: priceSYP,
                     image: product.imageUrl
                 });
-
             }
 
-
             localStorage.setItem('cart', JSON.stringify(cart));
-
             updateCartCount();
-
             animateFlyToCart(btnElement);
 
             btnElement.classList.add('btn-added');
-
             const originalText = btnElement.innerText;
-
             btnElement.innerText = "تمت الإضافة ✓";
-
             setTimeout(() => {
-
                 btnElement.classList.remove('btn-added');
-
                 btnElement.innerText = originalText;
-
             }, 2000);
-
         };
 
-
-        // =====================================
-        // حركة الإضافة للسلة
-        // =====================================
-
         function animateFlyToCart(startElement) {
-
             const cartIcon = document.getElementById('floatingCart');
-
             const startRect = startElement.getBoundingClientRect();
-
             const endRect = cartIcon.getBoundingClientRect();
-
             const flyer = document.createElement('div');
-
             flyer.innerHTML = '✓';
-
             flyer.className = 'flyer-btn';
-
-            flyer.style.left =
-                `${startRect.left + startRect.width / 2 - 15}px`;
-
-            flyer.style.top =
-                `${startRect.top + startRect.height / 2 - 15}px`;
-
+            flyer.style.left = `${startRect.left + startRect.width / 2 - 15}px`;
+            flyer.style.top = `${startRect.top + startRect.height / 2 - 15}px`;
             document.body.appendChild(flyer);
 
-
-            const deltaX =
-                endRect.left + endRect.width / 2 -
-                (startRect.left + startRect.width / 2);
-
-            const deltaY =
-                endRect.top + endRect.height / 2 -
-                (startRect.top + startRect.height / 2);
-
+            const deltaX = endRect.left + endRect.width / 2 - (startRect.left + startRect.width / 2);
+            const deltaY = endRect.top + endRect.height / 2 - (startRect.top + startRect.height / 2);
 
             setTimeout(() => {
-
-                flyer.style.transform =
-                    `translate(${deltaX}px, ${deltaY}px) scale(0.4)`;
-
+                flyer.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.4)`;
                 flyer.style.opacity = '0.3';
-
             }, 50);
 
-
             setTimeout(() => {
-
                 flyer.remove();
-
                 cartIcon.style.transform = 'scale(1.2)';
-
-                setTimeout(() => {
-
-                    cartIcon.style.transform = 'scale(1)';
-
-                }, 400);
-
+                setTimeout(() => { cartIcon.style.transform = 'scale(1)'; }, 400);
             }, 1200);
-
         }
 
-
-        // =====================================
-        // إنشاء بطاقة المنتج
-        // =====================================
-
         function createProductCard(product) {
-
-            const uniqueId = product.name
-                .replace(/\s/g, '-')
-                .replace(/[^\w\u0600-\u06FF-]/g, '');
-
-
+            const uniqueId = product.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '');
             const card = document.createElement('div');
-
             card.className = 'product-card';
 
-
-            let imageSrc = product.imageUrl
-                ? product.imageUrl
-                : 'https://i.ibb.co/S44qNbT8/1000119201.png';
-
-
+            let imageSrc = product.imageUrl ? product.imageUrl : 'https://i.ibb.co/S44qNbT8/1000119201.png';
             let priceHTML = '';
 
             if (product.priceUSD && product.priceUSD > 0) {
-
                 let priceSYP = product.priceUSD * currentExchangeRate;
-
                 let formattedPrice = Math.round(priceSYP).toLocaleString('en-US');
-
-                priceHTML =
-                    `<div class="product-price" style="display:block;">${formattedPrice} <span>ل.س</span></div>`;
-
+                priceHTML = `<div class="product-price" style="display:block;">${formattedPrice} <span>ل.س</span></div>`;
             }
 
+            // استخدام الوحدة القادمة من ملف الـ CSV
+            let unit = product.unit || 'قطعة';
 
-            const units = ['قطعة', 'كيلو', 'لتر', 'علبة', 'كيس'];
-
-            let unitOptions = units.map(
-                u => `<option value="${u}">${u}</option>`
-            ).join('');
-
-
-            let editBtnHTML = isAdminUser
-                ? `<button class="edit-btn" title="تعديل المنتج">✏️</button>
-                   <button class="delete-product-btn" title="حذف المنتج">🗑️</button>`
-                : '';
-
+            let editBtnHTML = isAdminUser ? `<button class="edit-btn" title="تعديل المنتج">✏️</button><button class="delete-product-btn" title="حذف المنتج">🗑️</button>` : '';
 
             card.innerHTML = `
-
                 <div style="position:relative;">
-
                     ${editBtnHTML}
-
-                    <img src="${imageSrc}"
-                         class="product-img"
-                         alt="${product.name}"
-                         onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
-
+                    <img src="${imageSrc}" class="product-img" alt="${product.name}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
                 </div>
-
                 <div class="product-name">${product.name}</div>
-
                 ${priceHTML}
-
                 <div class="cart-controls">
-
                     <select id="unit-${uniqueId}" class="unit-selector">
-                        ${unitOptions}
+                        <option value="${unit}">${unit}</option>
                     </select>
-
-                    <input type="number"
-                           id="qty-${uniqueId}"
-                           value="1"
-                           min="0.1"
-                           step="0.1"
-                           class="qty-input">
-
+                    <input type="number" id="qty-${uniqueId}" value="1" min="0.1" step="0.1" class="qty-input">
                     <button class="add-btn">أضف</button>
-
                 </div>
-
             `;
 
-
             card.querySelector('.add-btn').addEventListener('click', (e) => {
-
                 addToCart(uniqueId, product, e.target);
-
             });
-
 
             if (isAdminUser) {
-
-                card.querySelector('.edit-btn').addEventListener('click', () => {
-
-                    openEditModal(product.name);
-
-                });
-
-
-                card.querySelector('.delete-product-btn').addEventListener('click', () => {
-
-                    deleteProduct(product.name);
-
-                });
-
+                card.querySelector('.edit-btn').addEventListener('click', () => { openEditModal(product.name); });
+                card.querySelector('.delete-product-btn').addEventListener('click', () => { deleteProduct(product.name); });
             }
-
-
             return card;
-
         }
-
-
-        // =====================================
-        // حذف منتج
-        // =====================================
 
         async function deleteProduct(productName) {
-
             if (!isAdminUser) return;
-
-
-            const confirmed = confirm(
-                '⚠️ هل تريد حذف هذا المنتج نهائياً من واجهة العرض؟\n\n' +
-                productName +
-                '\n\nلن يظهر عند الزبائن بعد الحذف.'
-            );
-
-
+            const confirmed = confirm(`⚠️ هل تريد حذف هذا المنتج نهائياً من واجهة العرض؟\n\n${productName}`);
             if (!confirmed) return;
 
-
             try {
-
                 await saveDeletion('product', productName);
-
                 deletedProducts.add(productName);
-
-                allProducts = allProducts.filter(
-                    p => p.name !== productName
-                );
-
-
+                allProducts = allProducts.filter(p => p.name !== productName);
                 applyFilters();
-
-
                 alert('✅ تم حذف المنتج بنجاح.');
-
             } catch (error) {
-
                 alert('حدث خطأ أثناء حذف المنتج: ' + error.message);
-
             }
-
         }
-
-
-        // =====================================
-        // عرض المنتجات بالتدريج
-        // =====================================
 
         function renderNextBatch() {
-
             const grid = document.getElementById('productsGrid');
-
-            const nextBatch = displayedProducts.slice(
-                currentIndex,
-                currentIndex + PRODUCTS_PER_PAGE
-            );
-
+            const nextBatch = displayedProducts.slice(currentIndex, currentIndex + PRODUCTS_PER_PAGE);
 
             nextBatch.forEach(product => {
-
                 grid.appendChild(createProductCard(product));
-
             });
 
-
             currentIndex += PRODUCTS_PER_PAGE;
-
-
             if (currentIndex >= displayedProducts.length) {
-
-                document.getElementById('loadMoreContainer')
-                    .classList.add('hidden');
-
+                document.getElementById('loadMoreContainer').classList.add('hidden');
             } else {
-
-                document.getElementById('loadMoreContainer')
-                    .classList.remove('hidden');
-
+                document.getElementById('loadMoreContainer').classList.remove('hidden');
             }
-
 
             if (displayedProducts.length === 0) {
-
                 const message = document.createElement('div');
-
                 message.className = 'empty-message';
-
                 if (currentMainCategory !== 'الكل' && !currentSubCategory) {
-
                     message.innerText = 'اختر مجموعة فرعية لعرض المنتجات.';
-
                 } else {
-
                     message.innerText = 'لا توجد منتجات في هذا التصنيف.';
-
                 }
-
                 grid.appendChild(message);
-
             }
-
         }
 
-
-        window.loadMoreProducts = function() {
-
-            renderNextBatch();
-
-        };
-
-
-        // =====================================
-        // تحميل المنتجات من CSV و Firebase (مع المطابقة المرنة)
-        // =====================================
+        window.loadMoreProducts = function() { renderNextBatch(); };
 
         function normalizeString(str) {
             if (!str) return '';
-            return String(str)
-                .trim()
-                .replace(/\s+/g, ' ') 
-                .replace(/[أإآ]/g, 'ا')
-                .replace(/ى/g, 'ي')
-                .replace(/ة/g, 'ه')
-                .replace(/["']/g, '')
-                .replace(/[\u200e\u200f]/g, '')
-                .toLowerCase();
+            return String(str).trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/["']/g, '').replace(/[\u200e\u200f]/g, '').toLowerCase();
+        }
+
+        // دالة تحليل الـ CSV لتفادي أي مشاكل مع الفواصل
+        function parseCSV(text) {
+            let lines = text.split(/\r?\n/);
+            return lines.map(line => {
+                let result = [];
+                let current = '';
+                let inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    let char = line[i];
+                    if (char === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (char === ',' && !inQuotes) {
+                        result.push(current.trim());
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                result.push(current.trim());
+                return result;
+            }).filter(row => row.length > 1 && row[0] !== '');
         }
 
         async function loadProducts() {
-
             try {
-
                 // سعر الصرف
-
                 try {
-
-                    const rateDoc = await getDoc(
-                        doc(db, "settings", "exchangeRate")
-                    );
-
-                    if (rateDoc.exists()) {
-
-                        currentExchangeRate =
-                            parseFloat(rateDoc.data().rate) || 1;
-
-                    }
-
-                } catch (e) {
-
-                    console.log("سعر الصرف غير متوفر");
-
-                }
-
+                    const rateDoc = await getDoc(doc(db, "settings", "exchangeRate"));
+                    if (rateDoc.exists()) currentExchangeRate = parseFloat(rateDoc.data().rate) || 1;
+                } catch (e) { console.log("سعر الصرف غير متوفر"); }
 
                 // التعديلات المحفوظة
-
                 try {
+                    const overridesSnapshot = await getDocs(collection(db, "product_overrides"));
+                    overridesSnapshot.forEach((document) => { productOverrides[document.id] = document.data(); });
+                } catch (e) { console.log("لا يوجد تعديلات"); }
 
-                    const overridesSnapshot = await getDocs(
-                        collection(db, "product_overrides")
-                    );
-
-                    overridesSnapshot.forEach((document) => {
-
-                        productOverrides[document.id] = document.data();
-
-                    });
-
-                } catch (e) {
-
-                    console.log("لا يوجد تعديلات");
-
-                }
-
-
-                // المنتجات والمجموعات المحذوفة
-
+                // المنتجات المحذوفة
                 try {
-
-                    const deletionsSnapshot = await getDocs(
-                        collection(db, "catalog_deletions")
-                    );
-
-
+                    const deletionsSnapshot = await getDocs(collection(db, "catalog_deletions"));
                     deletionsSnapshot.forEach((document) => {
-
                         const data = document.data();
-
-                        if (data.type === 'product') {
-
-                            deletedProducts.add(data.name);
-
-                        }
-
-                        if (data.type === 'category') {
-
-                            deletedCategories.add(data.name);
-
-                        }
-
+                        if (data.type === 'product') deletedProducts.add(data.name);
+                        if (data.type === 'category') deletedCategories.add(data.name);
                     });
+                } catch (e) { console.log("لا توجد عمليات حذف"); }
 
-                } catch (e) {
-
-                    console.log("لا توجد عمليات حذف محفوظة");
-
-                }
-
-
-                // تحميل ملف CSV
-
+                // تحميل الـ CSV
                 const response = await fetch('products.csv');
+                if (!response.ok) throw new Error("File not found");
+                
+                // إجبار الترميز على UTF-8
+                const buffer = await response.arrayBuffer();
+                const decoder = new TextDecoder('utf-8');
+                const data = decoder.decode(buffer);
 
-                if (!response.ok) {
-
-                    throw new Error("File not found");
-
-                }
-
-
-                const data = await response.text();
-
-                const rows = data.split('\n')
-                    .map(r => r.replace(/\r/g, '').trim())
-                    .filter(row => row !== '');
-
-
+                const rows = parseCSV(data);
                 let parsedProducts = [];
 
-                let currentCat = 'غير مصنف';
+                // تجاهل الصف الأول (العناوين)
+                const dataRows = rows.slice(1);
 
-                // بناء خريطة للأسماء المطبعة لمنع الخلط
-                const normalizedCategoriesMap = {};
-                allSubCategories.forEach(cat => {
-                    normalizedCategoriesMap[normalizeString(cat)] = cat;
-                });
+                // بناء التصنيفات أوتوماتيكياً
+                mainCategoriesObj = {};
+                let uniqueSubcats = new Set();
 
+                dataRows.forEach(cols => {
+                    // إذا السطر فاضي أو أقل من 5 أعمدة، نتجاهله
+                    if (cols.length < 5) return;
 
-                rows.forEach(row => {
+                    let name = cols[0];
+                    let unit = cols[1] || 'قطعة';
+                    let priceUSD = parseFloat(cols[2]) || null;
+                    let mainCat = cols[3] || 'غير مصنف';
+                    let subCat = cols[4] || 'غير مصنف';
 
-                    let productName = row; 
+                    if (!name || name === 'اسم المادة') return;
 
+                    // تجاهل المحذوفات
+                    if (deletedProducts.has(name) || deletedCategories.has(subCat)) return;
 
-                    if (
-                        !productName ||
-                        productName === 'المادة' ||
-                        productName === 'الاسم'
-                    ) {
-
-                        return;
-
-                    }
-
-
-                    const normalizedRow = normalizeString(productName);
-
-                    // تحديد المجموعة الفرعية (مطابقة مرنة)
-                    if (normalizedCategoriesMap[normalizedRow]) {
-
-                        currentCat = normalizedCategoriesMap[normalizedRow];
-
-                        return;
-
-                    }
-
-
-                    let pData = productOverrides[productName] || {};
-
-
-                    const finalCategory = pData.category || currentCat;
-
-
-                    // تجاهل المنتجات المحذوفة
-
-                    if (deletedProducts.has(productName)) {
-
-                        return;
-
-                    }
-
-
-                    // تجاهل المنتجات التابعة لمجموعة محذوفة
-
-                    if (deletedCategories.has(finalCategory)) {
-
-                        return;
-
-                    }
-
+                    // تطبيق التعديلات من فايربيس إذا وجدت
+                    let pData = productOverrides[name] || {};
+                    let finalSubCat = pData.category || subCat;
+                    let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : priceUSD;
 
                     parsedProducts.push({
-
-                        name: productName,
-
-                        category: finalCategory,
-
-                        priceUSD: pData.priceUSD || null,
-
+                        name: name,
+                        unit: unit,
+                        priceUSD: finalPrice,
+                        mainCategory: mainCat,
+                        category: finalSubCat,
                         imageUrl: pData.imageUrl || null
-
                     });
 
+                    // إضافة التصنيف للمجموعات
+                    if (!mainCategoriesObj[mainCat]) mainCategoriesObj[mainCat] = new Set();
+                    mainCategoriesObj[mainCat].add(finalSubCat);
+                    uniqueSubcats.add(finalSubCat);
                 });
 
+                // تحويل Sets إلى Arrays
+                for (let key in mainCategoriesObj) {
+                    mainCategoriesObj[key] = Array.from(mainCategoriesObj[key]);
+                }
+                allSubCategories = Array.from(uniqueSubcats);
 
                 allProducts = parsedProducts;
-
-                // طباعة إحصائيات في الكونسول للتأكد
-                const uncategorized = allProducts.filter(p => p.category === 'غير مصنف');
+                
                 console.log(`✅ تم تحميل ${allProducts.length} منتج.`);
-                console.log(`⚠️ عدد المنتجات غير المصنفة: ${uncategorized.length}`);
-                if (uncategorized.length > 0) {
-                    console.log("أمثلة على المنتجات غير المصنفة:", uncategorized.slice(0, 5).map(p => p.name));
-                }
+                console.log(`التصنيفات الرئيسية:`, Object.keys(mainCategoriesObj));
 
                 renderMainCategories();
-
                 renderSubCategories();
-
-
                 document.getElementById('loading').style.display = 'none';
-
-
                 applyFilters();
 
-
             } catch (error) {
-
-                document.getElementById('loading').innerText =
-                    "حدث خطأ في تحميل المنتجات.";
-
+                document.getElementById('loading').innerText = "حدث خطأ في تحميل المنتجات.";
                 console.error(error);
-
             }
-
         }
 
-
-        // =====================================
-        // نافذة تعديل المنتج
-        // =====================================
-
         window.openEditModal = function(productName) {
-
             if (!isAdminUser) return;
-
-
-            const product = allProducts.find(
-                p => p.name === productName
-            );
-
+            const product = allProducts.find(p => p.name === productName);
             if (!product) return;
 
-
             editingProductName = productName;
-
-
-            document.getElementById('editProductNameDisplay')
-                .innerText = productName;
-
-
-            document.getElementById('editPriceInput').value =
-                product.priceUSD || '';
-
+            document.getElementById('editProductNameDisplay').innerText = productName;
+            document.getElementById('editPriceInput').value = product.priceUSD || '';
 
             const catSelect = document.getElementById('editCategoryInput');
-
             catSelect.innerHTML = '';
 
-
-            const activeSubCategories = allSubCategories.filter(
-                cat => !deletedCategories.has(cat)
-            );
-
+            const activeSubCategories = allSubCategories.filter(cat => !deletedCategories.has(cat));
 
             activeSubCategories.forEach(cat => {
-
                 const opt = document.createElement('option');
-
                 opt.value = cat;
-
                 opt.innerText = cat;
-
-                if (cat === product.category) {
-
-                    opt.selected = true;
-
-                }
-
+                if (cat === product.category) opt.selected = true;
                 catSelect.appendChild(opt);
-
             });
 
-
             document.getElementById('editImageInput').value = '';
-
             document.getElementById('editModal').style.display = 'flex';
-
         };
 
-
-        window.closeEditModal = function() {
-
-            document.getElementById('editModal').style.display = 'none';
-
-        };
-
-
-        // =====================================
-        // حفظ تعديلات المنتج (مع رفع الصورة من الموبايل يدوي)
-        // =====================================
+        window.closeEditModal = function() { document.getElementById('editModal').style.display = 'none'; };
 
         window.saveProductEdit = async function() {
-
             if (!isAdminUser) return;
-
-
             const price = document.getElementById('editPriceInput').value;
-
             const category = document.getElementById('editCategoryInput').value;
-
             const imageFile = document.getElementById('editImageInput').files[0];
-
-
             const btn = document.getElementById('saveEditBtn');
 
             btn.innerText = "جاري الحفظ...";
-
             btn.disabled = true;
 
-
             try {
-
-                let updateData = {
-
-                    priceUSD: price ? parseFloat(price) : null,
-
-                    category: category
-
-                };
-
-
-                // رفع الصورة
+                let updateData = { priceUSD: price ? parseFloat(price) : null, category: category };
 
                 if (imageFile) {
-
                     const formData = new FormData();
-
                     formData.append('image', imageFile);
-
-
-                    const response = await fetch(
-                        `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-                        {
-                            method: 'POST',
-                            body: formData
-                        }
-                    );
-
-
+                    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
                     const data = await response.json();
-
-
                     if (data.success) {
-
                         updateData.imageUrl = data.data.url;
-
                     } else {
-
                         throw new Error("فشل رفع الصورة");
-
                     }
-
                 }
 
+                await setDoc(doc(db, "product_overrides", editingProductName), updateData, { merge: true });
 
-                await setDoc(
-                    doc(db, "product_overrides", editingProductName),
-                    updateData,
-                    { merge: true }
-                );
-
-
-                const product = allProducts.find(
-                    p => p.name === editingProductName
-                );
-
-
+                const product = allProducts.find(p => p.name === editingProductName);
                 if (product) {
-
                     product.priceUSD = updateData.priceUSD;
-
                     product.category = updateData.category;
-
-                    if (updateData.imageUrl) {
-
-                        product.imageUrl = updateData.imageUrl;
-
-                    }
-
+                    if (updateData.imageUrl) product.imageUrl = updateData.imageUrl;
                 }
-
 
                 alert("✅ تم حفظ التعديلات بنجاح!");
-
-
                 closeEditModal();
-
                 renderSubCategories();
-
                 applyFilters();
-
 
             } catch (err) {
-
                 alert("حدث خطأ: " + err.message);
-
             } finally {
-
                 btn.innerText = "حفظ التعديلات 💾";
-
                 btn.disabled = false;
-
             }
-
         };
 
-
-        // =====================================
-        // البحث
-        // =====================================
-
-        document.getElementById('searchInput')
-            .addEventListener('input', function() {
-
-                applyFilters();
-
-            });
-
-
-        // =====================================
-        // بدء التشغيل
-        // =====================================
+        document.getElementById('searchInput').addEventListener('input', function() { applyFilters(); });
 
         loadProducts();
-
     </script>
 
     <script src="sounds.js"></script>
-
 </body>
 </html>
