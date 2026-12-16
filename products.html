@@ -998,6 +998,40 @@
                 }
                 allSubCategories = Array.from(uniqueSubcats);
 
+                // ✅✅✅ إضافة منتجات جديدة من لوحة التحكم (custom_products) ✅✅✅
+                try {
+                    const customSnap = await getDocs(collection(db, "custom_products"));
+                    customSnap.forEach(docSnap => {
+                        const cd = docSnap.data();
+                        if (!cd.name || !cd.mainCategory || !cd.subCategory) return;
+                        if (deletedProducts.has(cd.name) || deletedCategories.has(cd.subCategory)) return;
+
+                        let pData = productOverrides[cd.name] || {};
+                        let finalSubCat = pData.category || cd.subCategory;
+                        let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
+
+                        parsedProducts.push({
+                            name: cd.name,
+                            unit: cd.unit || 'قطعة',
+                            priceUSD: finalPrice,
+                            mainCategory: cd.mainCategory,
+                            category: finalSubCat,
+                            imageUrl: pData.imageUrl || cd.imageUrl || null
+                        });
+
+                        if (!mainCategoriesObj[cd.mainCategory]) mainCategoriesObj[cd.mainCategory] = [];
+                        if (!mainCategoriesObj[cd.mainCategory].includes(finalSubCat)) {
+                            mainCategoriesObj[cd.mainCategory].push(finalSubCat);
+                        }
+                        if (!allSubCategories.includes(finalSubCat)) {
+                            allSubCategories.push(finalSubCat);
+                        }
+                    });
+                } catch (e) {
+                    console.log("custom_products غير متاحة (تحقق من قواعد Firebase):", e);
+                }
+                // ✅✅✅ نهاية الإضافة ✅✅✅
+
                 allProducts = parsedProducts;
                 
                 console.log(`✅ تم تحميل ${allProducts.length} منتج.`);
