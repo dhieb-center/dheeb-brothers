@@ -9,7 +9,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
-        /* ✅ ألوان الفاتورة (بيج + خمري) */
         :root {
             --bg-main: #fdfaf3;        
             --bg-darker: #f4ecd8;      
@@ -28,7 +27,6 @@
             width: 100%; min-height: 100vh;
         }
         
-        /* ✅ ورقة الفاتورة مع الزخرفة الخمرية */
         .invoice-box { 
             background-color: var(--bg-main); 
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%234a1118' stroke-width='1.5' stroke-opacity='0.15' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='60,10 75,30 100,25 90,50 115,60 90,70 100,95 75,90 60,110 45,90 20,95 30,70 5,60 30,50 20,25 45,30'/%3E%3Crect x='25' y='25' width='70' height='70'/%3E%3Crect x='25' y='25' width='70' height='70' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Cpath d='M0,0 L25,25 M120,0 L95,25 M0,120 L25,95 M120,120 L95,95'/%3E%3Ccircle cx='0' cy='0' r='20'/%3E%3Ccircle cx='120' cy='0' r='20'/%3E%3Ccircle cx='0' cy='120' r='20'/%3E%3Ccircle cx='120' cy='120' r='20'/%3E%3C/g%3E%3C/svg%3E");
@@ -41,10 +39,8 @@
             border-bottom: 8px solid var(--wine);
         }
         
-        /* --- رأس الفاتورة --- */
         .invoice-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid var(--wine); padding-bottom: 20px; margin-bottom: 25px; }
         
-        /* ✅ اللوغو */
         .invoice-logo img { 
             width: 110px; height: auto; object-fit: contain; 
             filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));
@@ -57,7 +53,6 @@
 
         .invoice-title { font-size: 18px; color: var(--bg-main); background-color: var(--wine); font-weight: 900; margin-top: 10px; padding: 3px 15px; border-radius: 20px; display: inline-block; }
 
-        /* --- تفاصيل الزبون --- */
         .invoice-details-grid { 
             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;
             margin-bottom: 25px; 
@@ -68,7 +63,6 @@
         .detail-col p { margin: 5px 0; font-size: 14px; color: var(--text-dark); }
         .detail-col strong { color: var(--wine); font-weight: 700; }
 
-        /* --- الجدول --- */
         .table-responsive { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 25px; border: 2px solid var(--wine); }
         th { background-color: var(--wine); color: var(--bg-main); padding: 12px 10px; font-size: 15px; font-weight: 700; text-align: right; border: 1px solid var(--wine); }
@@ -76,10 +70,8 @@
         .item-name { font-weight: 700; color: var(--wine); }
         .item-qty { font-weight: 700; color: var(--wine); text-align: center; }
 
-        /* ✅ صف المجموع الكلي */
         tfoot td { background-color: rgba(244, 236, 216, 0.95); border: 1px solid var(--wine); font-size: 16px; font-weight: 900; color: var(--wine); }
 
-        /* --- صناديق الاستلام والملاحظات --- */
         .extra-info { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 15px; flex-wrap: wrap; }
         .info-box { flex: 1; min-width: 100%; border: 1px solid var(--wine); border-radius: 6px; padding: 15px; background: rgba(244, 236, 216, 0.95); box-sizing: border-box; }
         .info-box h4 { color: var(--wine); margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--wine); padding-bottom: 5px; }
@@ -93,14 +85,12 @@
         .radio-label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-dark); font-size: 14px; cursor: pointer;}
         .radio-label input { accent-color: var(--wine); }
 
-        /* --- التذييل --- */
         .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid var(--wine); padding-top: 20px; margin-top: 20px; flex-wrap: wrap; gap: 15px;}
         .footer-text p { font-size: 13px; color: var(--text-dark); margin: 5px 0; font-weight: 600; }
         .footer-text .thanks { font-size: 17px; color: var(--wine); font-weight: 900; }
         .signature { text-align: center; font-size: 14px; color: var(--text-dark); font-weight: 600;}
         .signature-line { width: 120px; border-bottom: 1px solid var(--wine); margin-top: 25px; }
 
-        /* --- الأزرار --- */
         .actions { display: flex; gap: 12px; margin-top: 0; padding: 20px; width: 100%; box-sizing: border-box; flex-direction: column; align-items: center; background-color: var(--bg-darker); border-top: 2px solid var(--wine); }
         .btn { padding: 12px 20px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; transition: 0.3s; border: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 90%; max-width: 320px; }
         .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); font-size: 15px; }
@@ -122,6 +112,15 @@
         .ios-notification .content { flex: 1; text-align: right; }
         .ios-notification .title { font-weight: 800; font-size: 14px; color: var(--wine); margin: 0 0 2px 0; }
         .ios-notification .message { font-size: 13px; color: var(--text-dark); margin: 0; line-height: 1.4; }
+
+        /* ✅ زر حفظ الصورة في الألبوم (يظهر على iOS فقط) */
+        #saveImageBtnIOS {
+            display: none;
+            margin-top: 12px;
+        }
+        body.is-ios #saveImageBtnIOS {
+            display: inline-flex;
+        }
         
         @media print {
             body { background-color: var(--bg-main); padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -145,7 +144,6 @@
     <div class="invoice-box" id="invoiceBox">
         <div class="invoice-header">
             <div class="invoice-logo">
-                <!-- ✅ دمج اللوغو باستخدام وسيط آمن (weserv) لضمان ظهوره دائماً في الصورة بدون مشاكل CORS -->
                 <img src="https://images.weserv.nl/?url=i.ibb.co/S44qNbT8/1000119201.png" alt="لوجو سنتر الذيب" crossorigin="anonymous" id="invoiceLogo">
             </div>
             <div class="invoice-info" style="text-align: left;">
@@ -237,10 +235,13 @@
     <div id="imageModal" class="modal-image-overlay">
         <div class="modal-image-content">
             <h3 style="color: var(--wine); margin: 0 0 10px 0; font-size: 16px;">صورة الفاتورة</h3>
-            <p style="font-size: 12px; color: var(--text-red); margin-bottom: 10px; font-weight: bold;">(اضغط مطولاً على الصورة واختر "حفظ الصورة")</p>
+            <p id="modalInstruction" style="font-size: 12px; color: var(--text-red); margin-bottom: 10px; font-weight: bold;">(اضغط مطولاً على الصورة واختر "حفظ الصورة")</p>
             <img id="generatedImage" src="" alt="الفاتورة">
         </div>
-        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: var(--wine); color: var(--bg-main); padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px; font-weight:bold; border: 1px solid var(--wine);">
+        <button onclick="saveInvoiceImageToAlbum()" id="saveImageBtnIOS" class="btn" style="background-color: #25D366; color: #fff; padding: 12px; font-size: 15px; margin-top: 15px; max-width: 350px; font-weight:bold; border: 1px solid #25D366;">
+            💾 حفظ الصورة في الألبوم
+        </button>
+        <button onclick="document.getElementById('imageModal').style.display='none'" class="btn" style="background-color: var(--wine); color: var(--bg-main); padding: 12px; font-size: 15px; margin-top: 10px; max-width: 350px; font-weight:bold; border: 1px solid var(--wine);">
             إغلاق الصورة
         </button>
     </div>
@@ -280,6 +281,83 @@
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
         const invoiceBody = document.getElementById('invoiceBody');
         const actionButtons = document.getElementById('actionButtonsContainer');
+
+        // ✅✅✅ ============================================ ✅✅✅
+        // ✅✅✅ دوال مساعدة لآيفون (iOS) ✅✅✅
+        // ✅✅✅ ============================================ ✅✅✅
+
+        function isIOS() {
+            return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        // تفعيل CSS الخاص بآيفون (لإظهار زر الحفظ في الألبوم)
+        if (isIOS()) {
+            document.body.classList.add('is-ios');
+            const instructionEl = document.getElementById('modalInstruction');
+            if (instructionEl) {
+                instructionEl.innerText = '(اضغط على زر "حفظ الصورة في الألبوم" بالأسفل ثم اختر "حفظ الصورة")';
+            }
+        }
+
+        // تحويل dataURL إلى File (لازم لـ navigator.share على iOS)
+        function dataURLtoFile(dataurl, filename) {
+            const arr = dataurl.split(',');
+            const mimeMatch = arr[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new File([u8arr], filename, { type: mime });
+        }
+
+        // فتح واتساب (iOS بطريقة مختلفة عن أندرويد)
+        window.openWhatsApp = function(phone, message) {
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+            if (isIOS()) {
+                // على آيفون: لازم نستخدم window.location.href بدل window.open
+                // لأن PWA على iOS يحجب النوافذ المنبثقة
+                window.location.href = waUrl;
+            } else {
+                // على أندرويد والكمبيوتر: window.open يعمل بشكل مثالي
+                window.open(waUrl, '_blank');
+            }
+        };
+
+        // حفظ صورة الفاتورة في الألبوم (على iOS عبر Web Share API)
+        window.saveInvoiceImageToAlbum = async function() {
+            const imgSrc = document.getElementById('generatedImage').src;
+            if (!imgSrc) {
+                alert('لا توجد صورة للحفظ');
+                return;
+            }
+
+            try {
+                const file = dataURLtoFile(imgSrc, `فاتورة-سنتر-الذيب-${invNum}.jpg`);
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'فاتورة سنتر الذيب',
+                        text: 'فاتورة سنتر الذيب'
+                    });
+                } else {
+                    alert('متصفحك لا يدعم حفظ الصور مباشرة.\nاضغط مطولاً على الصورة ثم اختر "حفظ الصورة".');
+                }
+            } catch (err) {
+                // المستخدم أغلق قائمة المشاركة — لا مشكلة
+                if (err.name !== 'AbortError') {
+                    console.warn('Share failed:', err);
+                }
+            }
+        };
+
+        // ✅✅✅ ============================================ ✅✅✅
 
         onAuthStateChanged(auth, (user) => {
             const savedPhone = localStorage.getItem('customerPhone');
@@ -416,9 +494,9 @@
 
                 message += `\n💰 *المجموع الكلي:* ${grandTotalWA.toLocaleString('en-US')} ل.س\n`;
                 message += `\nشكراً!`;
-                const waLink = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(message)}`;
                 
-                window.open(waLink, '_blank');
+                // ✅ استدعاء دالة الفتح الذكية (تتعامل مع iOS وأندرويد)
+                window.openWhatsApp(ownerPhone, message);
                 
             } catch (error) {
                 console.error("خطأ في الحفظ:", error);
@@ -454,7 +532,6 @@
             const originalText = btn.innerHTML;
             btn.innerHTML = "جاري التجهيز...";
             
-            // ✅ انتظار تحميل اللوغو (لضمان ظهوره في الصورة)
             const logoImg = document.getElementById('invoiceLogo');
             if (logoImg && !logoImg.complete) {
                 showToast('جاري تحميل اللوغو...');
@@ -464,7 +541,6 @@
                 });
             }
             
-            // إعطاء المتصفح وقتاً إضافياً لإنهاء الرسم
             await new Promise(r => setTimeout(r, 500));
             showToast('جاري إنشاء الصورة...');
 
@@ -488,7 +564,6 @@
             
             extraInfo.innerHTML = summaryHTML;
 
-            // ✅ التقاط الصورة بجودة آمنة لجميع الأجهزة (1.5) لمنع انهيار سفاري
             html2canvas(invoiceBox, { 
                 scale: 1.5, 
                 backgroundColor: '#fdfaf3', 
@@ -496,7 +571,6 @@
                 allowTaint: true,
                 logging: false 
             }).then(canvas => {
-                // تحويل الصورة إلى صيغة JPEG لتقليل الحجم ومنع مشاكل الذاكرة في سفاري
                 const imgData = canvas.toDataURL('image/jpeg', 0.9);
                 
                 extraInfo.innerHTML = originalHTML;
