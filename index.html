@@ -72,7 +72,7 @@
         .logo-container { position: relative; width: 380px; height: 380px; display: flex; justify-content: center; align-items: center; margin-bottom: 40px; z-index: 20; }
         .botanical-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(0 0 8px rgba(201, 164, 92, 0.4)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.2'%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1' stroke-dasharray='2 8'/%3E%3Ccircle cx='200' cy='200' r='185' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='200' r='172' stroke-width='1'/%3E%3Cpath d='M200 28 C 260 60, 340 140, 372 200 C 340 260, 260 340, 200 372 C 140 340, 60 260, 28 200 C 60 140, 140 60, 200 28 Z'/%3E%3Cpath d='M200 45 C 250 75, 325 150, 355 200 C 325 250, 250 325, 200 355 C 150 325, 75 250, 45 200 C 75 150, 150 75, 200 45 Z'/%3E%3Cg%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(45 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(90 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(135 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(180 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(225 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(270 200 200)'/%3E%3Cpath d='M200 28 Q230 80 200 115 Q170 80 200 28 Z' transform='rotate(315 200 200)'/%3E%3C/g%3E%3Ccircle cx='200' cy='200' r='140' stroke-width='1.5' stroke-dasharray='10 5'/%3E%3Ccircle cx='200' cy='200' r='130' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"); background-size: cover; animation: spinContinuous 20s linear infinite; }
         @keyframes spinContinuous { 100% { transform: rotate(360deg); } }
-        .logo-inner { position: relative; width: 310px; height: 310px; border-radius: 50%; background: linear-gradient(145deg, #5c161e, #380b10); box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 2; overflow: hidden; animation: popIn 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+        .logo-inner { position: relative; width: 310px; height: 310px; border-radius: 50%; background: linear-gradient(145deg, #5c161e, #380b10); box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 2; overflow: hidden; animation: popIn 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards, logoIgnite 3.4s ease-out forwards; }
         @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
         .logo-wolf { width: 270px; height: auto; object-fit: contain; filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.9)); z-index: 3; }
         
@@ -359,6 +359,130 @@
             50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
         }
 
+        /* ✅✅✅ ============================================================ ✅✅✅ */
+        /* ✅✅✅ بخار خمري فخم عند فتح الواجهة ✅✅✅ */
+        /* ✅✅✅ ============================================================ ✅✅✅ */
+        .wine-smoke-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .smoke-puff {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+            opacity: 0;
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
+            background: radial-gradient(circle at 45% 45%, rgba(190,65,90,0.55) 0%, rgba(120,22,40,0.42) 35%, rgba(60,10,20,0.22) 60%, rgba(20,0,5,0) 78%);
+            animation: smokeRise 6s ease-out forwards;
+        }
+        .smoke-puff:nth-child(1) {
+            width: 360px; height: 360px;
+            left: 50%; bottom: -120px; margin-left: -180px;
+            --drift: -50px; --rot: -10deg;
+            animation-delay: 0s;
+        }
+        .smoke-puff:nth-child(2) {
+            width: 300px; height: 300px;
+            left: 22%; bottom: -90px;
+            --drift: -80px; --rot: -14deg;
+            animation-delay: 0.25s;
+            background: radial-gradient(circle at 45% 45%, rgba(201,164,92,0.25) 0%, rgba(120,22,40,0.4) 40%, rgba(60,10,20,0.2) 65%, transparent 80%);
+        }
+        .smoke-puff:nth-child(3) {
+            width: 340px; height: 340px;
+            left: 68%; bottom: -100px;
+            --drift: 70px; --rot: 12deg;
+            animation-delay: 0.4s;
+        }
+        .smoke-puff:nth-child(4) {
+            width: 280px; height: 280px;
+            left: 35%; bottom: -60px;
+            --drift: 40px; --rot: 8deg;
+            animation-delay: 0.6s;
+            filter: blur(60px);
+        }
+        .smoke-puff:nth-child(5) {
+            width: 320px; height: 320px;
+            left: 60%; bottom: -70px;
+            --drift: -40px; --rot: -8deg;
+            animation-delay: 0.8s;
+            filter: blur(55px);
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.55) rotate(0deg); }
+            12% { opacity: 0.95; }
+            55% { opacity: 0.6; }
+            100% { opacity: 0; transform: translate3d(var(--drift, 0px), -75vh, 0) scale(1.8) rotate(var(--rot, 12deg)); }
+        }
+
+        /* ✅✅✅ ============================================================ ✅✅✅ */
+        /* ✅✅✅ اشتعال الشعار أول ما يفتح الموقع ✅✅✅ */
+        /* ✅✅✅ ============================================================ ✅✅✅ */
+        @keyframes logoIgnite {
+            0% {
+                filter: brightness(0.3) saturate(0.6);
+                box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9);
+            }
+            12% {
+                filter: brightness(2.4) saturate(1.8) drop-shadow(0 0 25px rgba(255,120,20,0.95)) drop-shadow(0 0 55px rgba(200,20,20,0.85));
+            }
+            28% {
+                filter: brightness(1.9) saturate(1.5) drop-shadow(0 0 18px rgba(255,160,40,0.8)) drop-shadow(0 0 40px rgba(180,20,20,0.7));
+            }
+            55% {
+                filter: brightness(1.35) saturate(1.2) drop-shadow(0 0 10px rgba(255,180,80,0.5));
+            }
+            100% {
+                filter: brightness(1) saturate(1);
+                box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9);
+            }
+        }
+
+        .logo-ignite-halo {
+            position: absolute;
+            inset: -30px;
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 55%, rgba(255,200,90,0.95) 0%, rgba(255,110,20,0.75) 18%, rgba(200,30,30,0.45) 38%, rgba(80,10,20,0) 68%);
+            filter: blur(18px);
+            opacity: 0;
+            mix-blend-mode: screen;
+            animation: haloIgnite 3.4s ease-out forwards;
+        }
+        @keyframes haloIgnite {
+            0% { opacity: 0; transform: scale(0.6); }
+            12% { opacity: 1; transform: scale(1.15); }
+            35% { opacity: 0.75; transform: scale(1.05); }
+            60% { opacity: 0.35; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.95); }
+        }
+
+        .ignite-spark {
+            position: absolute;
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff3c4 0%, #ffb347 35%, #ff6a00 60%, rgba(255,60,0,0) 75%);
+            box-shadow: 0 0 10px rgba(255,140,30,0.9), 0 0 20px rgba(255,60,0,0.6);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 4;
+            animation: sparkFly 3.2s ease-out forwards;
+        }
+        .ignite-spark.s1 { left: 18%; top: 55%; --sx: -30px; --sy: -110px; animation-delay: 0.15s; }
+        .ignite-spark.s2 { left: 78%; top: 45%; --sx: 35px; --sy: -120px; animation-delay: 0.25s; }
+        .ignite-spark.s3 { left: 30%; top: 20%; --sx: -20px; --sy: -90px; animation-delay: 0.35s; }
+        .ignite-spark.s4 { left: 70%; top: 78%; --sx: 25px; --sy: -100px; animation-delay: 0.45s; }
+        @keyframes sparkFly {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+            10% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, -90px)) scale(0.3); }
+        }
+
         @media (max-width: 600px) {
             .offer-card { flex: 0 0 310px; }
             .offer-img-wrapper { width: 110px; }
@@ -371,6 +495,15 @@
     </style>
 </head>
 <body>
+
+    <!-- ✅✅✅ طبقة البخار الخمري الفخم عند فتح الواجهة ✅✅✅ -->
+    <div class="wine-smoke-layer" aria-hidden="true">
+        <span class="smoke-puff"></span>
+        <span class="smoke-puff"></span>
+        <span class="smoke-puff"></span>
+        <span class="smoke-puff"></span>
+        <span class="smoke-puff"></span>
+    </div>
 
     <div id="globalChatNotif">
         💬 <span id="notifText">رسالة جديدة!</span>
@@ -429,9 +562,16 @@
     <div class="hero-section">
         <div class="logo-container">
             <div class="botanical-frame"></div>
+            <!-- ✅ هالة الاشتعال خلف الشعار -->
+            <div class="logo-ignite-halo"></div>
             <div class="logo-inner">
                 <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
             </div>
+            <!-- ✅ شرر صغير يتطاير أثناء الاشتعال -->
+            <span class="ignite-spark s1"></span>
+            <span class="ignite-spark s2"></span>
+            <span class="ignite-spark s3"></span>
+            <span class="ignite-spark s4"></span>
         </div>
         
         <div class="brand">
