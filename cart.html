@@ -291,7 +291,6 @@
                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         }
 
-        // تفعيل CSS الخاص بآيفون (لإظهار زر الحفظ في الألبوم)
         if (isIOS()) {
             document.body.classList.add('is-ios');
             const instructionEl = document.getElementById('modalInstruction');
@@ -300,7 +299,6 @@
             }
         }
 
-        // تحويل dataURL إلى File (لازم لـ navigator.share على iOS)
         function dataURLtoFile(dataurl, filename) {
             const arr = dataurl.split(',');
             const mimeMatch = arr[0].match(/:(.*?);/);
@@ -314,22 +312,17 @@
             return new File([u8arr], filename, { type: mime });
         }
 
-        // فتح واتساب (iOS بطريقة مختلفة عن أندرويد)
         window.openWhatsApp = function(phone, message) {
             const encodedText = encodeURIComponent(message);
             const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
 
             if (isIOS()) {
-                // على آيفون: لازم نستخدم window.location.href بدل window.open
-                // لأن PWA على iOS يحجب النوافذ المنبثقة
                 window.location.href = waUrl;
             } else {
-                // على أندرويد والكمبيوتر: window.open يعمل بشكل مثالي
                 window.open(waUrl, '_blank');
             }
         };
 
-        // حفظ صورة الفاتورة في الألبوم (على iOS عبر Web Share API)
         window.saveInvoiceImageToAlbum = async function() {
             const imgSrc = document.getElementById('generatedImage').src;
             if (!imgSrc) {
@@ -350,7 +343,6 @@
                     alert('متصفحك لا يدعم حفظ الصور مباشرة.\nاضغط مطولاً على الصورة ثم اختر "حفظ الصورة".');
                 }
             } catch (err) {
-                // المستخدم أغلق قائمة المشاركة — لا مشكلة
                 if (err.name !== 'AbortError') {
                     console.warn('Share failed:', err);
                 }
@@ -495,7 +487,6 @@
                 message += `\n💰 *المجموع الكلي:* ${grandTotalWA.toLocaleString('en-US')} ل.س\n`;
                 message += `\nشكراً!`;
                 
-                // ✅ استدعاء دالة الفتح الذكية (تتعامل مع iOS وأندرويد)
                 window.openWhatsApp(ownerPhone, message);
                 
             } catch (error) {
@@ -507,6 +498,9 @@
             }
         }
 
+        // ✅✅✅ ============================================ ✅✅✅
+        // ✅✅✅ توليد صورة الفاتورة (نسخة محسّنة بدون SecurityError) ✅✅✅
+        // ✅✅✅ ============================================ ✅✅✅
         window.generateImage = async function(event) {
             if (!auth.currentUser && !localStorage.getItem('customerPhone')) {
                 alert("⚠️ عذراً، يجب عليك تسجيل الدخول أولاً.");
@@ -528,9 +522,10 @@
                 return; 
             }
 
-            const btn = event.target;
+            const btn = event.target.closest('button') || event.target;
             const originalText = btn.innerHTML;
             btn.innerHTML = "جاري التجهيز...";
+            btn.disabled = true;
             
             const logoImg = document.getElementById('invoiceLogo');
             if (logoImg && !logoImg.complete) {
@@ -564,38 +559,65 @@
             
             extraInfo.innerHTML = summaryHTML;
 
-            html2canvas(invoiceBox, { 
-                scale: 1.5, 
-                backgroundColor: '#fdfaf3', 
-                useCORS: true, 
-                allowTaint: true,
-                logging: false 
-            }).then(canvas => {
+            try {
+                // ✅ إعدادات آمنة: allowTaint = false لحل مشكلة SecurityError
+                const canvas = await html2canvas(invoiceBox, { 
+                    scale: 1.5, 
+                    backgroundColor: '#fdfaf3', 
+                    useCORS: true, 
+                    allowTaint: false,      // ← المفتاح لحل المشكلة
+                    logging: false,
+                    imageTimeout: 15000
+                });
+
                 const imgData = canvas.toDataURL('image/jpeg', 0.9);
-                
+
+                // ✅ استعادة قسم المعلومات الأصلي مع الحفاظ على الاختيارات والبيانات
                 extraInfo.innerHTML = originalHTML;
-                window.toggleAddress = function() {
-                    const dRadio = document.querySelector('input[name="delivery"]:checked').value;
-                    const aInput = document.getElementById('deliveryAddress');
-                    if (dRadio === 'delivery') aInput.style.display = 'block';
-                    else { aInput.style.display = 'none'; aInput.value = ''; }
-                };
-                document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+
+                const deliveryRadioEl = extraInfo.querySelector(`input[name="delivery"][value="${isDelivery ? 'delivery' : 'pickup'}"]`);
+                if (deliveryRadioEl) deliveryRadioEl.checked = true;
+
+                const addrEl = document.getElementById('deliveryAddress');
+                const notesEl = document.getElementById('orderNotes');
+                if (addrEl) {
+                    addrEl.value = addressInput;
+                    addrEl.style.display = isDelivery ? 'block' : 'none';
+                }
+                if (notesEl) notesEl.value = notesInput;
+
+                extraInfo.querySelectorAll('input[name="delivery"]').forEach(radio => {
                     radio.addEventListener('change', window.toggleAddress);
                 });
-                if (isDelivery) document.getElementById('deliveryAddress').style.display = 'block';
+
                 deleteButtons.forEach(b => b.style.visibility = 'visible');
-                
+
                 document.getElementById('generatedImage').src = imgData;
                 document.getElementById('imageModal').style.display = 'flex';
-                btn.innerHTML = originalText;
 
-            }).catch(err => {
-                alert("حدث خطأ أثناء إنشاء الصورة: " + err);
-                document.getElementById('extraInfoSection').innerHTML = originalHTML;
+            } catch (err) {
+                console.error("خطأ في إنشاء الصورة:", err);
+                alert("حدث خطأ أثناء إنشاء الصورة: " + (err && err.message ? err.message : err));
+
+                // استعادة القسم الأصلي في حالة الخطأ
+                extraInfo.innerHTML = originalHTML;
+                const deliveryRadioEl = extraInfo.querySelector(`input[name="delivery"][value="${isDelivery ? 'delivery' : 'pickup'}"]`);
+                if (deliveryRadioEl) deliveryRadioEl.checked = true;
+                const addrEl = document.getElementById('deliveryAddress');
+                const notesEl = document.getElementById('orderNotes');
+                if (addrEl) {
+                    addrEl.value = addressInput;
+                    addrEl.style.display = isDelivery ? 'block' : 'none';
+                }
+                if (notesEl) notesEl.value = notesInput;
+                extraInfo.querySelectorAll('input[name="delivery"]').forEach(radio => {
+                    radio.addEventListener('change', window.toggleAddress);
+                });
                 deleteButtons.forEach(b => b.style.visibility = 'visible');
+            } finally {
                 btn.innerHTML = originalText;
-            });
+                btn.disabled = false;
+            }
         }
 
         renderInvoice();
