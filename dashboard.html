@@ -174,7 +174,7 @@
         
         if ("Notification" in window) Notification.requestPermission();
 
-        // ✅✅✅ ضغط الصورة (نسخة آمنة 100% لا تنتج صورة بيضاء) ✅✅✅
+        // ✅✅✅ ضغط الصورة (نسخة آمنة 100%) ✅✅✅
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -204,7 +204,6 @@
                             canvas.width = width;
                             canvas.height = height;
                             const ctx = canvas.getContext('2d');
-                            // ✅ تعبئة خلفية بيضاء لمنع الشفافية (التي تظهر بيضاء أحياناً)
                             ctx.fillStyle = '#ffffff';
                             ctx.fillRect(0, 0, width, height);
                             ctx.drawImage(img, 0, 0, width, height);
@@ -256,7 +255,6 @@
                 compressedFile = file;
             }
 
-            // ✅ تحقق من حجم الصورة (أقل من 4MB)
             const sizeKB = compressedFile.size / 1024;
             if (sizeKB > 4000) {
                 throw new Error('الصورة كبيرة جداً (أكثر من 4MB). اختر صورة أصغر.');
@@ -507,4 +505,15 @@
                     div.className = 'customer-item';
                     div.innerHTML = `
                         <div>
-                            <div class="customer-name">${customer.fullName
+                            <div class="customer-name">${customer.fullName} ${verifyBadge}</div>
+                            <div class="customer-details">📞 ${customer.phone}</div>
+                        </div>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                            ${verifyBtn}
+                            <a href="chat.html?with=${customer.phone}&name=${encodeURIComponent(customer.fullName)}" class="btn-chat" style="padding: 8px 15px; font-size:13px;">💬 محادثة</a>
+                            ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
+                        </div>
+                    `;
+                    listContainer.appendChild(div);
+                });
+            } catch (error) { listContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
