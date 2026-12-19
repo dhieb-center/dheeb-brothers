@@ -79,7 +79,7 @@
             <input type="text" id="offerTitle" placeholder="اسم العرض (مثال: عرض على زيت الزيتون)">
             <input type="text" id="offerDesc" placeholder="وصف قصير للعرض (مثال: خصم 20% لليوم فقط)">
             <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج:</label>
-            <input type="file" id="offerImageInput" accept="image/jpeg,image/png,image/webp,image/gif">
+            <input type="file" id="offerImageInput" accept="image/*">
             <button class="btn-main" onclick="publishOffer(event)" style="background-color: #dc3545; border-color: #dc3545;">نشر العرض 🚀</button>
         </div>
 
@@ -112,7 +112,7 @@
             <label style="font-weight:bold; color:var(--wine); font-size:14px;">التصنيف الفرعي:</label>
             <input type="text" id="newProdSubCat" placeholder="مثال: بسكويت وشوكولا">
             <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج (اختياري):</label>
-            <input type="file" id="newProdImage" accept="image/jpeg,image/png,image/webp,image/gif">
+            <input type="file" id="newProdImage" accept="image/*">
             <button class="btn-main" onclick="addNewProduct(event)" style="background-color: #28a745; border-color: #28a745;">إضافة المنتج ✅</button>
         </div>
 
@@ -140,7 +140,7 @@
                 <label>السعر بالدولار:</label>
                 <input type="number" id="inputPrice" step="0.01">
                 <label>صورة المنتج:</label>
-                <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/gif">
+                <input type="file" id="imageFileInput" accept="image/*">
                 <button class="btn-main" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
                 <button class="btn-main" onclick="saveProductData(event)" style="margin-top: 10px;">حفظ التعديلات 💾</button>
             </div>
@@ -173,66 +173,55 @@
         
         if ("Notification" in window) Notification.requestPermission();
 
-        // ✅✅✅ ضغط الصورة - نسخة جديدة بـ createImageBitmap (API أصلي من المتصفح) ✅✅✅
+        // ✅ ضغط الصورة - FileReader + Image (يعمل على Android و iOS)
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
-            let sourceImage = null;
-            
-            // المحاولة 1: createImageBitmap (أسرع وأضمن)
-            try {
-                sourceImage = await createImageBitmap(file);
-            } catch (err) {
-                console.warn('createImageBitmap فشلت، سيتم استخدام Image:', err);
-                // المحاولة 2: Image element
-                sourceImage = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        const img = new Image();
-                        img.onload = () => resolve(img);
-                        img.onerror = () => reject(new Error('الصورة غير مدعومة على متصفحك. اختر صورة JPG.'));
-                        img.src = e.target.result;
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            let width = img.width;
+                            let height = img.height;
+                            if (!width || !height || width < 10 || height < 10) {
+                                reject(new Error('الصورة تالفة'));
+                                return;
+                            }
+                            if (width > maxSize || height > maxSize) {
+                                if (width > height) {
+                                    height = Math.round((height * maxSize) / width);
+                                    width = maxSize;
+                                } else {
+                                    width = Math.round((width * maxSize) / height);
+                                    height = maxSize;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(0, 0, width, height);
+                            ctx.drawImage(img, 0, 0, width, height);
+                            canvas.toBlob((blob) => {
+                                if (blob && blob.size > 500) {
+                                    resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
+                                        type: 'image/jpeg',
+                                        lastModified: Date.now()
+                                    }));
+                                } else {
+                                    reject(new Error('فشل ضغط الصورة'));
+                                }
+                            }, 'image/jpeg', quality);
+                        } catch (err) {
+                            reject(new Error('فشل معالجة الصورة: ' + err.message));
+                        }
                     };
-                    reader.onerror = () => reject(new Error('فشل قراءة الملف'));
-                    reader.readAsDataURL(file);
-                });
-            }
-            
-            let width = sourceImage.width;
-            let height = sourceImage.height;
-            
-            if (!width || !height) {
-                throw new Error('الصورة تالفة');
-            }
-            
-            if (width > maxSize || height > maxSize) {
-                if (width > height) {
-                    height = Math.round((height * maxSize) / width);
-                    width = maxSize;
-                } else {
-                    width = Math.round((width * maxSize) / height);
-                    height = maxSize;
-                }
-            }
-            
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(sourceImage, 0, 0, width, height);
-            
-            if (sourceImage.close) sourceImage.close();
-            
-            const blob = await new Promise((resolve, reject) => {
-                canvas.toBlob((b) => {
-                    if (b && b.size > 500) resolve(b);
-                    else reject(new Error('فشل ضغط الصورة'));
-                }, 'image/jpeg', quality);
-            });
-            
-            return new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                type: 'image/jpeg',
-                lastModified: Date.now()
+                    img.onerror = () => reject(new Error('الصورة غير مدعومة. استخدم JPG أو PNG.'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+                reader.readAsDataURL(file);
             });
         }
 
@@ -450,14 +439,6 @@
                     }
                     let phone = order.customerPhone; if (phone && phone.startsWith('0')) phone = '963' + phone.substring(1);
                     
-                    let mapLink = '';
-                    if (order.locationLat && order.locationLng) {
-                        mapLink = `<a href="https://www.google.com/maps/dir/?api=1&origin=${order.storeLat || 32.7089},${order.storeLng || 36.5695}&destination=${order.locationLat},${order.locationLng}&travelmode=driving" target="_blank" style="display:inline-block; background:#c9a45c; color:#4a1118; padding:6px 14px; border-radius:20px; font-weight:bold; text-decoration:none; font-size:12px; margin-top:6px;">🗺️ فتح الموقع على الخريطة</a>`;
-                        if (order.routeDistanceKm && order.routeDurationMin) {
-                            mapLink += `<div style="font-size:12px; color:#4a1118; font-weight:700; margin-top:5px;">🚗 ${order.routeDistanceKm} كم • ⏱️ ${order.routeDurationMin} دقيقة</div>`;
-                        }
-                    }
-                    
                     const div = document.createElement('div');
                     div.className = 'order-card';
                     div.innerHTML = `
@@ -476,7 +457,6 @@
                             <b>الاستلام:</b> ${order.deliveryMethod || 'غير محدد'} 
                             ${order.address ? `<br><b>العنوان:</b> ${order.address}` : ''}
                             ${order.notes ? `<br><b>ملاحظات:</b> ${order.notes}` : ''}
-                            ${mapLink ? `<br>${mapLink}` : ''}
                         </div>
                         <div class="order-footer">
                             <span class="order-total">المجموع: ${Math.round(total).toLocaleString('en-US')} ل.س</span>
