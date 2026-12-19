@@ -72,6 +72,91 @@
 
         tfoot td { background-color: rgba(244, 236, 216, 0.95); border: 1px solid var(--wine); font-size: 16px; font-weight: 900; color: var(--wine); }
 
+        /* ✅ قسم سلة صور المنتجات */
+        .product-images-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(244, 236, 216, 0.98), rgba(253, 250, 243, 0.98));
+            border: 2px solid var(--wine);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(74, 17, 24, 0.15);
+        }
+        .product-images-section::before {
+            content: '🛒';
+            position: absolute;
+            top: -14px;
+            right: 15px;
+            background: var(--wine);
+            color: var(--gold);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            border: 2px solid var(--bg-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .product-images-section h4 {
+            color: var(--wine);
+            margin: 5px 0 12px 0;
+            font-size: 15px;
+            font-weight: 900;
+            border-bottom: 2px dashed var(--gold);
+            padding-bottom: 6px;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+        }
+        .product-images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            align-items: start;
+            padding: 6px;
+        }
+        .product-image-item {
+            background: #fff;
+            border: 1.5px solid var(--gold);
+            border-radius: 8px;
+            padding: 5px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(74, 17, 24, 0.1);
+            transition: transform 0.2s;
+        }
+        .product-image-item img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 5px;
+            display: block;
+            background: #f9f9f9;
+        }
+        .product-image-item .img-name {
+            font-size: 8px;
+            color: var(--wine);
+            font-weight: 700;
+            margin-top: 4px;
+            line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            min-height: 18px;
+            padding: 0 2px;
+        }
+        @media(min-width: 500px) {
+            .product-images-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .product-image-item .img-name {
+                font-size: 9px;
+            }
+        }
+
         .extra-info { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 15px; flex-wrap: wrap; }
         .info-box { flex: 1; min-width: 100%; border: 1px solid var(--wine); border-radius: 6px; padding: 15px; background: rgba(244, 236, 216, 0.95); box-sizing: border-box; }
         .info-box h4 { color: var(--wine); margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid var(--wine); padding-bottom: 5px; }
@@ -184,6 +269,12 @@
                     </tr>
                 </tfoot>
             </table>
+        </div>
+
+        <!-- ✅ سلة صور المنتجات -->
+        <div class="product-images-section" id="productImagesSection" style="display: none;">
+            <h4>🛒 سلة المنتجات المطلوبة</h4>
+            <div class="product-images-grid" id="productImagesGrid"></div>
         </div>
 
         <div class="extra-info" id="extraInfoSection">
@@ -375,6 +466,7 @@
             if (cart.length === 0) {
                 invoiceBody.innerHTML = '<tr><td colspan="6" class="empty-msg">السلة فاضية!</td></tr>';
                 document.getElementById('grandTotalDisplay').innerText = "0 ل.س";
+                renderProductImages();
                 return;
             }
             
@@ -398,6 +490,48 @@
             });
 
             document.getElementById('grandTotalDisplay').innerText = grandTotal.toLocaleString('en-US') + " ل.س";
+
+            // ✅ عرض صور المنتجات
+            renderProductImages();
+        }
+
+        // ✅ عرض صور المنتجات في قسم السلة
+        function renderProductImages() {
+            const section = document.getElementById('productImagesSection');
+            const grid = document.getElementById('productImagesGrid');
+            
+            if (!grid || !section) return;
+            grid.innerHTML = '';
+            
+            const productsWithImages = cart.filter(item => item.image && item.image.trim() !== '');
+            
+            if (productsWithImages.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            
+            // خلط عشوائي للصور
+            const shuffled = [...productsWithImages].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'product-image-item';
+                
+                // دوران عشوائي خفيف
+                const rotations = [-2, -1, 0, 1, 2];
+                const rot = rotations[Math.floor(Math.random() * rotations.length)];
+                div.style.transform = `rotate(${rot}deg)`;
+                
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" 
+                         crossorigin="anonymous"
+                         onerror="this.onerror=null; this.src='https://images.weserv.nl/?url=i.ibb.co/S44qNbT8/1000119201.png';">
+                    <div class="img-name">${item.name}</div>
+                `;
+                grid.appendChild(div);
+            });
         }
 
         window.removeItem = function(index) {
@@ -491,9 +625,6 @@
             }
         }
 
-        // ✅✅✅ ============================================ ✅✅✅
-        // ✅✅✅ توليد صورة الفاتورة بـ html-to-image (يعمل على iOS و Android) ✅✅✅
-        // ✅✅✅ ============================================ ✅✅✅
         window.generateImage = async function(event) {
             if (!auth.currentUser && !localStorage.getItem('customerPhone')) {
                 alert("⚠️ عذراً، يجب عليك تسجيل الدخول أولاً.");
@@ -528,6 +659,20 @@
                     logoImg.onerror = resolve;
                     setTimeout(resolve, 3000);
                 });
+            }
+
+            // انتظار تحميل صور المنتجات في السلة
+            const productImgs = document.querySelectorAll('#productImagesGrid img');
+            if (productImgs.length > 0) {
+                showToast('جاري تحميل صور المنتجات...');
+                await Promise.all(Array.from(productImgs).map(img => {
+                    if (img.complete) return Promise.resolve();
+                    return new Promise((resolve) => {
+                        img.onload = resolve;
+                        img.onerror = resolve;
+                        setTimeout(resolve, 3000);
+                    });
+                }));
             }
 
             if (document.fonts && document.fonts.ready) {
