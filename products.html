@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دليل المنتجات - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
     <style>
         :root {
@@ -229,7 +230,6 @@
             border-color: var(--bg-wine);
         }
 
-        /* ✅ الصورة كبيرة */
         .product-img {
             width: 100%;
             aspect-ratio: 1 / 1;
@@ -281,7 +281,6 @@
             transform: scale(1.1);
         }
 
-        /* ✅ الاسم صغير ومرتب */
         .product-name {
             font-weight: 700;
             color: var(--bg-wine);
@@ -297,7 +296,6 @@
             word-break: break-word;
         }
 
-        /* ✅ السعر أصغر */
         .product-price {
             font-size: 10px;
             font-weight: 900;
@@ -323,7 +321,6 @@
             z-index: 1;
         }
 
-        /* ✅ التفاصيل أصغر وأنعم */
         .unit-selector {
             padding: 2px;
             border: 1px solid var(--gold);
@@ -479,7 +476,6 @@
             border-radius: 10px;
         }
 
-        /* ✅ أزرار الصور الثلاثة + المعاينة */
         .image-options-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -547,7 +543,6 @@
             padding: 0;
         }
 
-        /* ✅ مودال البحث */
         #imageSearchModal {
             display: none;
             position: fixed;
@@ -740,7 +735,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -783,6 +778,9 @@
         let pendingImageFile = null;
         let pendingImageUrl = null;
         let pendingImageRemove = false;
+
+        let rawCsvProducts = [];
+        let rawCustomProducts = [];
 
         function deletionId(type, name) {
             return encodeURIComponent(type + '__' + name);
@@ -1001,7 +999,7 @@
             card.innerHTML = `
                 <div style="position:relative;">
                     ${editBtnHTML}
-                    <img src="${imageSrc}" class="product-img" alt="${product.name}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                    <img src="${imageSrc}" class="product-img" alt="${product.name}" loading="lazy" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
                 </div>
                 <div class="product-name">${product.name}</div>
                 ${priceHTML}
@@ -1097,6 +1095,68 @@
             }).filter(row => row.length > 1 && row[0] !== '');
         }
 
+        function rebuildAllProducts() {
+            let parsedProducts = [];
+            mainCategoriesObj = {};
+            let uniqueSubcats = new Set();
+
+            rawCsvProducts.forEach(row => {
+                let { name, unit, priceUSD, mainCat, subCat } = row;
+                if (!name || name === 'اسم المادة') return;
+                if (deletedProducts.has(name) || deletedCategories.has(subCat)) return;
+
+                let pData = productOverrides[name] || {};
+                let finalSubCat = pData.category || subCat;
+                let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : priceUSD;
+
+                parsedProducts.push({
+                    name: name,
+                    unit: unit,
+                    priceUSD: finalPrice,
+                    mainCategory: mainCat,
+                    category: finalSubCat,
+                    imageUrl: pData.imageUrl || null
+                });
+
+                if (!mainCategoriesObj[mainCat]) mainCategoriesObj[mainCat] = new Set();
+                mainCategoriesObj[mainCat].add(finalSubCat);
+                uniqueSubcats.add(finalSubCat);
+            });
+
+            for (let key in mainCategoriesObj) {
+                mainCategoriesObj[key] = Array.from(mainCategoriesObj[key]);
+            }
+            allSubCategories = Array.from(uniqueSubcats);
+
+            rawCustomProducts.forEach(cd => {
+                if (!cd.name || !cd.mainCategory || !cd.subCategory) return;
+                if (deletedProducts.has(cd.name) || deletedCategories.has(cd.subCategory)) return;
+
+                let pData = productOverrides[cd.name] || {};
+                let finalSubCat = pData.category || cd.subCategory;
+                let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
+
+                parsedProducts.push({
+                    name: cd.name,
+                    unit: cd.unit || 'قطعة',
+                    priceUSD: finalPrice,
+                    mainCategory: cd.mainCategory,
+                    category: finalSubCat,
+                    imageUrl: pData.imageUrl || cd.imageUrl || null
+                });
+
+                if (!mainCategoriesObj[cd.mainCategory]) mainCategoriesObj[cd.mainCategory] = [];
+                if (!mainCategoriesObj[cd.mainCategory].includes(finalSubCat)) {
+                    mainCategoriesObj[cd.mainCategory].push(finalSubCat);
+                }
+                if (!allSubCategories.includes(finalSubCat)) {
+                    allSubCategories.push(finalSubCat);
+                }
+            });
+
+            allProducts = parsedProducts;
+        }
+
         async function loadProducts() {
             try {
                 try {
@@ -1126,84 +1186,59 @@
                 const data = decoder.decode(buffer);
 
                 const rows = parseCSV(data);
-                let parsedProducts = [];
                 const dataRows = rows.slice(1);
 
-                mainCategoriesObj = {};
-                let uniqueSubcats = new Set();
-
-                dataRows.forEach(cols => {
-                    if (cols.length < 5) return;
-                    let name = cols[0];
-                    let unit = cols[1] || 'قطعة';
-                    let priceUSD = parseFloat(cols[2]) || null;
-                    let mainCat = cols[3] || 'غير مصنف';
-                    let subCat = cols[4] || 'غير مصنف';
-
-                    if (!name || name === 'اسم المادة') return;
-                    if (deletedProducts.has(name) || deletedCategories.has(subCat)) return;
-
-                    let pData = productOverrides[name] || {};
-                    let finalSubCat = pData.category || subCat;
-                    let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : priceUSD;
-
-                    parsedProducts.push({
-                        name: name,
-                        unit: unit,
-                        priceUSD: finalPrice,
-                        mainCategory: mainCat,
-                        category: finalSubCat,
-                        imageUrl: pData.imageUrl || null
-                    });
-
-                    if (!mainCategoriesObj[mainCat]) mainCategoriesObj[mainCat] = new Set();
-                    mainCategoriesObj[mainCat].add(finalSubCat);
-                    uniqueSubcats.add(finalSubCat);
-                });
-
-                for (let key in mainCategoriesObj) {
-                    mainCategoriesObj[key] = Array.from(mainCategoriesObj[key]);
-                }
-                allSubCategories = Array.from(uniqueSubcats);
+                rawCsvProducts = dataRows.map(cols => {
+                    if (cols.length < 5) return null;
+                    return {
+                        name: cols[0],
+                        unit: cols[1] || 'قطعة',
+                        priceUSD: parseFloat(cols[2]) || null,
+                        mainCat: cols[3] || 'غير مصنف',
+                        subCat: cols[4] || 'غير مصنف'
+                    };
+                }).filter(Boolean);
 
                 try {
                     const customSnap = await getDocs(collection(db, "custom_products"));
+                    rawCustomProducts = [];
                     customSnap.forEach(docSnap => {
-                        const cd = docSnap.data();
-                        if (!cd.name || !cd.mainCategory || !cd.subCategory) return;
-                        if (deletedProducts.has(cd.name) || deletedCategories.has(cd.subCategory)) return;
-
-                        let pData = productOverrides[cd.name] || {};
-                        let finalSubCat = pData.category || cd.subCategory;
-                        let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
-
-                        parsedProducts.push({
-                            name: cd.name,
-                            unit: cd.unit || 'قطعة',
-                            priceUSD: finalPrice,
-                            mainCategory: cd.mainCategory,
-                            category: finalSubCat,
-                            imageUrl: pData.imageUrl || cd.imageUrl || null
-                        });
-
-                        if (!mainCategoriesObj[cd.mainCategory]) mainCategoriesObj[cd.mainCategory] = [];
-                        if (!mainCategoriesObj[cd.mainCategory].includes(finalSubCat)) {
-                            mainCategoriesObj[cd.mainCategory].push(finalSubCat);
-                        }
-                        if (!allSubCategories.includes(finalSubCat)) {
-                            allSubCategories.push(finalSubCat);
-                        }
+                        rawCustomProducts.push(docSnap.data());
                     });
                 } catch (e) {
                     console.log("custom_products غير متاحة:", e);
+                    rawCustomProducts = [];
                 }
 
-                allProducts = parsedProducts;
+                rebuildAllProducts();
 
                 renderMainCategories();
                 renderSubCategories();
                 document.getElementById('loading').style.display = 'none';
                 applyFilters();
+
+                // التحديث الفوري للتعديلات من لوحة الإدارة
+                onSnapshot(collection(db, "product_overrides"), (snapshot) => {
+                    productOverrides = {};
+                    snapshot.forEach(docSnap => {
+                        productOverrides[docSnap.id] = docSnap.data();
+                    });
+                    rebuildAllProducts();
+                    renderMainCategories();
+                    renderSubCategories();
+                    applyFilters();
+                });
+
+                onSnapshot(collection(db, "custom_products"), (snapshot) => {
+                    rawCustomProducts = [];
+                    snapshot.forEach(docSnap => {
+                        rawCustomProducts.push(docSnap.data());
+                    });
+                    rebuildAllProducts();
+                    renderMainCategories();
+                    renderSubCategories();
+                    applyFilters();
+                });
 
             } catch (error) {
                 document.getElementById('loading').innerText = "حدث خطأ في تحميل المنتجات.";
@@ -1413,42 +1448,70 @@
             showPreview(url, true);
         };
 
+        // ✅✅✅ ضغط الصورة (دعم كل الصيغ بما فيها HEIC) ✅✅✅
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
-            return new Promise((resolve, reject) => {
+            return new Promise(async (resolve) => {
+                let workingFile = file;
+
+                if (file.type === 'image/heic' || file.type === 'image/heif' ||
+                    /\.(heic|heif)$/i.test(file.name || '')) {
+                    try {
+                        console.log('تحويل HEIC لـ JPG...');
+                        const convertedBlob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 });
+                        workingFile = new File([convertedBlob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
+                            type: 'image/jpeg',
+                            lastModified: Date.now()
+                        });
+                    } catch (err) {
+                        console.warn('فشل تحويل HEIC:', err);
+                        return resolve(file);
+                    }
+                }
+
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
-                        let { width, height } = img;
-                        if (width > maxSize || height > maxSize) {
-                            if (width > height) {
-                                height = Math.round((height * maxSize) / width);
-                                width = maxSize;
-                            } else {
-                                width = Math.round((width * maxSize) / height);
-                                height = maxSize;
+                        try {
+                            let { width, height } = img;
+                            if (!width || !height || width < 10 || height < 10) {
+                                return resolve(workingFile);
                             }
+                            if (width > maxSize || height > maxSize) {
+                                if (width > height) {
+                                    height = Math.round((height * maxSize) / width);
+                                    width = maxSize;
+                                } else {
+                                    width = Math.round((width * maxSize) / height);
+                                    height = maxSize;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(0, 0, width, height);
+                            ctx.drawImage(img, 0, 0, width, height);
+                            canvas.toBlob((blob) => {
+                                if (blob && blob.size > 500) {
+                                    resolve(new File([blob], (workingFile.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
+                                        type: 'image/jpeg',
+                                        lastModified: Date.now()
+                                    }));
+                                } else {
+                                    resolve(workingFile);
+                                }
+                            }, 'image/jpeg', quality);
+                        } catch (err) {
+                            resolve(workingFile);
                         }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                        canvas.toBlob((blob) => {
-                            if (blob) {
-                                resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                                    type: 'image/jpeg',
-                                    lastModified: Date.now()
-                                }));
-                            } else {
-                                reject(new Error('فشل ضغط الصورة'));
-                            }
-                        }, 'image/jpeg', quality);
                     };
-                    img.onerror = () => reject(new Error('فشل قراءة الصورة'));
+                    img.onerror = () => resolve(workingFile);
                     img.src = e.target.result;
                 };
-                reader.onerror = () => reject(new Error('فشل قراءة الملف'));
-                reader.readAsDataURL(file);
+                reader.onerror = () => resolve(workingFile);
+                reader.readAsDataURL(workingFile);
             });
         }
 
@@ -1471,6 +1534,11 @@
                 compressedFile = file;
             }
 
+            const sizeKB = compressedFile.size / 1024;
+            if (sizeKB > 4000) {
+                throw new Error('الصورة كبيرة جداً (أكثر من 4MB). اختر صورة أصغر.');
+            }
+
             if (onProgress) onProgress('جاري تجهيز الصورة...');
             const base64Full = await fileToBase64(compressedFile);
 
@@ -1481,9 +1549,7 @@
             try {
                 const response = await fetch(UPLOAD_WORKER_URL, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         base64: base64Full,
                         filename: compressedFile.name || 'image.jpg'
