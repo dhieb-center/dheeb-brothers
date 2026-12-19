@@ -7,6 +7,9 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+    <!-- ✅ مكتبة Leaflet للخريطة -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     
     <style>
         :root {
@@ -170,6 +173,98 @@
         .radio-label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-dark); font-size: 14px; cursor: pointer;}
         .radio-label input { accent-color: var(--wine); }
 
+        /* ✅ خريطة الدليفري: المتجر + الزبون + خط السير */
+        .store-info-bar {
+            background: linear-gradient(135deg, rgba(74, 17, 24, 0.95), rgba(107, 26, 36, 0.95));
+            color: var(--bg-main);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .store-info-bar .store-icon {
+            background: var(--gold);
+            color: var(--wine);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .map-instructions {
+            background: rgba(201, 164, 92, 0.15);
+            border: 1px dashed var(--gold);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--wine);
+            margin-bottom: 10px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        #mapContainer {
+            display: none;
+            margin-top: 15px;
+            border: 2px solid var(--wine);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(74, 17, 24, 0.25);
+        }
+        #map {
+            height: 320px;
+            width: 100%;
+            z-index: 1;
+        }
+        .map-coords-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--wine);
+            color: var(--bg-main);
+            font-size: 12px;
+            font-weight: 700;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .map-coords-info a {
+            color: var(--gold);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        .route-info {
+            display: none;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, #c9a45c, #d9b878);
+            color: var(--wine);
+            font-size: 14px;
+            font-weight: 900;
+            text-align: center;
+            border-top: 2px solid var(--wine);
+            line-height: 1.6;
+        }
+        .route-info .route-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .route-info .route-row span {
+            background: rgba(74, 17, 24, 0.9);
+            color: var(--gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
         .invoice-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid var(--wine); padding-top: 20px; margin-top: 20px; flex-wrap: wrap; gap: 15px;}
         .footer-text p { font-size: 13px; color: var(--text-dark); margin: 5px 0; font-weight: 600; }
         .footer-text .thanks { font-size: 17px; color: var(--wine); font-weight: 900; }
@@ -288,7 +383,30 @@
                         <input type="radio" name="delivery" value="delivery" onchange="toggleAddress()"> توصيل (دليفري)
                     </label>
                 </div>
-                <input type="text" id="deliveryAddress" class="address-input" style="display: none;" placeholder="اكتب عنوان التوصيل بالتفصيل هنا...">
+                
+                <!-- ✅ حقل العنوان + خريطة الدليفري -->
+                <div id="deliveryAddressContainer" style="display: none;">
+                    
+                    <div class="store-info-bar">
+                        <div class="store-icon">🏪</div>
+                        <span>موقع المتجر: <strong>سنتر الذيب</strong> - السويداء</span>
+                    </div>
+                    
+                    <div class="map-instructions">
+                        📍 <strong>حدد موقعك:</strong> اضغط على أي مكان بالخريطة أو اسحب الدبوس الذهبي 🏠 لتحديد مكان بيتك. سيظهر لك <strong>خط السير</strong> والمسافة تلقائياً.
+                    </div>
+                    
+                    <div id="mapContainer">
+                        <div id="map"></div>
+                        <div class="route-info" id="routeInfo"></div>
+                        <div class="map-coords-info">
+                            <span id="coordsText">لم يتم تحديد الموقع بعد</span>
+                            <a id="googleMapsLink" href="#" target="_blank" style="display: none;">فتح في خرائط جوجل 🗺️</a>
+                        </div>
+                    </div>
+                    
+                    <input type="text" id="deliveryAddress" class="address-input" style="margin-top: 10px;" placeholder="اكتب عنوان التوصيل بالتفصيل هنا (اسم الحي، الشارع، رقم البناء...)">
+                </div>
             </div>
             
             <div class="info-box" id="notesBox">
@@ -372,6 +490,44 @@
         const invoiceBody = document.getElementById('invoiceBody');
         const actionButtons = document.getElementById('actionButtonsContainer');
 
+        // ✅✅✅ ============================================ ✅✅✅
+        // ✅✅✅ إحداثيات موقع المتجر (سنتر الذيب) - السويداء ✅✅✅
+        // ⚠️ إذا الموقع غير دقيق، اذهب لـ Google Maps على موقع المتجر
+        //    واضغط كليك يمين على الموقع، وانسخ الإحداثيات (lat, lng)
+        //    ثم الصقها هنا بدل الأرقام الحالية.
+        // ✅✅✅ ============================================ ✅✅✅
+        const STORE_LAT = 32.7089;
+        const STORE_LNG = 36.5695;
+        const STORE_NAME = 'سنتر الذيب';
+        const STORE_ZOOM = 14;
+
+        // ✅ متغيرات الخريطة
+        let map = null;
+        let storeMarker = null;
+        let customerMarker = null;
+        let routeLine = null;
+        let selectedLat = null;
+        let selectedLng = null;
+        let routeDistanceKm = null;
+        let routeDurationMin = null;
+
+        // ✅ أيقونات مخصصة للعلامات
+        const storeIcon = L.divIcon({
+            html: '<div style="background:#4a1118;color:#c9a45c;width:44px;height:44px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid #c9a45c;box-shadow:0 3px 10px rgba(0,0,0,0.4);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏪</span></div>',
+            className: 'custom-store-marker',
+            iconSize: [44, 44],
+            iconAnchor: [22, 44],
+            popupAnchor: [0, -44]
+        });
+
+        const customerIcon = L.divIcon({
+            html: '<div style="background:#c9a45c;color:#4a1118;width:42px;height:42px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #4a1118;box-shadow:0 3px 10px rgba(0,0,0,0.4);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>',
+            className: 'custom-customer-marker',
+            iconSize: [42, 42],
+            iconAnchor: [21, 42],
+            popupAnchor: [0, -42]
+        });
+
         function isIOS() {
             return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -448,14 +604,177 @@
             }
         });
 
+        // ✅ إظهار/إخفاء حقل العنوان والخريطة
         window.toggleAddress = function() {
             const deliveryRadio = document.querySelector('input[name="delivery"]:checked').value;
-            const addressInput = document.getElementById('deliveryAddress');
+            const addressContainer = document.getElementById('deliveryAddressContainer');
+            
             if (deliveryRadio === 'delivery') {
-                addressInput.style.display = 'block';
+                addressContainer.style.display = 'block';
+                if (!map) {
+                    setTimeout(initMap, 100);
+                } else {
+                    setTimeout(() => map.invalidateSize(), 200);
+                }
             } else {
-                addressInput.style.display = 'none';
-                addressInput.value = ''; 
+                addressContainer.style.display = 'none';
+                document.getElementById('deliveryAddress').value = '';
+                selectedLat = null;
+                selectedLng = null;
+                routeDistanceKm = null;
+                routeDurationMin = null;
+                updateMapInfo(null, null);
+                const routeInfo = document.getElementById('routeInfo');
+                routeInfo.style.display = 'none';
+                if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+            }
+        }
+
+        // ✅ تهيئة الخريطة (المتجر + الزبون)
+        function initMap() {
+            const mapContainer = document.getElementById('mapContainer');
+            mapContainer.style.display = 'block';
+
+            if (map) {
+                setTimeout(() => map.invalidateSize(), 200);
+                return;
+            }
+
+            // إنشاء الخريطة مركزها موقع المتجر
+            map = L.map('map').setView([STORE_LAT, STORE_LNG], STORE_ZOOM);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                maxZoom: 19
+            }).addTo(map);
+
+            // 🏪 علامة المتجر (ثابتة)
+            storeMarker = L.marker([STORE_LAT, STORE_LNG], { 
+                icon: storeIcon,
+                zIndexOffset: 1000
+            }).addTo(map);
+            storeMarker.bindPopup(`🏪 <strong>${STORE_NAME}</strong><br>موقع المتجر`);
+
+            // 🏠 علامة الزبون (قابلة للسحب)
+            customerMarker = L.marker([STORE_LAT + 0.003, STORE_LNG + 0.003], {
+                draggable: true,
+                icon: customerIcon
+            }).addTo(map);
+            customerMarker.bindPopup('🏠 <strong>موقعك</strong><br>اسحبني لتحديد مكان بيتك');
+
+            // عند سحب علامة الزبون
+            customerMarker.on('dragend', function(e) {
+                const pos = e.target.getLatLng();
+                selectedLat = pos.lat;
+                selectedLng = pos.lng;
+                updateMapInfo(selectedLat, selectedLng);
+                updateRoute();
+            });
+
+            // عند النقر على الخريطة
+            map.on('click', function(e) {
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+                customerMarker.setLatLng([lat, lng]);
+                selectedLat = lat;
+                selectedLng = lng;
+                updateMapInfo(lat, lng);
+                updateRoute();
+            });
+
+            // محاولة تحديد موقع المستخدم الحالي
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        // التحقق من أن الموقع ضمن نطاق السويداء (تقديري)
+                        if (userLat > 32.0 && userLat < 33.5 && userLng > 35.5 && userLng < 37.5) {
+                            customerMarker.setLatLng([userLat, userLng]);
+                            selectedLat = userLat;
+                            selectedLng = userLng;
+                            updateMapInfo(userLat, userLng);
+                            // توسيط الخريطة لتشمل المتجر والزبون
+                            const bounds = L.latLngBounds([[STORE_LAT, STORE_LNG], [userLat, userLng]]);
+                            map.fitBounds(bounds, { padding: [50, 50] });
+                            updateRoute();
+                        }
+                    },
+                    function(error) {
+                        console.log('لم يتم تحديد الموقع تلقائياً:', error.message);
+                    },
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+                );
+            }
+        }
+
+        // ✅ تحديث معلومات الإحداثيات
+        function updateMapInfo(lat, lng) {
+            const coordsText = document.getElementById('coordsText');
+            const googleMapsLink = document.getElementById('googleMapsLink');
+            
+            if (lat && lng) {
+                coordsText.innerText = `📍 موقعك: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                const googleUrl = `https://www.google.com/maps/dir/?api=1&origin=${STORE_LAT},${STORE_LNG}&destination=${lat},${lng}&travelmode=driving`;
+                googleMapsLink.href = googleUrl;
+                googleMapsLink.style.display = 'inline';
+                googleMapsLink.textContent = 'فتح المسار في خرائط جوجل 🗺️';
+            } else {
+                coordsText.innerText = 'لم يتم تحديد الموقع بعد';
+                googleMapsLink.style.display = 'none';
+            }
+        }
+
+        // ✅ حساب وعرض خط السير (عبر OSRM)
+        async function updateRoute() {
+            if (!selectedLat || !selectedLng || !map) return;
+            
+            const routeInfo = document.getElementById('routeInfo');
+            routeInfo.style.display = 'block';
+            routeInfo.innerHTML = '<div class="route-row"><span>🔄 جاري حساب المسار...</span></div>';
+            
+            try {
+                // OSRM: خدمة توجيه مجانية بدون API key
+                const url = `https://router.project-osrm.org/route/v1/driving/${STORE_LNG},${STORE_LAT};${selectedLng},${selectedLat}?overview=full&geometries=geojson`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.routes && data.routes[0]) {
+                    const route = data.routes[0];
+                    routeDistanceKm = (route.distance / 1000).toFixed(1);
+                    routeDurationMin = Math.round(route.duration / 60);
+                    
+                    // رسم خط السير
+                    if (routeLine) {
+                        map.removeLayer(routeLine);
+                    }
+                    routeLine = L.geoJSON(route.geometry, {
+                        style: { 
+                            color: '#c9a45c', 
+                            weight: 6, 
+                            opacity: 0.9,
+                            dashArray: '12, 6',
+                            lineCap: 'round'
+                        }
+                    }).addTo(map);
+                    
+                    // تحديث معلومات المسار
+                    routeInfo.innerHTML = `
+                        <div class="route-row">
+                            <span>🚗 المسافة: <strong>${routeDistanceKm} كم</strong></span>
+                            <span>⏱️ الوقت المقدر: <strong>${routeDurationMin} دقيقة</strong></span>
+                        </div>
+                    `;
+                    
+                    // توسيط الخريطة لتعرض المسار كاملاً
+                    const bounds = L.latLngBounds([[STORE_LAT, STORE_LNG], [selectedLat, selectedLng]]);
+                    map.fitBounds(bounds, { padding: [50, 50] });
+                } else {
+                    routeInfo.innerHTML = '<div class="route-row"><span>⚠️ تعذر حساب المسار</span></div>';
+                }
+            } catch (e) {
+                console.error('خطأ في حساب المسار:', e);
+                routeInfo.innerHTML = '<div class="route-row"><span>⚠️ تعذر حساب المسار، تحقق من الاتصال</span></div>';
             }
         }
 
@@ -491,11 +810,9 @@
 
             document.getElementById('grandTotalDisplay').innerText = grandTotal.toLocaleString('en-US') + " ل.س";
 
-            // ✅ عرض صور المنتجات
             renderProductImages();
         }
 
-        // ✅ عرض صور المنتجات في قسم السلة
         function renderProductImages() {
             const section = document.getElementById('productImagesSection');
             const grid = document.getElementById('productImagesGrid');
@@ -512,14 +829,12 @@
             
             section.style.display = 'block';
             
-            // خلط عشوائي للصور
             const shuffled = [...productsWithImages].sort(() => Math.random() - 0.5);
             
             shuffled.forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'product-image-item';
                 
-                // دوران عشوائي خفيف
                 const rotations = [-2, -1, 0, 1, 2];
                 const rot = rotations[Math.floor(Math.random() * rotations.length)];
                 div.style.transform = `rotate(${rot}deg)`;
@@ -566,8 +881,8 @@
             const address = document.getElementById('deliveryAddress').value.trim();
             const notes = document.getElementById('orderNotes').value.trim();
 
-            if (isDelivery && address === '') {
-                alert('⚠️ يرجى كتابة عنوان التوصيل بالتفصيل قبل الإرسال.');
+            if (isDelivery && address === '' && !selectedLat) {
+                alert('⚠️ يرجى كتابة عنوان التوصيل أو تحديد موقعك على الخريطة قبل الإرسال.');
                 document.getElementById('deliveryAddress').focus();
                 return; 
             }
@@ -589,6 +904,12 @@
                     items: cart,
                     deliveryMethod: isDelivery ? 'توصيل (دليفري)' : 'استلام من المركز',
                     address: address,
+                    locationLat: selectedLat,
+                    locationLng: selectedLng,
+                    storeLat: STORE_LAT,
+                    storeLng: STORE_LNG,
+                    routeDistanceKm: routeDistanceKm,
+                    routeDurationMin: routeDurationMin,
                     notes: notes,
                     status: 'جديد',
                     createdAt: serverTimestamp()
@@ -599,7 +920,16 @@
                 message += `رقم الفاتورة: ${invNum}\n`;
                 message += `طريقة الاستلام: ${isDelivery ? 'توصيل (دليفري)' : 'استلام من المركز'}\n`;
                 
-                if (isDelivery) message += `العنوان: ${address}\n`;
+                if (isDelivery) {
+                    if (address) message += `العنوان: ${address}\n`;
+                    if (selectedLat && selectedLng) {
+                        message += `📍 موقع الزبون على الخريطة:\nhttps://www.google.com/maps/dir/?api=1&origin=${STORE_LAT},${STORE_LNG}&destination=${selectedLat},${selectedLng}&travelmode=driving\n`;
+                    }
+                    if (routeDistanceKm && routeDurationMin) {
+                        message += `🚗 المسافة من المتجر: ${routeDistanceKm} كم\n`;
+                        message += `⏱️ الوقت المقدر: ${routeDurationMin} دقيقة\n`;
+                    }
+                }
                 if (notes !== '') message += `📝 ملاحظات: ${notes}\n`;
                 
                 message += `\n📦 *تفاصيل الطلب:*\n`;
@@ -640,8 +970,8 @@
             const isDeliveryCheck = document.querySelector('input[name="delivery"]:checked').value === 'delivery';
             const addressCheck = document.getElementById('deliveryAddress').value.trim();
             
-            if (isDeliveryCheck && addressCheck === '') {
-                alert('⚠️ يرجى كتابة عنوان التوصيل بالتفصيل أولاً.');
+            if (isDeliveryCheck && addressCheck === '' && !selectedLat) {
+                alert('⚠️ يرجى كتابة عنوان التوصيل أو تحديد موقعك على الخريطة أولاً.');
                 document.getElementById('deliveryAddress').focus();
                 return; 
             }
@@ -661,7 +991,6 @@
                 });
             }
 
-            // انتظار تحميل صور المنتجات في السلة
             const productImgs = document.querySelectorAll('#productImagesGrid img');
             if (productImgs.length > 0) {
                 showToast('جاري تحميل صور المنتجات...');
@@ -696,7 +1025,9 @@
             let summaryHTML = `<div class="info-box" style="flex: 100%; border-color: var(--wine);">
                 <h4>تفاصيل الاستلام:</h4>
                 <p><strong>الطريقة:</strong> ${isDelivery ? 'توصيل (دليفري)' : 'استلام من المركز'}</p>
-                ${isDelivery ? `<p><strong>العنوان:</strong> ${addressInput}</p>` : ''}
+                ${isDelivery && addressInput ? `<p><strong>العنوان:</strong> ${addressInput}</p>` : ''}
+                ${isDelivery && selectedLat && selectedLng ? `<p><strong>📍 موقع الزبون:</strong> ${selectedLat.toFixed(5)}, ${selectedLng.toFixed(5)}</p>` : ''}
+                ${isDelivery && routeDistanceKm && routeDurationMin ? `<p><strong>🚗 المسافة من المتجر:</strong> ${routeDistanceKm} كم (${routeDurationMin} دقيقة)</p>` : ''}
                 ${notesInput.trim() !== '' ? `<p><strong>ملاحظات:</strong> ${notesInput}</p>` : ''}
             </div>`;
             
@@ -713,15 +1044,20 @@
 
                 extraInfo.innerHTML = originalHTML;
 
+                // استعادة الحالة
                 const deliveryRadioEl = extraInfo.querySelector(`input[name="delivery"][value="${isDelivery ? 'delivery' : 'pickup'}"]`);
                 if (deliveryRadioEl) deliveryRadioEl.checked = true;
-
-                const addrEl = document.getElementById('deliveryAddress');
-                const notesEl = document.getElementById('orderNotes');
-                if (addrEl) {
-                    addrEl.value = addressInput;
-                    addrEl.style.display = isDelivery ? 'block' : 'none';
+                
+                if (isDelivery) {
+                    const addrContainer = document.getElementById('deliveryAddressContainer');
+                    if (addrContainer) addrContainer.style.display = 'block';
+                    const addrEl = document.getElementById('deliveryAddress');
+                    const notesEl = document.getElementById('orderNotes');
+                    if (addrEl) addrEl.value = addressInput;
+                    if (notesEl) notesEl.value = notesInput;
                 }
+                
+                const notesEl = document.getElementById('orderNotes');
                 if (notesEl) notesEl.value = notesInput;
 
                 extraInfo.querySelectorAll('input[name="delivery"]').forEach(radio => {
@@ -740,12 +1076,13 @@
                 extraInfo.innerHTML = originalHTML;
                 const deliveryRadioEl = extraInfo.querySelector(`input[name="delivery"][value="${isDelivery ? 'delivery' : 'pickup'}"]`);
                 if (deliveryRadioEl) deliveryRadioEl.checked = true;
-                const addrEl = document.getElementById('deliveryAddress');
-                const notesEl = document.getElementById('orderNotes');
-                if (addrEl) {
-                    addrEl.value = addressInput;
-                    addrEl.style.display = isDelivery ? 'block' : 'none';
+                if (isDelivery) {
+                    const addrContainer = document.getElementById('deliveryAddressContainer');
+                    if (addrContainer) addrContainer.style.display = 'block';
+                    const addrEl = document.getElementById('deliveryAddress');
+                    if (addrEl) addrEl.value = addressInput;
                 }
+                const notesEl = document.getElementById('orderNotes');
                 if (notesEl) notesEl.value = notesInput;
                 extraInfo.querySelectorAll('input[name="delivery"]').forEach(radio => {
                     radio.addEventListener('change', window.toggleAddress);
