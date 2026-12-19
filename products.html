@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دليل المنتجات - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
     <style>
         :root {
@@ -186,7 +185,6 @@
             display: flex;
         }
 
-        /* ✅ 3 أعمدة على الجوال */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -708,8 +706,8 @@
                 <button type="button" class="img-opt-btn" onclick="openImageSearch()">🔍 بحث</button>
             </div>
 
-            <input type="file" id="editImageCamera" accept="image/*" capture="environment" style="display:none;">
-            <input type="file" id="editImageInput" accept="image/*" style="display:none;">
+            <input type="file" id="editImageCamera" accept="image/jpeg,image/png,image/webp,image/gif" capture="environment" style="display:none;">
+            <input type="file" id="editImageInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
 
             <div id="imagePreviewWrap">
                 <button type="button" id="removeImageBtn" onclick="removeImage()" title="حذف الصورة">×</button>
@@ -1217,7 +1215,6 @@
                 document.getElementById('loading').style.display = 'none';
                 applyFilters();
 
-                // التحديث الفوري للتعديلات من لوحة الإدارة
                 onSnapshot(collection(db, "product_overrides"), (snapshot) => {
                     productOverrides = {};
                     snapshot.forEach(docSnap => {
@@ -1448,70 +1445,64 @@
             showPreview(url, true);
         };
 
-        // ✅✅✅ ضغط الصورة (دعم كل الصيغ بما فيها HEIC) ✅✅✅
+        // ✅✅✅ ضغط الصورة - نسخة جديدة بـ createImageBitmap ✅✅✅
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
-            return new Promise(async (resolve) => {
-                let workingFile = file;
-
-                if (file.type === 'image/heic' || file.type === 'image/heif' ||
-                    /\.(heic|heif)$/i.test(file.name || '')) {
-                    try {
-                        console.log('تحويل HEIC لـ JPG...');
-                        const convertedBlob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 });
-                        workingFile = new File([convertedBlob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                            type: 'image/jpeg',
-                            lastModified: Date.now()
-                        });
-                    } catch (err) {
-                        console.warn('فشل تحويل HEIC:', err);
-                        return resolve(file);
-                    }
-                }
-
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        try {
-                            let { width, height } = img;
-                            if (!width || !height || width < 10 || height < 10) {
-                                return resolve(workingFile);
-                            }
-                            if (width > maxSize || height > maxSize) {
-                                if (width > height) {
-                                    height = Math.round((height * maxSize) / width);
-                                    width = maxSize;
-                                } else {
-                                    width = Math.round((width * maxSize) / height);
-                                    height = maxSize;
-                                }
-                            }
-                            const canvas = document.createElement('canvas');
-                            canvas.width = width;
-                            canvas.height = height;
-                            const ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, width, height);
-                            ctx.drawImage(img, 0, 0, width, height);
-                            canvas.toBlob((blob) => {
-                                if (blob && blob.size > 500) {
-                                    resolve(new File([blob], (workingFile.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                                        type: 'image/jpeg',
-                                        lastModified: Date.now()
-                                    }));
-                                } else {
-                                    resolve(workingFile);
-                                }
-                            }, 'image/jpeg', quality);
-                        } catch (err) {
-                            resolve(workingFile);
-                        }
+            let sourceImage = null;
+            
+            try {
+                sourceImage = await createImageBitmap(file);
+            } catch (err) {
+                console.warn('createImageBitmap فشلت، سيتم استخدام Image:', err);
+                sourceImage = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => resolve(img);
+                        img.onerror = () => reject(new Error('الصورة غير مدعومة على متصفحك. اختر صورة JPG.'));
+                        img.src = e.target.result;
                     };
-                    img.onerror = () => resolve(workingFile);
-                    img.src = e.target.result;
-                };
-                reader.onerror = () => resolve(workingFile);
-                reader.readAsDataURL(workingFile);
+                    reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+                    reader.readAsDataURL(file);
+                });
+            }
+            
+            let width = sourceImage.width;
+            let height = sourceImage.height;
+            
+            if (!width || !height) {
+                throw new Error('الصورة تالفة');
+            }
+            
+            if (width > maxSize || height > maxSize) {
+                if (width > height) {
+                    height = Math.round((height * maxSize) / width);
+                    width = maxSize;
+                } else {
+                    width = Math.round((width * maxSize) / height);
+                    height = maxSize;
+                }
+            }
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(sourceImage, 0, 0, width, height);
+            
+            if (sourceImage.close) sourceImage.close();
+            
+            const blob = await new Promise((resolve, reject) => {
+                canvas.toBlob((b) => {
+                    if (b && b.size > 500) resolve(b);
+                    else reject(new Error('فشل ضغط الصورة'));
+                }, 'image/jpeg', quality);
+            });
+            
+            return new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
+                type: 'image/jpeg',
+                lastModified: Date.now()
             });
         }
 
@@ -1530,8 +1521,8 @@
             try {
                 compressedFile = await compressImage(file);
             } catch (e) {
-                console.warn('فشل الضغط، سيتم الرفع كما هو:', e);
-                compressedFile = file;
+                console.error('فشل الضغط:', e);
+                throw new Error('فشل تجهيز الصورة: ' + e.message);
             }
 
             const sizeKB = compressedFile.size / 1024;
