@@ -194,16 +194,6 @@
         </div>
     </div>
 
-    <!-- ✅ قسم استرجاع المحذوفات الجديد -->
-    <div class="section-box" style="border-top-color: #ff9800;">
-        <h3>♻️ استرجاع المنتجات والمجموعات المحذوفة</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">
-            هون بتشوف كل المنتجات أو المجموعات الفرعية اللي مخفية عن الموقع. اضغط "استرجاع" لأي شي بدك ترجّعه، أو "استرجاع الكل" لإرجاع جميع المخفي.
-        </p>
-        <button class="btn-main" onclick="restoreAllCatalogItems()" style="background-color:#ff9800; color:#fff; border-color:#ff9800; margin-bottom:15px;">♻️ استرجاع كل المحذوفات</button>
-        <div id="deletedCatalogList"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
-    </div>
-
     <div class="section-box" style="border-top-color: #c9a45c;">
         <h3>🖼️ إصلاح روابط الصور القديمة</h3>
         <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة المخزنة بقاعدة البيانات إلى روابط دائمة عبر الوسيط حتى تظهر دائماً لك وللزبائن ولا تختفي.</p>
@@ -215,6 +205,33 @@
         <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
         <button class="btn-main" onclick="updateExchangeRate()">حفظ السعر</button>
         <p id="currentRateText" style="font-weight: bold; margin-top: 15px; color:var(--wine);"></p>
+    </div>
+</div>
+
+<!-- ✅ زر عائم لفتح نافذة المحذوفات -->
+<button id="deletedCatalogFab" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة"
+    style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
+    ♻️
+    <span id="deletedCatalogFabBadge" style="position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; padding: 0 6px; background: #dc3545; color: #fff; border: 2px solid #fff; border-radius: 50px; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center;">0</span>
+</button>
+
+<!-- ✅ نافذة منبثقة للمنتجات المحذوفة -->
+<div id="deletedCatalogModal" onclick="if(event.target.id==='deletedCatalogModal') closeDeletedCatalogModal()"
+    style="display: none; position: fixed; inset: 0; background: rgba(74,17,24,0.9); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(6px); padding: 12px; box-sizing: border-box;">
+    <div style="background: var(--card-cream); border: 2px solid var(--gold); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border-bottom: 2px solid var(--gold);">
+            <div style="font-family: 'Reem Kufi', sans-serif; font-weight: 900; font-size: 17px;">♻️ المنتجات والمجموعات المحذوفة</div>
+            <button onclick="closeDeletedCatalogModal()" style="background: rgba(255,255,255,0.25); color: #fff; border: 2px solid #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1;">✕</button>
+        </div>
+
+        <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden;">
+            <input type="text" id="deletedCatalogSearchInput" placeholder="🔎 ابحث بالاسم (منتج أو مجموعة)..." oninput="filterDeletedCatalog()" autocomplete="off" style="margin: 0;">
+            <div id="deletedCatalogFilterInfo" style="display:none; text-align:center; font-size: 12px; color:#777;"></div>
+            <button onclick="restoreAllCatalogItems()" style="background:#ff9800; color:#fff; border: 1.5px solid #e65100; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px; width: 100%;">♻️ استرجاع كل المحذوفات</button>
+            <div id="deletedCatalogList" style="overflow-y: auto; flex: 1; padding-right: 4px;">
+                <p style="text-align:center; color:#999;">جاري التحميل...</p>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -365,7 +382,7 @@
             initAdminCustomersMap();
             loadDriversList();
             loadCategoryRenames();
-            loadDeletedCatalog();   // ✅ تحميل قائمة المحذوفات
+            loadDeletedCatalog();
             listenForNewMessages(user.email);
         } else {
             window.location.href = 'login.html';
@@ -374,18 +391,37 @@
 
     document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
 
-    // ✅✅✅ استرجاع المحذوفات ✅✅✅
+    // ✅✅✅ استرجاع المحذوفات عبر نافذة منبثقة ✅✅✅
+    let deletedCatalogItems = [];
+
+    window.openDeletedCatalogModal = function() {
+        const modal = document.getElementById('deletedCatalogModal');
+        if (modal) modal.style.display = 'flex';
+        loadDeletedCatalog();
+    };
+
+    window.closeDeletedCatalogModal = function() {
+        const modal = document.getElementById('deletedCatalogModal');
+        if (modal) modal.style.display = 'none';
+    };
+
+    function updateDeletedCatalogBadge() {
+        const badge = document.getElementById('deletedCatalogFabBadge');
+        if (!badge) return;
+        if (deletedCatalogItems.length > 0) {
+            badge.style.display = 'flex';
+            badge.textContent = deletedCatalogItems.length;
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+
     async function loadDeletedCatalog() {
         const container = document.getElementById('deletedCatalogList');
         if (!container) return;
         try {
             const snap = await getDocs(collection(db, "catalog_deletions"));
-            if (snap.empty) {
-                container.innerHTML = '<p style="text-align:center; color:#28a745; font-weight:bold;">✅ لا يوجد أي منتجات أو مجموعات مخفية حالياً.</p>';
-                return;
-            }
-            container.innerHTML = '';
-            const items = [];
+            deletedCatalogItems = [];
             snap.forEach(d => {
                 const data = d.data() || {};
                 let decodedName = data.name || '';
@@ -395,37 +431,76 @@
                 } else {
                     try { decodedName = decodeURIComponent(decodedName); } catch(e) {}
                 }
-                items.push({ id: d.id, type: data.type || 'product', name: decodedName, deletedAt: data.deletedAt || '' });
+                deletedCatalogItems.push({ id: d.id, type: data.type || 'product', name: decodedName, deletedAt: data.deletedAt || '' });
             });
-            items.sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt)));
-
-            items.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'deleted-item';
-                const typeLabel = item.type === 'category'
-                    ? '<span style="background:#9c27b0; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">📁 مجموعة فرعية</span>'
-                    : '<span style="background:#dc3545; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">🏷️ منتج</span>';
-                let dateStr = '';
-                if (item.deletedAt) {
-                    const dt = new Date(item.deletedAt);
-                    if (!isNaN(dt)) dateStr = dt.toLocaleString('ar-EG');
-                }
-                div.innerHTML = `
-                    <div style="flex:1; min-width:180px;">
-                        <div style="font-weight:900; color:var(--wine); font-size:15px;">${typeLabel} ${item.name || '-'}</div>
-                        ${dateStr ? `<div style="font-size:11px; color:#888; margin-top:3px;">🗓️ تاريخ الحذف: ${dateStr}</div>` : ''}
-                    </div>
-                    <button onclick="restoreCatalogItem('${item.id.replace(/'/g, "\\'")}')"
-                        style="background:#28a745; color:#fff; border:none; padding:8px 16px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo',sans-serif;">
-                        ↩️ استرجاع
-                    </button>
-                `;
-                container.appendChild(div);
-            });
+            deletedCatalogItems.sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt)));
+            updateDeletedCatalogBadge();
+            renderDeletedCatalog();
         } catch (e) {
             container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
         }
     }
+
+    function renderDeletedCatalog() {
+        const container = document.getElementById('deletedCatalogList');
+        const info = document.getElementById('deletedCatalogFilterInfo');
+        const searchInput = document.getElementById('deletedCatalogSearchInput');
+        if (!container) return;
+
+        if (deletedCatalogItems.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#28a745; font-weight:bold;">✅ لا يوجد أي منتجات أو مجموعات مخفية حالياً.</p>';
+            if (info) info.style.display = 'none';
+            return;
+        }
+
+        const term = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const filtered = term
+            ? deletedCatalogItems.filter(it => (it.name || '').toLowerCase().includes(term))
+            : deletedCatalogItems;
+
+        if (info) {
+            if (term) {
+                info.style.display = 'block';
+                info.textContent = `🔎 نتائج البحث: ${filtered.length} من ${deletedCatalogItems.length}`;
+            } else {
+                info.style.display = 'none';
+            }
+        }
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#dc3545; font-weight:bold;">❌ لا يوجد عنصر يطابق البحث.</p>';
+            return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'deleted-item';
+            const typeLabel = item.type === 'category'
+                ? '<span style="background:#9c27b0; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">📁 مجموعة فرعية</span>'
+                : '<span style="background:#dc3545; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">🏷️ منتج</span>';
+            let dateStr = '';
+            if (item.deletedAt) {
+                const dt = new Date(item.deletedAt);
+                if (!isNaN(dt)) dateStr = dt.toLocaleString('ar-EG');
+            }
+            div.innerHTML = `
+                <div style="flex:1; min-width:180px;">
+                    <div style="font-weight:900; color:var(--wine); font-size:15px;">${typeLabel} ${item.name || '-'}</div>
+                    ${dateStr ? `<div style="font-size:11px; color:#888; margin-top:3px;">🗓️ تاريخ الحذف: ${dateStr}</div>` : ''}
+                </div>
+                <button onclick="restoreCatalogItem('${item.id.replace(/'/g, "\\'")}')"
+                    style="background:#28a745; color:#fff; border:none; padding:8px 16px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo',sans-serif;">
+                    ↩️ استرجاع
+                </button>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    window.filterDeletedCatalog = function() {
+        renderDeletedCatalog();
+    };
 
     window.restoreCatalogItem = async function(docId) {
         if (!confirm('↩️ استرجاع هذا العنصر وإظهاره مرة أخرى بالموقع؟')) return;
@@ -447,6 +522,8 @@
                 await deleteDoc(doc(db, "catalog_deletions", d.id));
             }
             alert('✅ تم استرجاع كل العناصر بنجاح!');
+            const si = document.getElementById('deletedCatalogSearchInput');
+            if (si) si.value = '';
             loadDeletedCatalog();
         } catch (e) {
             alert('❌ خطأ: ' + e.message);
