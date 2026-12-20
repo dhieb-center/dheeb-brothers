@@ -175,9 +175,6 @@
         #globalChatNotif { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo', sans-serif; font-weight: bold; z-index: 99999; text-align: center; cursor: pointer; animation: slideDown 0.5s ease-out; }
         @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
 
-        /* ✅ ============================================================ */
-        /* ✅ شارة التوثيق بجانب الاسم (نفس شكل توثيق فيسبوك - أخضر) */
-        /* ✅ ============================================================ */
         .verified-badge-inline {
             display: inline-flex;
             align-items: center;
@@ -196,9 +193,6 @@
             filter: drop-shadow(0 1px 3px rgba(40,167,69,0.55));
         }
 
-        /* ✅ ============================================================ */
-        /* ✅ نافذة التهنئة بالتوثيق (آيفون مزخرفة) */
-        /* ✅ ============================================================ */
         #verifiedCongratsModal {
             display: none;
             position: fixed;
@@ -359,9 +353,6 @@
             50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
         }
 
-        /* ✅✅✅ ============================================================ ✅✅✅ */
-        /* ✅✅✅ بخار خمري فخم عند فتح الواجهة ✅✅✅ */
-        /* ✅✅✅ ============================================================ ✅✅✅ */
         .wine-smoke-layer {
             position: fixed;
             inset: 0;
@@ -379,39 +370,11 @@
             background: radial-gradient(circle at 45% 45%, rgba(190,65,90,0.55) 0%, rgba(120,22,40,0.42) 35%, rgba(60,10,20,0.22) 60%, rgba(20,0,5,0) 78%);
             animation: smokeRise 6s ease-out forwards;
         }
-        .smoke-puff:nth-child(1) {
-            width: 360px; height: 360px;
-            left: 50%; bottom: -120px; margin-left: -180px;
-            --drift: -50px; --rot: -10deg;
-            animation-delay: 0s;
-        }
-        .smoke-puff:nth-child(2) {
-            width: 300px; height: 300px;
-            left: 22%; bottom: -90px;
-            --drift: -80px; --rot: -14deg;
-            animation-delay: 0.25s;
-            background: radial-gradient(circle at 45% 45%, rgba(201,164,92,0.25) 0%, rgba(120,22,40,0.4) 40%, rgba(60,10,20,0.2) 65%, transparent 80%);
-        }
-        .smoke-puff:nth-child(3) {
-            width: 340px; height: 340px;
-            left: 68%; bottom: -100px;
-            --drift: 70px; --rot: 12deg;
-            animation-delay: 0.4s;
-        }
-        .smoke-puff:nth-child(4) {
-            width: 280px; height: 280px;
-            left: 35%; bottom: -60px;
-            --drift: 40px; --rot: 8deg;
-            animation-delay: 0.6s;
-            filter: blur(60px);
-        }
-        .smoke-puff:nth-child(5) {
-            width: 320px; height: 320px;
-            left: 60%; bottom: -70px;
-            --drift: -40px; --rot: -8deg;
-            animation-delay: 0.8s;
-            filter: blur(55px);
-        }
+        .smoke-puff:nth-child(1) { width: 360px; height: 360px; left: 50%; bottom: -120px; margin-left: -180px; --drift: -50px; --rot: -10deg; animation-delay: 0s; }
+        .smoke-puff:nth-child(2) { width: 300px; height: 300px; left: 22%; bottom: -90px; --drift: -80px; --rot: -14deg; animation-delay: 0.25s; background: radial-gradient(circle at 45% 45%, rgba(201,164,92,0.25) 0%, rgba(120,22,40,0.4) 40%, rgba(60,10,20,0.2) 65%, transparent 80%); }
+        .smoke-puff:nth-child(3) { width: 340px; height: 340px; left: 68%; bottom: -100px; --drift: 70px; --rot: 12deg; animation-delay: 0.4s; }
+        .smoke-puff:nth-child(4) { width: 280px; height: 280px; left: 35%; bottom: -60px; --drift: 40px; --rot: 8deg; animation-delay: 0.6s; filter: blur(60px); }
+        .smoke-puff:nth-child(5) { width: 320px; height: 320px; left: 60%; bottom: -70px; --drift: -40px; --rot: -8deg; animation-delay: 0.8s; filter: blur(55px); }
         @keyframes smokeRise {
             0% { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.55) rotate(0deg); }
             12% { opacity: 0.95; }
@@ -419,27 +382,12 @@
             100% { opacity: 0; transform: translate3d(var(--drift, 0px), -75vh, 0) scale(1.8) rotate(var(--rot, 12deg)); }
         }
 
-        /* ✅✅✅ ============================================================ ✅✅✅ */
-        /* ✅✅✅ اشتعال الشعار أول ما يفتح الموقع ✅✅✅ */
-        /* ✅✅✅ ============================================================ ✅✅✅ */
         @keyframes logoIgnite {
-            0% {
-                filter: brightness(0.3) saturate(0.6);
-                box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9);
-            }
-            12% {
-                filter: brightness(2.4) saturate(1.8) drop-shadow(0 0 25px rgba(255,120,20,0.95)) drop-shadow(0 0 55px rgba(200,20,20,0.85));
-            }
-            28% {
-                filter: brightness(1.9) saturate(1.5) drop-shadow(0 0 18px rgba(255,160,40,0.8)) drop-shadow(0 0 40px rgba(180,20,20,0.7));
-            }
-            55% {
-                filter: brightness(1.35) saturate(1.2) drop-shadow(0 0 10px rgba(255,180,80,0.5));
-            }
-            100% {
-                filter: brightness(1) saturate(1);
-                box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9);
-            }
+            0% { filter: brightness(0.3) saturate(0.6); box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9); }
+            12% { filter: brightness(2.4) saturate(1.8) drop-shadow(0 0 25px rgba(255,120,20,0.95)) drop-shadow(0 0 55px rgba(200,20,20,0.85)); }
+            28% { filter: brightness(1.9) saturate(1.5) drop-shadow(0 0 18px rgba(255,160,40,0.8)) drop-shadow(0 0 40px rgba(180,20,20,0.7)); }
+            55% { filter: brightness(1.35) saturate(1.2) drop-shadow(0 0 10px rgba(255,180,80,0.5)); }
+            100% { filter: brightness(1) saturate(1); box-shadow: 15px 15px 30px rgba(0,0,0,0.8), -10px -10px 25px rgba(255,255,255,0.05), inset 5px 5px 15px rgba(255,255,255,0.1), inset -5px -5px 15px rgba(0,0,0,0.9); }
         }
 
         .logo-ignite-halo {
@@ -496,7 +444,98 @@
 </head>
 <body>
 
-    <!-- ✅✅✅ طبقة البخار الخمري الفخم عند فتح الواجهة ✅✅✅ -->
+    <!-- ✅✅✅ إصلاح وحماية الصور القديمة والجديدة تلقائياً ✅✅✅ -->
+    <script>
+    (function () {
+        function toStableUrl(url) {
+            if (!url || typeof url !== 'string') return url;
+            if (url.indexOf('weserv.nl') !== -1 || url.indexOf('wsrv.nl') !== -1 || url.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return url;
+            var clean = url.split('?')[0].replace(/^https?:\/\//i, '');
+            var m = clean.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+)$/i);
+            if (m) {
+                var ref = (m[1] === 'master' ? 'main' : m[1]);
+                return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + ref + '/' + m[2];
+            }
+            m = clean.match(/github\.com\/dhieb-center\/dheeb-brothers\/(?:raw|blob)\/([^\/]+)\/(.+)$/i);
+            if (m) {
+                var ref2 = (m[1] === 'master' ? 'main' : m[1]);
+                return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + ref2 + '/' + m[2];
+            }
+            return url;
+        }
+        window.resolveDheebImageUrl = toStableUrl;
+
+        function bindSmartFallback(img) {
+            if (!img || img.tagName !== 'IMG') return;
+            if (img.dataset.dheebSmartBound === '1') return;
+            img.dataset.dheebSmartBound = '1';
+            if (img.getAttribute('onerror')) {
+                img.dataset.origOnerror = img.getAttribute('onerror');
+                img.removeAttribute('onerror');
+            }
+            img.addEventListener('error', function () {
+                var current = img.getAttribute('src') || '';
+                var orig = img.dataset.origSrc || img.dataset.origOnerror || current;
+                if (current.indexOf('weserv.nl') === -1) {
+                    img.dataset.origSrc = orig;
+                    img.src = 'https://images.weserv.nl/?url=' + orig.split('?')[0].replace(/^https?:\/\//i, '');
+                    return;
+                }
+                if (current.indexOf('cdn.jsdelivr.net') === -1 && orig.indexOf('raw.githubusercontent.com') !== -1) {
+                    var m = orig.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+?)(\?.*)?$/i);
+                    if (m) {
+                        img.src = 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + (m[1] === 'master' ? 'main' : m[1]) + '/' + m[2];
+                        return;
+                    }
+                }
+                if (current.indexOf('1000119201.png') === -1 && orig.indexOf('1000119201.png') === -1) {
+                    img.src = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                }
+            });
+        }
+
+        function fixImg(img) {
+            if (!img || img.tagName !== 'IMG') return;
+            bindSmartFallback(img);
+            var src = img.getAttribute('src') || '';
+            if (!src) return;
+            var fixed = toStableUrl(src);
+            if (fixed !== src) {
+                img.dataset.origSrc = src;
+                img.setAttribute('src', fixed);
+            }
+        }
+
+        function scanAll() {
+            document.querySelectorAll('img').forEach(fixImg);
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scanAll);
+        else scanAll();
+
+        var obs = new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+                if (m.type === 'childList' && m.addedNodes) {
+                    m.addedNodes.forEach(function (n) {
+                        if (n.nodeType === 1) {
+                            if (n.tagName === 'IMG') fixImg(n);
+                            else n.querySelectorAll && n.querySelectorAll('img').forEach(fixImg);
+                        }
+                    });
+                }
+                if (m.type === 'attributes' && m.target && m.target.tagName === 'IMG' && m.attributeName === 'src') {
+                    fixImg(m.target);
+                }
+            });
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+
+        document.addEventListener('error', function (e) {
+            if (e.target && e.target.tagName === 'IMG') fixImg(e.target);
+        }, true);
+    })();
+    </script>
+
     <div class="wine-smoke-layer" aria-hidden="true">
         <span class="smoke-puff"></span>
         <span class="smoke-puff"></span>
@@ -562,12 +601,10 @@
     <div class="hero-section">
         <div class="logo-container">
             <div class="botanical-frame"></div>
-            <!-- ✅ هالة الاشتعال خلف الشعار -->
             <div class="logo-ignite-halo"></div>
             <div class="logo-inner">
                 <img src="https://i.ibb.co/S44qNbT8/1000119201.png" alt="لوغو سنتر الذيب" class="logo-wolf">
             </div>
-            <!-- ✅ شرر صغير يتطاير أثناء الاشتعال -->
             <span class="ignite-spark s1"></span>
             <span class="ignite-spark s2"></span>
             <span class="ignite-spark s3"></span>
@@ -611,7 +648,6 @@
 
     <div class="tweets-section" id="tweetsContainer"></div>
 
-    <!-- ✅ نافذة التهنئة بالتوثيق -->
     <div id="verifiedCongratsModal" onclick="closeVerifiedCongrats(event)">
         <div class="verified-congrats-card" onclick="event.stopPropagation()">
             <img class="verified-sparkles s1" src="https://em-content.zobj.net/source/apple/391/sparkles_2728.png" alt="">
@@ -755,7 +791,6 @@
                         }
                     });
 
-                    // ✅ بدء مراقبة حالة التوثيق
                     setupVerificationWatch(customerName);
                 }
             }
@@ -821,7 +856,6 @@
         }
         fetchExchangeRate();
 
-        // ✅ جلب عروض اليوم - بدون orderBy (ما تحتاج composite index)
         async function loadOffers() {
             try {
                 const snapshot = await getDocs(collection(db, "offers"));
@@ -851,11 +885,12 @@
                 offersArr.slice(0, 10).forEach(offer => {
                     const card = document.createElement('div');
                     card.className = 'offer-card';
+                    const resolvedImg = window.resolveDheebImageUrl ? window.resolveDheebImageUrl(offer.imageUrl) : (offer.imageUrl || 'https://i.ibb.co/S44qNbT8/1000119201.png');
                     card.innerHTML = `
                         <button class="offer-delete-btn" onclick="deleteOffer('${offer.id}')" title="حذف العرض">✕</button>
                         <div class="offer-ribbon">${appleDiamond} عرض خاص ${appleDiamond}</div>
                         <div class="offer-img-wrapper">
-                            <img src="${offer.imageUrl || 'https://i.ibb.co/S44qNbT8/1000119201.png'}" alt="${offer.title || ''}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                            <img src="${resolvedImg}" alt="${offer.title || ''}" loading="lazy">
                         </div>
                         <div class="offer-info">
                             <h4>${appleGift} ${offer.title || 'عرض'}</h4>
@@ -1000,10 +1035,6 @@
 
         loadTweets();
 
-        // ✅✅✅ ===================================================== ✅✅✅
-        // ✅✅✅ نظام التوثيق: شارة + رسالة تهنئة ✅✅✅
-        // ✅✅✅ ===================================================== ✅✅✅
-
         async function setupVerificationWatch(displayName) {
             const user = auth.currentUser;
             if (!user) {
@@ -1045,7 +1076,6 @@
             }
         }
 
-        // ✅ شارة التوثيق (نفس شكل توثيق فيسبوك - أخضر)
         function updateVerificationBadge(isVerified, name) {
             const el = document.getElementById('headerUserName');
             if (!el) return;
