@@ -125,6 +125,10 @@
                 <button type="button" class="img-opt-btn" onclick="openImageUrlModal()" style="background:#ff9800; color:#fff; border-color:#ff9800;">🔗 رابط</button>
             </div>
 
+            <div style="font-size:11px; color:#777; margin-bottom:10px; text-align:center; line-height:1.6;">
+                💡 <b>الطريقة الأسرع:</b> 🔍 Google → اختر صورة → ضغط مطول → <b>نسخ الصورة</b> → ارجع هنا → ترفع تلقائياً!
+            </div>
+
             <input type="file" id="editImageCamera" accept="image/*" capture="environment" style="display:none;">
             <input type="file" id="editImageInput" accept="image/*" style="display:none;">
 
@@ -644,13 +648,12 @@
             await autoSaveFromUrl(productName, url);
         };
 
-        // ✅ الحفظ التلقائي مع وسطاء (proxies) لتجاوز CORS
+        // ✅ الحفظ التلقائي مع وسطاء
         async function autoSaveFromUrl(productName, url) {
             const btn = document.getElementById('saveEditBtn');
             const originalText = btn ? btn.innerText : '';
             if (btn) { btn.innerText = '⏳ جاري تحميل الصورة...'; btn.disabled = true; }
             try {
-                // 1) محاولة تحميل مباشر
                 let blob = null;
                 try {
                     const r = await fetch(url, { mode: 'cors' });
@@ -659,8 +662,6 @@
                         if (b.type.startsWith('image/')) blob = b;
                     }
                 } catch(e) {}
-
-                // 2) إذا فشل → جرّب 3 وسطاء
                 if (!blob) {
                     if (btn) btn.innerText = '⏳ محاولة عبر وسيط...';
                     const proxies = [
@@ -678,11 +679,9 @@
                         } catch(e) {}
                     }
                 }
-
                 if (!blob) {
-                    throw new Error('كل الطرق فشلت. الموقع يحمي الصورة — حمّلها يدوياً (ضغط مطول → تنزيل الصورة) واستخدم 🖼️ المعرض.');
+                    throw new Error('كل الطرق فشلت. الموقع يحمي الصورة — حمّلها يدوياً واستخدم 🖼️ المعرض.');
                 }
-
                 const ext = blob.type === 'image/png' ? '.png' : '.jpg';
                 const file = new File([blob], 'image' + ext, { type: blob.type });
                 if (btn) btn.innerText = '⏳ جاري رفع الصورة...';
@@ -700,6 +699,7 @@
             }
         }
 
+        // ✅ اكتشاف الرجوع من Google → قراءة صورة من الحافظة → رفع تلقائي
         document.addEventListener('visibilitychange', async () => {
             if (document.hidden) return;
             try {
@@ -707,16 +707,65 @@
                 const pendingTime = parseInt(localStorage.getItem('pendingTime') || '0', 10);
                 if (!pending || Date.now() - pendingTime > 300000) return;
                 if (!editingProductName || pending !== editingProductName) return;
+
                 setTimeout(async () => {
-                    let clip = null;
-                    try { clip = await navigator.clipboard.readText(); } catch(e) {}
-                    if (clip && /^https?:\/\//i.test(clip.trim())) {
-                        localStorage.removeItem('pendingProduct');
-                        localStorage.removeItem('pendingTime');
-                        await autoSaveFromUrl(editingProductName, clip.trim());
-                    } else {
-                        window.openImageUrlModal();
+                    const btn = document.getElementById('saveEditBtn');
+                    const originalText = btn ? btn.innerText : '';
+
+                    // ═══ 1) صورة من الحافظة (نسخ الصورة) ═══
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.read) {
+                            const items = await navigator.clipboard.read();
+                            for (const item of items) {
+                                const imageType = item.types.find(t => t.startsWith('image/'));
+                                if (imageType) {
+                                    if (btn) { btn.innerText = '⏳ جاري رفع الصورة...'; btn.disabled = true; }
+                                    try {
+                                        const blob = await item.getType(imageType);
+                                        localStorage.removeItem('pendingProduct');
+                                        localStorage.removeItem('pendingTime');
+
+                                        const ext = imageType === 'image/png' ? '.png' : '.jpg';
+                                        const file = new File([blob], 'image' + ext, { type: imageType });
+                                        const imageUrl = await uploadToGitHub(file, (msg) => { if (btn) btn.innerText = '⏳ ' + msg; });
+
+                                        await setDoc(doc(db, "product_overrides", encodeURIComponent(editingProductName)), { imageUrl, productName: editingProductName }, { merge: true });
+                                        const product = allProducts.find(p => p.name === editingProductName);
+                                        if (product) product.imageUrl = imageUrl;
+
+                                        alert('✅ تم حفظ الصورة تلقائياً!\nالمنتج: ' + editingProductName);
+                                        closeEditModal();
+                                        renderSubCategories();
+                                        applyFilters();
+                                        return;
+                                    } catch(err) {
+                                        if (btn) { btn.innerText = originalText; btn.disabled = false; }
+                                        console.error('Image upload error:', err);
+                                    }
+                                }
+                            }
+                        }
+                    } catch(e) {
+                        console.log('Image clipboard unavailable:', e);
                     }
+
+                    // ═══ 2) رابط نصي من الحافظة (نسخ عنوان الصورة) ═══
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.readText) {
+                            const text = await navigator.clipboard.readText();
+                            if (text && /^https?:\/\//i.test(text.trim())) {
+                                localStorage.removeItem('pendingProduct');
+                                localStorage.removeItem('pendingTime');
+                                await autoSaveFromUrl(editingProductName, text.trim());
+                                return;
+                            }
+                        }
+                    } catch(e) {
+                        console.log('Text clipboard unavailable:', e);
+                    }
+
+                    // ═══ 3) فشل كل شي → افتح نافذة الرابط ═══
+                    window.openImageUrlModal();
                 }, 400);
             } catch(e) { console.log('visibilitychange:', e); }
         });
