@@ -765,6 +765,7 @@
         let productOverrides = {};
         let deletedProducts = new Set();
         let deletedCategories = new Set();
+        let categoryRenames = {}; // ✅ إعادة تسمية المجموعات
 
         let currentMainCategory = 'الكل';
         let currentSubCategory = null;
@@ -779,6 +780,12 @@
 
         let rawCsvProducts = [];
         let rawCustomProducts = [];
+
+        // ✅ اسم المجموعة المعروض
+        function getCategoryDisplayName(type, name) {
+            const key = type + '__' + encodeURIComponent(name);
+            return categoryRenames[key]?.displayName || name;
+        }
 
         function deletionId(type, name) {
             return encodeURIComponent(type + '__' + name);
@@ -811,7 +818,8 @@
             mainCats.forEach(cat => {
                 const btn = document.createElement('button');
                 btn.className = (cat === currentMainCategory) ? 'category-btn active' : 'category-btn';
-                btn.innerText = cat;
+                // ✅ عرض الاسم المعروض
+                btn.innerText = cat === 'الكل' ? 'الكل' : getCategoryDisplayName('main', cat);
                 btn.onclick = () => {
                     currentMainCategory = cat;
                     currentSubCategory = cat === 'الكل' ? 'الكل' : null;
@@ -837,7 +845,8 @@
 
                 const btn = document.createElement('button');
                 btn.className = 'category-btn';
-                btn.innerText = cat;
+                // ✅ عرض الاسم المعروض
+                btn.innerText = getCategoryDisplayName('sub', cat);
                 btn.onclick = () => {
                     currentSubCategory = cat;
                     renderSubCategories();
@@ -862,7 +871,8 @@
         async function deleteCategory(categoryName) {
             if (!isAdminUser) return;
             const productsCount = allProducts.filter(p => p.category === categoryName).length;
-            const confirmed = confirm(`⚠️ هل أنت متأكد من حذف المجموعة:\n\n${categoryName}\n\nسيتم إخفاء جميع المنتجات الموجودة داخلها.\nعدد المنتجات: ${productsCount}`);
+            const displayCat = getCategoryDisplayName('sub', categoryName);
+            const confirmed = confirm(`⚠️ هل أنت متأكد من حذف المجموعة:\n\n${displayCat}\n\nسيتم إخفاء جميع المنتجات الموجودة داخلها.\nعدد المنتجات: ${productsCount}`);
             if (!confirmed) return;
 
             try {
@@ -882,7 +892,10 @@
         function applyFilters() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(product => {
-                const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+                // ✅ البحث بالاسم الأصلي والمعروض
+                const displayName = product.displayName || product.name;
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                      displayName.toLowerCase().includes(searchTerm);
                 let matchesCategory = false;
 
                 if (currentMainCategory === 'الكل') {
@@ -930,6 +943,7 @@
             } else {
                 cart.push({
                     name: product.name,
+                    displayName: product.displayName || product.name, // ✅ حفظ الاسم المعروض
                     unit: selectedUnit,
                     quantity: quantity,
                     priceUSD: priceUSD,
@@ -984,6 +998,9 @@
 
             let imageSrc = product.imageUrl ? product.imageUrl : 'https://i.ibb.co/S44qNbT8/1000119201.png';
             let priceHTML = '';
+            
+            // ✅ عرض الاسم المعروض
+            const displayName = product.displayName || product.name;
 
             if (product.priceUSD && product.priceUSD > 0) {
                 let priceSYP = product.priceUSD * currentExchangeRate;
@@ -997,9 +1014,9 @@
             card.innerHTML = `
                 <div style="position:relative;">
                     ${editBtnHTML}
-                    <img src="${imageSrc}" class="product-img" alt="${product.name}" loading="lazy" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                    <img src="${imageSrc}" class="product-img" alt="${displayName}" loading="lazy" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
                 </div>
-                <div class="product-name">${product.name}</div>
+                <div class="product-name">${displayName}</div>
                 ${priceHTML}
                 <div class="cart-controls">
                     <select id="unit-${uniqueId}" class="unit-selector">
@@ -1109,6 +1126,7 @@
 
                 parsedProducts.push({
                     name: name,
+                    displayName: pData.displayName || name, // ✅ إضافة الاسم المعروض
                     unit: unit,
                     priceUSD: finalPrice,
                     mainCategory: mainCat,
@@ -1136,6 +1154,7 @@
 
                 parsedProducts.push({
                     name: cd.name,
+                    displayName: pData.displayName || cd.name, // ✅ إضافة الاسم المعروض
                     unit: cd.unit || 'قطعة',
                     priceUSD: finalPrice,
                     mainCategory: cd.mainCategory,
@@ -1175,6 +1194,15 @@
                         if (data.type === 'category') deletedCategories.add(data.name);
                     });
                 } catch (e) { console.log("لا توجد عمليات حذف"); }
+
+                // ✅ تحميل إعادة تسمية المجموعات
+                try {
+                    const renSnapshot = await getDocs(collection(db, "category_renames"));
+                    categoryRenames = {};
+                    renSnapshot.forEach(docSnap => {
+                        categoryRenames[docSnap.id] = docSnap.data();
+                    });
+                } catch (e) { console.log("لا توجد تعديلات مجموعات"); }
 
                 const response = await fetch('products.csv');
                 if (!response.ok) throw new Error("File not found");
@@ -1237,6 +1265,17 @@
                     applyFilters();
                 });
 
+                // ✅ التحديث الفوري لتعديلات المجموعات
+                onSnapshot(collection(db, "category_renames"), (snapshot) => {
+                    categoryRenames = {};
+                    snapshot.forEach(docSnap => {
+                        categoryRenames[docSnap.id] = docSnap.data();
+                    });
+                    renderMainCategories();
+                    renderSubCategories();
+                    applyFilters();
+                });
+
             } catch (error) {
                 document.getElementById('loading').innerText = "حدث خطأ في تحميل المنتجات.";
                 console.error(error);
@@ -1249,7 +1288,7 @@
             if (!product) return;
 
             editingProductName = productName;
-            document.getElementById('editProductNameDisplay').innerText = productName;
+            document.getElementById('editProductNameDisplay').innerText = product.displayName || productName;
             document.getElementById('editPriceInput').value = product.priceUSD || '';
 
             const catSelect = document.getElementById('editCategoryInput');
@@ -1260,7 +1299,8 @@
             activeSubCategories.forEach(cat => {
                 const opt = document.createElement('option');
                 opt.value = cat;
-                opt.innerText = cat;
+                // ✅ عرض الاسم المعروض للمجموعة الفرعية
+                opt.innerText = getCategoryDisplayName('sub', cat);
                 if (cat === product.category) opt.selected = true;
                 catSelect.appendChild(opt);
             });
