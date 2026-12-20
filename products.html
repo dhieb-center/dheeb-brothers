@@ -753,9 +753,14 @@
         const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
         const FALLBACK_LOGO = "https://i.ibb.co/S44qNbT8/1000119201.png";
 
-        // ✅✅✅ أدوات إصلاح روابط الصور (قديمة + جديدة) ✅✅✅
+        // ✅✅✅ استخراج مسار GitHub من أي نوع رابط (weserv / jsdelivr / raw) ✅✅✅
         function extractGitHubImagePath(url) {
             if (!url || typeof url !== 'string') return null;
+
+            // ✅ افحص weserv أولاً قبل قص الاستعلام
+            let wm = url.match(/(?:images\.)?weserv\.nl\/\?url=(.+)$/i);
+            if (wm) return extractGitHubImagePath('https://' + decodeURIComponent(wm[1]));
+
             const clean = url.split('?')[0].replace(/^https?:\/\//i, '');
             let m = clean.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+)$/i);
             if (m) return { ref: m[1] === 'master' ? 'main' : m[1], path: m[2] };
@@ -763,14 +768,13 @@
             if (m) return { ref: m[1] === 'master' ? 'main' : m[1], path: m[2] };
             m = clean.match(/cdn\.jsdelivr\.net\/gh\/dhieb-center\/dheeb-brothers@([^\/]+)\/(.+)$/i);
             if (m) return { ref: m[1], path: m[2] };
-            m = clean.match(/(?:images\.)?weserv\.nl\/\?url=(.+)$/i);
-            if (m) return extractGitHubImagePath('https://' + decodeURIComponent(m[1]));
             return null;
         }
 
+        // ✅ الأولوية: jsDelivr (CDN أساسي) بدل weserv
         function toStableImageUrl(url) {
             if (!url || typeof url !== 'string') return url;
-            if (url.indexOf('weserv.nl') !== -1 || url.indexOf('wsrv.nl') !== -1 || url.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return url;
+            if (url.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return url;
             const gh = extractGitHubImagePath(url);
             if (gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
             return url;
@@ -788,7 +792,7 @@
             return 'https://images.weserv.nl/?url=cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
         }
 
-        // ✅ التقاط أي فشل تحميل لأي صورة بالصفحة وتجربة البدائل قبل الشعار
+        // ✅ سلسلة بدائل عند فشل أي صورة: jsDelivr → weserv(raw) → weserv(jsdelivr) → الشعار
         document.addEventListener('error', function (e) {
             const img = e.target;
             if (!img || img.tagName !== 'IMG') return;
@@ -1566,7 +1570,6 @@
             showPreview(pendingImageUrl, true);
         };
 
-        // ✅ ضغط الصورة مع الحفاظ على شفافية PNG (بدون تعبئة بيضاء للـ PNG)
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
