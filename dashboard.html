@@ -5,22 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة التحكم - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
-        :root { --wine: #4a1118; --gold: #c9a45c; --gold-light: #ead8ad; --card-cream: #fcf9f2; --text-dark: #2c2c2c; --text-muted: #777; }
+        :root { --wine: #4a1118; --gold: #c9a45c; --card-cream: #fcf9f2; --text-dark: #2c2c2c; --text-muted: #777; }
         html { background-color: var(--wine); }
-        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', -apple-system, sans-serif; margin: 0; padding: 15px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
+        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 15px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
         .container { max-width: 900px; margin: 0 auto; }
-        
-        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
+        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
         .admin-name { font-family: 'Reem Kufi', sans-serif; font-size: 24px; font-weight: 900; }
         .admin-role { font-size: 14px; color: var(--wine); font-weight: 700; margin-top: 5px; }
         .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
         .btn-header { background-color: transparent; color: var(--wine); border: 1.5px solid var(--wine); padding: 8px 18px; border-radius: 50px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; transition: 0.3s; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
         .btn-header:hover { background-color: var(--wine); color: var(--gold); }
-
         .section-box { background: var(--card-cream); border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(61,12,19,0.2); border: 1.5px solid var(--gold); border-top: 5px solid var(--wine); }
         .section-box h3 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; margin-top: 0; margin-bottom: 15px; border-bottom: 2px dashed var(--gold); padding-bottom: 10px; font-size: 22px; display: flex; align-items: center; gap: 8px; }
-
         .order-card { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 3px 8px rgba(0,0,0,0.05); }
         .order-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed var(--gold); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
         .order-customer { font-weight: 900; color: var(--wine); font-size: 16px; }
@@ -29,644 +28,1003 @@
         .invoice-table td { padding: 8px; border: 1px solid #ddd; font-weight: 600; }
         .order-footer { display: flex; justify-content: space-between; align-items: center; background: #fdfaf3; padding: 10px; border-radius: 8px; border: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
         .order-total { font-weight: 900; color: var(--gold); font-size: 16px; background: var(--wine); padding: 5px 15px; border-radius: 5px; }
-        
         .btn-chat { background-color: #25D366; color: white; border: none; padding: 8px 15px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
         .btn-delete { background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 13px; }
-        
-        input[type="text"], input[type="number"], input[type="file"], textarea, select { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; box-sizing: border-box; background: #fff; }
+        input[type="text"], input[type="number"], input[type="file"], input[type="email"], input[type="password"], textarea, select { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; box-sizing: border-box; background: #fff; }
         .btn-main { background-color: var(--wine); color: var(--gold); border: 1.5px solid var(--gold); padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-family: 'Cairo'; font-size: 16px; transition: 0.3s; }
         .btn-main:hover { background-color: var(--gold); color: var(--wine); }
-        
         .customer-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
         .customer-name { font-weight: 900; color: var(--wine); font-size: 16px; }
         .customer-details { font-size: 13px; color: var(--text-muted); }
         .protected-text { color: #dc3545; font-weight: bold; background: #ffe6e6; padding: 5px 15px; border-radius: 50px; font-size: 13px; }
-        
         .tweet-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-bottom: 10px; border-right: 3px solid var(--gold); display: flex; gap: 10px; align-items: flex-start; }
         .tweet-card img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--gold); object-fit: cover; }
-
-        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; animation: slideDown 0.5s ease-out; }
-        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
-
+        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; }
         .verify-badge-yes { background: #28a745; color: #fff; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .verify-badge-no { background: #ffc107; color: #4a1118; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
+        
+        #adminCustomersMap { height: 500px; border: 2px solid var(--wine); border-radius: 10px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.25); z-index: 1; }
+        .admin-map-info { text-align: center; font-weight: 700; color: var(--wine); font-size: 14px; padding: 10px; background: rgba(201, 164, 92, 0.15); border: 1.5px dashed var(--gold); border-radius: 8px; margin-top: 10px; }
+        .customer-name-tooltip { background: #4a1118; color: #c9a45c; border: 2px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+        .customer-name-tooltip::before { display: none !important; }
+        .store-name-tooltip { background: #c9a45c; color: #4a1118; border: 2px solid #4a1118; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 12px; padding: 4px 10px; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,0.4); }
+        .store-name-tooltip::before { display: none !important; }
+        .driver-name-tooltip { background: #28a745; color: #fff; border: 2px solid #fff; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+        .driver-name-tooltip::before { display: none !important; }
+        .driver-name-tooltip.offline { background: #6c757d; }
+        .custom-store-logo-marker, .custom-customer-marker, .custom-driver-marker { background: transparent !important; border: none !important; }
+        #adminMapSection.fullscreen { position: fixed !important; inset: 0 !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; border: none !important; display: flex !important; flex-direction: column !important; background: var(--card-cream) !important; padding: 10px !important; overflow: auto !important; }
+        #adminMapSection.fullscreen #adminCustomersMap { flex: 1 !important; height: auto !important; min-height: 0 !important; margin-bottom: 8px !important; }
+        #adminMapSection.fullscreen #adminMapDesc { display: none; }
+        #adminMapSection.fullscreen h3 { padding-bottom: 6px !important; margin-bottom: 8px !important; font-size: 18px !important; }
+        .driver-item { background: #fff; border: 1.5px solid var(--gold); border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .driver-info-block { flex: 1; min-width: 200px; }
+        .driver-name-display { font-weight: 900; color: var(--wine); font-size: 15px; }
+        .driver-email-display { font-size: 12px; color: #777; margin-top: 2px; }
+        .driver-active-badge { background: #28a745; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
+        .driver-inactive-badge { background: #dc3545; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
+        .driver-online-badge { background: #17a2b8; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
     </style>
 </head>
 <body>
 
-    <div id="adminMsgToast" class="msg-toast">
-        💬 رسالة جديدة!
-    </div>
+<div id="adminMsgToast" class="msg-toast">💬 رسالة جديدة!</div>
 
-    <div class="container">
-        <div class="header">
-            <div class="admin-name" id="adminNameDisplay">جاري التحميل...</div>
-            <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
-            <div class="header-buttons">
-                <a href="index.html" class="btn-header">🏠 زيارة الموقع</a>
-                <button class="btn-header" id="logoutBtn">🚪 خروج</button>
-            </div>
-        </div>
-
-        <div class="section-box" style="border-top-color: #25D366;">
-            <h3>🛒 طلبات الزبائن (الأوردرات)</h3>
-            <div id="ordersContainer"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
-        </div>
-
-        <div class="section-box" style="border-top-color: #dc3545;">
-            <h3>🔥 إضافة عرض جديد للواجهة</h3>
-            <p style="font-size:13px; color:#777; margin-bottom:15px;">سيظهر هذا العرض في صندوق مستقل بالصفحة الرئيسية.</p>
-            <input type="text" id="offerTitle" placeholder="اسم العرض (مثال: عرض على زيت الزيتون)">
-            <input type="text" id="offerDesc" placeholder="وصف قصير للعرض (مثال: خصم 20% لليوم فقط)">
-            <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج:</label>
-            <input type="file" id="offerImageInput" accept="image/*">
-            <button class="btn-main" onclick="publishOffer(event)" style="background-color: #dc3545; border-color: #dc3545;">نشر العرض 🚀</button>
-        </div>
-
-        <div class="section-box" style="border-top-color: #28a745;">
-            <h3>➕ إضافة منتج جديد</h3>
-            <p style="font-size:13px; color:#777; margin-bottom:15px;">المنتج الجديد سيظهر تلقائياً في صفحة المنتجات ضمن مجموعته (التصنيف الرئيسي + الفرعي).</p>
-            <input type="text" id="newProdName" placeholder="اسم المادة *">
-            <label style="font-weight:bold; color:var(--wine); font-size:14px;">الوحدة:</label>
-            <select id="newProdUnit">
-                <option value="قطعة">قطعة</option>
-                <option value="كغ">كغ</option>
-                <option value="ليتر">ليتر</option>
-                <option value="علبة">علبة</option>
-                <option value="كيس">كيس</option>
-                <option value="صحن">صحن</option>
-                <option value="شوال">شوال</option>
-                <option value="تنكة">تنكة</option>
-                <option value="دزينة">دزينة</option>
-            </select>
-            <input type="number" id="newProdPrice" step="0.01" placeholder="السعر بالدولار *">
-            <label style="font-weight:bold; color:var(--wine); font-size:14px;">التصنيف الرئيسي (المجموعة):</label>
-            <input type="text" id="newProdMainCat" list="mainCatList" placeholder="مثال: غذائيات">
-            <datalist id="mainCatList">
-                <option value="غذائيات"></option>
-                <option value="مشروبات"></option>
-                <option value="منظفات"></option>
-                <option value="كوزماتيك وعطورات"></option>
-                <option value="مواد خدمية ومتفرقات"></option>
-            </datalist>
-            <label style="font-weight:bold; color:var(--wine); font-size:14px;">التصنيف الفرعي:</label>
-            <input type="text" id="newProdSubCat" placeholder="مثال: بسكويت وشوكولا">
-            <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج (اختياري):</label>
-            <input type="file" id="newProdImage" accept="image/*">
-            <button class="btn-main" onclick="addNewProduct(event)" style="background-color: #28a745; border-color: #28a745;">إضافة المنتج ✅</button>
-        </div>
-
-        <div class="section-box">
-            <h3>👥 قائمة الزبائن المسجلين</h3>
-            <div id="customerList"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
-        </div>
-
-        <div class="section-box">
-            <h3>📢 نشر تغريدة للزبائن</h3>
-            <textarea id="tweetInput" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
-            <button class="btn-main" onclick="postTweet(event)">نشر التغريدة 🚀</button>
-            <div id="tweetFeed" style="margin-top:15px;"></div>
-        </div>
-
-        <div class="section-box">
-            <h3>📦 إدارة المنتجات والأسعار</h3>
-            <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
-            <div id="searchResults" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px;"></div>
-            <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
-                <p style="font-weight: bold; color: var(--wine);">المنتج: <span id="selectedProductName"></span></p>
-                <label>التصنيف:</label>
-                <input type="text" id="inputCategory" list="allCategories">
-                <datalist id="allCategories"><option value="غذائيات"></option><option value="منظفات"></option></datalist>
-                <label>السعر بالدولار:</label>
-                <input type="number" id="inputPrice" step="0.01">
-                <label>صورة المنتج:</label>
-                <input type="file" id="imageFileInput" accept="image/*">
-                <button class="btn-main" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
-                <button class="btn-main" onclick="saveProductData(event)" style="margin-top: 10px;">حفظ التعديلات 💾</button>
-            </div>
-        </div>
-
-        <div class="section-box">
-            <h3>💵 تعديل سعر صرف الدولار</h3>
-            <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
-            <button class="btn-main" onclick="updateExchangeRate()">حفظ السعر</button>
-            <p id="currentRateText" style="font-weight: bold; margin-top: 15px; color:var(--wine);"></p>
+<div class="container">
+    <div class="header">
+        <div class="admin-name" id="adminNameDisplay">جاري التحميل...</div>
+        <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
+        <div class="header-buttons">
+            <a href="index.html" class="btn-header">🏠 زيارة الموقع</a>
+            <button class="btn-header" id="logoutBtn">🚪 خروج</button>
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    <div class="section-box" style="border-top-color: #25D366;">
+        <h3>🛒 طلبات الزبائن (الأوردرات)</h3>
+        <div id="ordersContainer"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
+    </div>
 
-        const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    <div class="section-box" style="border-top-color: #c9a45c;" id="adminMapSection">
+        <h3 style="justify-content:space-between; flex-wrap:wrap;">
+            <span>🗺️ خريطة الزبائن والمندوبين</span>
+            <button onclick="toggleFullscreenMap()" id="fullscreenBtn"
+                style="background:var(--wine); color:var(--gold); border:1.5px solid var(--gold); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; display:inline-flex; align-items:center; gap:5px;">
+                ⛶ ملء الشاشة
+            </button>
+        </h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;" id="adminMapDesc">
+            🏪 السنتر • 🏠 مواقع الزبائن • 🚚 المندوبين (الأخضر نشط، الرمادي غير متصل). اضغط على أي دبوس للتفاصيل.
+        </p>
+        <div id="adminCustomersMap"></div>
+        <p id="adminMapInfo" class="admin-map-info">📍 جاري التحميل...</p>
+    </div>
 
-        const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
+    <div class="section-box" style="border-top-color: #17a2b8;">
+        <h3>🚚 إدارة المندوبين (حسابات التوصيل)</h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">أضف حساب مندوب جديد. المندوب يسجل دخوله من: <code style="background:#f4ecd8; padding:2px 8px; border-radius:4px; color:var(--wine); font-weight:700;">delivery-login.html</code></p>
+        <input type="email" id="driverEmail" placeholder="إيميل المندوب *" autocomplete="off">
+        <input type="password" id="driverPassword" placeholder="كلمة المرور * (6 أحرف على الأقل)" autocomplete="new-password">
+        <input type="text" id="driverName" placeholder="اسم المندوب *" autocomplete="off">
+        <input type="text" id="driverPhone" placeholder="رقم الهاتف (اختياري)" autocomplete="off">
+        <button class="btn-main" onclick="addNewDriver(event)" style="background-color:#17a2b8; border-color:#17a2b8;">➕ إنشاء حساب مندوب</button>
+        <h4 style="color:var(--wine); margin-top:20px; margin-bottom:10px; font-size:16px;">📋 قائمة المندوبين:</h4>
+        <div id="driversList" style="margin-top:10px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
+    </div>
 
-        const allowedEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com']; 
-        let allProducts = []; 
-        let selectedProductName = "";
-        let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
-        
-        if ("Notification" in window) Notification.requestPermission();
+    <div class="section-box" style="border-top-color: #dc3545;">
+        <h3>🔥 إضافة عرض جديد للواجهة</h3>
+        <input type="text" id="offerTitle" placeholder="اسم العرض">
+        <input type="text" id="offerDesc" placeholder="وصف قصير للعرض">
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج:</label>
+        <input type="file" id="offerImageInput" accept="image/*">
+        <button class="btn-main" onclick="publishOffer(event)" style="background-color: #dc3545; border-color: #dc3545;">نشر العرض 🚀</button>
+    </div>
 
-        // ✅ ضغط الصورة - FileReader + Image (يعمل على Android و iOS)
-        async function compressImage(file, maxSize = 1200, quality = 0.85) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        try {
-                            let width = img.width;
-                            let height = img.height;
-                            if (!width || !height || width < 10 || height < 10) {
-                                reject(new Error('الصورة تالفة'));
-                                return;
-                            }
-                            if (width > maxSize || height > maxSize) {
-                                if (width > height) {
-                                    height = Math.round((height * maxSize) / width);
-                                    width = maxSize;
-                                } else {
-                                    width = Math.round((width * maxSize) / height);
-                                    height = maxSize;
-                                }
-                            }
-                            const canvas = document.createElement('canvas');
-                            canvas.width = width;
-                            canvas.height = height;
-                            const ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, width, height);
-                            ctx.drawImage(img, 0, 0, width, height);
-                            canvas.toBlob((blob) => {
-                                if (blob && blob.size > 500) {
-                                    resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                                        type: 'image/jpeg',
-                                        lastModified: Date.now()
-                                    }));
-                                } else {
-                                    reject(new Error('فشل ضغط الصورة'));
-                                }
-                            }, 'image/jpeg', quality);
-                        } catch (err) {
-                            reject(new Error('فشل معالجة الصورة: ' + err.message));
-                        }
-                    };
-                    img.onerror = () => reject(new Error('الصورة غير مدعومة. استخدم JPG أو PNG.'));
-                    img.src = e.target.result;
-                };
-                reader.onerror = () => reject(new Error('فشل قراءة الملف'));
-                reader.readAsDataURL(file);
-            });
-        }
+    <div class="section-box" style="border-top-color: #28a745;">
+        <h3>➕ إضافة منتج جديد</h3>
+        <input type="text" id="newProdName" placeholder="اسم المادة *">
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">الوحدة:</label>
+        <select id="newProdUnit">
+            <option value="قطعة">قطعة</option>
+            <option value="كغ">كغ</option>
+            <option value="ليتر">ليتر</option>
+            <option value="علبة">علبة</option>
+            <option value="كيس">كيس</option>
+            <option value="صحن">صحن</option>
+            <option value="شوال">شوال</option>
+            <option value="تنكة">تنكة</option>
+            <option value="دزينة">دزينة</option>
+        </select>
+        <input type="number" id="newProdPrice" step="0.01" placeholder="السعر بالدولار *">
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">التصنيف الرئيسي:</label>
+        <input type="text" id="newProdMainCat" list="mainCatList" placeholder="مثال: غذائيات">
+        <datalist id="mainCatList">
+            <option value="غذائيات"></option>
+            <option value="مشروبات"></option>
+            <option value="منظفات"></option>
+            <option value="كوزماتيك وعطورات"></option>
+            <option value="مواد خدمية ومتفرقات"></option>
+        </datalist>
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">التصنيف الفرعي:</label>
+        <input type="text" id="newProdSubCat" placeholder="مثال: بسكويت وشوكولا">
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">صورة المنتج (اختياري):</label>
+        <input type="file" id="newProdImage" accept="image/*">
+        <button class="btn-main" onclick="addNewProduct(event)" style="background-color: #28a745; border-color: #28a745;">إضافة المنتج ✅</button>
+    </div>
 
-        function fileToBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = () => reject(new Error('فشل قراءة الملف'));
-                reader.readAsDataURL(file);
-            });
-        }
+    <div class="section-box">
+        <h3>👥 قائمة الزبائن المسجلين</h3>
+        <div id="customerList"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
+    </div>
 
-        async function uploadImageToImgBB(file, onProgress) {
-            if (onProgress) onProgress('جاري ضغط الصورة...');
-            let compressedFile;
-            try {
-                compressedFile = await compressImage(file);
-            } catch (err) {
-                console.error('فشل الضغط:', err);
-                throw new Error('فشل تجهيز الصورة: ' + err.message);
-            }
+    <div class="section-box">
+        <h3>📢 نشر تغريدة للزبائن</h3>
+        <textarea id="tweetInput" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+        <button class="btn-main" onclick="postTweet(event)">نشر التغريدة 🚀</button>
+        <div id="tweetFeed" style="margin-top:15px;"></div>
+    </div>
 
-            const sizeKB = compressedFile.size / 1024;
-            if (sizeKB > 4000) {
-                throw new Error('الصورة كبيرة جداً (أكثر من 4MB). اختر صورة أصغر.');
-            }
+    <div class="section-box">
+        <h3>📦 إدارة المنتجات والأسعار</h3>
+        <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
+        <div id="searchResults" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px;"></div>
+        <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
+            <p style="font-weight: bold; color: var(--wine);">المنتج: <span id="selectedProductName"></span></p>
+            <label>التصنيف:</label>
+            <input type="text" id="inputCategory" list="allCategories">
+            <datalist id="allCategories"><option value="غذائيات"></option><option value="منظفات"></option></datalist>
+            <label>الاسم المعروض (اختياري):</label>
+            <input type="text" id="inputDisplayName" placeholder="اتركه فاضي للاسم الأصلي">
+            <label>السعر بالدولار:</label>
+            <input type="number" id="inputPrice" step="0.01">
+            <label>صورة المنتج:</label>
+            <input type="file" id="imageFileInput" accept="image/*">
+            <button class="btn-main" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
+            <button class="btn-main" onclick="saveProductData(event)" style="margin-top: 10px;">حفظ التعديلات 💾</button>
+        </div>
+    </div>
 
-            if (onProgress) onProgress('جاري تجهيز الصورة...');
-            const base64Full = await fileToBase64(compressedFile);
+    <div class="section-box" style="border-top-color: #9c27b0;">
+        <h3>🏷️ إعادة تسمية المجموعات</h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">غيّر أسماء المجموعات الرئيسية أو الفرعية. التغيير يظهر فوراً في صفحة المنتجات.</p>
+        <div id="categoryRenamesList">
+            <p style="text-align:center; color:#999;">جاري التحميل...</p>
+        </div>
+    </div>
 
-            if (onProgress) onProgress('جاري رفع الصورة...');
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 90000);
+    <div class="section-box">
+        <h3>💵 تعديل سعر صرف الدولار</h3>
+        <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
+        <button class="btn-main" onclick="updateExchangeRate()">حفظ السعر</button>
+        <p id="currentRateText" style="font-weight: bold; margin-top: 15px; color:var(--wine);"></p>
+    </div>
+</div>
 
-            try {
-                const response = await fetch(UPLOAD_WORKER_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        base64: base64Full,
-                        filename: compressedFile.name || 'image.jpg'
-                    }),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok || !data.success) {
-                    throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
-                }
+    const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-                return data.url;
-            } catch (err) {
-                clearTimeout(timeoutId);
-                if (err.name === 'AbortError') {
-                    throw new Error('انتهت المهلة الزمنية للرفع. جرب مرة أخرى');
-                }
-                throw err;
-            }
-        }
+    const driverCreatorApp = initializeApp(firebaseConfig, 'driver-creator');
+    const driverCreatorAuth = getAuth(driverCreatorApp);
 
-        async function loadProductsForAdmin() {
-            try {
-                const response = await fetch('products.csv');
-                const buf = await response.arrayBuffer();
-                const txt = new TextDecoder('utf-8').decode(buf);
-                const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
-                const csvProducts = lines.slice(1).map(l => {
-                    const parts = l.split(',');
-                    return { name: (parts[0] || '').trim() };
-                }).filter(p => p.name && p.name !== 'اسم المادة');
+    const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
+    const allowedEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+    let allProducts = [];
+    let selectedProductName = "";
+    let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
 
-                let customProducts = [];
-                try {
-                    const cs = await getDocs(collection(db, "custom_products"));
-                    cs.forEach(d => {
-                        const cd = d.data();
-                        if (cd.name) customProducts.push({ name: cd.name });
-                    });
-                } catch (e) {}
+    if ("Notification" in window) Notification.requestPermission();
 
-                allProducts = [...csvProducts, ...customProducts];
-            } catch (e) { console.error(e); }
-        }
-        loadProductsForAdmin();
-
-        onAuthStateChanged(auth, async (user) => {
-            if (user && allowedEmails.includes(user.email)) {
-                if (user.email === 'admin@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان"; document.getElementById('adminRoleDisplay').innerText = "مهندس الموقع"; }
-                else if (user.email === 'wesam@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; document.getElementById('adminRoleDisplay').innerText = "مدير السنتر"; }
-                else if (user.email === 'hatem@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "حاتم ذيب"; document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر"; }
-                
-                try {
-                    const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
-                    if(adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
-                } catch(e) {}
-
-                loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
-                listenForNewMessages(user.email);
-            } else {
-                window.location.href = 'login.html';
-            }
-        });
-
-        document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
-
-        window.addNewProduct = async function(event) {
-            const name = document.getElementById('newProdName').value.trim();
-            const unit = document.getElementById('newProdUnit').value;
-            const price = parseFloat(document.getElementById('newProdPrice').value) || 0;
-            const mainCategory = document.getElementById('newProdMainCat').value.trim();
-            const subCategory = document.getElementById('newProdSubCat').value.trim();
-            const file = document.getElementById('newProdImage').files[0];
-
-            if (!name) { alert("⚠️ الرجاء إدخال اسم المنتج"); return; }
-            if (!mainCategory) { alert("⚠️ الرجاء إدخال التصنيف الرئيسي (مثال: غذائيات)"); return; }
-            if (!subCategory) { alert("⚠️ الرجاء إدخال التصنيف الفرعي (مثال: بسكويت وشوكولا)"); return; }
-
-            const btn = event.target;
-            const originalText = btn.innerText;
-            btn.innerText = "جاري الإضافة...";
-            btn.disabled = true;
-
-            try {
-                let imageUrl = '';
-                if (file) {
+    async function compressImage(file, maxSize = 1200, quality = 0.85) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
                     try {
-                        imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
-                    } catch (uploadErr) {
-                        console.error('Upload error:', uploadErr);
-                        const continueWithoutImage = confirm(
-                            '⚠️ تعذر رفع الصورة:\n' + uploadErr.message +
-                            '\n\nهل تريد إضافة المنتج بدون صورة؟'
-                        );
-                        if (!continueWithoutImage) {
-                            btn.innerText = originalText;
-                            btn.disabled = false;
-                            return;
+                        let width = img.width, height = img.height;
+                        if (!width || !height || width < 10 || height < 10) return reject(new Error('الصورة تالفة'));
+                        if (width > maxSize || height > maxSize) {
+                            if (width > height) { height = Math.round((height * maxSize) / width); width = maxSize; }
+                            else { width = Math.round((width * maxSize) / height); height = maxSize; }
                         }
-                        imageUrl = '';
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width; canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.toBlob((blob) => {
+                            if (blob && blob.size > 500) {
+                                resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg', lastModified: Date.now() }));
+                            } else reject(new Error('فشل ضغط الصورة'));
+                        }, 'image/jpeg', quality);
+                    } catch (err) { reject(new Error('فشل معالجة الصورة: ' + err.message)); }
+                };
+                img.onerror = () => reject(new Error('الصورة غير مدعومة. استخدم JPG أو PNG.'));
+                img.src = e.target.result;
+            };
+            reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function uploadImageToImgBB(file, onProgress) {
+        if (onProgress) onProgress('جاري ضغط الصورة...');
+        let compressedFile;
+        try { compressedFile = await compressImage(file); }
+        catch (err) { throw new Error('فشل تجهيز الصورة: ' + err.message); }
+        if (compressedFile.size / 1024 > 4000) throw new Error('الصورة كبيرة جداً (أكثر من 4MB)');
+        if (onProgress) onProgress('جاري تجهيز الصورة...');
+        const base64Full = await fileToBase64(compressedFile);
+        if (onProgress) onProgress('جاري رفع الصورة...');
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 90000);
+        try {
+            const response = await fetch(UPLOAD_WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ base64: base64Full, filename: compressedFile.name || 'image.jpg' }),
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
+            return data.url;
+        } catch (err) {
+            clearTimeout(timeoutId);
+            if (err.name === 'AbortError') throw new Error('انتهت المهلة الزمنية للرفع');
+            throw err;
+        }
+    }
+
+    async function loadProductsForAdmin() {
+        try {
+            const response = await fetch('products.csv');
+            const buf = await response.arrayBuffer();
+            const txt = new TextDecoder('utf-8').decode(buf);
+            const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
+            const csvProducts = lines.slice(1).map(l => {
+                const parts = l.split(',');
+                return { name: (parts[0] || '').trim() };
+            }).filter(p => p.name && p.name !== 'اسم المادة');
+            let customProducts = [];
+            try {
+                const cs = await getDocs(collection(db, "custom_products"));
+                cs.forEach(d => { const cd = d.data(); if (cd.name) customProducts.push({ name: cd.name }); });
+            } catch (e) {}
+            allProducts = [...csvProducts, ...customProducts];
+        } catch (e) { console.error(e); }
+    }
+    loadProductsForAdmin();
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user && allowedEmails.includes(user.email)) {
+            if (user.email === 'admin@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان"; document.getElementById('adminRoleDisplay').innerText = "مهندس الموقع"; }
+            else if (user.email === 'wesam@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; document.getElementById('adminRoleDisplay').innerText = "مدير السنتر"; }
+            else if (user.email === 'hatem@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "حاتم ذيب"; document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر"; }
+            try {
+                const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
+                if(adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
+            } catch(e) {}
+            loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
+            initAdminCustomersMap();
+            loadDriversList();
+            loadCategoryRenames();
+            listenForNewMessages(user.email);
+        } else {
+            window.location.href = 'login.html';
+        }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
+
+    window.addNewProduct = async function(event) {
+        const name = document.getElementById('newProdName').value.trim();
+        const unit = document.getElementById('newProdUnit').value;
+        const price = parseFloat(document.getElementById('newProdPrice').value) || 0;
+        const mainCategory = document.getElementById('newProdMainCat').value.trim();
+        const subCategory = document.getElementById('newProdSubCat').value.trim();
+        const file = document.getElementById('newProdImage').files[0];
+        if (!name) { alert("⚠️ الرجاء إدخال اسم المنتج"); return; }
+        if (!mainCategory) { alert("⚠️ الرجاء إدخال التصنيف الرئيسي"); return; }
+        if (!subCategory) { alert("⚠️ الرجاء إدخال التصنيف الفرعي"); return; }
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "جاري الإضافة..."; btn.disabled = true;
+        try {
+            let imageUrl = '';
+            if (file) {
+                try { imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; }); }
+                catch (uploadErr) {
+                    const cont = confirm('⚠️ تعذر رفع الصورة:\n' + uploadErr.message + '\n\nهل تريد إضافة المنتج بدون صورة؟');
+                    if (!cont) { btn.innerText = originalText; btn.disabled = false; return; }
+                }
+            }
+            await addDoc(collection(db, "custom_products"), {
+                name, unit, priceUSD: price, mainCategory, subCategory,
+                imageUrl, createdAt: serverTimestamp()
+            });
+            alert("✅ تم إضافة المنتج بنجاح!");
+            document.getElementById('newProdName').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdMainCat').value = '';
+            document.getElementById('newProdSubCat').value = '';
+            document.getElementById('newProdImage').value = '';
+            loadProductsForAdmin();
+        } catch (error) { alert("حدث خطأ: " + error.message); }
+        finally { btn.innerText = originalText; btn.disabled = false; }
+    };
+
+    function listenForNewMessages(adminEmail) {
+        let isFirstLoad = true;
+        onSnapshot(collection(db, "messages"), (snapshot) => {
+            snapshot.docChanges().forEach((change) => {
+                if (change.type === "added") {
+                    const msg = change.doc.data();
+                    if (msg.senderType === 'customer' && msg.receiver === adminEmail && !isFirstLoad) {
+                        const toast = document.getElementById('adminMsgToast');
+                        toast.innerHTML = `💬 رسالة من ${msg.senderName}:<br><span style="font-size:14px; color:#fff;">${msg.text}</span>`;
+                        toast.style.display = 'block';
+                        setTimeout(() => toast.style.display = 'none', 5000);
+                        if (Notification.permission === "granted") {
+                            new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text, icon: 'https://i.ibb.co/S44qNbT8/1000119201.png' });
+                        }
                     }
                 }
-
-                await addDoc(collection(db, "custom_products"), {
-                    name: name,
-                    unit: unit,
-                    priceUSD: price,
-                    mainCategory: mainCategory,
-                    subCategory: subCategory,
-                    imageUrl: imageUrl,
-                    createdAt: serverTimestamp()
-                });
-
-                alert("✅ تم إضافة المنتج بنجاح!\nسيظهر في صفحة المنتجات ضمن:\n📁 " + mainCategory + " → " + subCategory);
-
-                document.getElementById('newProdName').value = '';
-                document.getElementById('newProdPrice').value = '';
-                document.getElementById('newProdMainCat').value = '';
-                document.getElementById('newProdSubCat').value = '';
-                document.getElementById('newProdImage').value = '';
-
-                loadProductsForAdmin();
-            } catch (error) {
-                alert("حدث خطأ: " + error.message);
-            } finally {
-                btn.innerText = originalText;
-                btn.disabled = false;
-            }
-        };
-
-        function listenForNewMessages(adminEmail) {
-            let isFirstLoad = true;
-            
-            onSnapshot(collection(db, "messages"), (snapshot) => {
-                snapshot.docChanges().forEach((change) => {
-                    if (change.type === "added") {
-                        const msg = change.doc.data();
-                        
-                        if (msg.senderType === 'customer' && msg.receiver === adminEmail && !isFirstLoad) {
-                            const toast = document.getElementById('adminMsgToast');
-                            toast.innerHTML = `💬 رسالة من ${msg.senderName}:<br><span style="font-size:14px; color:#fff;">${msg.text}</span>`;
-                            toast.style.display = 'block';
-                            
-                            setTimeout(() => toast.style.display = 'none', 5000);
-                            
-                            if (Notification.permission === "granted") {
-                                new Notification("رسالة جديدة من " + msg.senderName, { 
-                                    body: msg.text,
-                                    icon: 'https://i.ibb.co/S44qNbT8/1000119201.png'
-                                });
-                            }
-                        }
-                    }
-                });
-                
-                setTimeout(() => { isFirstLoad = false; }, 3000);
             });
-        }
+            setTimeout(() => { isFirstLoad = false; }, 3000);
+        });
+    }
 
-        async function loadOrders() {
-            const container = document.getElementById('ordersContainer');
-            try {
-                const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
-                const snapshot = await getDocs(q);
-                if (snapshot.empty) { container.innerHTML = '<p style="text-align:center; font-weight:bold;">لا يوجد طلبات حتى الآن.</p>'; return; }
-                container.innerHTML = '';
-                snapshot.forEach(docSnap => {
-                    const order = docSnap.data(); const orderId = docSnap.id;
-                    let rowsHTML = ''; let total = 0;
-                    if (order.items && Array.isArray(order.items)) {
-                        order.items.forEach(item => {
-                            const price = item.priceSYP || 0; const itemTotal = price * item.quantity; total += itemTotal;
-                            rowsHTML += `<tr><td>${item.name}</td><td style="text-align:center;">${item.quantity} ${item.unit}</td><td style="text-align:left;">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</td></tr>`;
-                        });
-                    }
-                    let phone = order.customerPhone; if (phone && phone.startsWith('0')) phone = '963' + phone.substring(1);
-                    
-                    const div = document.createElement('div');
-                    div.className = 'order-card';
-                    div.innerHTML = `
-                        <div class="order-header">
-                            <div>
-                                <div class="order-customer">👤 ${order.customerName}</div>
-                                <div style="font-size:13px;">📱 ${order.customerPhone}</div>
-                            </div>
-                            <div style="text-align:left; font-size:12px;">📅 ${order.date}<br>فاتورة: ${order.invoiceNumber || '-'}</div>
+    async function loadOrders() {
+        const container = document.getElementById('ordersContainer');
+        try {
+            const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
+            const snapshot = await getDocs(q);
+            if (snapshot.empty) { container.innerHTML = '<p style="text-align:center; font-weight:bold;">لا يوجد طلبات حتى الآن.</p>'; return; }
+            container.innerHTML = '';
+            snapshot.forEach(docSnap => {
+                const order = docSnap.data(); const orderId = docSnap.id;
+                let rowsHTML = ''; let total = 0;
+                if (order.items && Array.isArray(order.items)) {
+                    order.items.forEach(item => {
+                        const price = item.priceSYP || 0; const itemTotal = price * item.quantity; total += itemTotal;
+                        const displayName = item.displayName || item.name;
+                        rowsHTML += `<tr><td>${displayName}</td><td style="text-align:center;">${item.quantity} ${item.unit}</td><td style="text-align:left;">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</td></tr>`;
+                    });
+                }
+                let phone = order.customerPhone; if (phone && phone.startsWith('0')) phone = '963' + phone.substring(1);
+                const div = document.createElement('div');
+                div.className = 'order-card';
+                div.innerHTML = `
+                    <div class="order-header">
+                        <div><div class="order-customer">👤 ${order.customerName}</div><div style="font-size:13px;">📱 ${order.customerPhone}</div></div>
+                        <div style="text-align:left; font-size:12px;">📅 ${order.date}<br>فاتورة: ${order.invoiceNumber || '-'}</div>
+                    </div>
+                    <table class="invoice-table">
+                        <thead><tr><th>المنتج</th><th style="text-align:center;">الكمية</th><th style="text-align:left;">الإجمالي</th></tr></thead>
+                        <tbody>${rowsHTML}</tbody>
+                    </table>
+                    <div style="font-size:12px; background:#f9f9f9; padding:8px; border-radius:5px; margin-bottom:10px;">
+                        <b>الاستلام:</b> ${order.deliveryMethod || 'غير محدد'}
+                        ${order.address ? `<br><b>العنوان:</b> ${order.address}` : ''}
+                        ${order.notes ? `<br><b>ملاحظات:</b> ${order.notes}` : ''}
+                        ${order.status ? `<br><b>الحالة:</b> ${order.status}` : ''}
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-total">المجموع: ${Math.round(total).toLocaleString('en-US')} ل.س</span>
+                        <div style="display:flex; gap:5px;">
+                            <a href="https://wa.me/${phone}" target="_blank" class="btn-chat">💬 واتساب</a>
+                            <button onclick="deleteOrder('${orderId}')" class="btn-delete">حذف 🗑️</button>
                         </div>
-                        <table class="invoice-table">
-                            <thead><tr><th>المنتج</th><th style="text-align:center;">الكمية</th><th style="text-align:left;">الإجمالي</th></tr></thead>
-                            <tbody>${rowsHTML}</tbody>
-                        </table>
-                        <div style="font-size:12px; background:#f9f9f9; padding:8px; border-radius:5px; margin-bottom:10px;">
-                            <b>الاستلام:</b> ${order.deliveryMethod || 'غير محدد'} 
-                            ${order.address ? `<br><b>العنوان:</b> ${order.address}` : ''}
-                            ${order.notes ? `<br><b>ملاحظات:</b> ${order.notes}` : ''}
-                        </div>
-                        <div class="order-footer">
-                            <span class="order-total">المجموع: ${Math.round(total).toLocaleString('en-US')} ل.س</span>
-                            <div style="display:flex; gap:5px;">
-                                <a href="https://wa.me/${phone}" target="_blank" class="btn-chat">💬 واتساب</a>
-                                <button onclick="deleteOrder('${orderId}')" class="btn-delete">حذف 🗑️</button>
-                            </div>
-                        </div>
-                    `;
-                    container.appendChild(div);
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        } catch (error) { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
+    }
+    window.deleteOrder = async function(id) {
+        if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); loadOrders(); }
+    }
+
+    async function loadCustomers() {
+        const listContainer = document.getElementById('customerList');
+        try {
+            const querySnapshot = await getDocs(collection(db, "customers"));
+            listContainer.innerHTML = '';
+            if (querySnapshot.empty) { listContainer.innerHTML = '<p>لا يوجد زبائن.</p>'; return; }
+            querySnapshot.forEach((docSnap) => {
+                const customer = docSnap.data(); const customerId = docSnap.id;
+                const isProtected = (customer.fullName === 'شهاب الحمدان' || customer.email === 'admin@dheeb.com' || customer.email === 'wesam@dheeb.com' || customer.email === 'hatem@dheeb.com');
+                const isVerified = customer.isVerified === true;
+                const verifyBadge = isVerified ? '<span class="verify-badge-yes">✅ موثّق</span>' : '<span class="verify-badge-no">⏳ غير موثّق</span>';
+                const verifyBtn = isProtected ? '' : `<button onclick="toggleVerifyCustomer('${customerId}', ${isVerified})" style="background:${isVerified?'#6c757d':'#28a745'}; color:#fff; border:none; padding:8px 15px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo';">${isVerified ? 'إلغاء التوثيق' : 'توثيق ✅'}</button>`;
+                const div = document.createElement('div');
+                div.className = 'customer-item';
+                div.innerHTML = `
+                    <div><div class="customer-name">${customer.fullName} ${verifyBadge}</div><div class="customer-details">📞 ${customer.phone}</div></div>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                        ${verifyBtn}
+                        <a href="chat.html?with=${customer.phone}&name=${encodeURIComponent(customer.fullName)}" class="btn-chat" style="padding: 8px 15px; font-size:13px;">💬 محادثة</a>
+                        ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
+                    </div>
+                `;
+                listContainer.appendChild(div);
+            });
+        } catch (error) { listContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
+    }
+    window.deleteCustomer = async function(id) {
+        if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); }
+    }
+    window.toggleVerifyCustomer = async function(id, currentlyVerified) {
+        if (!auth.currentUser || !allowedEmails.includes(auth.currentUser.email)) { alert('⛔ للإدارة فقط.'); return; }
+        const newStatus = !currentlyVerified;
+        const action = newStatus ? 'توثيق' : 'إلغاء توثيق';
+        if (!confirm(`هل أنت متأكد من ${action} حساب هذا الزبون؟`)) return;
+        try { await updateDoc(doc(db, "customers", id), { isVerified: newStatus }); alert(`✅ تم ${action} الحساب`); loadCustomers(); }
+        catch (e) { alert('حدث خطأ: ' + e.message); }
+    };
+
+    window.publishOffer = async function(event) {
+        const title = document.getElementById('offerTitle').value.trim();
+        const desc = document.getElementById('offerDesc').value.trim();
+        const file = document.getElementById('offerImageInput').files[0];
+        if (!title || !file) { alert("⚠️ الرجاء كتابة اسم العرض واختيار صورة."); return; }
+        const btn = event.target; const originalText = btn.innerText;
+        btn.innerText = "جاري النشر..."; btn.disabled = true;
+        try {
+            const imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
+            await addDoc(collection(db, "offers"), { title, desc, imageUrl, createdAt: serverTimestamp() });
+            alert("✅ تم نشر العرض بنجاح!");
+            document.getElementById('offerTitle').value = '';
+            document.getElementById('offerDesc').value = '';
+            document.getElementById('offerImageInput').value = '';
+        } catch (error) { alert("❌ حدث خطأ: " + error.message); }
+        finally { btn.innerText = originalText; btn.disabled = false; }
+    };
+
+    window.postTweet = async function(event) {
+        const text = document.getElementById('tweetInput').value.trim();
+        if (!text) return;
+        const btn = event ? event.target : document.querySelector('button[onclick*="postTweet"]');
+        if (btn) { btn.disabled = true; btn.innerText = 'جاري النشر...'; }
+        try {
+            await addDoc(collection(db, "announcements"), { text, author: document.getElementById('adminNameDisplay').innerText, avatar: currentAdminAvatar, role: "مهندس الموقع", createdAt: serverTimestamp() });
+            document.getElementById('tweetInput').value = '';
+            loadTweets();
+        } catch (error) { alert('خطأ: ' + error.message); }
+        finally { if (btn) { btn.disabled = false; btn.innerText = 'نشر التغريدة 🚀'; } }
+    }
+    async function loadTweets() {
+        const feed = document.getElementById('tweetFeed');
+        try {
+            const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
+            const snapshot = await getDocs(q); feed.innerHTML = '';
+            if (snapshot.empty) { feed.innerHTML = '<p>لا يوجد تغريدات.</p>'; return; }
+            snapshot.forEach(docSnap => {
+                const tweet = docSnap.data(); const img = tweet.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                const div = document.createElement('div'); div.className = 'tweet-card';
+                div.innerHTML = `<img src="${img}"><div style="flex:1;"><div style="font-weight:bold; color:var(--wine); font-size:13px;">${tweet.author}</div><div style="font-size:13px;">${tweet.text}</div><button onclick="deleteTweet('${docSnap.id}')" style="background:#dc3545; color:white; border:none; padding:3px 8px; border-radius:5px; margin-top:5px; font-size:11px;">حذف</button></div>`;
+                feed.appendChild(div);
+            });
+        } catch (error) {}
+    }
+    window.deleteTweet = async function(id) { if(confirm('حذف التغريدة؟')) { await deleteDoc(doc(db, "announcements", id)); loadTweets(); } }
+
+    window.searchProducts = function() {
+        const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
+        const resultsBox = document.getElementById('searchResults');
+        if (input.length < 2) { resultsBox.style.display = 'none'; document.getElementById('editFields').style.display = 'none'; return; }
+        const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 15);
+        if (matches.length > 0) {
+            resultsBox.style.display = 'block'; resultsBox.innerHTML = '';
+            matches.forEach(match => {
+                const div = document.createElement('div'); div.style.cssText = 'padding:10px; border-bottom:1px solid #eee; cursor:pointer;'; div.innerText = match.name;
+                div.onclick = () => selectProductForEdit(match.name); resultsBox.appendChild(div);
+            });
+        } else { resultsBox.style.display = 'none'; }
+    }
+    window.selectProductForEdit = async function(productName) {
+        selectedProductName = productName;
+        document.getElementById('searchProductInput').value = productName;
+        document.getElementById('selectedProductName').innerText = productName;
+        document.getElementById('searchResults').style.display = 'none';
+        document.getElementById('editFields').style.display = 'block';
+        document.getElementById('inputCategory').value = '';
+        document.getElementById('inputDisplayName').value = '';
+        document.getElementById('inputPrice').value = '';
+        try {
+            const docSnap = await getDoc(doc(db, "product_overrides", productName));
+            if (docSnap.exists()) {
+                const d = docSnap.data();
+                if(d.category) document.getElementById('inputCategory').value = d.category;
+                if(d.priceUSD) document.getElementById('inputPrice').value = d.priceUSD;
+                if(d.displayName) document.getElementById('inputDisplayName').value = d.displayName;
+            }
+        } catch(e) {}
+    }
+
+    window.uploadProductImage = async function(event) {
+        if (!selectedProductName) { alert('⚠️ اختر منتجاً أولاً'); return; }
+        const file = document.getElementById('imageFileInput').files[0];
+        if (!file) { alert("⚠️ اختر صورة أولاً."); return; }
+        const btn = event.target; const originalText = btn.innerText;
+        btn.innerText = "جاري الرفع..."; btn.disabled = true;
+        try {
+            const imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
+            await setDoc(doc(db, "product_overrides", selectedProductName), { imageUrl }, { merge: true });
+            alert("✅ تم رفع الصورة وحفظها للمنتج بنجاح!");
+            btn.innerText = "تم الرفع ✓";
+            setTimeout(() => { btn.innerText = originalText; }, 2000);
+        } catch (error) {
+            alert("❌ حدث خطأ:\n" + error.message);
+            btn.innerText = originalText;
+        } finally { btn.disabled = false; }
+    }
+
+    window.saveProductData = async function(event) {
+        if (!selectedProductName) return;
+        const cat = document.getElementById('inputCategory').value.trim();
+        const price = document.getElementById('inputPrice').value;
+        const displayName = document.getElementById('inputDisplayName').value.trim();
+        const btn = event ? event.target : document.querySelector('button[onclick*="saveProductData"]');
+        if (btn) { btn.innerHTML = "جاري الحفظ..."; btn.disabled = true; }
+        try {
+            const updateData = {
+                category: cat,
+                priceUSD: price ? parseFloat(price) : 0
+            };
+            if (displayName && displayName !== selectedProductName) {
+                updateData.displayName = displayName;
+            } else {
+                updateData.displayName = null;
+            }
+            await setDoc(doc(db, "product_overrides", selectedProductName), updateData, { merge: true });
+            alert('✅ تم الحفظ!');
+            document.getElementById('editFields').style.display = 'none';
+            document.getElementById('searchProductInput').value = '';
+        } catch (error) { alert('خطأ: ' + error.message); }
+        finally { if (btn) { btn.innerHTML = "حفظ التعديلات 💾"; btn.disabled = false; } }
+    }
+    window.updateExchangeRate = async function() {
+        const rateInput = document.getElementById('exchangeInput').value;
+        if (!rateInput || rateInput <= 0) { alert("أدخل سعراً صحيحاً."); return; }
+        try {
+            const today = new Date().toLocaleDateString('ar-EG');
+            await setDoc(doc(db, "settings", "exchangeRate"), { rate: rateInput, date: today });
+            alert("تم الحفظ!");
+            document.getElementById('exchangeInput').value = '';
+            document.getElementById('currentRateText').innerText = `السعر الحالي: ${rateInput} ل.س (${today})`;
+        } catch (error) { alert("خطأ: " + error.message); }
+    }
+    async function loadCurrentRate() {
+        try {
+            const docSnap = await getDoc(doc(db, "settings", "exchangeRate"));
+            if (docSnap.exists()) {
+                document.getElementById('currentRateText').innerText = `السعر الحالي: ${docSnap.data().rate} ل.س (${docSnap.data().date})`;
+                document.getElementById('exchangeInput').value = docSnap.data().rate;
+            }
+        } catch (error) {}
+    }
+
+    // ✅✅✅ خريطة الزبائن والمندوبين ✅✅✅
+    let adminCustomersMap = null;
+    let adminCustomerMarkers = [];
+    let adminDriverMarkers = [];
+    let adminStoreMarker = null;
+    let adminStoreLat = 32.7089;
+    let adminStoreLng = 36.5695;
+    let adminStoreName = 'سنتر الذيب';
+    let adminMapInitialized = false;
+    const ADMIN_STORE_LOGO = 'https://images.weserv.nl/?url=i.ibb.co/S44qNbT8/1000119201.png';
+
+    async function initAdminCustomersMap() {
+        if (adminMapInitialized) return;
+        const mapEl = document.getElementById('adminCustomersMap');
+        if (!mapEl) return;
+        adminMapInitialized = true;
+        adminCustomersMap = L.map('adminCustomersMap').setView([adminStoreLat, adminStoreLng], 13);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }).addTo(adminCustomersMap);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(adminCustomersMap);
+        await loadStoreMarkerForAdmin();
+        loadAdminCustomerMarkers();
+        loadAdminDriverMarkers();
+        setTimeout(() => adminCustomersMap.invalidateSize(), 300);
+    }
+
+    async function loadStoreMarkerForAdmin() {
+        try {
+            const snap = await getDoc(doc(db, "settings", "storeLocation"));
+            if (snap.exists()) {
+                const d = snap.data();
+                if (typeof d.lat === 'number') adminStoreLat = d.lat;
+                if (typeof d.lng === 'number') adminStoreLng = d.lng;
+                if (d.name) adminStoreName = d.name;
+            }
+        } catch(e) {}
+        const storeIcon = L.divIcon({
+            html: `<div style="position:relative;width:54px;height:68px;display:flex;flex-direction:column;align-items:center;"><div style="width:50px;height:50px;border-radius:50%;background:#fff;border:3px solid #c9a45c;box-shadow:0 4px 12px rgba(74,17,24,0.5), 0 0 0 4px rgba(201,164,92,0.3);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${ADMIN_STORE_LOGO}" style="width:100%;height:100%;object-fit:contain;display:block;"></div><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:13px solid #c9a45c;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));margin-top:-2px;"></div></div>`,
+            className: 'custom-store-logo-marker', iconSize: [54, 68], iconAnchor: [27, 68], popupAnchor: [0, -68]
+        });
+        adminStoreMarker = L.marker([adminStoreLat, adminStoreLng], { icon: storeIcon, zIndexOffset: 1000 }).addTo(adminCustomersMap);
+        adminStoreMarker.bindTooltip(`🏪 ${adminStoreName}`, { permanent: true, direction: 'top', offset: [0, -68], className: 'store-name-tooltip' });
+        adminCustomersMap.setView([adminStoreLat, adminStoreLng], 13);
+    }
+
+    function loadAdminCustomerMarkers() {
+        if (!adminCustomersMap) return;
+        onSnapshot(collection(db, "customer_locations"), (snapshot) => {
+            adminCustomerMarkers.forEach(m => { try { adminCustomersMap.removeLayer(m); } catch(e) {} });
+            adminCustomerMarkers = [];
+            let count = 0;
+            const bounds = [];
+            snapshot.forEach(docSnap => {
+                const loc = docSnap.data();
+                const id = docSnap.id;
+                if (!loc.lat || !loc.lng) return;
+                const name = loc.customerName || 'زبون';
+                const phone = loc.customerPhone || '';
+                const customerIcon = L.divIcon({
+                    html: `<div style="background:#c9a45c;color:#4a1118;width:38px;height:38px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`,
+                    className: 'custom-customer-marker', iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -38]
                 });
-            } catch (error) { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
-        }
-        window.deleteOrder = async function(id) {
-            if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); loadOrders(); }
-        }
+                const marker = L.marker([loc.lat, loc.lng], { icon: customerIcon }).addTo(adminCustomersMap);
+                marker.bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -38], className: 'customer-name-tooltip' });
+                let waPhone = phone; if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
+                const popupHtml = `
+                    <div style="text-align:center;min-width:220px;font-family:'Cairo',sans-serif;">
+                        <strong style="color:#4a1118;font-size:14px;">👤 ${name}</strong><br>
+                        <span style="font-size:12px;color:#555;">📱 ${phone}</span><br>
+                        ${loc.address ? `<span style="font-size:11px;color:#555;">📍 ${loc.address}</span><br>` : ''}
+                        <span style="font-size:11px;color:#777;">🧾 ${loc.invoiceNumber || '-'}</span><br>
+                        <div style="margin-top:10px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+                            <a href="https://wa.me/${waPhone}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">💬 واتساب</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=${adminStoreLat},${adminStoreLng}&destination=${loc.lat},${loc.lng}&travelmode=driving" target="_blank" style="display:inline-block;background:#4a1118;color:#c9a45c;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">🗺️ الملاحة</a>
+                        </div>
+                        <button onclick="deleteCustomerLocation('${id}')" style="margin-top:8px;background:#dc3545;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🗑️ حذف الموقع</button>
+                    </div>
+                `;
+                marker.bindPopup(popupHtml);
+                adminCustomerMarkers.push(marker);
+                bounds.push([loc.lat, loc.lng]);
+                count++;
+            });
+            if (bounds.length > 0 && adminStoreMarker) {
+                const storeLL = adminStoreMarker.getLatLng();
+                bounds.push([storeLL.lat, storeLL.lng]);
+                adminCustomersMap.fitBounds(L.latLngBounds(bounds), { padding: [50, 50] });
+            }
+            updateAdminMapInfo();
+        }, (error) => {
+            console.error('خطأ:', error);
+            const info = document.getElementById('adminMapInfo');
+            if (info) info.textContent = '⚠️ خطأ في التحميل: ' + error.message;
+        });
+    }
 
-        async function loadCustomers() {
-            const listContainer = document.getElementById('customerList');
-            try {
-                const querySnapshot = await getDocs(collection(db, "customers")); 
-                listContainer.innerHTML = ''; 
-                if (querySnapshot.empty) { listContainer.innerHTML = '<p>لا يوجد زبائن.</p>'; return; }
-                querySnapshot.forEach((docSnap) => {
-                    const customer = docSnap.data(); 
-                    const customerId = docSnap.id;
-                    const isProtected = (customer.fullName === 'شهاب الحمدان' || customer.email === 'admin@dheeb.com' || customer.email === 'wesam@dheeb.com' || customer.email === 'hatem@dheeb.com');
-                    const isVerified = customer.isVerified === true;
-                    const verifyBadge = isVerified 
-                        ? '<span class="verify-badge-yes">✅ موثّق</span>' 
-                        : '<span class="verify-badge-no">⏳ غير موثّق</span>';
-                    const verifyBtn = isProtected ? '' : `<button onclick="toggleVerifyCustomer('${customerId}', ${isVerified})" style="background:${isVerified?'#6c757d':'#28a745'}; color:#fff; border:none; padding:8px 15px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo';">${isVerified ? 'إلغاء التوثيق' : 'توثيق ✅'}</button>`;
-                    
-                    const div = document.createElement('div'); 
-                    div.className = 'customer-item';
-                    div.innerHTML = `
-                        <div>
-                            <div class="customer-name">${customer.fullName} ${verifyBadge}</div>
-                            <div class="customer-details">📞 ${customer.phone}</div>
-                        </div>
-                        <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                            ${verifyBtn}
-                            <a href="chat.html?with=${customer.phone}&name=${encodeURIComponent(customer.fullName)}" class="btn-chat" style="padding: 8px 15px; font-size:13px;">💬 محادثة</a>
-                            ${isProtected ? '<span class="protected-text">🔒 محمي</span>' : `<button class="btn-delete" onclick="deleteCustomer('${customerId}')">حذف 🗑️</button>`}
-                        </div>
-                    `;
-                    listContainer.appendChild(div);
+    function loadAdminDriverMarkers() {
+        if (!adminCustomersMap) return;
+        onSnapshot(collection(db, "delivery_drivers"), (snapshot) => {
+            adminDriverMarkers.forEach(m => { try { adminCustomersMap.removeLayer(m); } catch(e) {} });
+            adminDriverMarkers = [];
+            snapshot.forEach(docSnap => {
+                const d = docSnap.data();
+                if (!d.lastLat || !d.lastLng) return;
+                if (d.active === false) return;
+                const lastUpdate = d.lastLocationUpdate?.toMillis?.() || 0;
+                const isOnline = (Date.now() - lastUpdate) < 5 * 60 * 1000;
+                const driverIcon = L.divIcon({
+                    html: `<div style="background:${isOnline ? '#28a745' : '#6c757d'};color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.4);">🚚</div>`,
+                    className: 'custom-driver-marker', iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -19]
                 });
-            } catch (error) { listContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
-        }
-        window.deleteCustomer = async function(id) {
-            if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); }
-        }
+                const marker = L.marker([d.lastLat, d.lastLng], { icon: driverIcon, zIndexOffset: 500 }).addTo(adminCustomersMap);
+                marker.bindTooltip(`🚚 ${d.name || 'مندوب'}`, { permanent: true, direction: 'top', offset: [0, -22], className: 'driver-name-tooltip' + (isOnline ? '' : ' offline') });
+                let waPhone = d.phone || ''; if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
+                const lastTime = lastUpdate ? new Date(lastUpdate).toLocaleTimeString('ar-EG') : 'غير معروف';
+                const popupHtml = `
+                    <div style="text-align:center;min-width:200px;font-family:'Cairo',sans-serif;">
+                        <strong style="color:#4a1118;font-size:14px;">🚚 ${d.name || 'مندوب'}</strong><br>
+                        <span style="font-size:11px;color:${isOnline ? '#28a745' : '#6c757d'};font-weight:700;">${isOnline ? '✅ متصل الآن' : '⚫ غير متصل'}</span><br>
+                        <span style="font-size:11px;color:#777;">📧 ${docSnap.id}</span><br>
+                        ${d.phone ? `<span style="font-size:11px;color:#777;">📱 ${d.phone}</span><br>` : ''}
+                        <span style="font-size:11px;color:#777;">🕐 آخر تحديث: ${lastTime}</span>
+                        ${waPhone ? `<div style="margin-top:8px;"><a href="https://wa.me/${waPhone}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">💬 واتساب</a></div>` : ''}
+                    </div>
+                `;
+                marker.bindPopup(popupHtml);
+                adminDriverMarkers.push(marker);
+            });
+            updateAdminMapInfo();
+        });
+    }
 
-        window.toggleVerifyCustomer = async function(id, currentlyVerified) {
-            if (!auth.currentUser || !allowedEmails.includes(auth.currentUser.email)) {
-                alert('⛔ هذا الإجراء متاح للإدارة فقط.');
+    function updateAdminMapInfo() {
+        const info = document.getElementById('adminMapInfo');
+        if (!info) return;
+        const custCount = adminCustomerMarkers.length;
+        const drvCount = adminDriverMarkers.length;
+        info.textContent = `📍 ${custCount} زبون • 🚚 ${drvCount} مندوب على الخريطة`;
+    }
+
+    window.deleteCustomerLocation = async function(id) {
+        if (!confirm('🗑️ حذف هذا الموقع من الخريطة؟')) return;
+        try {
+            await deleteDoc(doc(db, "customer_locations", id));
+            alert('✅ تم حذف الموقع');
+        } catch (e) { alert('خطأ: ' + e.message); }
+    };
+
+    window.toggleFullscreenMap = function() {
+        const section = document.getElementById('adminMapSection');
+        const btn = document.getElementById('fullscreenBtn');
+        if (!section) return;
+        const isFull = section.classList.toggle('fullscreen');
+        if (isFull) {
+            btn.innerHTML = '✕ إغلاق';
+            document.body.style.overflow = 'hidden';
+        } else {
+            btn.innerHTML = '⛶ ملء الشاشة';
+            document.body.style.overflow = '';
+        }
+        setTimeout(() => {
+            if (adminCustomersMap) {
+                adminCustomersMap.invalidateSize();
+                const allMarkers = [...adminCustomerMarkers, ...adminDriverMarkers];
+                if (allMarkers.length > 0 && adminStoreMarker) {
+                    const bounds = [];
+                    allMarkers.forEach(m => bounds.push(m.getLatLng()));
+                    const storeLL = adminStoreMarker.getLatLng();
+                    bounds.push([storeLL.lat, storeLL.lng]);
+                    adminCustomersMap.fitBounds(L.latLngBounds(bounds), { padding: [50, 50] });
+                }
+            }
+        }, 250);
+    };
+
+    // ✅✅✅ إدارة المندوبين ✅✅✅
+    window.addNewDriver = async function(event) {
+        const email = document.getElementById('driverEmail').value.trim().toLowerCase();
+        const password = document.getElementById('driverPassword').value;
+        const name = document.getElementById('driverName').value.trim();
+        const phone = document.getElementById('driverPhone').value.trim();
+        if (!email) { alert('⚠️ الرجاء إدخال الإيميل'); return; }
+        if (!password || password.length < 6) { alert('⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+        if (!name) { alert('⚠️ الرجاء إدخال اسم المندوب'); return; }
+        const btn = event.target; const originalText = btn.innerText;
+        btn.innerText = 'جاري الإنشاء...'; btn.disabled = true;
+        try {
+            await createUserWithEmailAndPassword(driverCreatorAuth, email, password);
+            await signOut(driverCreatorAuth);
+            await setDoc(doc(db, "delivery_drivers", email), {
+                email: email, name: name, phone: phone || '',
+                active: true, online: false,
+                createdAt: serverTimestamp()
+            });
+            alert('✅ تم إنشاء حساب المندوب بنجاح!\n\n📧 الإيميل: ' + email + '\n🔗 رابط الدخول: delivery-login.html');
+            document.getElementById('driverEmail').value = '';
+            document.getElementById('driverPassword').value = '';
+            document.getElementById('driverName').value = '';
+            document.getElementById('driverPhone').value = '';
+            loadDriversList();
+        } catch (error) {
+            let msg = error.message;
+            if (error.code === 'auth/email-already-in-use') msg = 'هذا الإيميل مستخدم بالفعل في Firebase Auth\n\n💡 لحذفه: Firebase Console → Authentication → Users';
+            else if (error.code === 'auth/invalid-email') msg = 'الإيميل غير صحيح';
+            else if (error.code === 'auth/weak-password') msg = 'كلمة المرور ضعيفة جداً';
+            alert('❌ خطأ: ' + msg);
+        } finally {
+            btn.innerText = originalText; btn.disabled = false;
+        }
+    };
+
+    async function loadDriversList() {
+        const container = document.getElementById('driversList');
+        if (!container) return;
+        try {
+            const snapshot = await getDocs(collection(db, "delivery_drivers"));
+            if (snapshot.empty) {
+                container.innerHTML = '<p style="text-align:center; color:#999; font-weight:600;">ما في مندوبين حالياً. أضف أول مندوب فوق.</p>';
                 return;
             }
-            const newStatus = !currentlyVerified;
-            const action = newStatus ? 'توثيق' : 'إلغاء توثيق';
-            if (!confirm(`هل أنت متأكد من ${action} حساب هذا الزبون؟`)) return;
-            try {
-                await updateDoc(doc(db, "customers", id), { isVerified: newStatus });
-                alert(`✅ تم ${action} الحساب بنجاح`);
-                loadCustomers();
-            } catch (e) {
-                alert('حدث خطأ: ' + e.message);
-            }
-        };
+            container.innerHTML = '';
+            snapshot.forEach(docSnap => {
+                const d = docSnap.data();
+                const isActive = d.active !== false;
+                const lastUpdate = d.lastLocationUpdate?.toMillis?.() || 0;
+                const isOnline = isActive && (Date.now() - lastUpdate) < 5 * 60 * 1000;
+                const div = document.createElement('div');
+                div.className = 'driver-item';
+                div.innerHTML = `
+                    <div class="driver-info-block">
+                        <div class="driver-name-display">
+                            🚚 ${d.name || 'مندوب'}
+                            ${isActive ? '<span class="driver-active-badge">نشط</span>' : '<span class="driver-inactive-badge">موقوف</span>'}
+                            ${isOnline ? '<span class="driver-online-badge">🟢 متصل</span>' : ''}
+                        </div>
+                        <div class="driver-email-display">📧 ${docSnap.id}${d.phone ? ' • 📱 ' + d.phone : ''}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button onclick="toggleDriverActive('${docSnap.id}', ${isActive})"
+                            style="background:${isActive ? '#ffc107' : '#28a745'}; color:${isActive ? '#4a1118' : '#fff'}; border:none; padding:8px 15px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:12px; font-family:'Cairo';">
+                            ${isActive ? '⏸️ إيقاف' : '▶️ تفعيل'}
+                        </button>
+                        <button onclick="deleteDriver('${docSnap.id}')" class="btn-delete" style="padding:8px 15px; font-size:12px;">
+                            حذف 🗑️
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        } catch (e) {
+            container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
+        }
+    }
 
-        window.publishOffer = async function(event) {
-            const title = document.getElementById('offerTitle').value.trim();
-            const desc = document.getElementById('offerDesc').value.trim();
-            const file = document.getElementById('offerImageInput').files[0];
+    window.toggleDriverActive = async function(email, currentlyActive) {
+        const newState = !currentlyActive;
+        if (!confirm(newState ? `تفعيل حساب ${email}؟` : `إيقاف حساب ${email}؟`)) return;
+        try {
+            await updateDoc(doc(db, "delivery_drivers", email), { active: newState });
+            loadDriversList();
+        } catch (e) { alert('خطأ: ' + e.message); }
+    };
+
+    window.deleteDriver = async function(email) {
+        if (!confirm(`⚠️ حذف المندوب ${email}؟\n\nملاحظة: حساب الدخول لن يُحذف من Firebase Auth تلقائياً.`)) return;
+        try {
+            await deleteDoc(doc(db, "delivery_drivers", email));
+            loadDriversList();
+        } catch (e) { alert('خطأ: ' + e.message); }
+    };
+
+    // ✅✅✅ إعادة تسمية المجموعات ✅✅✅
+    async function loadCategoryRenames() {
+        const container = document.getElementById('categoryRenamesList');
+        if (!container) return;
+        try {
+            const mainCats = new Set();
+            const subCats = new Map();
             
-            if (!title || !file) { 
-                alert("⚠️ الرجاء كتابة اسم العرض واختيار صورة."); 
-                return; 
-            }
-            
-            const btn = event.target; 
-            const originalText = btn.innerText;
-            btn.innerText = "جاري النشر..."; 
-            btn.disabled = true;
+            const response = await fetch('products.csv');
+            const buf = await response.arrayBuffer();
+            const txt = new TextDecoder('utf-8').decode(buf);
+            const lines = txt.split(/\r?\n/).filter(l => l.trim());
+            lines.slice(1).forEach(l => {
+                const parts = l.split(',');
+                if (parts.length >= 5) {
+                    const main = (parts[3] || '').trim() || 'غير مصنف';
+                    const sub = (parts[4] || '').trim() || 'غير مصنف';
+                    if (main && main !== 'اسم المادة') {
+                        mainCats.add(main);
+                        if (!subCats.has(main)) subCats.set(main, new Set());
+                        subCats.get(main).add(sub);
+                    }
+                }
+            });
             
             try {
-                const imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
+                const cs = await getDocs(collection(db, "custom_products"));
+                cs.forEach(d => {
+                    const cd = d.data();
+                    if (cd.mainCategory && cd.subCategory) {
+                        mainCats.add(cd.mainCategory);
+                        if (!subCats.has(cd.mainCategory)) subCats.set(cd.mainCategory, new Set());
+                        subCats.get(cd.mainCategory).add(cd.subCategory);
+                    }
+                });
+            } catch(e) {}
+            
+            const renames = {};
+            try {
+                const renSnap = await getDocs(collection(db, "category_renames"));
+                renSnap.forEach(d => { renames[d.id] = d.data(); });
+            } catch(e) {}
+            
+            let html = '';
+            const sortedMain = Array.from(mainCats).sort();
+            
+            if (sortedMain.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#999;">ما في مجموعات</p>';
+                return;
+            }
+            
+            sortedMain.forEach(main => {
+                const mainKey = 'main__' + encodeURIComponent(main);
+                const mainDisplay = renames[mainKey]?.displayName || main;
+                const isRenamed = renames[mainKey]?.displayName ? ' <span style="background:#28a745;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;">معدّل</span>' : '';
                 
-                await addDoc(collection(db, "offers"), { 
-                    title: title, 
-                    desc: desc, 
-                    imageUrl: imageUrl, 
-                    createdAt: serverTimestamp() 
-                });
+                html += `
+                    <div style="margin-bottom:15px; padding:12px; background:#fff; border:1.5px solid var(--gold); border-radius:8px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                            <div>
+                                <strong style="color:var(--wine); font-size:15px;">📁 ${mainDisplay}${isRenamed}</strong>
+                                ${mainDisplay !== main ? `<div style="font-size:11px; color:#777; margin-top:2px;">الأصلي: ${main}</div>` : ''}
+                            </div>
+                            <button onclick="renameCategory('main', '${main.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" 
+                                style="background:var(--wine); color:var(--gold); border:none; padding:6px 14px; border-radius:50px; cursor:pointer; font-weight:700; font-size:12px; font-family:'Cairo';">
+                                ✏️ تعديل
+                            </button>
+                        </div>
+                `;
                 
-                alert("✅ تم نشر العرض بنجاح! سيظهر في الواجهة.");
+                const subs = subCats.get(main);
+                if (subs && subs.size > 0) {
+                    Array.from(subs).sort().forEach(sub => {
+                        const subKey = 'sub__' + encodeURIComponent(sub);
+                        const subDisplay = renames[subKey]?.displayName || sub;
+                        const subIsRenamed = renames[subKey]?.displayName ? ' <span style="background:#28a745;color:#fff;padding:1px 6px;border-radius:20px;font-size:9px;">معدّل</span>' : '';
+                        
+                        html += `
+                            <div style="padding:6px 10px; margin-right:15px; border-right:2px dashed var(--gold); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                <div>
+                                    <span style="color:#555; font-size:13px;">↳ ${subDisplay}${subIsRenamed}</span>
+                                    ${subDisplay !== sub ? `<div style="font-size:10px; color:#999;">الأصلي: ${sub}</div>` : ''}
+                                </div>
+                                <button onclick="renameCategory('sub', '${sub.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" 
+                                    style="background:transparent; color:var(--wine); border:1.5px solid var(--wine); padding:4px 10px; border-radius:50px; cursor:pointer; font-weight:700; font-size:11px; font-family:'Cairo';">
+                                    ✏️
+                                </button>
+                            </div>
+                        `;
+                    });
+                }
                 
-                document.getElementById('offerTitle').value = ''; 
-                document.getElementById('offerDesc').value = ''; 
-                document.getElementById('offerImageInput').value = '';
-            } catch (error) { 
-                alert("❌ حدث خطأ أثناء النشر:\n" + error.message); 
-            } finally { 
-                btn.innerText = originalText; 
-                btn.disabled = false; 
-            }
-        };
-
-        window.postTweet = async function(event) {
-            const text = document.getElementById('tweetInput').value.trim();
-            if (!text) return;
-            const btn = event ? event.target : document.querySelector('button[onclick*="postTweet"]'); 
-            if (btn) { btn.disabled = true; btn.innerText = 'جاري النشر...'; }
-            try {
-                await addDoc(collection(db, "announcements"), { 
-                    text: text, 
-                    author: document.getElementById('adminNameDisplay').innerText, 
-                    avatar: currentAdminAvatar, 
-                    role: "مهندس الموقع", 
-                    createdAt: serverTimestamp() 
-                });
-                document.getElementById('tweetInput').value = ''; 
-                loadTweets(); 
-            } catch (error) { 
-                alert('خطأ: ' + error.message); 
-            } finally { 
-                if (btn) { btn.disabled = false; btn.innerText = 'نشر التغريدة 🚀'; }
-            }
-        }
-        async function loadTweets() {
-            const feed = document.getElementById('tweetFeed');
-            try {
-                const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
-                const snapshot = await getDocs(q); feed.innerHTML = '';
-                if (snapshot.empty) { feed.innerHTML = '<p>لا يوجد تغريدات.</p>'; return; }
-                snapshot.forEach(docSnap => {
-                    const tweet = docSnap.data(); const img = tweet.avatar || 'https://i.ibb.co/S44qNbT8/1000119201.png';
-                    const div = document.createElement('div'); div.className = 'tweet-card';
-                    div.innerHTML = `<img src="${img}"><div style="flex:1;"><div style="font-weight:bold; color:var(--wine); font-size:13px;">${tweet.author}</div><div style="font-size:13px;">${tweet.text}</div><button onclick="deleteTweet('${docSnap.id}')" style="background:#dc3545; color:white; border:none; padding:3px 8px; border-radius:5px; margin-top:5px; font-size:11px;">حذف</button></div>`;
-                    feed.appendChild(div);
-                });
-            } catch (error) {}
-        }
-        window.deleteTweet = async function(id) { if(confirm('حذف التغريدة؟')) { await deleteDoc(doc(db, "announcements", id)); loadTweets(); } }
-
-        window.searchProducts = function() {
-            const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
-            const resultsBox = document.getElementById('searchResults');
-            if (input.length < 2) { resultsBox.style.display = 'none'; document.getElementById('editFields').style.display = 'none'; return; }
-            const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 15); 
-            if (matches.length > 0) {
-                resultsBox.style.display = 'block'; resultsBox.innerHTML = '';
-                matches.forEach(match => {
-                    const div = document.createElement('div'); div.style.cssText = 'padding:10px; border-bottom:1px solid #eee; cursor:pointer;'; div.innerText = match.name;
-                    div.onclick = () => selectProductForEdit(match.name); resultsBox.appendChild(div);
-                });
-            } else { resultsBox.style.display = 'none'; }
-        }
-        window.selectProductForEdit = async function(productName) {
-            selectedProductName = productName; document.getElementById('searchProductInput').value = productName; document.getElementById('selectedProductName').innerText = productName; document.getElementById('searchResults').style.display = 'none'; document.getElementById('editFields').style.display = 'block'; document.getElementById('inputCategory').value = ''; document.getElementById('inputPrice').value = '';
-            try { const docSnap = await getDoc(doc(db, "product_overrides", productName)); if (docSnap.exists()) { if(docSnap.data().category) document.getElementById('inputCategory').value = docSnap.data().category; if(docSnap.data().priceUSD) document.getElementById('inputPrice').value = docSnap.data().priceUSD; } } catch(e) {}
-        }
-
-        window.uploadProductImage = async function(event) {
-            if (!selectedProductName) { alert('⚠️ اختر منتجاً أولاً'); return; }
-            const file = document.getElementById('imageFileInput').files[0];
-            if (!file) { alert("⚠️ اختر صورة أولاً."); return; }
+                html += '</div>';
+            });
             
-            const btn = event.target; 
-            const originalText = btn.innerText;
-            btn.innerText = "جاري الرفع..."; 
-            btn.disabled = true;
+            container.innerHTML = html;
+        } catch(e) {
+            console.error('خطأ في loadCategoryRenames:', e);
+            container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
+        }
+    }
 
-            try {
-                const imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
-                await setDoc(doc(db, "product_overrides", selectedProductName), { imageUrl: imageUrl }, { merge: true });
-                alert("✅ تم رفع الصورة وحفظها للمنتج بنجاح!");
-                btn.innerText = "تم الرفع ✓";
-                setTimeout(() => { btn.innerText = originalText; }, 2000);
-            } catch (error) {
-                alert("❌ حدث خطأ أثناء رفع الصورة:\n" + error.message);
-                btn.innerText = originalText;
-            } finally {
-                btn.disabled = false;
+    window.renameCategory = async function(type, originalName) {
+        try {
+            const docId = type + '__' + encodeURIComponent(originalName);
+            const docSnap = await getDoc(doc(db, "category_renames", docId));
+            const currentDisplay = docSnap.exists() ? docSnap.data().displayName : originalName;
+            
+            const typeLabel = type === 'main' ? 'المجموعة الرئيسية' : 'المجموعة الفرعية';
+            const newName = prompt(`✏️ تعديل اسم ${typeLabel}:\n\nالاسم الأصلي: ${originalName}\nالاسم الحالي: ${currentDisplay}\n\nاكتب الاسم الجديد (أو اتركه فاضي لإرجاع الاسم الأصلي):`, currentDisplay);
+            
+            if (newName === null) return;
+            
+            if (newName.trim() === '' || newName.trim() === originalName) {
+                await deleteDoc(doc(db, "category_renames", docId));
+                alert('✅ تم إرجاع الاسم الأصلي');
+            } else {
+                await setDoc(doc(db, "category_renames", docId), {
+                    type: type,
+                    originalName: originalName,
+                    displayName: newName.trim(),
+                    updatedAt: serverTimestamp()
+                });
+                alert('✅ تم حفظ الاسم الجديد:\n' + newName.trim());
             }
+            
+            loadCategoryRenames();
+        } catch(e) {
+            alert('خطأ: ' + e.message);
         }
-
-        window.saveProductData = async function(event) {
-            if (!selectedProductName) return; 
-            const cat = document.getElementById('inputCategory').value.trim(); 
-            const price = document.getElementById('inputPrice').value;
-            const btn = event ? event.target : document.querySelector('button[onclick*="saveProductData"]');
-            if (btn) { btn.innerHTML = "جاري الحفظ..."; btn.disabled = true; }
-            try { 
-                await setDoc(doc(db, "product_overrides", selectedProductName), { category: cat, priceUSD: price ? parseFloat(price) : 0 }, { merge: true }); 
-                alert('✅ تم الحفظ!'); 
-                document.getElementById('editFields').style.display = 'none'; 
-                document.getElementById('searchProductInput').value = ''; 
-            } catch (error) { 
-                alert('خطأ: ' + error.message); 
-            } finally { 
-                if (btn) { btn.innerHTML = "حفظ التعديلات 💾"; btn.disabled = false; } 
-            }
-        }
-        window.updateExchangeRate = async function() {
-            const rateInput = document.getElementById('exchangeInput').value; if (!rateInput || rateInput <= 0) { alert("أدخل سعراً صحيحاً."); return; }
-            try { const today = new Date().toLocaleDateString('ar-EG'); await setDoc(doc(db, "settings", "exchangeRate"), { rate: rateInput, date: today }); alert("تم الحفظ!"); document.getElementById('exchangeInput').value = ''; document.getElementById('currentRateText').innerText = `السعر الحالي: ${rateInput} ل.س (${today})`; } catch (error) { alert("خطأ: " + error.message); }
-        }
-        async function loadCurrentRate() { try { const docSnap = await getDoc(doc(db, "settings", "exchangeRate")); if (docSnap.exists()) { document.getElementById('currentRateText').innerText = `السعر الحالي: ${docSnap.data().rate} ل.س (${docSnap.data().date})`; document.getElementById('exchangeInput').value = docSnap.data().rate; } } catch (error) {} }
-    </script>
+    };
+</script>
 </body>
 </html>
