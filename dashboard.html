@@ -193,6 +193,12 @@
         </div>
     </div>
 
+    <div class="section-box" style="border-top-color: #c9a45c;">
+        <h3>🖼️ إصلاح روابط الصور القديمة</h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة المخزنة بقاعدة البيانات إلى روابط دائمة عبر الوسيط حتى تظهر دائماً لك وللزبائن ولا تختفي.</p>
+        <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ إصلاح الصور القديمة الآن</button>
+    </div>
+
     <div class="section-box">
         <h3>💵 تعديل سعر صرف الدولار</h3>
         <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
@@ -200,6 +206,17 @@
         <p id="currentRateText" style="font-weight: bold; margin-top: 15px; color:var(--wine);"></p>
     </div>
 </div>
+
+<script>
+(function(){
+    function isRaw(u){return u && u.indexOf('raw.githubusercontent.com')!==-1 && u.indexOf('weserv.nl')===-1 && u.indexOf('wsrv.nl')===-1;}
+    function fix(u){return 'https://images.weserv.nl/?url='+u.replace(/^https?:\/\//,'').split('?')[0];}
+    function scan(){document.querySelectorAll('img').forEach(function(i){if(isRaw(i.src)) i.src = fix(i.src);});}
+    document.addEventListener('error', function(e){var i=e.target; if(i && i.tagName==='IMG' && isRaw(i.src)) i.src = fix(i.src);}, true);
+    setInterval(scan, 1500);
+    scan();
+})();
+</script>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -286,7 +303,11 @@
             clearTimeout(timeoutId);
             const data = await response.json().catch(() => ({}));
             if (!response.ok || !data.success) throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
-            return data.url;
+            let finalUrl = data.url;
+            if (finalUrl && finalUrl.includes('raw.githubusercontent.com') && !finalUrl.includes('weserv.nl') && !finalUrl.includes('wsrv.nl')) {
+                finalUrl = 'https://images.weserv.nl/?url=' + finalUrl.replace(/^https?:\/\//, '').split('?')[0];
+            }
+            return finalUrl;
         } catch (err) {
             clearTimeout(timeoutId);
             if (err.name === 'AbortError') throw new Error('انتهت المهلة الزمنية للرفع');
@@ -334,6 +355,38 @@
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
+
+    window.fixOldImages = async function() {
+        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة إلى روابط دائمة عبر الوسيط حتى تظهر دائماً. متابعة؟')) return;
+        let fixed = 0;
+        const convertUrl = (url) => {
+            if (!url || typeof url !== 'string') return url;
+            if (url.includes('weserv.nl') || url.includes('wsrv.nl')) return url;
+            if (url.includes('raw.githubusercontent.com')) {
+                const clean = url.split('?')[0].replace(/^https?:\/\//, '');
+                return 'https://images.weserv.nl/?url=' + clean;
+            }
+            return url;
+        };
+        try {
+            const cols = ['custom_products', 'product_overrides', 'offers'];
+            for (const colName of cols) {
+                const snap = await getDocs(collection(db, colName));
+                for (const d of snap.docs) {
+                    const data = d.data();
+                    const newUrl = convertUrl(data.imageUrl);
+                    if (newUrl && newUrl !== data.imageUrl) {
+                        await updateDoc(doc(db, colName, d.id), { imageUrl: newUrl });
+                        fixed++;
+                    }
+                }
+            }
+            alert('✅ تم إصلاح ' + fixed + ' صورة بنجاح!\nالآن كل الصور القديمة راح تظهر دائماً.');
+            location.reload();
+        } catch (e) {
+            alert('❌ حدث خطأ: ' + e.message);
+        }
+    };
 
     window.addNewProduct = async function(event) {
         const name = document.getElementById('newProdName').value.trim();
