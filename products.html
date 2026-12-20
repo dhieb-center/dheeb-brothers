@@ -606,7 +606,6 @@
             document.getElementById('imagePreview').dataset.triedUrls = '';
         }
 
-        // ✅ بحث Google + حفظ اسم المنتج للذاكرة
         window.searchGoogleImages = function() {
             if (!editingProductName) { alert('اختر منتجاً أولاً'); return; }
             try {
@@ -645,15 +644,45 @@
             await autoSaveFromUrl(productName, url);
         };
 
+        // ✅ الحفظ التلقائي مع وسطاء (proxies) لتجاوز CORS
         async function autoSaveFromUrl(productName, url) {
             const btn = document.getElementById('saveEditBtn');
             const originalText = btn ? btn.innerText : '';
             if (btn) { btn.innerText = '⏳ جاري تحميل الصورة...'; btn.disabled = true; }
             try {
-                const imgRes = await fetch(url, { mode: 'cors' });
-                if (!imgRes.ok) throw new Error('فشل تحميل الصورة (قد يكون الموقع يحميها)');
-                const blob = await imgRes.blob();
-                if (!blob.type.startsWith('image/')) throw new Error('الرابط ليس صورة');
+                // 1) محاولة تحميل مباشر
+                let blob = null;
+                try {
+                    const r = await fetch(url, { mode: 'cors' });
+                    if (r.ok) {
+                        const b = await r.blob();
+                        if (b.type.startsWith('image/')) blob = b;
+                    }
+                } catch(e) {}
+
+                // 2) إذا فشل → جرّب 3 وسطاء
+                if (!blob) {
+                    if (btn) btn.innerText = '⏳ محاولة عبر وسيط...';
+                    const proxies = [
+                        'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+                        'https://corsproxy.io/?' + encodeURIComponent(url),
+                        'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url)
+                    ];
+                    for (const proxy of proxies) {
+                        try {
+                            const r = await fetch(proxy);
+                            if (r.ok) {
+                                const b = await r.blob();
+                                if (b.type.startsWith('image/')) { blob = b; break; }
+                            }
+                        } catch(e) {}
+                    }
+                }
+
+                if (!blob) {
+                    throw new Error('كل الطرق فشلت. الموقع يحمي الصورة — حمّلها يدوياً (ضغط مطول → تنزيل الصورة) واستخدم 🖼️ المعرض.');
+                }
+
                 const ext = blob.type === 'image/png' ? '.png' : '.jpg';
                 const file = new File([blob], 'image' + ext, { type: blob.type });
                 if (btn) btn.innerText = '⏳ جاري رفع الصورة...';
@@ -666,12 +695,11 @@
                 renderSubCategories();
                 applyFilters();
             } catch (err) {
-                alert('❌ فشل الحفظ التلقائي:\n' + (err.message || err) + '\n\n💡 جرّب:\n1) استخدم 🖼️ المعرض (تحميل يدوي)\n2) أو صورة من موقع آخر يسمح بالتحميل');
+                alert('❌ فشل الحفظ:\n' + (err.message || err) + '\n\n💡 الحل: حمّل الصورة يدوياً (ضغط مطول → تنزيل الصورة) ثم استخدم 🖼️ المعرض.');
                 if (btn) { btn.innerText = originalText; btn.disabled = false; }
             }
         }
 
-        // ✅ اكتشاف الرجوع من Google تلقائياً
         document.addEventListener('visibilitychange', async () => {
             if (document.hidden) return;
             try {
