@@ -751,6 +751,78 @@
         const auth = getAuth(app);
 
         const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
+        const FALLBACK_LOGO = "https://i.ibb.co/S44qNbT8/1000119201.png";
+
+        // ✅✅✅ أدوات إصلاح روابط الصور (قديمة + جديدة) ✅✅✅
+        function extractGitHubImagePath(url) {
+            if (!url || typeof url !== 'string') return null;
+            const clean = url.split('?')[0].replace(/^https?:\/\//i, '');
+            let m = clean.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+)$/i);
+            if (m) return { ref: m[1] === 'master' ? 'main' : m[1], path: m[2] };
+            m = clean.match(/github\.com\/dhieb-center\/dheeb-brothers\/(?:raw|blob)\/([^\/]+)\/(.+)$/i);
+            if (m) return { ref: m[1] === 'master' ? 'main' : m[1], path: m[2] };
+            m = clean.match(/cdn\.jsdelivr\.net\/gh\/dhieb-center\/dheeb-brothers@([^\/]+)\/(.+)$/i);
+            if (m) return { ref: m[1], path: m[2] };
+            m = clean.match(/(?:images\.)?weserv\.nl\/\?url=(.+)$/i);
+            if (m) return extractGitHubImagePath('https://' + decodeURIComponent(m[1]));
+            return null;
+        }
+
+        function toStableImageUrl(url) {
+            if (!url || typeof url !== 'string') return url;
+            if (url.indexOf('weserv.nl') !== -1 || url.indexOf('wsrv.nl') !== -1 || url.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return url;
+            const gh = extractGitHubImagePath(url);
+            if (gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
+            return url;
+        }
+
+        function getJsDelivrUrl(gh) {
+            return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
+        }
+
+        function getProxyUrl(gh) {
+            return 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/' + gh.ref + '/' + gh.path;
+        }
+
+        function getProxyOfJsDelivrUrl(gh) {
+            return 'https://images.weserv.nl/?url=cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
+        }
+
+        // ✅ التقاط أي فشل تحميل لأي صورة بالصفحة وتجربة البدائل قبل الشعار
+        document.addEventListener('error', function (e) {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+
+            const currentSrc = img.getAttribute('src') || '';
+            const raw = img.dataset.rawSrc || currentSrc;
+            const gh = extractGitHubImagePath(raw) || extractGitHubImagePath(currentSrc);
+
+            if (!gh) {
+                if (currentSrc.indexOf('1000119201.png') === -1 && img.dataset.fallbackDone !== '1') {
+                    img.dataset.fallbackDone = '1';
+                    img.src = FALLBACK_LOGO;
+                }
+                return;
+            }
+
+            const tried = img.dataset.triedUrls ? img.dataset.triedUrls.split('|') : [];
+            const candidates = [
+                getJsDelivrUrl(gh),
+                getProxyUrl(gh),
+                getProxyOfJsDelivrUrl(gh),
+                FALLBACK_LOGO
+            ];
+
+            for (const c of candidates) {
+                if (!tried.includes(c) && currentSrc !== c) {
+                    tried.push(c);
+                    img.dataset.triedUrls = tried.join('|');
+                    img.dataset.fallbackDone = '0';
+                    img.src = c;
+                    return;
+                }
+            }
+        }, true);
 
         let isAdminUser = false;
         const allowedAdmins = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
@@ -765,7 +837,7 @@
         let productOverrides = {};
         let deletedProducts = new Set();
         let deletedCategories = new Set();
-        let categoryRenames = {}; // ✅ إعادة تسمية المجموعات
+        let categoryRenames = {};
 
         let currentMainCategory = 'الكل';
         let currentSubCategory = null;
@@ -781,7 +853,6 @@
         let rawCsvProducts = [];
         let rawCustomProducts = [];
 
-        // ✅ اسم المجموعة المعروض
         function getCategoryDisplayName(type, name) {
             const key = type + '__' + encodeURIComponent(name);
             return categoryRenames[key]?.displayName || name;
@@ -818,7 +889,6 @@
             mainCats.forEach(cat => {
                 const btn = document.createElement('button');
                 btn.className = (cat === currentMainCategory) ? 'category-btn active' : 'category-btn';
-                // ✅ عرض الاسم المعروض
                 btn.innerText = cat === 'الكل' ? 'الكل' : getCategoryDisplayName('main', cat);
                 btn.onclick = () => {
                     currentMainCategory = cat;
@@ -845,7 +915,6 @@
 
                 const btn = document.createElement('button');
                 btn.className = 'category-btn';
-                // ✅ عرض الاسم المعروض
                 btn.innerText = getCategoryDisplayName('sub', cat);
                 btn.onclick = () => {
                     currentSubCategory = cat;
@@ -892,7 +961,6 @@
         function applyFilters() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(product => {
-                // ✅ البحث بالاسم الأصلي والمعروض
                 const displayName = product.displayName || product.name;
                 const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
                                       displayName.toLowerCase().includes(searchTerm);
@@ -943,12 +1011,12 @@
             } else {
                 cart.push({
                     name: product.name,
-                    displayName: product.displayName || product.name, // ✅ حفظ الاسم المعروض
+                    displayName: product.displayName || product.name,
                     unit: selectedUnit,
                     quantity: quantity,
                     priceUSD: priceUSD,
                     priceSYP: priceSYP,
-                    image: product.imageUrl
+                    image: toStableImageUrl(product.imageUrl) || product.imageUrl
                 });
             }
 
@@ -996,10 +1064,10 @@
             const card = document.createElement('div');
             card.className = 'product-card';
 
-            let imageSrc = product.imageUrl ? product.imageUrl : 'https://i.ibb.co/S44qNbT8/1000119201.png';
+            const rawImageSrc = product.imageUrl || '';
+            const imageSrc = toStableImageUrl(rawImageSrc) || FALLBACK_LOGO;
             let priceHTML = '';
-            
-            // ✅ عرض الاسم المعروض
+
             const displayName = product.displayName || product.name;
 
             if (product.priceUSD && product.priceUSD > 0) {
@@ -1014,7 +1082,7 @@
             card.innerHTML = `
                 <div style="position:relative;">
                     ${editBtnHTML}
-                    <img src="${imageSrc}" class="product-img" alt="${displayName}" loading="lazy" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+                    <img src="${imageSrc}" data-raw-src="${String(rawImageSrc).replace(/"/g, '&quot;')}" data-tried-urls="${String(imageSrc).replace(/"/g, '&quot;')}" class="product-img" alt="${displayName}" loading="lazy">
                 </div>
                 <div class="product-name">${displayName}</div>
                 ${priceHTML}
@@ -1126,7 +1194,7 @@
 
                 parsedProducts.push({
                     name: name,
-                    displayName: pData.displayName || name, // ✅ إضافة الاسم المعروض
+                    displayName: pData.displayName || name,
                     unit: unit,
                     priceUSD: finalPrice,
                     mainCategory: mainCat,
@@ -1154,7 +1222,7 @@
 
                 parsedProducts.push({
                     name: cd.name,
-                    displayName: pData.displayName || cd.name, // ✅ إضافة الاسم المعروض
+                    displayName: pData.displayName || cd.name,
                     unit: cd.unit || 'قطعة',
                     priceUSD: finalPrice,
                     mainCategory: cd.mainCategory,
@@ -1195,7 +1263,6 @@
                     });
                 } catch (e) { console.log("لا توجد عمليات حذف"); }
 
-                // ✅ تحميل إعادة تسمية المجموعات
                 try {
                     const renSnapshot = await getDocs(collection(db, "category_renames"));
                     categoryRenames = {};
@@ -1265,7 +1332,6 @@
                     applyFilters();
                 });
 
-                // ✅ التحديث الفوري لتعديلات المجموعات
                 onSnapshot(collection(db, "category_renames"), (snapshot) => {
                     categoryRenames = {};
                     snapshot.forEach(docSnap => {
@@ -1299,7 +1365,6 @@
             activeSubCategories.forEach(cat => {
                 const opt = document.createElement('option');
                 opt.value = cat;
-                // ✅ عرض الاسم المعروض للمجموعة الفرعية
                 opt.innerText = getCategoryDisplayName('sub', cat);
                 if (cat === product.category) opt.selected = true;
                 catSelect.appendChild(opt);
@@ -1370,7 +1435,13 @@
             const wrap = document.getElementById('imagePreviewWrap');
             const img = document.getElementById('imagePreview');
             const label = document.getElementById('imagePreviewLabel');
-            img.src = src;
+            const stable = toStableImageUrl(src) || src;
+
+            img.dataset.rawSrc = src;
+            img.dataset.triedUrls = stable;
+            img.dataset.fallbackDone = '0';
+            img.src = stable;
+
             wrap.style.display = 'block';
             if (isPending) {
                 wrap.className = 'pending';
@@ -1388,6 +1459,8 @@
             wrap.style.display = 'none';
             wrap.className = '';
             document.getElementById('imagePreview').src = '';
+            document.getElementById('imagePreview').dataset.rawSrc = '';
+            document.getElementById('imagePreview').dataset.triedUrls = '';
         }
 
         window.openImageSearch = function() {
@@ -1478,14 +1551,14 @@
         }
 
         window.selectImageFromSearch = function(url) {
-            pendingImageUrl = url;
+            pendingImageUrl = toStableImageUrl(url) || url;
             pendingImageFile = null;
             pendingImageRemove = false;
             closeImageSearch();
-            showPreview(url, true);
+            showPreview(pendingImageUrl, true);
         };
 
-        // ✅ ضغط الصورة - FileReader + Image (يعمل على Android و iOS)
+        // ✅ ضغط الصورة مع الحفاظ على شفافية PNG (بدون تعبئة بيضاء للـ PNG)
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1508,23 +1581,33 @@
                                     height = maxSize;
                                 }
                             }
+
+                            const isPng = (file.type === 'image/png') || /\.png$/i.test(file.name || '');
                             const canvas = document.createElement('canvas');
                             canvas.width = width;
                             canvas.height = height;
                             const ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, width, height);
+
+                            if (!isPng) {
+                                ctx.fillStyle = '#ffffff';
+                                ctx.fillRect(0, 0, width, height);
+                            }
                             ctx.drawImage(img, 0, 0, width, height);
+
+                            const outputType = isPng ? 'image/png' : 'image/jpeg';
+                            const outputQuality = isPng ? 0.9 : quality;
+
                             canvas.toBlob((blob) => {
                                 if (blob && blob.size > 500) {
-                                    resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, '.jpg'), {
-                                        type: 'image/jpeg',
+                                    const ext = isPng ? '.png' : '.jpg';
+                                    resolve(new File([blob], (file.name || 'image').replace(/\.[^.]+$/, ext), {
+                                        type: outputType,
                                         lastModified: Date.now()
                                     }));
                                 } else {
                                     reject(new Error('فشل ضغط الصورة'));
                                 }
-                            }, 'image/jpeg', quality);
+                            }, outputType, outputQuality);
                         } catch (err) {
                             reject(new Error('فشل معالجة الصورة: ' + err.message));
                         }
@@ -1585,7 +1668,7 @@
                     throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
                 }
 
-                return data.url;
+                return toStableImageUrl(data.url) || data.url;
             } catch (err) {
                 clearTimeout(timeoutId);
                 if (err.name === 'AbortError') {
@@ -1616,10 +1699,10 @@
                     const imageUrl = await uploadToGitHub(pendingImageFile, (msg) => {
                         btn.innerText = msg;
                     });
-                    updateData.imageUrl = imageUrl;
+                    updateData.imageUrl = toStableImageUrl(imageUrl) || imageUrl;
                 }
                 else if (pendingImageUrl) {
-                    updateData.imageUrl = pendingImageUrl;
+                    updateData.imageUrl = toStableImageUrl(pendingImageUrl) || pendingImageUrl;
                 }
                 else if (pendingImageRemove) {
                     updateData.imageUrl = '';
