@@ -196,8 +196,8 @@
 
     <div class="section-box" style="border-top-color: #c9a45c;">
         <h3>🖼️ إصلاح روابط الصور القديمة</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة المخزنة بقاعدة البيانات إلى روابط دائمة عبر الوسيط حتى تظهر دائماً لك وللزبائن ولا تختفي.</p>
-        <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ إصلاح الصور القديمة الآن</button>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة (raw.githubusercontent.com أو weserv) إلى jsDelivr CDN دائم عبره — أسرع وأثبت.</p>
+        <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ ترقية الصور إلى jsDelivr</button>
     </div>
 
     <div class="section-box">
@@ -235,12 +235,62 @@
     </div>
 </div>
 
+<!-- ✅ الحماية التلقائية للصور (jsDelivr أولاً، weserv ثانياً، شعار ثالثاً) -->
 <script>
 (function(){
-    function isRaw(u){return u && u.indexOf('raw.githubusercontent.com')!==-1 && u.indexOf('weserv.nl')===-1 && u.indexOf('wsrv.nl')===-1;}
-    function fix(u){return 'https://images.weserv.nl/?url='+u.replace(/^https?:\/\//,'').split('?')[0];}
-    function scan(){document.querySelectorAll('img').forEach(function(i){if(isRaw(i.src)) i.src = fix(i.src);});}
-    document.addEventListener('error', function(e){var i=e.target; if(i && i.tagName==='IMG' && isRaw(i.src)) i.src = fix(i.src);}, true);
+    function extractGh(u){
+        if(!u) return null;
+        var raw = u;
+        if(u.indexOf('?url=') !== -1){
+            try { raw = 'https://' + decodeURIComponent(u.split('?url=')[1]); } catch(e) {}
+        }
+        var m = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
+        if(m) return { ref: m[2] === 'master' ? 'main' : m[2], path: m[3] };
+        m = raw.match(/cdn\.jsdelivr\.net\/gh\/(dhieb-center\/dheeb-brothers)@([^\/]+)\/(.+?)(\?|$)/);
+        if(m) return { ref: m[2], path: m[3] };
+        return null;
+    }
+    function toJsDelivr(u){
+        if(!u) return u;
+        if(u.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return u;
+        var gh = extractGh(u);
+        if(gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
+        return u;
+    }
+    function toWeserv(u){
+        if(!u) return u;
+        var gh = extractGh(u);
+        if(gh) return 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/' + gh.ref + '/' + gh.path;
+        return u;
+    }
+    function scan(){
+        document.querySelectorAll('img').forEach(function(img){
+            if(!img.src || img.dataset.dheebScanned === '1') return;
+            var gh = extractGh(img.src);
+            if(!gh) return;
+            img.dataset.dheebScanned = '1';
+            img.dataset.dheebOrig = img.src;
+            var j = toJsDelivr(img.src);
+            if(j !== img.src) img.src = j;
+        });
+    }
+    document.addEventListener('error', function(e){
+        var img = e.target;
+        if(!img || img.tagName !== 'IMG') return;
+        var cur = img.getAttribute('src') || '';
+        var orig = img.dataset.dheebOrig || cur;
+        var tried = img.dataset.dheebTried ? img.dataset.dheebTried.split('|') : [];
+        var candidates = [toJsDelivr(orig), toWeserv(orig), 'https://i.ibb.co/S44qNbT8/1000119201.png'];
+        for(var i = 0; i < candidates.length; i++){
+            var c = candidates[i];
+            if(c && !tried.includes(c) && c !== cur){
+                tried.push(c);
+                img.dataset.dheebTried = tried.join('|');
+                img.src = c;
+                return;
+            }
+        }
+    }, true);
     setInterval(scan, 1500);
     scan();
 })();
@@ -338,8 +388,17 @@
             const data = await response.json().catch(() => ({}));
             if (!response.ok || !data.success) throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
             let finalUrl = data.url;
-            if (finalUrl && finalUrl.includes('raw.githubusercontent.com') && !finalUrl.includes('weserv.nl') && !finalUrl.includes('wsrv.nl')) {
-                finalUrl = 'https://images.weserv.nl/?url=' + finalUrl.replace(/^https?:\/\//, '').split('?')[0];
+            // ✅ تحويل أي رابط GitHub (raw أو weserv) إلى jsDelivr CDN
+            if (finalUrl) {
+                let raw = finalUrl;
+                if (finalUrl.indexOf('?url=') !== -1) {
+                    try { raw = 'https://' + decodeURIComponent(finalUrl.split('?url=')[1]); } catch(e) {}
+                }
+                const ghMatch = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
+                if (ghMatch) {
+                    const ref = ghMatch[2] === 'master' ? 'main' : ghMatch[2];
+                    finalUrl = 'https://cdn.jsdelivr.net/gh/' + ghMatch[1] + '@' + ref + '/' + ghMatch[3];
+                }
             }
             return finalUrl;
         } catch (err) {
@@ -530,15 +589,21 @@
         }
     };
 
+    // ✅ ترقية الصور القديمة إلى jsDelivr CDN
     window.fixOldImages = async function() {
-        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة إلى روابط دائمة عبر الوسيط حتى تظهر دائماً. متابعة؟')) return;
+        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة (raw أو weserv) إلى jsDelivr CDN (أسرع وأثبت). متابعة؟')) return;
         let fixed = 0;
         const convertUrl = (url) => {
             if (!url || typeof url !== 'string') return url;
-            if (url.includes('weserv.nl') || url.includes('wsrv.nl')) return url;
-            if (url.includes('raw.githubusercontent.com')) {
-                const clean = url.split('?')[0].replace(/^https?:\/\//, '');
-                return 'https://images.weserv.nl/?url=' + clean;
+            if (url.includes('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers')) return url;
+            let raw = url;
+            if (url.indexOf('?url=') !== -1) {
+                try { raw = 'https://' + decodeURIComponent(url.split('?url=')[1]); } catch(e) {}
+            }
+            const m = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
+            if (m) {
+                const ref = m[2] === 'master' ? 'main' : m[2];
+                return 'https://cdn.jsdelivr.net/gh/' + m[1] + '@' + ref + '/' + m[3];
             }
             return url;
         };
@@ -555,7 +620,7 @@
                     }
                 }
             }
-            alert('✅ تم إصلاح ' + fixed + ' صورة بنجاح!\nالآن كل الصور القديمة راح تظهر دائماً.');
+            alert('✅ تم ترقية ' + fixed + ' صورة إلى jsDelivr CDN بنجاح!\nالآن كل الصور أسرع وأثبت.');
             location.reload();
         } catch (e) {
             alert('❌ حدث خطأ: ' + e.message);
@@ -768,6 +833,8 @@
             });
         } else { resultsBox.style.display = 'none'; }
     }
+
+    // ✅ قراءة product_overrides مع دعم `/` (encode/decode)
     window.selectProductForEdit = async function(productName) {
         selectedProductName = productName;
         document.getElementById('searchProductInput').value = productName;
@@ -778,8 +845,12 @@
         document.getElementById('inputDisplayName').value = '';
         document.getElementById('inputPrice').value = '';
         try {
-            const docSnap = await getDoc(doc(db, "product_overrides", productName));
-            if (docSnap.exists()) {
+            let docSnap = null;
+            try { docSnap = await getDoc(doc(db, "product_overrides", encodeURIComponent(productName))); } catch(e) {}
+            if (!docSnap || !docSnap.exists()) {
+                try { docSnap = await getDoc(doc(db, "product_overrides", productName)); } catch(e) {}
+            }
+            if (docSnap && docSnap.exists()) {
                 const d = docSnap.data();
                 if(d.category) document.getElementById('inputCategory').value = d.category;
                 if(d.priceUSD) document.getElementById('inputPrice').value = d.priceUSD;
@@ -788,6 +859,7 @@
         } catch(e) {}
     }
 
+    // ✅ حفظ مع encodeURIComponent لدعم `/`
     window.uploadProductImage = async function(event) {
         if (!selectedProductName) { alert('⚠️ اختر منتجاً أولاً'); return; }
         const file = document.getElementById('imageFileInput').files[0];
@@ -796,7 +868,7 @@
         btn.innerText = "جاري الرفع..."; btn.disabled = true;
         try {
             const imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; });
-            await setDoc(doc(db, "product_overrides", selectedProductName), { imageUrl }, { merge: true });
+            await setDoc(doc(db, "product_overrides", encodeURIComponent(selectedProductName)), { imageUrl, productName: selectedProductName }, { merge: true });
             alert("✅ تم رفع الصورة وحفظها للمنتج بنجاح!");
             btn.innerText = "تم الرفع ✓";
             setTimeout(() => { btn.innerText = originalText; }, 2000);
@@ -806,6 +878,7 @@
         } finally { btn.disabled = false; }
     }
 
+    // ✅ حفظ مع encodeURIComponent لدعم `/`
     window.saveProductData = async function(event) {
         if (!selectedProductName) return;
         const cat = document.getElementById('inputCategory').value.trim();
@@ -823,7 +896,7 @@
             } else {
                 updateData.displayName = null;
             }
-            await setDoc(doc(db, "product_overrides", selectedProductName), updateData, { merge: true });
+            await setDoc(doc(db, "product_overrides", encodeURIComponent(selectedProductName)), { ...updateData, productName: selectedProductName }, { merge: true });
             alert('✅ تم الحفظ!');
             document.getElementById('editFields').style.display = 'none';
             document.getElementById('searchProductInput').value = '';
