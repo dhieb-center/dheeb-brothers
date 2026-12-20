@@ -447,28 +447,37 @@
     <!-- ✅✅✅ إصلاح وحماية الصور القديمة والجديدة تلقائياً ✅✅✅ -->
     <script>
     (function () {
-        function toStableUrl(url) {
-            if (!url || typeof url !== 'string') return url;
-            if (url.indexOf('weserv.nl') !== -1 || url.indexOf('wsrv.nl') !== -1 || url.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return url;
-            var clean = url.split('?')[0].replace(/^https?:\/\//i, '');
-            var m = clean.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+)$/i);
-            if (m) {
-                var ref = (m[1] === 'master' ? 'main' : m[1]);
-                return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + ref + '/' + m[2];
+        var FALLBACK = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+
+        function extractGh(u) {
+            if (!u || typeof u !== 'string') return null;
+            var raw = u;
+            if (u.indexOf('?url=') !== -1) {
+                try { raw = 'https://' + decodeURIComponent(u.split('?url=')[1]); } catch (e) {}
             }
-            m = clean.match(/github\.com\/dhieb-center\/dheeb-brothers\/(?:raw|blob)\/([^\/]+)\/(.+)$/i);
-            if (m) {
-                var ref2 = (m[1] === 'master' ? 'main' : m[1]);
-                return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + ref2 + '/' + m[2];
-            }
-            return url;
+            var m = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
+            if (m) return { ref: m[2] === 'master' ? 'main' : m[2], path: m[3] };
+            m = raw.match(/cdn\.jsdelivr\.net\/gh\/(dhieb-center\/dheeb-brothers)@([^\/]+)\/(.+?)(\?|$)/);
+            if (m) return { ref: m[2], path: m[3] };
+            return null;
         }
+
+        // ✅ يحوّل raw.github → jsdelivr فقط. weserv يبقى كما هو (لأنه احتياطي).
+        function toStableUrl(u) {
+            if (!u || typeof u !== 'string') return u;
+            if (u.indexOf('weserv.nl') !== -1 || u.indexOf('wsrv.nl') !== -1) return u;
+            if (u.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return u;
+            var gh = extractGh(u);
+            if (gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
+            return u;
+        }
+
         window.resolveDheebImageUrl = toStableUrl;
 
         function bindSmartFallback(img) {
             if (!img || img.tagName !== 'IMG') return;
-            if (img.dataset.dheebSmartBound === '1') return;
-            img.dataset.dheebSmartBound = '1';
+            if (img.dataset.dheebBound === '1') return;
+            img.dataset.dheebBound = '1';
             if (img.getAttribute('onerror')) {
                 img.dataset.origOnerror = img.getAttribute('onerror');
                 img.removeAttribute('onerror');
@@ -476,20 +485,21 @@
             img.addEventListener('error', function () {
                 var current = img.getAttribute('src') || '';
                 var orig = img.dataset.origSrc || img.dataset.origOnerror || current;
-                if (current.indexOf('weserv.nl') === -1) {
-                    img.dataset.origSrc = orig;
-                    img.src = 'https://images.weserv.nl/?url=' + orig.split('?')[0].replace(/^https?:\/\//i, '');
-                    return;
-                }
-                if (current.indexOf('cdn.jsdelivr.net') === -1 && orig.indexOf('raw.githubusercontent.com') !== -1) {
-                    var m = orig.match(/raw\.githubusercontent\.com\/dhieb-center\/dheeb-brothers\/([^\/]+)\/(.+?)(\?.*)?$/i);
-                    if (m) {
-                        img.src = 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + (m[1] === 'master' ? 'main' : m[1]) + '/' + m[2];
+
+                var curIsWeserv = current.indexOf('weserv.nl') !== -1 || current.indexOf('wsrv.nl') !== -1;
+                var curIsLogo = current.indexOf('1000119201.png') !== -1;
+
+                // 1) إذا لم نجرّب weserv → جرّبه
+                if (!curIsWeserv && !curIsLogo) {
+                    var gh = extractGh(orig) || extractGh(current);
+                    if (gh) {
+                        img.src = 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/' + gh.ref + '/' + gh.path;
                         return;
                     }
                 }
-                if (current.indexOf('1000119201.png') === -1 && orig.indexOf('1000119201.png') === -1) {
-                    img.src = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+                // 2) إذا فشل weserv أو لا يوجد رابط GitHub → شعار الطوارئ
+                if (!curIsLogo) {
+                    img.src = FALLBACK;
                 }
             });
         }
@@ -501,7 +511,7 @@
             if (!src) return;
             var fixed = toStableUrl(src);
             if (fixed !== src) {
-                img.dataset.origSrc = src;
+                if (!img.dataset.origSrc) img.dataset.origSrc = src;
                 img.setAttribute('src', fixed);
             }
         }
@@ -509,17 +519,16 @@
         function scanAll() {
             document.querySelectorAll('img').forEach(fixImg);
         }
-
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scanAll);
         else scanAll();
 
-        var obs = new MutationObserver(function (mutations) {
-            mutations.forEach(function (m) {
+        var obs = new MutationObserver(function (ms) {
+            ms.forEach(function (m) {
                 if (m.type === 'childList' && m.addedNodes) {
                     m.addedNodes.forEach(function (n) {
                         if (n.nodeType === 1) {
                             if (n.tagName === 'IMG') fixImg(n);
-                            else n.querySelectorAll && n.querySelectorAll('img').forEach(fixImg);
+                            else if (n.querySelectorAll) n.querySelectorAll('img').forEach(fixImg);
                         }
                     });
                 }
