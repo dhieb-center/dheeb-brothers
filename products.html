@@ -1251,7 +1251,12 @@
 
                 try {
                     const overridesSnapshot = await getDocs(collection(db, "product_overrides"));
-                    overridesSnapshot.forEach((document) => { productOverrides[document.id] = document.data(); });
+                    overridesSnapshot.forEach((document) => {
+                        const data = document.data() || {};
+                        let key = data.productName;
+                        if (!key) { try { key = decodeURIComponent(document.id); } catch(e) { key = document.id; } }
+                        productOverrides[key] = data;
+                    });
                 } catch (e) { console.log("لا يوجد تعديلات"); }
 
                 try {
@@ -1313,7 +1318,10 @@
                 onSnapshot(collection(db, "product_overrides"), (snapshot) => {
                     productOverrides = {};
                     snapshot.forEach(docSnap => {
-                        productOverrides[docSnap.id] = docSnap.data();
+                        const data = docSnap.data() || {};
+                        let key = data.productName;
+                        if (!key) { try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; } }
+                        productOverrides[key] = data;
                     });
                     rebuildAllProducts();
                     renderMainCategories();
@@ -1708,7 +1716,10 @@
                     updateData.imageUrl = '';
                 }
 
-                await setDoc(doc(db, "product_overrides", editingProductName), updateData, { merge: true });
+                await setDoc(doc(db, "product_overrides", encodeURIComponent(editingProductName)), {
+                    ...updateData,
+                    productName: editingProductName
+                }, { merge: true });
 
                 const product = allProducts.find(p => p.name === editingProductName);
                 if (product) {
