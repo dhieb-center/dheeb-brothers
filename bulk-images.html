@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث صور المنتجات - سنتر الذيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --wine: #4a1118; --gold: #c9a45c; --card: #fcf9f2; --text: #2c2c2c; }
+        * { box-sizing: border-box; }
+        html { background: var(--wine); }
+        body { background: var(--wine); font-family: 'Cairo', sans-serif; margin: 0; padding: 10px; min-height: 100vh; color: var(--text); }
+        .wrap { max-width: 900px; margin: 0 auto; }
+        .topbar { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .topbar h1 { margin: 0; color: var(--wine); font-size: 17px; }
+        .topbar a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; }
+        .stats { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center; color: var(--wine); font-weight: bold; font-size: 14px; }
+        .search-box { width: 100%; padding: 12px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo'; font-size: 14px; margin-bottom: 12px; }
+        .product-item { background: var(--card); border: 1.5px solid var(--gold); border-radius: 10px; padding: 10px; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+        .product-thumb { width: 55px; height: 55px; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--gold); flex-shrink: 0; background: #fff; }
+        .product-info { flex: 1; min-width: 0; }
+        .product-name { font-weight: 900; color: var(--wine); font-size: 14px; line-height: 1.3; word-break: break-word; }
+        .product-status { font-size: 11px; margin-top: 3px; color: #dc3545; font-weight: bold; }
+        .btns { display: flex; gap: 4px; flex-shrink: 0; }
+        .btn { padding: 8px 12px; border-radius: 50px; font-family: 'Cairo'; font-weight: 900; cursor: pointer; font-size: 14px; border: none; }
+        .btn-google { background: #4285f4; color: #fff; }
+        .btn-url { background: #ff9800; color: #fff; }
+        .btn-cam { background: #d32f2f; color: #fff; }
+        #urlModal { display: none; position: fixed; inset: 0; background: rgba(74, 17, 24, 0.95); z-index: 9999; padding: 15px; align-items: center; justify-content: center; }
+        .url-card { background: var(--card); border: 2px solid var(--gold); border-radius: 15px; padding: 20px; width: 100%; max-width: 450px; }
+        .url-card h3 { margin: 0 0 10px; color: var(--wine); text-align: center; }
+        .url-card .prod { text-align: center; font-weight: 900; color: var(--wine); margin-bottom: 10px; font-size: 14px; }
+        .url-card input { width: 100%; padding: 12px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo'; margin-bottom: 10px; font-size: 14px; }
+        .url-card img { display: none; width: 100%; max-height: 150px; object-fit: contain; border: 2px solid var(--gold); border-radius: 10px; margin-bottom: 10px; background: #fff; }
+        .url-card .actions { display: flex; gap: 8px; }
+        .url-card button { flex: 1; padding: 10px; border-radius: 50px; border: none; font-family: 'Cairo'; font-weight: 900; cursor: pointer; }
+        .btn-cancel { background: #ddd; color: #333; }
+        .btn-save { background: var(--wine); color: var(--gold); border: 2px solid var(--gold) !important; }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 12px 25px; border-radius: 10px; font-weight: bold; z-index: 99999; font-size: 14px; border: 2px solid #fff; display: none; }
+        .toast.success { background: #28a745; color: #fff; }
+        .toast.error { background: #dc3545; color: #fff; }
+        .toast.info { background: #ff9800; color: #fff; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar">
+        <h1>🖼️ بحث صور المنتجات</h1>
+        <a href="dashboard.html">← رجوع للداشبورد</a>
+    </div>
+
+    <div class="stats" id="stats">جاري التحميل...</div>
+
+    <input type="text" id="searchFilter" class="search-box" placeholder="🔎 ابحث عن منتج..." oninput="renderList()">
+
+    <div id="productsList"><p style="text-align:center; color:var(--gold);">جاري التحميل...</p></div>
+</div>
+
+<input type="file" id="quickCamera" accept="image/*" capture="environment" style="display:none;">
+
+<div id="urlModal" onclick="if(event.target.id==='urlModal') closeUrlModal()">
+    <div class="url-card" onclick="event.stopPropagation()">
+        <h3>🔗 الصق رابط صورة</h3>
+        <div class="prod" id="urlModalProduct"></div>
+        <input type="text" id="urlModalInput" placeholder="https://..." oninput="previewUrlImage()">
+        <img id="urlModalPreview">
+        <div class="actions">
+            <button class="btn-cancel" onclick="closeUrlModal()">إلغاء</button>
+            <button class="btn-save" onclick="saveUrlImage()">💾 حفظ</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const FALLBACK_IMG = "https://i.ibb.co/S44qNbT8/1000119201.png";
+    const DEFAULT_LOGO_HASH = "1000119201";
+
+    let allProducts = [];
+    let overridesMap = {};
+    let camProductName = null;
+
+    function toast(msg, type) {
+        const t = document.getElementById('toast');
+        t.className = 'toast ' + (type || 'info');
+        t.textContent = msg;
+        t.style.display = 'block';
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    async function loadAll() {
+        try {
+            const response = await fetch('products.csv');
+            const buf = await response.arrayBuffer();
+            const txt = new TextDecoder('utf-8').decode(buf);
+            const lines = txt.split(/\r?\n/).filter(l => l.trim());
+            lines.slice(1).forEach(l => {
+                const parts = l.split(',');
+                const name = (parts[0] || '').trim();
+                if (name && name !== 'اسم المادة') allProducts.push({ name, from: 'csv' });
+            });
+
+            const cs = await getDocs(collection(db, "custom_products"));
+            cs.forEach(d => {
+                const cd = d.data();
+                if (cd.name) allProducts.push({ name: cd.name, from: 'custom', imageUrl: cd.imageUrl || null });
+            });
+
+            const ov = await getDocs(collection(db, "product_overrides"));
+            ov.forEach(d => {
+                const data = d.data() || {};
+                let key = data.productName;
+                if (!key) { try { key = decodeURIComponent(d.id); } catch(e) { key = d.id; } }
+                if (data.imageUrl) overridesMap[key] = data.imageUrl;
+            });
+
+            allProducts = allProducts.map(p => ({
+                ...p,
+                imageUrl: overridesMap[p.name] || p.imageUrl || null
+            }));
+
+            renderList();
+        } catch (e) {
+            document.getElementById('productsList').innerHTML = '<p style="color:#dc3545;">خطأ: ' + e.message + '</p>';
+        }
+    }
+
+    window.renderList = function() {
+        const term = (document.getElementById('searchFilter')?.value || '').trim().toLowerCase();
+        const list = document.getElementById('productsList');
+
+        const missing = allProducts.filter(p => {
+            const url = p.imageUrl || '';
+            if (url.includes(DEFAULT_LOGO_HASH)) return true;
+            return !url;
+        });
+
+        const withImage = allProducts.length - missing.length;
+        document.getElementById('stats').innerHTML =
+            `📦 إجمالي: ${allProducts.length} • ✅ فيها صورة: ${withImage} • ⚠️ بدون صورة: ${missing.length}`;
+
+        let shown = missing;
+        if (term) shown = missing.filter(p => p.name.toLowerCase().includes(term));
+
+        if (shown.length === 0) {
+            list.innerHTML = '<p style="text-align:center; color:#28a745; padding:30px; font-weight:bold;">' +
+                (term ? '❌ لا يوجد منتج يطابق البحث' : '✅ كل المنتجات عندها صور!') +
+                '</p>';
+            return;
+        }
+
+        list.innerHTML = '';
+        shown.slice(0, 150).forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'product-item';
+
+            const img = document.createElement('img');
+            img.className = 'product-thumb';
+            img.src = p.imageUrl || FALLBACK_IMG;
+            img.onerror = function() { this.src = FALLBACK_IMG; };
+
+            const info = document.createElement('div');
+            info.className = 'product-info';
+            info.innerHTML = `<div class="product-name">${p.name}</div>
+                <div class="product-status">⚠️ بدون صورة</div>`;
+
+            const btns = document.createElement('div');
+            btns.className = 'btns';
+
+            const googleBtn = document.createElement('button');
+            googleBtn.className = 'btn btn-google';
+            googleBtn.textContent = '🔍';
+            googleBtn.title = 'بحث في Google Images';
+            googleBtn.onclick = () => {
+                window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(p.name), '_blank');
+            };
+
+            const urlBtn = document.createElement('button');
+            urlBtn.className = 'btn btn-url';
+            urlBtn.textContent = '🔗';
+            urlBtn.title = 'الصق رابط صورة';
+            urlBtn.onclick = () => openUrlModal(p.name);
+
+            const camBtn = document.createElement('button');
+            camBtn.className = 'btn btn-cam';
+            camBtn.textContent = '📷';
+            camBtn.title = 'صوّر بالكاميرا';
+            camBtn.onclick = () => {
+                camProductName = p.name;
+                const input = document.getElementById('quickCamera');
+                input.value = '';
+                input.click();
+            };
+
+            btns.appendChild(googleBtn);
+            btns.appendChild(urlBtn);
+            btns.appendChild(camBtn);
+
+            div.appendChild(img);
+            div.appendChild(info);
+            div.appendChild(btns);
+            list.appendChild(div);
+        });
+
+        if (shown.length > 150) {
+            const more = document.createElement('p');
+            more.style.cssText = 'text-align:center; color:var(--gold); font-weight:bold; padding:15px;';
+            more.textContent = `... وهناك ${shown.length - 150} منتج آخر — استخدم البحث`;
+            list.appendChild(more);
+        }
+    };
+
+    window.openUrlModal = function(productName) {
+        document.getElementById('urlModalProduct').textContent = '📦 ' + productName;
+        document.getElementById('urlModalInput').value = '';
+        document.getElementById('urlModalPreview').style.display = 'none';
+        document.getElementById('urlModal').style.display = 'flex';
+        document.getElementById('urlModal').dataset.product = productName;
+        setTimeout(() => document.getElementById('urlModalInput').focus(), 200);
+    };
+
+    window.closeUrlModal = function() {
+        document.getElementById('urlModal').style.display = 'none';
+    };
+
+    window.previewUrlImage = function() {
+        const url = document.getElementById('urlModalInput').value.trim();
+        const preview = document.getElementById('urlModalPreview');
+        if (!url || !/^https?:\/\//i.test(url)) { preview.style.display = 'none'; return; }
+        preview.src = url;
+        preview.style.display = 'block';
+    };
+
+    // ✅ ترفع الصورة على GitHub قبل الحفظ (تضمن ديمومة)
+    window.saveUrlImage = async function() {
+        const url = document.getElementById('urlModalInput').value.trim();
+        const productName = document.getElementById('urlModal').dataset.product;
+        if (!url || !/^https?:\/\//i.test(url)) { alert('⚠️ رابط غير صحيح'); return; }
+        if (!productName) return;
+        closeUrlModal();
+        toast('⏳ جاري تحميل الصورة ورفعها...', 'info');
+        
+        try {
+            // 1) نزّل الصورة من الرابط
+            const imgRes = await fetch(url, { mode: 'cors' });
+            if (!imgRes.ok) throw new Error('فشل تحميل الصورة');
+            const blob = await imgRes.blob();
+            if (!blob.type.startsWith('image/')) throw new Error('الرابط ليس صورة');
+            
+            // 2) حوّلها Base64
+            const base64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('فشل قراءة الصورة'));
+                reader.readAsDataURL(blob);
+            });
+            
+            // 3) ارفعها على GitHub
+            const ext = blob.type === 'image/png' ? '.png' : '.jpg';
+            const uploadRes = await fetch("https://dheeb-upload.shihabalhamdan584.workers.dev", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    base64, 
+                    filename: productName.replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '_') + ext 
+                })
+            });
+            const uploadData = await uploadRes.json();
+            if (!uploadData.success) throw new Error(uploadData.error || 'فشل الرفع');
+            
+            // 4) احفظ رابط jsdelivr الثابت
+            await saveImageToProduct(productName, uploadData.url);
+            toast('✅ تم حفظ الصورة للأبد: ' + productName, 'success');
+        } catch (err) {
+            toast('❌ فشل: ' + err.message, 'error');
+        }
+    };
+
+    const camInput = document.getElementById('quickCamera');
+    if (camInput) {
+        camInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file || !camProductName) return;
+            const productName = camProductName;
+            camProductName = null;
+            toast('⏳ جاري رفع صورة...', 'info');
+            try {
+                const base64 = await fileToBase64(file);
+                const res = await fetch("https://dheeb-upload.shihabalhamdan584.workers.dev", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ base64, filename: file.name || 'image.jpg' })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'فشل الرفع');
+                await saveImageToProduct(productName, data.url);
+            } catch (err) {
+                toast('❌ فشل: ' + err.message, 'error');
+            }
+        });
+    }
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function saveImageToProduct(productName, imageUrl) {
+        try {
+            await setDoc(doc(db, "product_overrides", encodeURIComponent(productName)), {
+                imageUrl: imageUrl,
+                productName: productName
+            }, { merge: true });
+            const found = allProducts.find(p => p.name === productName);
+            if (found) found.imageUrl = imageUrl;
+            renderList();
+            toast('✅ تم حفظ: ' + productName, 'success');
+        } catch (e) {
+            toast('❌ فشل: ' + e.message, 'error');
+        }
+    }
+
+    loadAll();
+</script>
+</body>
+</html>
