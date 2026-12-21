@@ -160,7 +160,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d", measurementId: "G-GBRL9YKWKE" };
@@ -171,6 +171,9 @@
         const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
         const FALLBACK_LOGO = "https://i.ibb.co/S44qNbT8/1000119201.png";
 
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ دوال تحليل روابط الصور (jsDelivr / weserv / raw) ✅✅✅
+        // ═══════════════════════════════════════════════════════════════
         function extractGitHubImagePath(url) {
             if (!url || typeof url !== 'string') return null;
             let wm = url.match(/(?:images\.)?weserv\.nl\/\?url=(.+)$/i);
@@ -194,9 +197,13 @@
         }
 
         function getJsDelivrUrl(gh) { return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path; }
+        function getJsDelivrMainUrl(gh) { return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@main/' + gh.path; }
         function getProxyUrl(gh) { return 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/' + gh.ref + '/' + gh.path; }
         function getProxyOfJsDelivrUrl(gh) { return 'https://images.weserv.nl/?url=cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path; }
 
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ سلسلة البدائل عند فشل الصورة ✅✅✅
+        // ═══════════════════════════════════════════════════════════════
         document.addEventListener('error', function (e) {
             const img = e.target;
             if (!img || img.tagName !== 'IMG') return;
@@ -211,7 +218,13 @@
                 return;
             }
             const tried = img.dataset.triedUrls ? img.dataset.triedUrls.split('|') : [];
-            const candidates = [getJsDelivrUrl(gh), getProxyUrl(gh), getProxyOfJsDelivrUrl(gh), FALLBACK_LOGO];
+            const candidates = [
+                getJsDelivrUrl(gh),
+                getJsDelivrMainUrl(gh),
+                getProxyUrl(gh),
+                getProxyOfJsDelivrUrl(gh),
+                FALLBACK_LOGO
+            ];
             for (const c of candidates) {
                 if (!tried.includes(c) && currentSrc !== c) {
                     tried.push(c);
@@ -223,6 +236,9 @@
             }
         }, true);
 
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ متغيرات الحالة ✅✅✅
+        // ═══════════════════════════════════════════════════════════════
         let isAdminUser = false;
         const allowedAdmins = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
         let allProducts = [], displayedProducts = [], currentIndex = 0;
@@ -235,6 +251,68 @@
         let mainCategoriesObj = {}, allSubCategories = [];
         let pendingImageFile = null, pendingImageUrl = null, pendingImageRemove = false;
         let rawCsvProducts = [], rawCustomProducts = [];
+        let duplicateCleanupDone = false;
+
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ تحميل product_overrides — مع أولوية الصيغة الجديدة ✅✅✅
+        // (السبب الرئيسي لمشكلة "الصورة القديمة ترجع بعد التحديث")
+        // ═══════════════════════════════════════════════════════════════
+        function loadOverridesFromSnapshot(snapshot) {
+            const oldFormat = {};
+            const newFormat = {};
+            snapshot.forEach(docSnap => {
+                const data = docSnap.data() || {};
+                if (data.productName) {
+                    // ✅ صيغة جديدة — فيها حقل productName
+                    newFormat[data.productName] = data;
+                } else {
+                    // ⚠️ صيغة قديمة — doc ID خام
+                    let key;
+                    try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; }
+                    oldFormat[key] = data;
+                }
+            });
+            // ✅ الجديد يغلب القديم
+            productOverrides = { ...oldFormat, ...newFormat };
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ تنظيف المستندات المكررة (يشتغل مرة وحدة للأدمن) ✅✅✅
+        // ═══════════════════════════════════════════════════════════════
+        async function cleanupDuplicateOverrides() {
+            if (!isAdminUser || duplicateCleanupDone) return;
+            duplicateCleanupDone = true;
+            try {
+                const snap = await getDocs(collection(db, "product_overrides"));
+                const byName = new Map();
+                snap.forEach(docSnap => {
+                    const data = docSnap.data() || {};
+                    let key;
+                    if (data.productName) key = data.productName;
+                    else { try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; } }
+                    if (!byName.has(key)) byName.set(key, []);
+                    byName.get(key).push({ docId: docSnap.id, data });
+                });
+                let deleted = 0;
+                for (const [name, docs] of byName) {
+                    if (docs.length > 1) {
+                        const toKeep = docs.find(d => d.data.productName) || docs[0];
+                        for (const d of docs) {
+                            if (d.docId !== toKeep.docId) {
+                                try {
+                                    await deleteDoc(doc(db, "product_overrides", d.docId));
+                                    deleted++;
+                                } catch(e) { console.warn('Delete fail:', d.docId, e); }
+                            }
+                        }
+                    }
+                }
+                if (deleted > 0) {
+                    console.log(`✅ تم حذف ${deleted} مستند مكرر`);
+                    alert(`🧹 تم تنظيف ${deleted} سجل مكرر.\nالآن كل منتج عنده سجل واحد فقط.`);
+                }
+            } catch(e) { console.warn('Cleanup error:', e); }
+        }
 
         function getCategoryDisplayName(type, name) { const key = type + '__' + encodeURIComponent(name); return categoryRenames[key]?.displayName || name; }
         function deletionId(type, name) { return encodeURIComponent(type + '__' + name); }
@@ -245,6 +323,10 @@
             isAdminUser = !!(user && allowedAdmins.includes(user.email));
             document.body.classList.toggle('admin-visible', isAdminUser);
             if (wasAdmin !== isAdminUser && allProducts.length > 0) { renderMainCategories(); applyFilters(); }
+            // ✅ تنظيف تلقائي مرة وحدة للأدمن
+            if (isAdminUser) {
+                setTimeout(() => cleanupDuplicateOverrides(), 4000);
+            }
         });
 
         function renderMainCategories() {
@@ -476,15 +558,11 @@
         async function loadProducts() {
             try {
                 try { const rateDoc = await getDoc(doc(db, "settings", "exchangeRate")); if (rateDoc.exists()) currentExchangeRate = parseFloat(rateDoc.data().rate) || 1; } catch (e) {}
+                // ✅ تحميل product_overrides بالصيغة الجديدة (الجديد يغلب القديم)
                 try {
                     const overridesSnapshot = await getDocs(collection(db, "product_overrides"));
-                    overridesSnapshot.forEach((document) => {
-                        const data = document.data() || {};
-                        let key = data.productName;
-                        if (!key) { try { key = decodeURIComponent(document.id); } catch(e) { key = document.id; } }
-                        productOverrides[key] = data;
-                    });
-                } catch (e) {}
+                    loadOverridesFromSnapshot(overridesSnapshot);
+                } catch (e) { console.warn('overrides load:', e); }
                 try {
                     const deletionsSnapshot = await getDocs(collection(db, "catalog_deletions"));
                     deletionsSnapshot.forEach((document) => {
@@ -517,14 +595,9 @@
                 document.getElementById('loading').style.display = 'none';
                 applyFilters();
 
+                // ✅ onSnapshot — نفس منطق الأولوية (الجديد يغلب)
                 onSnapshot(collection(db, "product_overrides"), (snapshot) => {
-                    productOverrides = {};
-                    snapshot.forEach(docSnap => {
-                        const data = docSnap.data() || {};
-                        let key = data.productName;
-                        if (!key) { try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; } }
-                        productOverrides[key] = data;
-                    });
+                    loadOverridesFromSnapshot(snapshot);
                     rebuildAllProducts(); renderMainCategories(); renderSubCategories(); applyFilters();
                 });
                 onSnapshot(collection(db, "custom_products"), (snapshot) => {
@@ -628,9 +701,7 @@
             setTimeout(() => document.getElementById('imageUrlModalInput').focus(), 200);
         };
 
-        window.closeImageUrlModal = function() {
-            document.getElementById('imageUrlModal').style.display = 'none';
-        };
+        window.closeImageUrlModal = function() { document.getElementById('imageUrlModal').style.display = 'none'; };
 
         window.previewImageUrl = function() {
             const url = document.getElementById('imageUrlModalInput').value.trim();
@@ -648,7 +719,6 @@
             await autoSaveFromUrl(productName, url);
         };
 
-        // ✅ الحفظ التلقائي مع وسطاء
         async function autoSaveFromUrl(productName, url) {
             const btn = document.getElementById('saveEditBtn');
             const originalText = btn ? btn.innerText : '';
@@ -657,10 +727,7 @@
                 let blob = null;
                 try {
                     const r = await fetch(url, { mode: 'cors' });
-                    if (r.ok) {
-                        const b = await r.blob();
-                        if (b.type.startsWith('image/')) blob = b;
-                    }
+                    if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) blob = b; }
                 } catch(e) {}
                 if (!blob) {
                     if (btn) btn.innerText = '⏳ محاولة عبر وسيط...';
@@ -672,34 +739,32 @@
                     for (const proxy of proxies) {
                         try {
                             const r = await fetch(proxy);
-                            if (r.ok) {
-                                const b = await r.blob();
-                                if (b.type.startsWith('image/')) { blob = b; break; }
-                            }
+                            if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) { blob = b; break; } }
                         } catch(e) {}
                     }
                 }
-                if (!blob) {
-                    throw new Error('كل الطرق فشلت. الموقع يحمي الصورة — حمّلها يدوياً واستخدم 🖼️ المعرض.');
-                }
+                if (!blob) throw new Error('الموقع يحمي الصورة — حمّلها يدوياً واستخدم 🖼️ المعرض.');
                 const ext = blob.type === 'image/png' ? '.png' : '.jpg';
                 const file = new File([blob], 'image' + ext, { type: blob.type });
                 if (btn) btn.innerText = '⏳ جاري رفع الصورة...';
                 const imageUrl = await uploadToGitHub(file, (msg) => { if (btn) btn.innerText = '⏳ ' + msg; });
-                await setDoc(doc(db, "product_overrides", encodeURIComponent(productName)), { imageUrl, productName }, { merge: true });
+                if (!imageUrl || typeof imageUrl !== 'string' || !imageUrl.startsWith('http')) {
+                    throw new Error('الـ Worker رجع رابط غير صالح');
+                }
+                // ✅ حفظ + حذف المستند القديم
+                await saveOverrideToFirestore(productName, { imageUrl: toStableImageUrl(imageUrl) || imageUrl });
                 const product = allProducts.find(p => p.name === productName);
                 if (product) product.imageUrl = imageUrl;
-                alert('✅ تم حفظ الصورة تلقائياً للمنتج:\n' + productName);
+                alert('✅ تم حفظ الصورة تلقائياً!\nالمنتج: ' + productName);
                 closeEditModal();
                 renderSubCategories();
                 applyFilters();
             } catch (err) {
-                alert('❌ فشل الحفظ:\n' + (err.message || err) + '\n\n💡 الحل: حمّل الصورة يدوياً (ضغط مطول → تنزيل الصورة) ثم استخدم 🖼️ المعرض.');
+                alert('❌ فشل الحفظ:\n' + (err.message || err) + '\n\n💡 جرّب 🖼️ المعرض');
                 if (btn) { btn.innerText = originalText; btn.disabled = false; }
             }
         }
 
-        // ✅ اكتشاف الرجوع من Google → قراءة صورة من الحافظة → رفع تلقائي
         document.addEventListener('visibilitychange', async () => {
             if (document.hidden) return;
             try {
@@ -707,12 +772,9 @@
                 const pendingTime = parseInt(localStorage.getItem('pendingTime') || '0', 10);
                 if (!pending || Date.now() - pendingTime > 300000) return;
                 if (!editingProductName || pending !== editingProductName) return;
-
                 setTimeout(async () => {
                     const btn = document.getElementById('saveEditBtn');
                     const originalText = btn ? btn.innerText : '';
-
-                    // ═══ 1) صورة من الحافظة (نسخ الصورة) ═══
                     try {
                         if (navigator.clipboard && navigator.clipboard.read) {
                             const items = await navigator.clipboard.read();
@@ -724,16 +786,13 @@
                                         const blob = await item.getType(imageType);
                                         localStorage.removeItem('pendingProduct');
                                         localStorage.removeItem('pendingTime');
-
                                         const ext = imageType === 'image/png' ? '.png' : '.jpg';
                                         const file = new File([blob], 'image' + ext, { type: imageType });
                                         const imageUrl = await uploadToGitHub(file, (msg) => { if (btn) btn.innerText = '⏳ ' + msg; });
-
-                                        await setDoc(doc(db, "product_overrides", encodeURIComponent(editingProductName)), { imageUrl, productName: editingProductName }, { merge: true });
+                                        await saveOverrideToFirestore(editingProductName, { imageUrl: toStableImageUrl(imageUrl) || imageUrl });
                                         const product = allProducts.find(p => p.name === editingProductName);
                                         if (product) product.imageUrl = imageUrl;
-
-                                        alert('✅ تم حفظ الصورة تلقائياً!\nالمنتج: ' + editingProductName);
+                                        alert('✅ تم حفظ الصورة تلقائياً!\n' + editingProductName);
                                         closeEditModal();
                                         renderSubCategories();
                                         applyFilters();
@@ -745,11 +804,7 @@
                                 }
                             }
                         }
-                    } catch(e) {
-                        console.log('Image clipboard unavailable:', e);
-                    }
-
-                    // ═══ 2) رابط نصي من الحافظة (نسخ عنوان الصورة) ═══
+                    } catch(e) { console.log('Image clipboard unavailable:', e); }
                     try {
                         if (navigator.clipboard && navigator.clipboard.readText) {
                             const text = await navigator.clipboard.readText();
@@ -760,15 +815,60 @@
                                 return;
                             }
                         }
-                    } catch(e) {
-                        console.log('Text clipboard unavailable:', e);
-                    }
-
-                    // ═══ 3) فشل كل شي → افتح نافذة الرابط ═══
+                    } catch(e) {}
                     window.openImageUrlModal();
                 }, 400);
             } catch(e) { console.log('visibilitychange:', e); }
         });
+
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ دالة الحفظ الموحدة في Firestore ✅✅✅
+        //  - تحفظ في الصيغة الجديدة (encodeURIComponent)
+        //  - تحذف المستند القديم (id خام) إذا موجود
+        //  - تتحقق إن الرابط انحفظ فعلاً
+        // ═══════════════════════════════════════════════════════════════
+        async function saveOverrideToFirestore(productName, dataToSave) {
+            const encodedId = encodeURIComponent(productName);
+            const docRef = doc(db, "product_overrides", encodedId);
+            
+            // ✅ 1) اقرأ المستند القديم (إذا موجود) لدمج الحقول
+            let existingData = {};
+            try {
+                // جرّب الـ ID المُرمّز أولاً
+                const cur = await getDoc(docRef);
+                if (cur.exists()) existingData = cur.data() || {};
+                else {
+                    // جرّب الـ ID الخام (الصيغة القديمة)
+                    if (productName !== encodedId) {
+                        const old = await getDoc(doc(db, "product_overrides", productName));
+                        if (old.exists()) existingData = old.data() || {};
+                    }
+                }
+            } catch(e) { console.warn('Existing fetch:', e); }
+            
+            // ✅ 2) ادمج — الحقول الجديدة تغلب
+            const mergedData = { ...existingData, ...dataToSave, productName: productName };
+            
+            // ✅ 3) احفظ
+            await setDoc(docRef, mergedData, { merge: true });
+            
+            // ✅ 4) احذف المستند القديم إذا مختلف عن المُرمّز
+            if (productName !== encodedId) {
+                try {
+                    const oldRef = doc(db, "product_overrides", productName);
+                    const oldSnap = await getDoc(oldRef);
+                    if (oldSnap.exists()) {
+                        await deleteDoc(oldRef);
+                        console.log('🗑️ حذف المستند القديم:', productName);
+                    }
+                } catch(e) { console.warn('Delete old:', e); }
+            }
+            
+            // ✅ 5) تحقق
+            const verify = await getDoc(docRef);
+            if (!verify.exists()) throw new Error('المستند ما انحفظ!');
+            return verify.data();
+        }
 
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
             return new Promise((resolve, reject) => {
@@ -838,6 +938,7 @@
                 clearTimeout(timeoutId);
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok || !data.success) throw new Error(data.error || `فشل الرفع (HTTP ${response.status})`);
+                if (!data.url || typeof data.url !== 'string') throw new Error('لم يتم استلام رابط من الـ Worker');
                 return toStableImageUrl(data.url) || data.url;
             } catch (err) {
                 clearTimeout(timeoutId);
@@ -846,6 +947,9 @@
             }
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // ✅✅✅ حفظ التعديلات — مع التحقق الكامل ✅✅✅
+        // ═══════════════════════════════════════════════════════════════
         window.saveProductEdit = async function() {
             if (!isAdminUser) return;
             const price = document.getElementById('editPriceInput').value;
@@ -854,29 +958,64 @@
             const originalText = btn.innerText;
             btn.innerText = "جاري الحفظ..."; btn.disabled = true;
             try {
-                let updateData = { priceUSD: price ? parseFloat(price) : null, category: category };
+                const productName = editingProductName;
+                let updateData = { 
+                    priceUSD: price ? parseFloat(price) : null, 
+                    category: category 
+                };
+                
+                let imageWasChanged = false;
+                
+                // ✅ الصورة الجديدة (من كاميرا/معرض)
                 if (pendingImageFile) {
-                    const imageUrl = await uploadToGitHub(pendingImageFile, (msg) => { btn.innerText = msg; });
+                    btn.innerText = '⏳ رفع الصورة...';
+                    const imageUrl = await uploadToGitHub(pendingImageFile, (msg) => { btn.innerText = '⏳ ' + msg; });
+                    if (!imageUrl || typeof imageUrl !== 'string' || !imageUrl.startsWith('http')) {
+                        throw new Error('الـ Worker رجع رابط صالح');
+                    }
                     updateData.imageUrl = toStableImageUrl(imageUrl) || imageUrl;
-                } else if (pendingImageUrl) {
+                    imageWasChanged = true;
+                } 
+                // ✅ صورة من رابط (preview)
+                else if (pendingImageUrl) {
                     updateData.imageUrl = toStableImageUrl(pendingImageUrl) || pendingImageUrl;
-                } else if (pendingImageRemove) {
+                    imageWasChanged = true;
+                } 
+                // ✅ حذف الصورة
+                else if (pendingImageRemove) {
                     updateData.imageUrl = '';
+                    imageWasChanged = true;
                 }
-                await setDoc(doc(db, "product_overrides", encodeURIComponent(editingProductName)), { ...updateData, productName: editingProductName }, { merge: true });
-                const product = allProducts.find(p => p.name === editingProductName);
+                
+                // ✅ الحفظ مع حذف القديم والتحقق
+                btn.innerText = '⏳ حفظ في قاعدة البيانات...';
+                const saved = await saveOverrideToFirestore(productName, updateData);
+                
+                if (imageWasChanged && !saved.imageUrl) {
+                    throw new Error('الصورة ما انحفظت! تحقق من الاتصال');
+                }
+                
+                // ✅ رسالة تأكيد فيها الرابط المحفوظ (تشوفه بعينك)
+                if (imageWasChanged && saved.imageUrl) {
+                    alert(`✅ تم الحفظ!\n\nالرابط المحفوظ:\n${saved.imageUrl.substring(0, 80)}${saved.imageUrl.length > 80 ? '...' : ''}`);
+                } else {
+                    alert('✅ تم حفظ التعديلات');
+                }
+                
+                // ✅ تحديث فوري للـ state
+                const product = allProducts.find(p => p.name === productName);
                 if (product) {
                     product.priceUSD = updateData.priceUSD;
                     product.category = updateData.category;
                     if (updateData.imageUrl !== undefined) product.imageUrl = updateData.imageUrl || null;
                 }
-                alert("✅ تم حفظ التعديلات والصورة بنجاح!");
+                
                 closeEditModal();
                 renderSubCategories();
                 applyFilters();
             } catch (err) {
-                console.error('Save error:', err);
-                alert("❌ فشل الحفظ:\n" + (err.message || err) + "\n\nلم يتم حفظ أي تعديلات. حاول مرة أخرى.");
+                console.error('❌ Save error:', err);
+                alert("❌ فشل الحفظ:\n" + (err.message || err) + "\n\nلم يتم حفظ التعديلات. جرّب مرة أخرى.");
             } finally {
                 btn.innerText = originalText; btn.disabled = false;
             }
