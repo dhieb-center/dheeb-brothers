@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتالوج OFF - سنتر الذيب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f0e8d8; --card: #fcf9f2; --gold: #c9a45c; --wine: #3d0c13; }
+* { box-sizing: border-box; }
+body { background: var(--bg); font-family: 'Cairo', sans-serif; margin: 0; padding: 12px; color: #333; }
+.wrap { max-width: 900px; margin: 0 auto; }
+.head { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.head h1 { color: var(--wine); margin: 0; font-size: 16px; }
+.head a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; }
+.stats { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 10px; margin-bottom: 10px; text-align: center; color: var(--wine); font-weight: bold; font-size: 13px; }
+.btn { background: var(--wine); color: var(--gold); border: 2px solid var(--gold); padding: 14px; border-radius: 50px; font-family: 'Cairo'; font-weight: 900; cursor: pointer; font-size: 15px; width: 100%; margin-bottom: 10px; }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.prog { background: var(--card); border: 2px solid var(--gold); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; font-weight: bold; color: var(--wine); display: none; text-align: center; }
+.result { background: var(--card); border: 1.5px solid var(--gold); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+.result img { width: 45px; height: 45px; object-fit: cover; border-radius: 6px; border: 1px solid var(--gold); flex-shrink: 0; background: #fff; }
+.r-name { font-weight: 900; color: var(--wine); font-size: 12px; word-break: break-word; }
+.r-status { font-size: 11px; margin-top: 2px; font-weight: bold; }
+.ok { color: #28a745; } .sim { color: #ff9800; } .no { color: #dc3545; }
+.warn-box { background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; color: #856404; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="head">
+        <h1>🤖 البحث التلقائي (OFF)</h1>
+        <a href="products.html">← المنتجات</a>
+    </div>
+    <div class="stats" id="stats">جاري التحميل...</div>
+    <div class="warn-box" id="testMode" style="display:none;">
+        🧪 <b>وضع الاختبار:</b> أول 20 منتج فقط للتأكد قبل الشغل الكامل.
+    </div>
+    <button class="btn" id="btn" onclick="start()">🚀 ابدأ البحث التلقائي</button>
+    <div class="prog" id="prog"></div>
+    <div id="results"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const cfg = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+const app = initializeApp(cfg);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const WORKER = "https://dheeb-upload.shihabalhamdan584.workers.dev";
+const FALLBACK_HASH = '1000119201.png';
+
+// ⚙️ الإعدادات
+const TEST_MODE = true;     // ← عدّلها لـ false لما تتأكد
+const TEST_COUNT = 20;
+const DELAY_MS = 900;
+
+let allProducts = [], overridesMap = {}, running = false;
+
+function norm(s) {
+    return String(s || '').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/["'`]/g,'').replace(/[\u200e\u200f]/g,'').toLowerCase();
+}
+function sim(a, b) {
+    const na = norm(a), nb = norm(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    if (na.includes(nb) || nb.includes(na)) return 75;
+    const wa = na.split(' ').filter(w => w.length > 1);
+    const wb = nb.split(' ').filter(w => w.length > 1);
+    if (!wa.length || !wb.length) return 0;
+    const m = wa.filter(w => wb.some(pw => pw.includes(w) || w.includes(pw))).length;
+    return Math.round((m / Math.max(wa.length, wb.length)) * 70);
+}
+
+async function searchAllDatabases(q) {
+    const apis = [
+        'https://world.openfoodfacts.org/cgi/search.pl',
+        'https://world.openbeautyfacts.org/cgi/search.pl',
+        'https://world.openproductsfacts.org/cgi/search.pl',
+        'https://world.openpetfoodfacts.org/cgi/search.pl'
+    ];
+    const results = await Promise.allSettled(apis.map(async base => {
+        try {
+            const url = base + '?' + new URLSearchParams({
+                search_terms: q, search_simple: '1', action: 'process', json: '1', page_size: '3'
+            });
+            const r = await fetch(url);
+            if (!r.ok) return [];
+            const d = await r.json();
+            return (d.products || []).map(p => ({ ...p, _source: base }));
+        } catch(e) { return []; }
+    }));
+    const all = [];
+    results.forEach(r => {
+        if (r.status === 'fulfilled' && Array.isArray(r.value)) all.push(...r.value);
+    });
+    return all;
+}
+
+async function fetchBlob(url) {
+    try {
+        const r = await fetch(url, { mode: 'cors' });
+        if (r.ok) return await r.blob();
+    } catch(e) {}
+    try {
+        const r = await fetch(`${WORKER}/proxy-image?url=${encodeURIComponent(url)}`);
+        if (r.ok) return await r.blob();
+    } catch(e) {}
+    return null;
+}
+
+async function upload(blob, name) {
+    const b64 = await new Promise((res, rej) => {
+        const rd = new FileReader();
+        rd.onload = () => res(rd.result);
+        rd.onerror = rej;
+        rd.readAsDataURL(blob);
+    });
+    const r = await fetch(WORKER, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ base64: b64, filename: name })
+    });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error || 'فشل الرفع');
+    return d.url;
+}
+
+async function save(productName, data) {
+    const id = encodeURIComponent(productName);
+    const ref = doc(db, "product_overrides", id);
+    let existing = {};
+    try {
+        const cur = await getDoc(ref);
+        if (cur.exists()) existing = cur.data() || {};
+        else if (productName !== id) {
+            const old = await getDoc(doc(db, "product_overrides", productName));
+            if (old.exists()) existing = old.data() || {};
+        }
+    } catch(e) {}
+    await setDoc(ref, { ...existing, ...data, productName }, { merge: true });
+    if (productName !== id) {
+        try {
+            const o = await getDoc(doc(db, "product_overrides", productName));
+            if (o.exists()) await deleteDoc(doc(db, "product_overrides", productName));
+        } catch(e) {}
+    }
+}
+
+// ✅ البحث الذكي: اسم كامل → إذا فشل → كلمة المادة (نوع المنتج)
+async function findBestImage(productName) {
+    // 1) بحث بالاسم الكامل
+    let prods = await searchAllDatabases(productName);
+    let best = null, bestScore = 0;
+    for (const p of prods) {
+        const pn = p.product_name || p.product_name_ar || '';
+        const s = sim(productName, pn);
+        if (s > bestScore) { bestScore = s; best = p; }
+    }
+    if (best && bestScore >= 40 && (best.image_front_url || best.image_url)) {
+        return { product: best, score: bestScore, match: 'exact' };
+    }
+
+    // 2) إذا ما لقى تطابق قوي → ابحث بكلمة المادة (أول كلمة مهمة)
+    const words = productName.split(' ').filter(w => w.length > 2);
+    const keyword = words[0] || productName;
+    if (keyword.length > 2) {
+        let prods2 = await searchAllDatabases(keyword);
+        let best2 = null, bestScore2 = 0;
+        for (const p of prods2) {
+            const pn = p.product_name || p.product_name_ar || '';
+            const s = sim(keyword, pn);
+            if (s > bestScore2 && (p.image_front_url || p.image_url)) {
+                bestScore2 = s; best2 = p;
+            }
+        }
+        if (best2 && bestScore2 >= 25) {
+            return { product: best2, score: bestScore2, match: 'similar' };
+        }
+    }
+
+    // 3) لا نتائج
+    return { product: best, score: bestScore, match: 'none' };
+}
+
+async function loadAll() {
+    try {
+        const resp = await fetch('products.csv');
+        const buf = await resp.arrayBuffer();
+        const txt = new TextDecoder('utf-8').decode(buf);
+        txt.split(/\r?\n/).filter(l => l.trim()).slice(1).forEach(l => {
+            const n = (l.split(',')[0] || '').trim();
+            if (n && n !== 'اسم المادة') allProducts.push({ name: n, from: 'csv' });
+        });
+        try {
+            const cs = await getDocs(collection(db, "custom_products"));
+            cs.forEach(d => {
+                const cd = d.data() || {};
+                if (cd.name) {
+                    allProducts.push({ name: cd.name, from: 'custom' });
+                    if (cd.imageUrl) overridesMap[cd.name] = cd.imageUrl;
+                }
+            });
+        } catch(e) {}
+        try {
+            const ov = await getDocs(collection(db, "product_overrides"));
+            ov.forEach(d => {
+                const data = d.data() || {};
+                let k = data.productName || d.id;
+                if (!data.productName) { try { k = decodeURIComponent(d.id); } catch(e) { k = d.id; } }
+                if (data.imageUrl) overridesMap[k] = data.imageUrl;
+            });
+        } catch(e) {}
+        renderStats();
+    } catch(e) {
+        document.getElementById('stats').textContent = 'خطأ: ' + e.message;
+    }
+}
+
+function renderStats() {
+    const missing = allProducts.filter(p => {
+        const url = overridesMap[p.name];
+        if (!url) return true;
+        if (url.includes(FALLBACK_HASH)) return true;
+        return false;
+    });
+    document.getElementById('stats').innerHTML =
+        `📦 إجمالي: ${allProducts.length} • ⚠️ بدون صورة: ${missing.length}` +
+        (TEST_MODE ? ` • 🧪 اختبار: ${Math.min(TEST_COUNT, missing.length)}` : '');
+    document.getElementById('testMode').style.display = TEST_MODE ? 'block' : 'none';
+}
+
+function addResult(name, img, status) {
+    const div = document.createElement('div');
+    div.className = 'result';
+    const st = {
+        ok: `<span class="ok">✅ مطابق</span>`,
+        sim: `<span class="sim">🔄 مشابه (نفس المادة)</span>`,
+        no: `<span class="no">❌ لا نتائج</span>`,
+        fail: `<span class="no">❌ فشل الرفع</span>`
+    };
+    div.innerHTML = `<img src="${img || 'https://i.ibb.co/S44qNbT8/1000119201.png'}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+        <div style="flex:1;min-width:0">
+            <div class="r-name">${name}</div>
+            <div class="r-status">${st[status] || status}</div>
+        </div>`;
+    document.getElementById('results').appendChild(div);
+}
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) alert('⚠️ لازم تسجل دخول كأدمن أول من login.html');
+});
+
+window.start = async function() {
+    if (running) return;
+    if (!auth.currentUser) { alert('⚠️ سجل دخول كأدمن أول'); return; }
+    running = true;
+    const btn = document.getElementById('btn');
+    const prog = document.getElementById('prog');
+    btn.disabled = true;
+    prog.style.display = 'block';
+    document.getElementById('results').innerHTML = '';
+
+    let missing = allProducts.filter(p => {
+        const url = overridesMap[p.name];
+        if (!url) return true;
+        if (url.includes(FALLBACK_HASH)) return true;
+        return false;
+    });
+    if (TEST_MODE) missing = missing.slice(0, TEST_COUNT);
+
+    if (!missing.length) {
+        prog.textContent = '✅ كل المنتجات عندها صور!';
+        btn.disabled = false; running = false; return;
+    }
+
+    let done = 0, exact = 0, similar = 0, none = 0, fail = 0;
+    const t0 = Date.now();
+
+    for (const p of missing) {
+        done++;
+        prog.textContent = `⏳ (${done}/${missing.length}) ${p.name}`;
+        try {
+            const result = await findBestImage(p.name);
+
+            if (result.match === 'none' || !result.product) {
+                none++;
+                addResult(p.name, null, 'no');
+                await new Promise(r => setTimeout(r, DELAY_MS));
+                continue;
+            }
+
+            const img = result.product.image_front_url || result.product.image_url;
+            if (!img) {
+                none++;
+                addResult(p.name, null, 'no');
+                await new Promise(r => setTimeout(r, DELAY_MS));
+                continue;
+            }
+
+            prog.textContent = `⏳ (${done}/${missing.length}) تحميل: ${p.name}`;
+            const blob = await fetchBlob(img);
+            if (!blob) {
+                fail++;
+                addResult(p.name, img, 'fail');
+                await new Promise(r => setTimeout(r, DELAY_MS));
+                continue;
+            }
+
+            prog.textContent = `⏳ (${done}/${missing.length}) رفع: ${p.name}`;
+            const safe = p.name.replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '_') + '.jpg';
+            const url = await upload(blob, safe);
+            await save(p.name, { imageUrl: url });
+            overridesMap[p.name] = url;
+
+            if (result.match === 'exact') {
+                exact++;
+                addResult(p.name, url, 'ok');
+            } else {
+                similar++;
+                addResult(p.name, url, 'sim');
+            }
+        } catch(e) {
+            console.error('Error:', e);
+            fail++;
+            addResult(p.name, null, 'fail');
+        }
+        await new Promise(r => setTimeout(r, DELAY_MS));
+    }
+
+    const elapsed = Math.round((Date.now() - t0) / 1000);
+    const mins = Math.floor(elapsed / 60), secs = elapsed % 60;
+    prog.innerHTML = `✅ اكتمل! (${mins}د ${secs}ث)<br>
+        ✅ مطابق: <b>${exact}</b> • 
+        🔄 مشابه: <b>${similar}</b> • 
+        ❌ لا نتائج: <b>${none}</b> • 
+        ❌ فشل: <b>${fail}</b>`;
+    btn.disabled = false;
+    running = false;
+    renderStats();
+};
+
+loadAll();
+</script>
+</body>
+</html>
