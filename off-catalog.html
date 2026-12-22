@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كتالوج OFF - سنتر الذيب</title>
+<title>البحث الذكي - سنتر الذيب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root { --bg: #f0e8d8; --card: #fcf9f2; --gold: #c9a45c; --wine: #3d0c13; }
 * { box-sizing: border-box; }
 body { background: var(--bg); font-family: 'Cairo', sans-serif; margin: 0; padding: 12px; color: #333; }
 .wrap { max-width: 900px; margin: 0 auto; }
-.head { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.head { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .head h1 { color: var(--wine); margin: 0; font-size: 16px; }
-.head a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; }
+.head a { color: var(--wine); text-decoration: none; font-size: 13px; font-weight: bold; padding: 6px 12px; border: 1px solid var(--wine); border-radius: 20px; }
 .stats { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 10px; margin-bottom: 10px; text-align: center; color: var(--wine); font-weight: bold; font-size: 13px; }
 .btn { background: var(--wine); color: var(--gold); border: 2px solid var(--gold); padding: 14px; border-radius: 50px; font-family: 'Cairo'; font-weight: 900; cursor: pointer; font-size: 15px; width: 100%; margin-bottom: 10px; }
 .btn:disabled { opacity: 0.5; cursor: wait; }
@@ -21,21 +21,28 @@ body { background: var(--bg); font-family: 'Cairo', sans-serif; margin: 0; paddi
 .result img { width: 45px; height: 45px; object-fit: cover; border-radius: 6px; border: 1px solid var(--gold); flex-shrink: 0; background: #fff; }
 .r-name { font-weight: 900; color: var(--wine); font-size: 12px; word-break: break-word; }
 .r-status { font-size: 11px; margin-top: 2px; font-weight: bold; }
+.r-meta { font-size: 10px; color: #888; margin-top: 2px; }
 .ok { color: #28a745; } .sim { color: #ff9800; } .no { color: #dc3545; }
-.warn-box { background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; color: #856404; }
+.warn-box { background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; color: #856404; line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="wrap">
     <div class="head">
-        <h1>🤖 البحث التلقائي (OFF)</h1>
-        <a href="products.html">← المنتجات</a>
+        <h1>🤖 البحث الذكي (OFF)</h1>
+        <a href="dashboard.html">← لوحة التحكم</a>
     </div>
     <div class="stats" id="stats">جاري التحميل...</div>
-    <div class="warn-box" id="testMode" style="display:none;">
-        🧪 <b>وضع الاختبار:</b> أول 20 منتج فقط للتأكد قبل الشغل الكامل.
+    <div class="warn-box">
+        ✅ <b>بحث ذكي:</b> يحدد نوع المنتج (غذاء / تنظيف / كوزماتيك / حيوانات) → يبحث بالقاعدة المناسبة<br>
+        ✅ <b>مطابق</b> (≥60%): نفس المنتج → يُرفع<br>
+        🔄 <b>مشابه</b> (≥40%): نفس التصنيف → يُرفع<br>
+        ❌ <b>لا نتائج</b>: ما يرفع شي (لا صور غلط)
     </div>
-    <button class="btn" id="btn" onclick="start()">🚀 ابدأ البحث التلقائي</button>
+    <div class="warn-box" id="testMode" style="display:none;">
+        🧪 <b>وضع الاختبار:</b> أول 20 منتج فقط.
+    </div>
+    <button class="btn" id="btn" onclick="start()">🚀 ابدأ البحث الذكي</button>
     <div class="prog" id="prog"></div>
     <div id="results"></div>
 </div>
@@ -52,40 +59,75 @@ const auth = getAuth(app);
 const WORKER = "https://dheeb-upload.shihabalhamdan584.workers.dev";
 const FALLBACK_HASH = '1000119201.png';
 
-// ⚙️ الإعدادات
-const TEST_MODE = true;     // ← عدّلها لـ false لما تتأكد
+const TEST_MODE = true;
 const TEST_COUNT = 20;
 const DELAY_MS = 900;
+const MIN_EXACT = 60;
+const MIN_SIMILAR = 40;
 
 let allProducts = [], overridesMap = {}, running = false;
 
 function norm(s) {
     return String(s || '').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/["'`]/g,'').replace(/[\u200e\u200f]/g,'').toLowerCase();
 }
+
+// ✅ كلمات مفتاحية للكشف عن التصنيف
+const CATEGORY_KEYWORDS = {
+    'food': ['ارز','سكر','ملح','زيت','خبز','شاي','قهوة','شوكولا','بسكويت','شيبس','معلبات','تونة','لحم','دجاج','جبنة','حليب','عصير','ماء','خميرة','طحين','بهارات','صلصة','معكرونة','حلويات','مربى','عسل','زبدة','طحينة','حلاوة','مخلل','زيتون','حبوب','لبن','قشطة','بيض','نودلز','كاتشب','مايونيز','خل','دبس','فول','حمص','ذرة','بطاطا','برغل','نشا','كيك','حلوى','رقائق','مقرمشات','اندومي','توابل','فريكة','سميد','عجينة','كنافة','بقلاوة','شعيرية','كسكس','لبنة','جبن','حلبي','مشروب','غازي','مياه','معجون','طماطم','فاصوليا','بازيلاء','ذرة','فطر','مشروم','زعتر','سماق','كمون','فلفل','قرفة','هال','زنجبيل','كركم'],
+    'cleaning': ['منظف','جافيل','مسحوق','غسيل','صابون','مبيد','حشرات','بف باف','صراصير','ناموس','معطر','منعم','كلور','فلاش','ديتول','تايد','برسيل','مسح','تنظيف','ليفة','اسفنج','معقم','مطهر','شمع','بخاخ','اقراص','غسالة','جلي','صحون','زجاج','حمام','مطبخ','ممسحة','مكنسة','فرشاة اسنان','معجون اسنان','مزيل عرق','شامبو','بلسم'],
+    'cosmetic': ['عطر','كريم','مزيل','غسول','مكياج','بودرة','ماسكارا','مناديل','حفاضات','حلاقة','شفرات','رغوة','جل','لوشن','مقشر','ماسك','صبغة','تسريحة','فرشاة شعر','مشط','اظافر','مقص','صابون يدين','صابون وجه','صابون جسم'],
+    'pet': ['قطط','كلاب','حيوانات','قطة','كلب','ويسكاس','بيديجري','طعام قطط','طعام كلاب','رمل قطط','لتر قطط','مكافات']
+};
+
+function detectCategory(name) {
+    const n = norm(name);
+    let bestCat = 'unknown', bestLen = 0;
+    for (const [cat, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
+        for (const kw of keywords) {
+            const nkw = norm(kw);
+            if (n.includes(nkw) && nkw.length > bestLen) { bestLen = nkw.length; bestCat = cat; }
+        }
+    }
+    return bestCat;
+}
+
+function getDatabaseForCategory(cat) {
+    if (cat === 'food') return 'https://world.openfoodfacts.org/cgi/search.pl';
+    if (cat === 'cleaning') return 'https://world.openproductsfacts.org/cgi/search.pl';
+    if (cat === 'cosmetic') return 'https://world.openbeautyfacts.org/cgi/search.pl';
+    if (cat === 'pet') return 'https://world.openpetfoodfacts.org/cgi/search.pl';
+    return null;
+}
+
+// ✅ تطابق ذكي: كلمات كاملة إلزامية، بدون أخذ "أقراص" وحدها
 function sim(a, b) {
     const na = norm(a), nb = norm(b);
     if (!na || !nb) return 0;
     if (na === nb) return 100;
-    if (na.includes(nb) || nb.includes(na)) return 75;
     const wa = na.split(' ').filter(w => w.length > 1);
     const wb = nb.split(' ').filter(w => w.length > 1);
     if (!wa.length || !wb.length) return 0;
-    const m = wa.filter(w => wb.some(pw => pw.includes(w) || w.includes(pw))).length;
-    return Math.round((m / Math.max(wa.length, wb.length)) * 70);
+    let exactMatches = 0;
+    for (const w of wa) if (wb.includes(w)) exactMatches++;
+    if (exactMatches > 0) return Math.round((exactMatches / Math.max(wa.length, wb.length)) * 100);
+    let partialMatches = 0;
+    for (const w of wa) {
+        if (w.length >= 4 && wb.some(pw => pw.length >= 4 && (pw.includes(w) || w.includes(pw)))) partialMatches++;
+    }
+    if (partialMatches > 0) return Math.round((partialMatches / Math.max(wa.length, wb.length)) * 50);
+    return 0;
 }
 
-async function searchAllDatabases(q) {
-    const apis = [
+async function searchDatabases(q, databases) {
+    const dbs = databases || [
         'https://world.openfoodfacts.org/cgi/search.pl',
         'https://world.openbeautyfacts.org/cgi/search.pl',
         'https://world.openproductsfacts.org/cgi/search.pl',
         'https://world.openpetfoodfacts.org/cgi/search.pl'
     ];
-    const results = await Promise.allSettled(apis.map(async base => {
+    const results = await Promise.allSettled(dbs.map(async base => {
         try {
-            const url = base + '?' + new URLSearchParams({
-                search_terms: q, search_simple: '1', action: 'process', json: '1', page_size: '3'
-            });
+            const url = base + '?' + new URLSearchParams({ search_terms: q, search_simple: '1', action: 'process', json: '1', page_size: '5' });
             const r = await fetch(url);
             if (!r.ok) return [];
             const d = await r.json();
@@ -93,9 +135,7 @@ async function searchAllDatabases(q) {
         } catch(e) { return []; }
     }));
     const all = [];
-    results.forEach(r => {
-        if (r.status === 'fulfilled' && Array.isArray(r.value)) all.push(...r.value);
-    });
+    results.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) all.push(...r.value); });
     return all;
 }
 
@@ -149,40 +189,37 @@ async function save(productName, data) {
     }
 }
 
-// ✅ البحث الذكي: اسم كامل → إذا فشل → كلمة المادة (نوع المنتج)
 async function findBestImage(productName) {
+    const cat = detectCategory(productName);
+    const specificDb = getDatabaseForCategory(cat);
+    const dbs = specificDb ? [specificDb] : null;
+
     // 1) بحث بالاسم الكامل
-    let prods = await searchAllDatabases(productName);
+    let prods = await searchDatabases(productName, dbs);
     let best = null, bestScore = 0;
     for (const p of prods) {
         const pn = p.product_name || p.product_name_ar || '';
         const s = sim(productName, pn);
-        if (s > bestScore) { bestScore = s; best = p; }
+        if (s > bestScore && (p.image_front_url || p.image_url)) { bestScore = s; best = p; }
     }
-    if (best && bestScore >= 40 && (best.image_front_url || best.image_url)) {
-        return { product: best, score: bestScore, match: 'exact' };
-    }
+    if (best && bestScore >= MIN_EXACT) return { product: best, score: bestScore, match: 'exact', category: cat };
 
-    // 2) إذا ما لقى تطابق قوي → ابحث بكلمة المادة (أول كلمة مهمة)
-    const words = productName.split(' ').filter(w => w.length > 2);
-    const keyword = words[0] || productName;
-    if (keyword.length > 2) {
-        let prods2 = await searchAllDatabases(keyword);
-        let best2 = null, bestScore2 = 0;
-        for (const p of prods2) {
-            const pn = p.product_name || p.product_name_ar || '';
-            const s = sim(keyword, pn);
-            if (s > bestScore2 && (p.image_front_url || p.image_url)) {
-                bestScore2 = s; best2 = p;
+    // 2) بحث بالكلمة الأولى (نفس التصنيف فقط)
+    if (specificDb) {
+        const words = productName.split(' ').filter(w => w.length > 2);
+        const keyword = words[0] || productName;
+        if (keyword.length > 2 && keyword !== productName) {
+            let prods2 = await searchDatabases(keyword, [specificDb]);
+            let best2 = null, bestScore2 = 0;
+            for (const p of prods2) {
+                const pn = p.product_name || p.product_name_ar || '';
+                const s = sim(keyword, pn);
+                if (s > bestScore2 && (p.image_front_url || p.image_url)) { bestScore2 = s; best2 = p; }
             }
-        }
-        if (best2 && bestScore2 >= 25) {
-            return { product: best2, score: bestScore2, match: 'similar' };
+            if (best2 && bestScore2 >= MIN_SIMILAR) return { product: best2, score: bestScore2, match: 'similar', category: cat };
         }
     }
-
-    // 3) لا نتائج
-    return { product: best, score: bestScore, match: 'none' };
+    return { product: null, score: 0, match: 'none', category: cat };
 }
 
 async function loadAll() {
@@ -232,25 +269,27 @@ function renderStats() {
     document.getElementById('testMode').style.display = TEST_MODE ? 'block' : 'none';
 }
 
-function addResult(name, img, status) {
+function addResult(name, img, status, score, cat, matchedName) {
     const div = document.createElement('div');
     div.className = 'result';
     const st = {
-        ok: `<span class="ok">✅ مطابق</span>`,
-        sim: `<span class="sim">🔄 مشابه (نفس المادة)</span>`,
+        ok: `<span class="ok">✅ مطابق (${score}%)</span>`,
+        sim: `<span class="sim">🔄 مشابه (${score}%)</span>`,
         no: `<span class="no">❌ لا نتائج</span>`,
         fail: `<span class="no">❌ فشل الرفع</span>`
     };
+    const catNames = { food: '🍔 غذاء', cleaning: '🧴 تنظيف', cosmetic: '💄 كوزماتيك', pet: '🐾 حيوانات', unknown: '❓ غير معروف' };
     div.innerHTML = `<img src="${img || 'https://i.ibb.co/S44qNbT8/1000119201.png'}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
         <div style="flex:1;min-width:0">
             <div class="r-name">${name}</div>
             <div class="r-status">${st[status] || status}</div>
+            <div class="r-meta">${catNames[cat] || ''}${matchedName ? ' • طابق: ' + matchedName.substring(0, 40) : ''}</div>
         </div>`;
     document.getElementById('results').appendChild(div);
 }
 
 onAuthStateChanged(auth, (user) => {
-    if (!user) alert('⚠️ لازم تسجل دخول كأدمن أول من login.html');
+    if (!user) alert('⚠️ لازم تسجل دخول كأدمن أول');
 });
 
 window.start = async function() {
@@ -287,15 +326,16 @@ window.start = async function() {
 
             if (result.match === 'none' || !result.product) {
                 none++;
-                addResult(p.name, null, 'no');
+                addResult(p.name, null, 'no', 0, result.category);
                 await new Promise(r => setTimeout(r, DELAY_MS));
                 continue;
             }
 
             const img = result.product.image_front_url || result.product.image_url;
+            const matchedName = result.product.product_name || result.product.product_name_ar || '';
             if (!img) {
                 none++;
-                addResult(p.name, null, 'no');
+                addResult(p.name, null, 'no', 0, result.category);
                 await new Promise(r => setTimeout(r, DELAY_MS));
                 continue;
             }
@@ -304,7 +344,7 @@ window.start = async function() {
             const blob = await fetchBlob(img);
             if (!blob) {
                 fail++;
-                addResult(p.name, img, 'fail');
+                addResult(p.name, img, 'fail', result.score, result.category, matchedName);
                 await new Promise(r => setTimeout(r, DELAY_MS));
                 continue;
             }
@@ -317,15 +357,15 @@ window.start = async function() {
 
             if (result.match === 'exact') {
                 exact++;
-                addResult(p.name, url, 'ok');
+                addResult(p.name, url, 'ok', result.score, result.category, matchedName);
             } else {
                 similar++;
-                addResult(p.name, url, 'sim');
+                addResult(p.name, url, 'sim', result.score, result.category, matchedName);
             }
         } catch(e) {
             console.error('Error:', e);
             fail++;
-            addResult(p.name, null, 'fail');
+            addResult(p.name, null, 'fail', 0, 'unknown');
         }
         await new Promise(r => setTimeout(r, DELAY_MS));
     }
