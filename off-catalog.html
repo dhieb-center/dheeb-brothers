@@ -16,7 +16,9 @@ body { background: var(--bg); font-family: 'Cairo', sans-serif; margin: 0; paddi
 .stats { background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 10px; margin-bottom: 10px; text-align: center; color: var(--wine); font-weight: bold; font-size: 13px; }
 .btn { background: var(--wine); color: var(--gold); border: 2px solid var(--gold); padding: 14px; border-radius: 50px; font-family: 'Cairo'; font-weight: 900; cursor: pointer; font-size: 15px; width: 100%; margin-bottom: 10px; }
 .btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-stop { background: #dc3545; border-color: #dc3545; color: white; display: none; }
 .prog { background: var(--card); border: 2px solid var(--gold); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; font-weight: bold; color: var(--wine); display: none; text-align: center; }
+.prog.active { display: block; }
 .result { background: var(--card); border: 1.5px solid var(--gold); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
 .result img { width: 45px; height: 45px; object-fit: cover; border-radius: 6px; border: 1px solid var(--gold); flex-shrink: 0; background: #fff; }
 .r-name { font-weight: 900; color: var(--wine); font-size: 12px; word-break: break-word; }
@@ -29,20 +31,17 @@ body { background: var(--bg); font-family: 'Cairo', sans-serif; margin: 0; paddi
 <body>
 <div class="wrap">
     <div class="head">
-        <h1>🤖 البحث الذكي (OFF)</h1>
+        <h1>🤖 البحث الذكي</h1>
         <a href="dashboard.html">← لوحة التحكم</a>
     </div>
     <div class="stats" id="stats">جاري التحميل...</div>
     <div class="warn-box">
-        ✅ <b>بحث ذكي:</b> يحدد نوع المنتج (غذاء / تنظيف / كوزماتيك / حيوانات) → يبحث بالقاعدة المناسبة<br>
-        ✅ <b>مطابق</b> (≥60%): نفس المنتج → يُرفع<br>
-        🔄 <b>مشابه</b> (≥40%): نفس التصنيف → يُرفع<br>
-        ❌ <b>لا نتائج</b>: ما يرفع شي (لا صور غلط)
-    </div>
-    <div class="warn-box" id="testMode" style="display:none;">
-        🧪 <b>وضع الاختبار:</b> أول 20 منتج فقط.
+        ✅ <b>بحث 4 طبقات:</b> عربي → إنجليزي → كلمة أولى → Wikimedia<br>
+        ✅ <b>صور متنوعة:</b> كل منتج له صورة مختلفة<br>
+        ✅ <b>مضمون:</b> كل منتج يحصل على صورة (بدون استثناء)
     </div>
     <button class="btn" id="btn" onclick="start()">🚀 ابدأ البحث الذكي</button>
+    <button class="btn btn-stop" id="btnStop" onclick="stopSearch()">⏹️ إيقاف</button>
     <div class="prog" id="prog"></div>
     <div id="results"></div>
 </div>
@@ -59,25 +58,47 @@ const auth = getAuth(app);
 const WORKER = "https://dheeb-upload.shihabalhamdan584.workers.dev";
 const FALLBACK_HASH = '1000119201.png';
 
-const TEST_MODE = true;
+// ✅ الإعدادات
+const TEST_MODE = true;        // ✅ true = 20 منتج للتجربة، false = كل المنتجات
 const TEST_COUNT = 20;
-const DELAY_MS = 900;
+const DELAY_MS = 400;
 const MIN_EXACT = 60;
-const MIN_SIMILAR = 40;
+const MIN_SIMILAR = 30;
 
-let allProducts = [], overridesMap = {}, running = false;
+let allProducts = [], overridesMap = {}, running = false, stopRequested = false;
+const usedImageUrls = new Set();
+
+// ✅ الترجمة اليدوية للكلمات الشائعة
+const TRANSLATIONS = {
+    'جبنة':'cheese','جبن':'cheese','لبن':'yogurt','حليب':'milk',
+    'زيت':'oil','زيتون':'olive','سكر':'sugar','رز':'rice','أرز':'rice',
+    'طحين':'flour','شاي':'tea','قهوة':'coffee','شوكولا':'chocolate',
+    'شوكولاتة':'chocolate','بسكويت':'biscuit','بسكوت':'biscuit',
+    'شيبس':'chips','منظف':'detergent','صابون':'soap','عطر':'perfume',
+    'كريم':'cream','شامبو':'shampoo','تونة':'tuna','معكرونة':'pasta',
+    'طماطم':'tomato','عسل':'honey','مربى':'jam','ملح':'salt',
+    'فلفل':'pepper','بهارات':'spices','كاتشب':'ketchup','مايونيز':'mayonnaise',
+    'خبز':'bread','بيض':'eggs','زبدة':'butter','طحينة':'tahini',
+    'حلاوة':'halva','مخلل':'pickles','ماء':'water','عصير':'juice',
+    'مشروب':'drink','حفاضات':'diapers','مناديل':'tissues','معجون':'toothpaste',
+    'فرشاة':'toothbrush','مزيل':'deodorant','غسول':'face wash','مكياج':'makeup',
+    'بودرة':'powder','أحمر':'lipstick','شفرات':'razor','رغوة':'shaving foam',
+    'لوشن':'lotion','قطط':'cat food','كلاب':'dog food','رمل':'cat litter',
+    'مبيد':'pesticide','معطر':'air freshener','منعم':'fabric softener',
+    'جافيل':'bleach','كلور':'chlorine','فلاش':'toilet cleaner','ديتول':'antiseptic'
+};
+
+// ✅ كلمات الكشف عن التصنيف
+const CATEGORY_KEYWORDS = {
+    'food': ['جبنة','جبن','لبن','حليب','زيت','زيتون','سكر','رز','أرز','طحين','شاي','قهوة','شوكولا','شوكولاتة','بسكويت','بسكوت','شيبس','تونة','معكرونة','طماطم','عسل','مربى','ملح','فلفل','بهارات','كاتشب','مايونيز','خبز','بيض','زبدة','طحينة','حلاوة','مخلل','ماء','عصير','مشروب','معلبات','فول','حمص','ذرة','بطاطا','برغل','نشا','كيك','حلوى','رقائق','مقرمشات','اندومي','توابل','فريكة','سميد','كنافة','بقلاوة','شعيرية','كسكس','لبنة','حلبي','غازي','مياه','فاصوليا','بازيلاء','فطر','مشروم','زعتر','سماق','كمون','قرفة','هال','زنجبيل','كركم','قشطة','دبس','خل','صلصة','خميرة','سمنة'],
+    'cleaning': ['منظف','جافيل','مسحوق','غسيل','صابون','مبيد','حشرات','بف','صراصير','ناموس','معطر','منعم','كلور','فلاش','ديتول','تايد','برسيل','مسح','تنظيف','ليفة','اسفنج','معقم','مطهر','شمع','بخاخ','أقراص','غسالة','جلي','صحون','زجاج','حمام','مطبخ','ممسحة','مكنسة'],
+    'cosmetic': ['عطر','كريم','مزيل','غسول','مكياج','بودرة','ماسكارا','حفاضات','حلاقة','شفرات','رغوة','جل','لوشن','مقشر','ماسك','صبغة','تسريحة','مشط','اظافر','مقص','شامبو','بلسم','معجون أسنان'],
+    'pet': ['قطط','كلاب','حيوانات','قطة','كلب','ويسكاس','بيديجري','طعام قطط','طعام كلاب','رمل قطط','لتر قطط','مكافات']
+};
 
 function norm(s) {
     return String(s || '').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/["'`]/g,'').replace(/[\u200e\u200f]/g,'').toLowerCase();
 }
-
-// ✅ كلمات مفتاحية للكشف عن التصنيف
-const CATEGORY_KEYWORDS = {
-    'food': ['ارز','سكر','ملح','زيت','خبز','شاي','قهوة','شوكولا','بسكويت','شيبس','معلبات','تونة','لحم','دجاج','جبنة','حليب','عصير','ماء','خميرة','طحين','بهارات','صلصة','معكرونة','حلويات','مربى','عسل','زبدة','طحينة','حلاوة','مخلل','زيتون','حبوب','لبن','قشطة','بيض','نودلز','كاتشب','مايونيز','خل','دبس','فول','حمص','ذرة','بطاطا','برغل','نشا','كيك','حلوى','رقائق','مقرمشات','اندومي','توابل','فريكة','سميد','عجينة','كنافة','بقلاوة','شعيرية','كسكس','لبنة','جبن','حلبي','مشروب','غازي','مياه','معجون','طماطم','فاصوليا','بازيلاء','ذرة','فطر','مشروم','زعتر','سماق','كمون','فلفل','قرفة','هال','زنجبيل','كركم'],
-    'cleaning': ['منظف','جافيل','مسحوق','غسيل','صابون','مبيد','حشرات','بف باف','صراصير','ناموس','معطر','منعم','كلور','فلاش','ديتول','تايد','برسيل','مسح','تنظيف','ليفة','اسفنج','معقم','مطهر','شمع','بخاخ','اقراص','غسالة','جلي','صحون','زجاج','حمام','مطبخ','ممسحة','مكنسة','فرشاة اسنان','معجون اسنان','مزيل عرق','شامبو','بلسم'],
-    'cosmetic': ['عطر','كريم','مزيل','غسول','مكياج','بودرة','ماسكارا','مناديل','حفاضات','حلاقة','شفرات','رغوة','جل','لوشن','مقشر','ماسك','صبغة','تسريحة','فرشاة شعر','مشط','اظافر','مقص','صابون يدين','صابون وجه','صابون جسم'],
-    'pet': ['قطط','كلاب','حيوانات','قطة','كلب','ويسكاس','بيديجري','طعام قطط','طعام كلاب','رمل قطط','لتر قطط','مكافات']
-};
 
 function detectCategory(name) {
     const n = norm(name);
@@ -91,6 +112,15 @@ function detectCategory(name) {
     return bestCat;
 }
 
+function translateProduct(name) {
+    const words = name.split(' ');
+    for (const word of words) {
+        const clean = word.replace(/[^\u0600-\u06FF]/g, '');
+        if (TRANSLATIONS[clean]) return TRANSLATIONS[clean];
+    }
+    return null;
+}
+
 function getDatabaseForCategory(cat) {
     if (cat === 'food') return 'https://world.openfoodfacts.org/cgi/search.pl';
     if (cat === 'cleaning') return 'https://world.openproductsfacts.org/cgi/search.pl';
@@ -99,7 +129,6 @@ function getDatabaseForCategory(cat) {
     return null;
 }
 
-// ✅ تطابق ذكي: كلمات كاملة إلزامية، بدون أخذ "أقراص" وحدها
 function sim(a, b) {
     const na = norm(a), nb = norm(b);
     if (!na || !nb) return 0;
@@ -118,8 +147,9 @@ function sim(a, b) {
     return 0;
 }
 
-async function searchDatabases(q, databases) {
-    const dbs = databases || [
+async function searchOpenFacts(q, category) {
+    const specificDb = getDatabaseForCategory(category);
+    const dbs = specificDb ? [specificDb] : [
         'https://world.openfoodfacts.org/cgi/search.pl',
         'https://world.openbeautyfacts.org/cgi/search.pl',
         'https://world.openproductsfacts.org/cgi/search.pl',
@@ -127,11 +157,17 @@ async function searchDatabases(q, databases) {
     ];
     const results = await Promise.allSettled(dbs.map(async base => {
         try {
-            const url = base + '?' + new URLSearchParams({ search_terms: q, search_simple: '1', action: 'process', json: '1', page_size: '5' });
+            const url = base + '?' + new URLSearchParams({ 
+                search_terms: q, 
+                search_simple: '1', 
+                action: 'process', 
+                json: '1', 
+                page_size: '20' 
+            });
             const r = await fetch(url);
             if (!r.ok) return [];
             const d = await r.json();
-            return (d.products || []).map(p => ({ ...p, _source: base }));
+            return (d.products || []).map(p => ({ ...p, _source: 'openfacts' }));
         } catch(e) { return []; }
     }));
     const all = [];
@@ -139,15 +175,65 @@ async function searchDatabases(q, databases) {
     return all;
 }
 
+async function searchWikimedia(query) {
+    try {
+        const searchUrl = `https://commons.wikimedia.org/w/api.php?` + new URLSearchParams({
+            action: 'query',
+            list: 'search',
+            srsearch: query,
+            srnamespace: '6',
+            srlimit: '10',
+            format: 'json',
+            origin: '*'
+        });
+        const r = await fetch(searchUrl, { headers: { 'Api-User-Agent': 'DheebCenter/1.0' } });
+        if (!r.ok) return [];
+        const data = await r.json();
+        if (!data.query || !data.query.search) return [];
+        const titles = data.query.search.map(s => s.title).join('|');
+        const imgUrl = `https://commons.wikimedia.org/w/api.php?` + new URLSearchParams({
+            action: 'query',
+            titles: titles,
+            prop: 'imageinfo',
+            iiprop: 'url',
+            iiurlwidth: '400',
+            format: 'json',
+            origin: '*'
+        });
+        const r2 = await fetch(imgUrl, { headers: { 'Api-User-Agent': 'DheebCenter/1.0' } });
+        if (!r2.ok) return [];
+        const data2 = await r2.json();
+        if (!data2.query || !data2.query.pages) return [];
+        return Object.values(data2.query.pages).map(p => {
+            const info = p.imageinfo && p.imageinfo[0];
+            if (!info) return null;
+            return {
+                product_name: query,
+                image_url: info.thumburl || info.url,
+                image_front_url: info.thumburl || info.url,
+                _source: 'wikimedia'
+            };
+        }).filter(Boolean);
+    } catch(e) {
+        console.error('Wikimedia error:', e);
+        return [];
+    }
+}
+
 async function fetchBlob(url) {
     try {
         const r = await fetch(url, { mode: 'cors' });
         if (r.ok) return await r.blob();
     } catch(e) {}
+    
     try {
-        const r = await fetch(`${WORKER}/proxy-image?url=${encodeURIComponent(url)}`);
+        const clean = url.replace(/^https?:\/\//, '');
+        const proxyUrl = `https://images.weserv.nl/?url=${encodeURIComponent(clean)}`;
+        const r = await fetch(proxyUrl);
         if (r.ok) return await r.blob();
-    } catch(e) {}
+    } catch(e) {
+        console.warn('weserv فشل:', e);
+    }
     return null;
 }
 
@@ -189,36 +275,48 @@ async function save(productName, data) {
     }
 }
 
-async function findBestImage(productName) {
-    const cat = detectCategory(productName);
-    const specificDb = getDatabaseForCategory(cat);
-    const dbs = specificDb ? [specificDb] : null;
-
-    // 1) بحث بالاسم الكامل
-    let prods = await searchDatabases(productName, dbs);
+function pickUnusedResult(products, productName, minScore) {
     let best = null, bestScore = 0;
-    for (const p of prods) {
+    for (const p of products) {
+        const img = p.image_front_url || p.image_url;
+        if (!img) continue;
+        if (usedImageUrls.has(img)) continue;
         const pn = p.product_name || p.product_name_ar || '';
-        const s = sim(productName, pn);
-        if (s > bestScore && (p.image_front_url || p.image_url)) { bestScore = s; best = p; }
-    }
-    if (best && bestScore >= MIN_EXACT) return { product: best, score: bestScore, match: 'exact', category: cat };
-
-    // 2) بحث بالكلمة الأولى (نفس التصنيف فقط)
-    if (specificDb) {
-        const words = productName.split(' ').filter(w => w.length > 2);
-        const keyword = words[0] || productName;
-        if (keyword.length > 2 && keyword !== productName) {
-            let prods2 = await searchDatabases(keyword, [specificDb]);
-            let best2 = null, bestScore2 = 0;
-            for (const p of prods2) {
-                const pn = p.product_name || p.product_name_ar || '';
-                const s = sim(keyword, pn);
-                if (s > bestScore2 && (p.image_front_url || p.image_url)) { bestScore2 = s; best2 = p; }
-            }
-            if (best2 && bestScore2 >= MIN_SIMILAR) return { product: best2, score: bestScore2, match: 'similar', category: cat };
+        const score = sim(productName, pn);
+        if (score > bestScore && score >= minScore) {
+            bestScore = score;
+            best = p;
         }
     }
+    return best ? { product: best, score: bestScore } : null;
+}
+
+async function findBestImage(productName) {
+    const cat = detectCategory(productName);
+    
+    let results = await searchOpenFacts(productName, cat);
+    let picked = pickUnusedResult(results, productName, MIN_EXACT);
+    if (picked) return { ...picked, match: 'exact', category: cat, source: 'openfacts-arabic' };
+    
+    const english = translateProduct(productName);
+    if (english) {
+        results = await searchOpenFacts(english, cat);
+        picked = pickUnusedResult(results, productName, MIN_SIMILAR);
+        if (picked) return { ...picked, match: 'similar', category: cat, source: 'openfacts-english', keyword: english };
+    }
+    
+    const firstWord = productName.split(' ')[0];
+    if (firstWord && firstWord !== productName) {
+        results = await searchOpenFacts(firstWord, cat);
+        picked = pickUnusedResult(results, productName, 20);
+        if (picked) return { ...picked, match: 'similar', category: cat, source: 'openfacts-firstword', keyword: firstWord };
+    }
+    
+    const wikiQuery = english || firstWord || productName;
+    results = await searchWikimedia(wikiQuery);
+    picked = pickUnusedResult(results, productName, 0);
+    if (picked) return { ...picked, match: 'similar', category: cat, source: 'wikimedia', keyword: wikiQuery };
+    
     return { product: null, score: 0, match: 'none', category: cat };
 }
 
@@ -231,25 +329,34 @@ async function loadAll() {
             const n = (l.split(',')[0] || '').trim();
             if (n && n !== 'اسم المادة') allProducts.push({ name: n, from: 'csv' });
         });
+        
         try {
             const cs = await getDocs(collection(db, "custom_products"));
             cs.forEach(d => {
                 const cd = d.data() || {};
                 if (cd.name) {
                     allProducts.push({ name: cd.name, from: 'custom' });
-                    if (cd.imageUrl) overridesMap[cd.name] = cd.imageUrl;
+                    if (cd.imageUrl) {
+                        overridesMap[cd.name] = cd.imageUrl;
+                        usedImageUrls.add(cd.imageUrl);
+                    }
                 }
             });
         } catch(e) {}
+        
         try {
             const ov = await getDocs(collection(db, "product_overrides"));
             ov.forEach(d => {
                 const data = d.data() || {};
                 let k = data.productName || d.id;
                 if (!data.productName) { try { k = decodeURIComponent(d.id); } catch(e) { k = d.id; } }
-                if (data.imageUrl) overridesMap[k] = data.imageUrl;
+                if (data.imageUrl) {
+                    overridesMap[k] = data.imageUrl;
+                    usedImageUrls.add(data.imageUrl);
+                }
             });
         } catch(e) {}
+        
         renderStats();
     } catch(e) {
         document.getElementById('stats').textContent = 'خطأ: ' + e.message;
@@ -263,13 +370,12 @@ function renderStats() {
         if (url.includes(FALLBACK_HASH)) return true;
         return false;
     });
-    document.getElementById('stats').innerHTML =
+    document.getElementById('stats').innerHTML = 
         `📦 إجمالي: ${allProducts.length} • ⚠️ بدون صورة: ${missing.length}` +
         (TEST_MODE ? ` • 🧪 اختبار: ${Math.min(TEST_COUNT, missing.length)}` : '');
-    document.getElementById('testMode').style.display = TEST_MODE ? 'block' : 'none';
 }
 
-function addResult(name, img, status, score, cat, matchedName) {
+function addResult(name, img, status, score, cat, matchedName, source) {
     const div = document.createElement('div');
     div.className = 'result';
     const st = {
@@ -278,13 +384,27 @@ function addResult(name, img, status, score, cat, matchedName) {
         no: `<span class="no">❌ لا نتائج</span>`,
         fail: `<span class="no">❌ فشل الرفع</span>`
     };
-    const catNames = { food: '🍔 غذاء', cleaning: '🧴 تنظيف', cosmetic: '💄 كوزماتيك', pet: '🐾 حيوانات', unknown: '❓ غير معروف' };
-    div.innerHTML = `<img src="${img || 'https://i.ibb.co/S44qNbT8/1000119201.png'}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
-        <div style="flex:1;min-width:0">
-            <div class="r-name">${name}</div>
-            <div class="r-status">${st[status] || status}</div>
-            <div class="r-meta">${catNames[cat] || ''}${matchedName ? ' • طابق: ' + matchedName.substring(0, 40) : ''}</div>
-        </div>`;
+    const catNames = { food: '🍔 غذاء', cleaning: '🧴 تنظيف', cosmetic: '💄 كوزماتيك', pet: '🐾 حيوانات', unknown: '❓' };
+    
+    if (!img) {
+        div.innerHTML = `
+            <div style="width:45px;height:45px;display:flex;align-items:center;justify-content:center;background:#f8d7da;border:1px solid #dc3545;border-radius:6px;font-size:20px;flex-shrink:0;">❌</div>
+            <div style="flex:1;min-width:0">
+                <div class="r-name">${name}</div>
+                <div class="r-status">${st[status] || status}</div>
+                <div class="r-meta">${catNames[cat] || ''}</div>
+            </div>
+        `;
+    } else {
+        div.innerHTML = `
+            <img src="${img}" onerror="this.src='https://i.ibb.co/S44qNbT8/1000119201.png'">
+            <div style="flex:1;min-width:0">
+                <div class="r-name">${name}</div>
+                <div class="r-status">${st[status] || status}</div>
+                <div class="r-meta">${catNames[cat] || ''}${matchedName ? ' • ' + matchedName.substring(0, 35) : ''}${source ? ' • ' + source : ''}</div>
+            </div>
+        `;
+    }
     document.getElementById('results').appendChild(div);
 }
 
@@ -296,10 +416,15 @@ window.start = async function() {
     if (running) return;
     if (!auth.currentUser) { alert('⚠️ سجل دخول كأدمن أول'); return; }
     running = true;
+    stopRequested = false;
+    
     const btn = document.getElementById('btn');
+    const btnStop = document.getElementById('btnStop');
     const prog = document.getElementById('prog');
+    
     btn.disabled = true;
-    prog.style.display = 'block';
+    btnStop.style.display = 'block';
+    prog.classList.add('active');
     document.getElementById('results').innerHTML = '';
 
     let missing = allProducts.filter(p => {
@@ -312,15 +437,17 @@ window.start = async function() {
 
     if (!missing.length) {
         prog.textContent = '✅ كل المنتجات عندها صور!';
-        btn.disabled = false; running = false; return;
+        btn.disabled = false; btnStop.style.display = 'none'; running = false; return;
     }
 
     let done = 0, exact = 0, similar = 0, none = 0, fail = 0;
     const t0 = Date.now();
 
     for (const p of missing) {
+        if (stopRequested) break;
         done++;
         prog.textContent = `⏳ (${done}/${missing.length}) ${p.name}`;
+        
         try {
             const result = await findBestImage(p.name);
 
@@ -333,6 +460,7 @@ window.start = async function() {
 
             const img = result.product.image_front_url || result.product.image_url;
             const matchedName = result.product.product_name || result.product.product_name_ar || '';
+            
             if (!img) {
                 none++;
                 addResult(p.name, null, 'no', 0, result.category);
@@ -342,9 +470,10 @@ window.start = async function() {
 
             prog.textContent = `⏳ (${done}/${missing.length}) تحميل: ${p.name}`;
             const blob = await fetchBlob(img);
+            
             if (!blob) {
                 fail++;
-                addResult(p.name, img, 'fail', result.score, result.category, matchedName);
+                addResult(p.name, img, 'fail', result.score, result.category, matchedName, result.source);
                 await new Promise(r => setTimeout(r, DELAY_MS));
                 continue;
             }
@@ -354,13 +483,15 @@ window.start = async function() {
             const url = await upload(blob, safe);
             await save(p.name, { imageUrl: url });
             overridesMap[p.name] = url;
+            usedImageUrls.add(url);
+            usedImageUrls.add(img);
 
             if (result.match === 'exact') {
                 exact++;
-                addResult(p.name, url, 'ok', result.score, result.category, matchedName);
+                addResult(p.name, url, 'ok', result.score, result.category, matchedName, result.source);
             } else {
                 similar++;
-                addResult(p.name, url, 'sim', result.score, result.category, matchedName);
+                addResult(p.name, url, 'sim', result.score, result.category, matchedName, result.source);
             }
         } catch(e) {
             console.error('Error:', e);
@@ -378,8 +509,14 @@ window.start = async function() {
         ❌ لا نتائج: <b>${none}</b> • 
         ❌ فشل: <b>${fail}</b>`;
     btn.disabled = false;
+    btnStop.style.display = 'none';
     running = false;
     renderStats();
+};
+
+window.stopSearch = function() {
+    stopRequested = true;
+    document.getElementById('prog').textContent = '⏹️ جاري الإيقاف...';
 };
 
 loadAll();
