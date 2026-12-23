@@ -64,80 +64,16 @@
         .driver-inactive-badge { background: #dc3545; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .driver-online-badge { background: #17a2b8; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .deleted-item { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-        .order-card.delivered {
-            background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%);
-            border-color: #28a745;
-            border-right: 5px solid #28a745;
-            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
-        }
-        .delivered-badge {
-            background: #28a745;
-            color: white;
-            padding: 3px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 900;
-            margin-right: 6px;
-            box-shadow: 0 2px 5px rgba(40, 167, 69, 0.4);
-        }
-        .route-tooltip {
-            background: #28a745;
-            color: #fff;
-            border: 2px solid #fff;
-            border-radius: 8px;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 11px;
-            padding: 3px 9px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-        }
+        .order-card.delivered { background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%); border-color: #28a745; border-right: 5px solid #28a745; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2); }
+        .delivered-badge { background: #28a745; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-right: 6px; box-shadow: 0 2px 5px rgba(40, 167, 69, 0.4); }
+        .route-tooltip { background: #28a745; color: #fff; border: 2px solid #fff; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
         .route-tooltip::before { display: none !important; }
-
-        .leaflet-control-layers {
-            background: var(--card-cream) !important;
-            border: 2px solid var(--gold) !important;
-            border-radius: 10px !important;
-            box-shadow: 0 4px 14px rgba(74,17,24,0.35) !important;
-            font-family: 'Cairo', sans-serif !important;
-            padding: 6px 10px !important;
-            direction: rtl !important;
-            text-align: right !important;
-        }
-        .leaflet-control-layers-toggle {
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a1118'><path d='M12 2L1 7l11 5 11-5-11-5zm0 13L1 10v2l11 5 11-5v-2l-11 5zm0 4L1 14v2l11 5 11-5v-2l-11 5z'/></svg>") !important;
-            background-size: 24px 24px !important;
-            background-repeat: no-repeat !important;
-            background-position: center !important;
-            background-color: var(--card-cream) !important;
-            border: 2px solid var(--gold) !important;
-            width: 40px !important;
-            height: 40px !important;
-            border-radius: 8px !important;
-        }
-        .leaflet-control-layers-list label {
-            font-family: 'Cairo', sans-serif !important;
-            font-weight: 700 !important;
-            color: var(--wine) !important;
-            font-size: 13px !important;
-            padding: 4px 6px !important;
-            cursor: pointer !important;
-            border-radius: 6px !important;
-            transition: background 0.2s !important;
-            display: block !important;
-            margin-bottom: 2px !important;
-        }
-        .leaflet-control-layers-list label:hover {
-            background: rgba(201, 164, 92, 0.25) !important;
-        }
-        .leaflet-control-layers-list input[type="radio"] {
-            accent-color: var(--wine) !important;
-            margin-left: 6px !important;
-            vertical-align: middle !important;
-        }
-        #adminMapSection.fullscreen .leaflet-control-layers {
-            z-index: 1000 !important;
-        }
+        .leaflet-control-layers { background: var(--card-cream) !important; border: 2px solid var(--gold) !important; border-radius: 10px !important; box-shadow: 0 4px 14px rgba(74,17,24,0.35) !important; font-family: 'Cairo', sans-serif !important; padding: 6px 10px !important; direction: rtl !important; text-align: right !important; }
+        .leaflet-control-layers-toggle { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a1118'><path d='M12 2L1 7l11 5 11-5-11-5zm0 13L1 10v2l11 5 11-5v-2l-11 5zm0 4L1 14v2l11 5 11-5v-2l-11 5z'/></svg>") !important; background-size: 24px 24px !important; background-repeat: no-repeat !important; background-position: center !important; background-color: var(--card-cream) !important; border: 2px solid var(--gold) !important; width: 40px !important; height: 40px !important; border-radius: 8px !important; }
+        .leaflet-control-layers-list label { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; color: var(--wine) !important; font-size: 13px !important; padding: 4px 6px !important; cursor: pointer !important; border-radius: 6px !important; transition: background 0.2s !important; display: block !important; margin-bottom: 2px !important; }
+        .leaflet-control-layers-list label:hover { background: rgba(201, 164, 92, 0.25) !important; }
+        .leaflet-control-layers-list input[type="radio"] { accent-color: var(--wine) !important; margin-left: 6px !important; vertical-align: middle !important; }
+        #adminMapSection.fullscreen .leaflet-control-layers { z-index: 1000 !important; }
     </style>
 </head>
 <body>
@@ -154,15 +90,34 @@
         </div>
     </div>
 
-    <!-- 👑 إدارة الحسابات الإدارية (لك فقط) -->
+    <!-- 👑 إدارة الحسابات الإدارية -->
     <div class="section-box" id="adminsSection" style="border-top-color: #ff9800; display: none;">
         <h3>👑 إدارة الحسابات الإدارية</h3>
+
+        <!-- ⚙️ تغيير إيميل وباسورد حسابي الحالي -->
+        <div style="background:#fff; border:1.5px solid var(--gold); border-radius:10px; padding:15px; margin-bottom:18px;">
+            <h4 style="color:var(--wine); margin:0 0 10px; font-size:16px;">⚙️ تغيير إيميل وكلمة مرور حسابي الحالي</h4>
+            <p style="font-size:12px; color:#777; margin-bottom:10px;">عدّل إيميلك أو كلمة مرورك. مطلوب كلمة المرور الحالية للتأكيد.</p>
+            <div style="background:#fdfaf3; border:1px dashed var(--gold); border-radius:8px; padding:10px; margin-bottom:10px;">
+                <div style="font-size:12px; color:#777;">الإيميل الحالي:</div>
+                <div id="myCurrentEmail" style="font-weight:900; color:var(--wine); font-size:14px;">-</div>
+            </div>
+            <input type="email" id="myNewEmail" placeholder="الإيميل الجديد (اتركه فارغاً لعدم التغيير)" autocomplete="off">
+            <input type="password" id="myNewPassword" placeholder="كلمة المرور الجديدة (اتركها فارغة لعدم التغيير)" autocomplete="new-password">
+            <input type="password" id="myCurrentPassword" placeholder="كلمة المرور الحالية * (مطلوبة للتأكيد)" autocomplete="current-password">
+            <button class="btn-main" onclick="updateMyAdminCredentials(event)" style="background-color:#4a1118; border-color:#c9a45c;">💾 حفظ تعديلات حسابي</button>
+        </div>
+
+        <hr style="border:none; border-top:2px dashed var(--gold); margin:18px 0;">
+
         <p style="font-size:13px; color:#777; margin-bottom:12px;">
-            ⚠️ هذه الصلاحية لـ <b>admin@dheeb.com</b> فقط. الإداري الذي تضيفه هنا رح يقدر يدخل لوحة التحكم — بس لازم يكون عنده حساب دخول في Firebase Auth.
+            ➕ إضافة إداري جديد: يتم إنشاء حساب دخول فعلي (إيميل + باسورد) في Firebase Auth.
         </p>
         <input type="email" id="newAdminEmail" placeholder="إيميل الحساب الإداري *" autocomplete="off">
+        <input type="password" id="newAdminPassword" placeholder="كلمة المرور * (6 أحرف على الأقل)" autocomplete="new-password">
         <input type="text" id="newAdminName" placeholder="اسم الإداري (اختياري)" autocomplete="off">
-        <button class="btn-main" onclick="addAdminAccount(event)" style="background-color:#ff9800; border-color:#ff9800;">➕ إضافة حساب إداري</button>
+        <button class="btn-main" onclick="addAdminAccount(event)" style="background-color:#ff9800; border-color:#ff9800;">➕ إنشاء حساب إداري</button>
+
         <h4 style="color:var(--wine); margin-top:20px; margin-bottom:10px; font-size:16px;">📋 قائمة الإداريين:</h4>
         <div id="adminsList" style="margin-top:10px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
@@ -175,14 +130,9 @@
     <div class="section-box" style="border-top-color: #c9a45c;" id="adminMapSection">
         <h3 style="justify-content:space-between; flex-wrap:wrap;">
             <span>🗺️ خريطة الزبائن والمندوبين</span>
-            <button onclick="toggleFullscreenMap()" id="fullscreenBtn"
-                style="background:var(--wine); color:var(--gold); border:1.5px solid var(--gold); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; display:inline-flex; align-items:center; gap:5px;">
-                ⛶ ملء الشاشة
-            </button>
+            <button onclick="toggleFullscreenMap()" id="fullscreenBtn" style="background:var(--wine); color:var(--gold); border:1.5px solid var(--gold); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; display:inline-flex; align-items:center; gap:5px;">⛶ ملء الشاشة</button>
         </h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;" id="adminMapDesc">
-            🏪 السنتر • 🏠 مواقع الزبائن • 🚚 المندوبين (الأخضر نشط، الرمادي غير متصل). اضغط على زر 🗺️ أعلى اليسار لتبديل نوع الخريطة (قمر صناعي / هايبرد مع أسماء الشوارع / تضاريس / شوارع).
-        </p>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;" id="adminMapDesc">🏪 السنتر • 🏠 مواقع الزبائن • 🚚 المندوبين (الأخضر نشط، الرمادي غير متصل). اضغط على زر 🗺️ أعلى اليسار لتبديل نوع الخريطة.</p>
         <div id="adminCustomersMap"></div>
         <p id="adminMapInfo" class="admin-map-info">📍 جاري التحميل...</p>
     </div>
@@ -275,14 +225,12 @@
     <div class="section-box" style="border-top-color: #9c27b0;">
         <h3>🏷️ إعادة تسمية المجموعات</h3>
         <p style="font-size:13px; color:#777; margin-bottom:12px;">غيّر أسماء المجموعات الرئيسية أو الفرعية. التغيير يظهر فوراً في صفحة المنتجات.</p>
-        <div id="categoryRenamesList">
-            <p style="text-align:center; color:#999;">جاري التحميل...</p>
-        </div>
+        <div id="categoryRenamesList"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
 
     <div class="section-box" style="border-top-color: #c9a45c;">
         <h3>🖼️ إصلاح روابط الصور القديمة</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة (raw.githubusercontent.com أو weserv) إلى jsDelivr CDN دائم عبره — أسرع وأثبت.</p>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة (raw.githubusercontent.com أو weserv) إلى jsDelivr CDN دائم.</p>
         <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ ترقية الصور إلى jsDelivr</button>
     </div>
 
@@ -294,94 +242,40 @@
     </div>
 </div>
 
-<button id="deletedCatalogFab" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة"
-    style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
+<button id="deletedCatalogFab" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة" style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
     ♻️
     <span id="deletedCatalogFabBadge" style="position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; padding: 0 6px; background: #dc3545; color: #fff; border: 2px solid #fff; border-radius: 50px; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center;">0</span>
 </button>
 
-<div id="deletedCatalogModal" onclick="if(event.target.id==='deletedCatalogModal') closeDeletedCatalogModal()"
-    style="display: none; position: fixed; inset: 0; background: rgba(74,17,24,0.9); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(6px); padding: 12px; box-sizing: border-box;">
+<div id="deletedCatalogModal" onclick="if(event.target.id==='deletedCatalogModal') closeDeletedCatalogModal()" style="display: none; position: fixed; inset: 0; background: rgba(74,17,24,0.9); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(6px); padding: 12px; box-sizing: border-box;">
     <div style="background: var(--card-cream); border: 2px solid var(--gold); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden;">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border-bottom: 2px solid var(--gold);">
             <div style="font-family: 'Reem Kufi', sans-serif; font-weight: 900; font-size: 17px;">♻️ المنتجات والمجموعات المحذوفة</div>
             <button onclick="closeDeletedCatalogModal()" style="background: rgba(255,255,255,0.25); color: #fff; border: 2px solid #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1;">✕</button>
         </div>
-
         <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden;">
             <input type="text" id="deletedCatalogSearchInput" placeholder="🔎 ابحث بالاسم (منتج أو مجموعة)..." oninput="filterDeletedCatalog()" autocomplete="off" style="margin: 0;">
             <div id="deletedCatalogFilterInfo" style="display:none; text-align:center; font-size: 12px; color:#777;"></div>
             <button onclick="restoreAllCatalogItems()" style="background:#ff9800; color:#fff; border:1.5px solid #e65100; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px; width: 100%;">♻️ استرجاع كل المحذوفات</button>
-            <div id="deletedCatalogList" style="overflow-y: auto; flex: 1; padding-right: 4px;">
-                <p style="text-align:center; color:#999;">جاري التحميل...</p>
-            </div>
+            <div id="deletedCatalogList" style="overflow-y: auto; flex: 1; padding-right: 4px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
         </div>
     </div>
 </div>
 
 <script>
 (function(){
-    function extractGh(u){
-        if(!u) return null;
-        var raw = u;
-        if(u.indexOf('?url=') !== -1){
-            try { raw = 'https://' + decodeURIComponent(u.split('?url=')[1]); } catch(e) {}
-        }
-        var m = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
-        if(m) return { ref: m[2] === 'master' ? 'main' : m[2], path: m[3] };
-        m = raw.match(/cdn\.jsdelivr\.net\/gh\/(dhieb-center\/dheeb-brothers)@([^\/]+)\/(.+?)(\?|$)/);
-        if(m) return { ref: m[2], path: m[3] };
-        return null;
-    }
-    function toJsDelivr(u){
-        if(!u) return u;
-        if(u.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers') !== -1) return u;
-        var gh = extractGh(u);
-        if(gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path;
-        return u;
-    }
-    function toWeserv(u){
-        if(!u) return u;
-        var gh = extractGh(u);
-        if(gh) return 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/' + gh.ref + '/' + gh.path;
-        return u;
-    }
-    function scan(){
-        document.querySelectorAll('img').forEach(function(img){
-            if(!img.src || img.dataset.dheebScanned === '1') return;
-            var gh = extractGh(img.src);
-            if(!gh) return;
-            img.dataset.dheebScanned = '1';
-            img.dataset.dheebOrig = img.src;
-            var j = toJsDelivr(img.src);
-            if(j !== img.src) img.src = j;
-        });
-    }
-    document.addEventListener('error', function(e){
-        var img = e.target;
-        if(!img || img.tagName !== 'IMG') return;
-        var cur = img.getAttribute('src') || '';
-        var orig = img.dataset.dheebOrig || cur;
-        var tried = img.dataset.dheebTried ? img.dataset.dheebTried.split('|') : [];
-        var candidates = [toJsDelivr(orig), toWeserv(orig), 'https://i.ibb.co/S44qNbT8/1000119201.png'];
-        for(var i = 0; i < candidates.length; i++){
-            var c = candidates[i];
-            if(c && !tried.includes(c) && c !== cur){
-                tried.push(c);
-                img.dataset.dheebTried = tried.join('|');
-                img.src = c;
-                return;
-            }
-        }
-    }, true);
-    setInterval(scan, 1500);
-    scan();
+    function extractGh(u){ if(!u) return null; var raw=u; if(u.indexOf('?url=')!==-1){ try{ raw='https://'+decodeURIComponent(u.split('?url=')[1]); }catch(e){} } var m=raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/); if(m) return {ref:m[2]==='master'?'main':m[2],path:m[3]}; m=raw.match(/cdn\.jsdelivr\.net\/gh\/(dhieb-center\/dheeb-brothers)@([^\/]+)\/(.+?)(\?|$)/); if(m) return {ref:m[2],path:m[3]}; return null; }
+    function toJsDelivr(u){ if(!u) return u; if(u.indexOf('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers')!==-1) return u; var gh=extractGh(u); if(gh) return 'https://cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@'+gh.ref+'/'+gh.path; return u; }
+    function toWeserv(u){ if(!u) return u; var gh=extractGh(u); if(gh) return 'https://images.weserv.nl/?url=raw.githubusercontent.com/dhieb-center/dheeb-brothers/'+gh.ref+'/'+gh.path; return u; }
+    function scan(){ document.querySelectorAll('img').forEach(function(img){ if(!img.src||img.dataset.dheebScanned==='1') return; var gh=extractGh(img.src); if(!gh) return; img.dataset.dheebScanned='1'; img.dataset.dheebOrig=img.src; var j=toJsDelivr(img.src); if(j!==img.src) img.src=j; }); }
+    document.addEventListener('error', function(e){ var img=e.target; if(!img||img.tagName!=='IMG') return; var cur=img.getAttribute('src')||''; var orig=img.dataset.dheebOrig||cur; var tried=img.dataset.dheebTried?img.dataset.dheebTried.split('|'):[]; var candidates=[toJsDelivr(orig), toWeserv(orig), 'https://i.ibb.co/S44qNbT8/1000119201.png']; for(var i=0;i<candidates.length;i++){ var c=candidates[i]; if(c&&!tried.includes(c)&&c!==cur){ tried.push(c); img.dataset.dheebTried=tried.join('|'); img.src=c; return; } } }, true);
+    setInterval(scan, 1500); scan();
 })();
 </script>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword, updateEmail, updatePassword, EmailAuthProvider, reauthenticateWithCredential, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, collection, getDocs, updateDoc, doc, deleteDoc, addDoc, query, orderBy, serverTimestamp, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
@@ -392,9 +286,11 @@
     const driverCreatorApp = initializeApp(firebaseConfig, 'driver-creator');
     const driverCreatorAuth = getAuth(driverCreatorApp);
 
+    const adminCreatorApp = initializeApp(firebaseConfig, 'admin-creator');
+    const adminCreatorAuth = getAuth(adminCreatorApp);
+
     const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
 
-    // ═══ ثوابت الإداريين الجديدة ═══
     const SUPER_ADMIN_EMAIL = 'admin@dheeb.com';
     const LEGACY_ADMIN_EMAILS = ['hatem@dheeb.com', 'wesam@dheeb.com', 'dy@dheeb.com'];
     const LEGACY_ADMIN_NAMES = {
@@ -409,18 +305,28 @@
 
     if ("Notification" in window) Notification.requestPermission();
 
-    // ═══ فحص إذا المستخدم إداري (Super / Legacy / موجود في admins) ═══
     async function isUserAdmin(user) {
         if (!user) return false;
+        try {
+            const removedDoc = await getDoc(doc(db, "removed_admins", user.email));
+            if (removedDoc.exists()) return false;
+            const adminDoc = await getDoc(doc(db, "admins", user.email));
+            if (adminDoc.exists()) return true;
+        } catch (e) {}
         if (user.email === SUPER_ADMIN_EMAIL) return true;
         if (LEGACY_ADMIN_EMAILS.includes(user.email)) return true;
+        return false;
+    }
+
+    async function isSuperAdminUser(user) {
+        if (!user) return false;
         try {
+            const removedDoc = await getDoc(doc(db, "removed_admins", user.email));
+            if (removedDoc.exists()) return false;
             const adminDoc = await getDoc(doc(db, "admins", user.email));
-            return adminDoc.exists();
-        } catch (e) {
-            console.warn('Admin check error:', e);
-            return false;
-        }
+            if (adminDoc.exists() && adminDoc.data().role === 'superAdmin') return true;
+        } catch (e) {}
+        return user.email === SUPER_ADMIN_EMAIL;
     }
 
     async function compressImage(file, maxSize = 1200, quality = 0.85) {
@@ -440,10 +346,7 @@
                         canvas.width = width; canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         const isPng = (file.type === 'image/png') || /\.png$/i.test(file.name || '');
-                        if (!isPng) {
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, width, height);
-                        }
+                        if (!isPng) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); }
                         ctx.drawImage(img, 0, 0, width, height);
                         const outType = isPng ? 'image/png' : 'image/jpeg';
                         const outQual = isPng ? 0.9 : quality;
@@ -485,8 +388,7 @@
         const timeoutId = setTimeout(() => controller.abort(), 90000);
         try {
             const response = await fetch(UPLOAD_WORKER_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ base64: base64Full, filename: compressedFile.name || 'image.jpg' }),
                 signal: controller.signal
             });
@@ -496,9 +398,7 @@
             let finalUrl = data.url;
             if (finalUrl) {
                 let raw = finalUrl;
-                if (finalUrl.indexOf('?url=') !== -1) {
-                    try { raw = 'https://' + decodeURIComponent(finalUrl.split('?url=')[1]); } catch(e) {}
-                }
+                if (finalUrl.indexOf('?url=') !== -1) { try { raw = 'https://' + decodeURIComponent(finalUrl.split('?url=')[1]); } catch(e) {} }
                 const ghMatch = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
                 if (ghMatch) {
                     const ref = ghMatch[2] === 'master' ? 'main' : ghMatch[2];
@@ -519,57 +419,59 @@
             const buf = await response.arrayBuffer();
             const txt = new TextDecoder('utf-8').decode(buf);
             const lines = txt.split(/\r?\n/).filter(l => l.trim() !== '');
-            const csvProducts = lines.slice(1).map(l => {
-                const parts = l.split(',');
-                return { name: (parts[0] || '').trim() };
-            }).filter(p => p.name && p.name !== 'اسم المادة');
+            const csvProducts = lines.slice(1).map(l => { const parts = l.split(','); return { name: (parts[0] || '').trim() }; }).filter(p => p.name && p.name !== 'اسم المادة');
             let customProducts = [];
-            try {
-                const cs = await getDocs(collection(db, "custom_products"));
-                cs.forEach(d => { const cd = d.data(); if (cd.name) customProducts.push({ name: cd.name }); });
-            } catch (e) {}
+            try { const cs = await getDocs(collection(db, "custom_products")); cs.forEach(d => { const cd = d.data(); if (cd.name) customProducts.push({ name: cd.name }); }); } catch (e) {}
             allProducts = [...csvProducts, ...customProducts];
         } catch (e) { console.error(e); }
     }
     loadProductsForAdmin();
 
-    // ═══ onAuthStateChanged الجديد — يدعم الإداريين من admins collection ═══
     onAuthStateChanged(auth, async (user) => {
         if (!user) { window.location.href = 'login.html'; return; }
 
         const isAdminUser = await isUserAdmin(user);
         if (!isAdminUser) { window.location.href = 'login.html'; return; }
 
-        // ✅ اسم الإداري
         let adminDisplayName = user.email;
         let adminRole = 'إداري';
-        if (user.email === SUPER_ADMIN_EMAIL) { adminDisplayName = 'شهاب الحمدان'; adminRole = 'مهندس الموقع'; }
-        else if (user.email === 'wesam@dheeb.com') { adminDisplayName = 'وسام ذيب'; adminRole = 'مدير السنتر'; }
-        else if (user.email === 'hatem@dheeb.com') { adminDisplayName = 'حاتم ذيب'; adminRole = 'صاحب السنتر'; }
-        else if (user.email === 'dy@dheeb.com') { adminDisplayName = 'إداري'; adminRole = 'إداري'; }
-        else {
-            try {
-                const d = await getDoc(doc(db, "admins", user.email));
-                if (d.exists()) { adminDisplayName = d.data().name || user.email; adminRole = 'إداري'; }
-            } catch (e) {}
+        let admDocExists = false;
+        try {
+            const d = await getDoc(doc(db, "admins", user.email));
+            if (d.exists()) {
+                admDocExists = true;
+                const data = d.data();
+                if (data.name) adminDisplayName = data.name;
+                if (data.role === 'superAdmin') adminRole = 'مهندس الموقع';
+                else adminRole = 'إداري';
+            }
+        } catch (e) {}
+        if (!admDocExists) {
+            if (user.email === SUPER_ADMIN_EMAIL) { adminDisplayName = 'شهاب الحمدان'; adminRole = 'مهندس الموقع'; }
+            else if (user.email === 'wesam@dheeb.com') { adminDisplayName = 'وسام ذيب'; adminRole = 'مدير السنتر'; }
+            else if (user.email === 'hatem@dheeb.com') { adminDisplayName = 'حاتم ذيب'; adminRole = 'صاحب السنتر'; }
+            else if (user.email === 'dy@dheeb.com') { adminDisplayName = 'إداري'; adminRole = 'إداري'; }
         }
         document.getElementById('adminNameDisplay').innerText = adminDisplayName;
         document.getElementById('adminRoleDisplay').innerText = adminRole;
 
-        // ✅ التسجيل التلقائي لـ Super Admin + إظهار قسم الإدارة
-        if (user.email === SUPER_ADMIN_EMAIL) {
+        const isSuper = await isSuperAdminUser(user);
+
+        // Auto-register super admin (initial only)
+        if (user.email === SUPER_ADMIN_EMAIL && !admDocExists) {
             try {
                 await setDoc(doc(db, "admins", user.email), {
-                    email: user.email,
-                    name: 'شهاب الحمدان',
-                    role: 'superAdmin',
-                    createdAt: serverTimestamp()
+                    email: user.email, name: 'شهاب الحمدان', role: 'superAdmin', createdAt: serverTimestamp()
                 }, { merge: true });
-            } catch (e) { console.warn('Auto-register super admin:', e); }
+            } catch (e) {}
+        }
 
+        if (isSuper) {
             const section = document.getElementById('adminsSection');
             if (section) {
                 section.style.display = 'block';
+                const myEmailEl = document.getElementById('myCurrentEmail');
+                if (myEmailEl) myEmailEl.textContent = user.email;
                 loadAdminsList();
             }
         }
@@ -591,26 +493,14 @@
 
     let deletedCatalogItems = [];
 
-    window.openDeletedCatalogModal = function() {
-        const modal = document.getElementById('deletedCatalogModal');
-        if (modal) modal.style.display = 'flex';
-        loadDeletedCatalog();
-    };
-
-    window.closeDeletedCatalogModal = function() {
-        const modal = document.getElementById('deletedCatalogModal');
-        if (modal) modal.style.display = 'none';
-    };
+    window.openDeletedCatalogModal = function() { const modal = document.getElementById('deletedCatalogModal'); if (modal) modal.style.display = 'flex'; loadDeletedCatalog(); };
+    window.closeDeletedCatalogModal = function() { const modal = document.getElementById('deletedCatalogModal'); if (modal) modal.style.display = 'none'; };
 
     function updateDeletedCatalogBadge() {
         const badge = document.getElementById('deletedCatalogFabBadge');
         if (!badge) return;
-        if (deletedCatalogItems.length > 0) {
-            badge.style.display = 'flex';
-            badge.textContent = deletedCatalogItems.length;
-        } else {
-            badge.style.display = 'none';
-        }
+        if (deletedCatalogItems.length > 0) { badge.style.display = 'flex'; badge.textContent = deletedCatalogItems.length; }
+        else badge.style.display = 'none';
     }
 
     async function loadDeletedCatalog() {
@@ -622,20 +512,14 @@
             snap.forEach(d => {
                 const data = d.data() || {};
                 let decodedName = data.name || '';
-                if (!decodedName && d.id) {
-                    const idx = d.id.indexOf('__');
-                    decodedName = idx !== -1 ? decodeURIComponent(d.id.slice(idx + 2)) : d.id;
-                } else {
-                    try { decodedName = decodeURIComponent(decodedName); } catch(e) {}
-                }
+                if (!decodedName && d.id) { const idx = d.id.indexOf('__'); decodedName = idx !== -1 ? decodeURIComponent(d.id.slice(idx + 2)) : d.id; }
+                else { try { decodedName = decodeURIComponent(decodedName); } catch(e) {} }
                 deletedCatalogItems.push({ id: d.id, type: data.type || 'product', name: decodedName, deletedAt: data.deletedAt || '' });
             });
             deletedCatalogItems.sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt)));
             updateDeletedCatalogBadge();
             renderDeletedCatalog();
-        } catch (e) {
-            container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
-        }
+        } catch (e) { container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>'; }
     }
 
     function renderDeletedCatalog() {
@@ -643,71 +527,42 @@
         const info = document.getElementById('deletedCatalogFilterInfo');
         const searchInput = document.getElementById('deletedCatalogSearchInput');
         if (!container) return;
-
         if (deletedCatalogItems.length === 0) {
             container.innerHTML = '<p style="text-align:center; color:#28a745; font-weight:bold;">✅ لا يوجد أي منتجات أو مجموعات مخفية حالياً.</p>';
             if (info) info.style.display = 'none';
             return;
         }
-
         const term = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        const filtered = term
-            ? deletedCatalogItems.filter(it => (it.name || '').toLowerCase().includes(term))
-            : deletedCatalogItems;
-
+        const filtered = term ? deletedCatalogItems.filter(it => (it.name || '').toLowerCase().includes(term)) : deletedCatalogItems;
         if (info) {
-            if (term) {
-                info.style.display = 'block';
-                info.textContent = `🔎 نتائج البحث: ${filtered.length} من ${deletedCatalogItems.length}`;
-            } else {
-                info.style.display = 'none';
-            }
+            if (term) { info.style.display = 'block'; info.textContent = `🔎 نتائج البحث: ${filtered.length} من ${deletedCatalogItems.length}`; }
+            else info.style.display = 'none';
         }
-
-        if (filtered.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color:#dc3545; font-weight:bold;">❌ لا يوجد عنصر يطابق البحث.</p>';
-            return;
-        }
-
+        if (filtered.length === 0) { container.innerHTML = '<p style="text-align:center; color:#dc3545; font-weight:bold;">❌ لا يوجد عنصر يطابق البحث.</p>'; return; }
         container.innerHTML = '';
         filtered.forEach(item => {
             const div = document.createElement('div');
             div.className = 'deleted-item';
-            const typeLabel = item.type === 'category'
-                ? '<span style="background:#9c27b0; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">📁 مجموعة فرعية</span>'
-                : '<span style="background:#dc3545; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">🏷️ منتج</span>';
+            const typeLabel = item.type === 'category' ? '<span style="background:#9c27b0; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">📁 مجموعة فرعية</span>' : '<span style="background:#dc3545; color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:bold; margin-left:6px;">🏷️ منتج</span>';
             let dateStr = '';
-            if (item.deletedAt) {
-                const dt = new Date(item.deletedAt);
-                if (!isNaN(dt)) dateStr = dt.toLocaleString('ar-EG');
-            }
+            if (item.deletedAt) { const dt = new Date(item.deletedAt); if (!isNaN(dt)) dateStr = dt.toLocaleString('ar-EG'); }
             div.innerHTML = `
                 <div style="flex:1; min-width:180px;">
                     <div style="font-weight:900; color:var(--wine); font-size:15px;">${typeLabel} ${item.name || '-'}</div>
                     ${dateStr ? `<div style="font-size:11px; color:#888; margin-top:3px;">🗓️ تاريخ الحذف: ${dateStr}</div>` : ''}
                 </div>
-                <button onclick="restoreCatalogItem('${item.id.replace(/'/g, "\\'")}')"
-                    style="background:#28a745; color:#fff; border:none; padding:8px 16px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo',sans-serif;">
-                    ↩️ استرجاع
-                </button>
+                <button onclick="restoreCatalogItem('${item.id.replace(/'/g, "\\'")}')" style="background:#28a745; color:#fff; border:none; padding:8px 16px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:13px; font-family:'Cairo',sans-serif;">↩️ استرجاع</button>
             `;
             container.appendChild(div);
         });
     }
 
-    window.filterDeletedCatalog = function() {
-        renderDeletedCatalog();
-    };
+    window.filterDeletedCatalog = function() { renderDeletedCatalog(); };
 
     window.restoreCatalogItem = async function(docId) {
         if (!confirm('↩️ استرجاع هذا العنصر وإظهاره مرة أخرى بالموقع؟')) return;
-        try {
-            await deleteDoc(doc(db, "catalog_deletions", docId));
-            alert('✅ تم الاسترجاع بنجاح!');
-            loadDeletedCatalog();
-        } catch (e) {
-            alert('❌ خطأ: ' + e.message);
-        }
+        try { await deleteDoc(doc(db, "catalog_deletions", docId)); alert('✅ تم الاسترجاع بنجاح!'); loadDeletedCatalog(); }
+        catch (e) { alert('❌ خطأ: ' + e.message); }
     };
 
     window.restoreAllCatalogItems = async function() {
@@ -715,33 +570,23 @@
         try {
             const snap = await getDocs(collection(db, "catalog_deletions"));
             if (snap.empty) { alert('لا يوجد شيء لاسترجاعه.'); return; }
-            for (const d of snap.docs) {
-                await deleteDoc(doc(db, "catalog_deletions", d.id));
-            }
+            for (const d of snap.docs) { await deleteDoc(doc(db, "catalog_deletions", d.id)); }
             alert('✅ تم استرجاع كل العناصر بنجاح!');
-            const si = document.getElementById('deletedCatalogSearchInput');
-            if (si) si.value = '';
+            const si = document.getElementById('deletedCatalogSearchInput'); if (si) si.value = '';
             loadDeletedCatalog();
-        } catch (e) {
-            alert('❌ خطأ: ' + e.message);
-        }
+        } catch (e) { alert('❌ خطأ: ' + e.message); }
     };
 
     window.fixOldImages = async function() {
-        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة (raw أو weserv) إلى jsDelivr CDN (أسرع وأثبت). متابعة؟')) return;
+        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة إلى jsDelivr CDN. متابعة؟')) return;
         let fixed = 0;
         const convertUrl = (url) => {
             if (!url || typeof url !== 'string') return url;
             if (url.includes('cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers')) return url;
             let raw = url;
-            if (url.indexOf('?url=') !== -1) {
-                try { raw = 'https://' + decodeURIComponent(url.split('?url=')[1]); } catch(e) {}
-            }
+            if (url.indexOf('?url=') !== -1) { try { raw = 'https://' + decodeURIComponent(url.split('?url=')[1]); } catch(e) {} }
             const m = raw.match(/raw\.githubusercontent\.com\/(dhieb-center\/dheeb-brothers)\/([^\/]+)\/(.+?)(\?|$)/);
-            if (m) {
-                const ref = m[2] === 'master' ? 'main' : m[2];
-                return 'https://cdn.jsdelivr.net/gh/' + m[1] + '@' + ref + '/' + m[3];
-            }
+            if (m) { const ref = m[2] === 'master' ? 'main' : m[2]; return 'https://cdn.jsdelivr.net/gh/' + m[1] + '@' + ref + '/' + m[3]; }
             return url;
         };
         try {
@@ -751,17 +596,12 @@
                 for (const d of snap.docs) {
                     const data = d.data();
                     const newUrl = convertUrl(data.imageUrl);
-                    if (newUrl && newUrl !== data.imageUrl) {
-                        await updateDoc(doc(db, colName, d.id), { imageUrl: newUrl });
-                        fixed++;
-                    }
+                    if (newUrl && newUrl !== data.imageUrl) { await updateDoc(doc(db, colName, d.id), { imageUrl: newUrl }); fixed++; }
                 }
             }
-            alert('✅ تم ترقية ' + fixed + ' صورة إلى jsDelivr CDN بنجاح!\nالآن كل الصور أسرع وأثبت.');
+            alert('✅ تم ترقية ' + fixed + ' صورة بنجاح!');
             location.reload();
-        } catch (e) {
-            alert('❌ حدث خطأ: ' + e.message);
-        }
+        } catch (e) { alert('❌ حدث خطأ: ' + e.message); }
     };
 
     window.addNewProduct = async function(event) {
@@ -774,22 +614,15 @@
         if (!name) { alert("⚠️ الرجاء إدخال اسم المنتج"); return; }
         if (!mainCategory) { alert("⚠️ الرجاء إدخال التصنيف الرئيسي"); return; }
         if (!subCategory) { alert("⚠️ الرجاء إدخال التصنيف الفرعي"); return; }
-        const btn = event.target;
-        const originalText = btn.innerText;
+        const btn = event.target; const originalText = btn.innerText;
         btn.innerText = "جاري الإضافة..."; btn.disabled = true;
         try {
             let imageUrl = '';
             if (file) {
                 try { imageUrl = await uploadImageToImgBB(file, (msg) => { btn.innerText = msg; }); }
-                catch (uploadErr) {
-                    const cont = confirm('⚠️ تعذر رفع الصورة:\n' + uploadErr.message + '\n\nهل تريد إضافة المنتج بدون صورة؟');
-                    if (!cont) { btn.innerText = originalText; btn.disabled = false; return; }
-                }
+                catch (uploadErr) { const cont = confirm('⚠️ تعذر رفع الصورة:\n' + uploadErr.message + '\n\nهل تريد إضافة المنتج بدون صورة؟'); if (!cont) { btn.innerText = originalText; btn.disabled = false; return; } }
             }
-            await addDoc(collection(db, "custom_products"), {
-                name, unit, priceUSD: price, mainCategory, subCategory,
-                imageUrl, createdAt: serverTimestamp()
-            });
+            await addDoc(collection(db, "custom_products"), { name, unit, priceUSD: price, mainCategory, subCategory, imageUrl, createdAt: serverTimestamp() });
             alert("✅ تم إضافة المنتج بنجاح!");
             document.getElementById('newProdName').value = '';
             document.getElementById('newProdPrice').value = '';
@@ -812,9 +645,7 @@
                         toast.innerHTML = `💬 رسالة من ${msg.senderName}:<br><span style="font-size:14px; color:#fff;">${msg.text}</span>`;
                         toast.style.display = 'block';
                         setTimeout(() => toast.style.display = 'none', 5000);
-                        if (Notification.permission === "granted") {
-                            new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text, icon: 'https://i.ibb.co/S44qNbT8/1000119201.png' });
-                        }
+                        if (Notification.permission === "granted") { new Notification("رسالة جديدة من " + msg.senderName, { body: msg.text, icon: 'https://i.ibb.co/S44qNbT8/1000119201.png' }); }
                     }
                 }
             });
@@ -873,9 +704,7 @@
             }, (error) => { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; });
         } catch (error) { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
     }
-    window.deleteOrder = async function(id) {
-        if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); }
-    }
+    window.deleteOrder = async function(id) { if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); } }
 
     async function loadCustomers() {
         const listContainer = document.getElementById('customerList');
@@ -903,11 +732,8 @@
             });
         } catch (error) { listContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
     }
-    window.deleteCustomer = async function(id) {
-        if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); }
-    }
+    window.deleteCustomer = async function(id) { if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); } }
     window.toggleVerifyCustomer = async function(id, currentlyVerified) {
-        // ✅ فحص الإداري الجديد (async)
         if (!auth.currentUser || !(await isUserAdmin(auth.currentUser))) { alert('⛔ للإدارة فقط.'); return; }
         const newStatus = !currentlyVerified;
         const action = newStatus ? 'توثيق' : 'إلغاء توثيق';
@@ -988,9 +814,7 @@
         try {
             let docSnap = null;
             try { docSnap = await getDoc(doc(db, "product_overrides", encodeURIComponent(productName))); } catch(e) {}
-            if (!docSnap || !docSnap.exists()) {
-                try { docSnap = await getDoc(doc(db, "product_overrides", productName)); } catch(e) {}
-            }
+            if (!docSnap || !docSnap.exists()) { try { docSnap = await getDoc(doc(db, "product_overrides", productName)); } catch(e) {} }
             if (docSnap && docSnap.exists()) {
                 const d = docSnap.data();
                 if(d.category) document.getElementById('inputCategory').value = d.category;
@@ -1012,10 +836,8 @@
             alert("✅ تم رفع الصورة وحفظها للمنتج بنجاح!");
             btn.innerText = "تم الرفع ✓";
             setTimeout(() => { btn.innerText = originalText; }, 2000);
-        } catch (error) {
-            alert("❌ حدث خطأ:\n" + error.message);
-            btn.innerText = originalText;
-        } finally { btn.disabled = false; }
+        } catch (error) { alert("❌ حدث خطأ:\n" + error.message); btn.innerText = originalText; }
+        finally { btn.disabled = false; }
     }
 
     window.saveProductData = async function(event) {
@@ -1026,15 +848,9 @@
         const btn = event ? event.target : document.querySelector('button[onclick*="saveProductData"]');
         if (btn) { btn.innerHTML = "جاري الحفظ..."; btn.disabled = true; }
         try {
-            const updateData = {
-                category: cat,
-                priceUSD: price ? parseFloat(price) : 0
-            };
-            if (displayName && displayName !== selectedProductName) {
-                updateData.displayName = displayName;
-            } else {
-                updateData.displayName = null;
-            }
+            const updateData = { category: cat, priceUSD: price ? parseFloat(price) : 0 };
+            if (displayName && displayName !== selectedProductName) updateData.displayName = displayName;
+            else updateData.displayName = null;
             await setDoc(doc(db, "product_overrides", encodeURIComponent(selectedProductName)), { ...updateData, productName: selectedProductName }, { merge: true });
             alert('✅ تم الحفظ!');
             document.getElementById('editFields').style.display = 'none';
@@ -1083,42 +899,15 @@
         adminMapInitialized = true;
         adminCustomersMap = L.map('adminCustomersMap').setView([adminStoreLat, adminStoreLng], 13);
 
-        const streetsLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap'
-        });
-
-        const satelliteLayer = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' }
-        );
-
-        const hybridSatelliteBase = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' }
-        );
-        const hybridRoadLabels = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 19 }
-        );
-        const hybridPlaceLabels = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 19 }
-        );
+        const streetsLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' });
+        const hybridSatelliteBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' });
+        const hybridRoadLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
+        const hybridPlaceLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
         const hybridLayer = L.layerGroup([hybridSatelliteBase, hybridRoadLabels, hybridPlaceLabels]);
+        const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Topo' });
 
-        const topoLayer = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Topo' }
-        );
-
-        const baseLayers = {
-            '🛰️ قمر صناعي (بدون أسماء)': satelliteLayer,
-            '🌍 هايبرد (قمر صناعي + أسماء شوارع)': hybridLayer,
-            '🗺️ تضاريس': topoLayer,
-            '🛣️ شوارع': streetsLayer
-        };
-
+        const baseLayers = { '🛰️ قمر صناعي (بدون أسماء)': satelliteLayer, '🌍 هايبرد (قمر صناعي + أسماء شوارع)': hybridLayer, '🗺️ تضاريس': topoLayer, '🛣️ شوارع': streetsLayer };
         const savedLayer = localStorage.getItem('adminMapLayer') || 'hybrid';
         if (savedLayer === 'satellite') satelliteLayer.addTo(adminCustomersMap);
         else if (savedLayer === 'topo') topoLayer.addTo(adminCustomersMap);
@@ -1133,10 +922,7 @@
             else localStorage.setItem('adminMapLayer', 'streets');
         });
 
-        L.control.layers(baseLayers, null, {
-            position: 'topleft',
-            collapsed: true
-        }).addTo(adminCustomersMap);
+        L.control.layers(baseLayers, null, { position: 'topleft', collapsed: true }).addTo(adminCustomersMap);
 
         await loadStoreMarkerForAdmin();
         loadAdminCustomerMarkers();
@@ -1172,51 +958,29 @@
             let count = 0, deliveredCount = 0;
             const bounds = [];
             snapshot.forEach(docSnap => {
-                const loc = docSnap.data();
-                const id = docSnap.id;
+                const loc = docSnap.data(); const id = docSnap.id;
                 if (!loc.lat || !loc.lng) return;
-
                 adminCustomersData[id] = { ...loc, id: id };
-
-                const name = loc.customerName || 'زبون';
-                const phone = loc.customerPhone || '';
+                const name = loc.customerName || 'زبون'; const phone = loc.customerPhone || '';
                 const isDelivered = loc.delivered === true;
                 if (isDelivered) deliveredCount++;
-
                 let customerIcon;
                 if (isDelivered) {
-                    customerIcon = L.divIcon({
-                        html: `<div style="background:#28a745;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 4px 12px rgba(40,167,69,0.7);">✅</div>`,
-                        className: 'custom-customer-marker', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20]
-                    });
+                    customerIcon = L.divIcon({ html: `<div style="background:#28a745;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 4px 12px rgba(40,167,69,0.7);">✅</div>`, className: 'custom-customer-marker', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20] });
                 } else {
-                    customerIcon = L.divIcon({
-                        html: `<div style="background:#c9a45c;color:#4a1118;width:38px;height:38px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`,
-                        className: 'custom-customer-marker', iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -38]
-                    });
+                    customerIcon = L.divIcon({ html: `<div style="background:#c9a45c;color:#4a1118;width:38px;height:38px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`, className: 'custom-customer-marker', iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -38] });
                 }
-
                 const marker = L.marker([loc.lat, loc.lng], { icon: customerIcon, zIndexOffset: isDelivered ? 200 : 300 }).addTo(adminCustomersMap);
                 marker.bindTooltip((isDelivered ? '✅ ' : '') + name, { permanent: true, direction: 'top', offset: [0, isDelivered ? -24 : -40], className: 'customer-name-tooltip' });
-
                 let waPhone = phone; if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
-
                 let navOrigin = `${adminStoreLat},${adminStoreLng}`;
                 const activeDrivers = Object.values(adminDriversData).filter(d => d.online);
                 if (activeDrivers.length > 0 && !isDelivered) {
                     let nearest = null, minDist = Infinity;
-                    activeDrivers.forEach(d => {
-                        const dist = Math.sqrt(Math.pow(d.lat - loc.lat, 2) + Math.pow(d.lng - loc.lng, 2));
-                        if (dist < minDist) { minDist = dist; nearest = d; }
-                    });
+                    activeDrivers.forEach(d => { const dist = Math.sqrt(Math.pow(d.lat - loc.lat, 2) + Math.pow(d.lng - loc.lng, 2)); if (dist < minDist) { minDist = dist; nearest = d; } });
                     if (nearest) navOrigin = `${nearest.lat},${nearest.lng}`;
                 }
-
-                const deliveredInfo = isDelivered ? `
-                    <div style="margin-top:8px; padding:6px 14px; background:#28a745; color:#fff; border-radius:20px; font-size:12px; font-weight:900;">✅ تم التوصيل</div>
-                    ${loc.deliveredByName ? `<div style="font-size:11px; color:#28a745; margin-top:3px; font-weight:700;">🚚 وصّل بواسطة: ${loc.deliveredByName}</div>` : ''}
-                ` : '';
-
+                const deliveredInfo = isDelivered ? `<div style="margin-top:8px; padding:6px 14px; background:#28a745; color:#fff; border-radius:20px; font-size:12px; font-weight:900;">✅ تم التوصيل</div>${loc.deliveredByName ? `<div style="font-size:11px; color:#28a745; margin-top:3px; font-weight:700;">🚚 وصّل بواسطة: ${loc.deliveredByName}</div>` : ''}` : '';
                 const popupHtml = `
                     <div style="text-align:center;min-width:220px;font-family:'Cairo',sans-serif;">
                         <strong style="color:#4a1118;font-size:14px;">${isDelivered ? '✅' : '👤'} ${name}</strong><br>
@@ -1243,11 +1007,7 @@
             }
             redrawRouteLines();
             updateAdminMapInfo();
-        }, (error) => {
-            console.error('خطأ:', error);
-            const info = document.getElementById('adminMapInfo');
-            if (info) info.textContent = '⚠️ خطأ في التحميل: ' + error.message;
-        });
+        }, (error) => { const info = document.getElementById('adminMapInfo'); if (info) info.textContent = '⚠️ خطأ في التحميل: ' + error.message; });
     }
 
     function loadAdminDriverMarkers() {
@@ -1262,12 +1022,7 @@
                 if (d.active === false) return;
                 const lastUpdate = d.lastLocationUpdate?.toMillis?.() || 0;
                 const isOnline = (Date.now() - lastUpdate) < 5 * 60 * 1000;
-
-                adminDriversData[docSnap.id] = {
-                    email: docSnap.id, name: d.name, phone: d.phone,
-                    lat: d.lastLat, lng: d.lastLng, active: d.active, online: isOnline
-                };
-
+                adminDriversData[docSnap.id] = { email: docSnap.id, name: d.name, phone: d.phone, lat: d.lastLat, lng: d.lastLng, active: d.active, online: isOnline };
                 const driverIcon = L.divIcon({
                     html: `<div style="background:${isOnline ? '#28a745' : '#6c757d'};color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 3px 12px rgba(${isOnline ? '40,167,69' : '108,117,125'},0.6);">🚚</div>`,
                     className: 'custom-driver-marker', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20]
@@ -1298,37 +1053,20 @@
         if (!adminCustomersMap) return;
         adminRouteLines.forEach(line => { try { adminCustomersMap.removeLayer(line); } catch(e) {} });
         adminRouteLines = [];
-
         const activeDrivers = Object.values(adminDriversData).filter(d => d.online);
-
         Object.values(adminCustomersData).forEach(customer => {
             if (customer.delivered === true) return;
             if (!customer.lat || !customer.lng) return;
-
             let fromLat = adminStoreLat, fromLng = adminStoreLng;
             let color = '#c9a45c';
             let fromText = '🏪 السنتر';
-
             if (activeDrivers.length > 0) {
                 let nearest = null, minDist = Infinity;
-                activeDrivers.forEach(d => {
-                    const dist = Math.sqrt(Math.pow(d.lat - customer.lat, 2) + Math.pow(d.lng - customer.lng, 2));
-                    if (dist < minDist) { minDist = dist; nearest = d; }
-                });
-                if (nearest) {
-                    fromLat = nearest.lat;
-                    fromLng = nearest.lng;
-                    color = '#28a745';
-                    fromText = `🚚 ${nearest.name || 'مندوب'}`;
-                }
+                activeDrivers.forEach(d => { const dist = Math.sqrt(Math.pow(d.lat - customer.lat, 2) + Math.pow(d.lng - customer.lng, 2)); if (dist < minDist) { minDist = dist; nearest = d; } });
+                if (nearest) { fromLat = nearest.lat; fromLng = nearest.lng; color = '#28a745'; fromText = `🚚 ${nearest.name || 'مندوب'}`; }
             }
-
-            const line = L.polyline([[fromLat, fromLng], [customer.lat, customer.lng]], {
-                color: color, weight: 3, opacity: 0.7, dashArray: '12, 8', lineCap: 'round'
-            }).addTo(adminCustomersMap);
-
+            const line = L.polyline([[fromLat, fromLng], [customer.lat, customer.lng]], { color: color, weight: 3, opacity: 0.7, dashArray: '12, 8', lineCap: 'round' }).addTo(adminCustomersMap);
             line.bindTooltip(`📦 ${fromText} → 👤 ${customer.customerName || 'زبون'}`, { sticky: true, className: 'route-tooltip' });
-
             adminRouteLines.push(line);
         });
     }
@@ -1345,10 +1083,8 @@
 
     window.deleteCustomerLocation = async function(id) {
         if (!confirm('🗑️ حذف هذا الموقع من الخريطة؟')) return;
-        try {
-            await deleteDoc(doc(db, "customer_locations", id));
-            alert('✅ تم حذف الموقع');
-        } catch (e) { alert('خطأ: ' + e.message); }
+        try { await deleteDoc(doc(db, "customer_locations", id)); alert('✅ تم حذف الموقع'); }
+        catch (e) { alert('خطأ: ' + e.message); }
     };
 
     window.toggleFullscreenMap = function() {
@@ -1356,13 +1092,8 @@
         const btn = document.getElementById('fullscreenBtn');
         if (!section) return;
         const isFull = section.classList.toggle('fullscreen');
-        if (isFull) {
-            btn.innerHTML = '✕ إغلاق';
-            document.body.style.overflow = 'hidden';
-        } else {
-            btn.innerHTML = '⛶ ملء الشاشة';
-            document.body.style.overflow = '';
-        }
+        if (isFull) { btn.innerHTML = '✕ إغلاق'; document.body.style.overflow = 'hidden'; }
+        else { btn.innerHTML = '⛶ ملء الشاشة'; document.body.style.overflow = ''; }
         setTimeout(() => {
             if (adminCustomersMap) {
                 adminCustomersMap.invalidateSize();
@@ -1378,6 +1109,7 @@
         }, 250);
     };
 
+    // ============ إدارة المندوبين ============
     window.addNewDriver = async function(event) {
         const email = document.getElementById('driverEmail').value.trim().toLowerCase();
         const password = document.getElementById('driverPassword').value;
@@ -1391,11 +1123,7 @@
         try {
             await createUserWithEmailAndPassword(driverCreatorAuth, email, password);
             await signOut(driverCreatorAuth);
-            await setDoc(doc(db, "delivery_drivers", email), {
-                email: email, name: name, phone: phone || '',
-                active: true, online: false,
-                createdAt: serverTimestamp()
-            });
+            await setDoc(doc(db, "delivery_drivers", email), { email: email, name: name, phone: phone || '', active: true, online: false, createdAt: serverTimestamp() });
             alert('✅ تم إنشاء حساب المندوب بنجاح!\n\n📧 الإيميل: ' + email + '\n🔗 رابط الدخول: delivery-login.html');
             document.getElementById('driverEmail').value = '';
             document.getElementById('driverPassword').value = '';
@@ -1404,13 +1132,11 @@
             loadDriversList();
         } catch (error) {
             let msg = error.message;
-            if (error.code === 'auth/email-already-in-use') msg = 'هذا الإيميل مستخدم بالفعل في Firebase Auth\n\n💡 لحذفه: Firebase Console → Authentication → Users';
+            if (error.code === 'auth/email-already-in-use') msg = 'هذا الإيميل مستخدم بالفعل في Firebase Auth';
             else if (error.code === 'auth/invalid-email') msg = 'الإيميل غير صحيح';
             else if (error.code === 'auth/weak-password') msg = 'كلمة المرور ضعيفة جداً';
             alert('❌ خطأ: ' + msg);
-        } finally {
-            btn.innerText = originalText; btn.disabled = false;
-        }
+        } finally { btn.innerText = originalText; btn.disabled = false; }
     };
 
     async function loadDriversList() {
@@ -1418,10 +1144,7 @@
         if (!container) return;
         try {
             const snapshot = await getDocs(collection(db, "delivery_drivers"));
-            if (snapshot.empty) {
-                container.innerHTML = '<p style="text-align:center; color:#999; font-weight:600;">ما في مندوبين حالياً. أضف أول مندوب فوق.</p>';
-                return;
-            }
+            if (snapshot.empty) { container.innerHTML = '<p style="text-align:center; color:#999; font-weight:600;">ما في مندوبين حالياً. أضف أول مندوب فوق.</p>'; return; }
             container.innerHTML = '';
             snapshot.forEach(docSnap => {
                 const d = docSnap.data();
@@ -1432,45 +1155,30 @@
                 div.className = 'driver-item';
                 div.innerHTML = `
                     <div class="driver-info-block">
-                        <div class="driver-name-display">
-                            🚚 ${d.name || 'مندوب'}
-                            ${isActive ? '<span class="driver-active-badge">نشط</span>' : '<span class="driver-inactive-badge">موقوف</span>'}
-                            ${isOnline ? '<span class="driver-online-badge">🟢 متصل</span>' : ''}
-                        </div>
+                        <div class="driver-name-display">🚚 ${d.name || 'مندوب'} ${isActive ? '<span class="driver-active-badge">نشط</span>' : '<span class="driver-inactive-badge">موقوف</span>'} ${isOnline ? '<span class="driver-online-badge">🟢 متصل</span>' : ''}</div>
                         <div class="driver-email-display">📧 ${docSnap.id}${d.phone ? ' • 📱 ' + d.phone : ''}</div>
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button onclick="toggleDriverActive('${docSnap.id}', ${isActive})"
-                            style="background:${isActive ? '#ffc107' : '#28a745'}; color:${isActive ? '#4a1118' : '#fff'}; border:none; padding:8px 15px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:12px; font-family:'Cairo';">
-                            ${isActive ? '⏸️ إيقاف' : '▶️ تفعيل'}
-                        </button>
-                        <button onclick="deleteDriver('${docSnap.id}')" class="btn-delete" style="padding:8px 15px; font-size:12px;">
-                            حذف 🗑️
-                        </button>
+                        <button onclick="toggleDriverActive('${docSnap.id}', ${isActive})" style="background:${isActive ? '#ffc107' : '#28a745'}; color:${isActive ? '#4a1118' : '#fff'}; border:none; padding:8px 15px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:12px; font-family:'Cairo';">${isActive ? '⏸️ إيقاف' : '▶️ تفعيل'}</button>
+                        <button onclick="deleteDriver('${docSnap.id}')" class="btn-delete" style="padding:8px 15px; font-size:12px;">حذف 🗑️</button>
                     </div>
                 `;
                 container.appendChild(div);
             });
-        } catch (e) {
-            container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
-        }
+        } catch (e) { container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>'; }
     }
 
     window.toggleDriverActive = async function(email, currentlyActive) {
         const newState = !currentlyActive;
         if (!confirm(newState ? `تفعيل حساب ${email}؟` : `إيقاف حساب ${email}؟`)) return;
-        try {
-            await updateDoc(doc(db, "delivery_drivers", email), { active: newState });
-            loadDriversList();
-        } catch (e) { alert('خطأ: ' + e.message); }
+        try { await updateDoc(doc(db, "delivery_drivers", email), { active: newState }); loadDriversList(); }
+        catch (e) { alert('خطأ: ' + e.message); }
     };
 
     window.deleteDriver = async function(email) {
         if (!confirm(`⚠️ حذف المندوب ${email}؟\n\nملاحظة: حساب الدخول لن يُحذف من Firebase Auth تلقائياً.`)) return;
-        try {
-            await deleteDoc(doc(db, "delivery_drivers", email));
-            loadDriversList();
-        } catch (e) { alert('خطأ: ' + e.message); }
+        try { await deleteDoc(doc(db, "delivery_drivers", email)); loadDriversList(); }
+        catch (e) { alert('خطأ: ' + e.message); }
     };
 
     async function loadCategoryRenames() {
@@ -1479,7 +1187,6 @@
         try {
             const mainCats = new Set();
             const subCats = new Map();
-            
             const response = await fetch('products.csv');
             const buf = await response.arrayBuffer();
             const txt = new TextDecoder('utf-8').decode(buf);
@@ -1489,89 +1196,36 @@
                 if (parts.length >= 5) {
                     const main = (parts[3] || '').trim() || 'غير مصنف';
                     const sub = (parts[4] || '').trim() || 'غير مصنف';
-                    if (main && main !== 'اسم المادة') {
-                        mainCats.add(main);
-                        if (!subCats.has(main)) subCats.set(main, new Set());
-                        subCats.get(main).add(sub);
-                    }
+                    if (main && main !== 'اسم المادة') { mainCats.add(main); if (!subCats.has(main)) subCats.set(main, new Set()); subCats.get(main).add(sub); }
                 }
             });
-            
             try {
                 const cs = await getDocs(collection(db, "custom_products"));
-                cs.forEach(d => {
-                    const cd = d.data();
-                    if (cd.mainCategory && cd.subCategory) {
-                        mainCats.add(cd.mainCategory);
-                        if (!subCats.has(cd.mainCategory)) subCats.set(cd.mainCategory, new Set());
-                        subCats.get(cd.mainCategory).add(cd.subCategory);
-                    }
-                });
+                cs.forEach(d => { const cd = d.data(); if (cd.mainCategory && cd.subCategory) { mainCats.add(cd.mainCategory); if (!subCats.has(cd.mainCategory)) subCats.set(cd.mainCategory, new Set()); subCats.get(cd.mainCategory).add(cd.subCategory); } });
             } catch(e) {}
-            
             const renames = {};
-            try {
-                const renSnap = await getDocs(collection(db, "category_renames"));
-                renSnap.forEach(d => { renames[d.id] = d.data(); });
-            } catch(e) {}
-            
+            try { const renSnap = await getDocs(collection(db, "category_renames")); renSnap.forEach(d => { renames[d.id] = d.data(); }); } catch(e) {}
             let html = '';
             const sortedMain = Array.from(mainCats).sort();
-            
-            if (sortedMain.length === 0) {
-                container.innerHTML = '<p style="text-align:center; color:#999;">ما في مجموعات</p>';
-                return;
-            }
-            
+            if (sortedMain.length === 0) { container.innerHTML = '<p style="text-align:center; color:#999;">ما في مجموعات</p>'; return; }
             sortedMain.forEach(main => {
                 const mainKey = 'main__' + encodeURIComponent(main);
                 const mainDisplay = renames[mainKey]?.displayName || main;
                 const isRenamed = renames[mainKey]?.displayName ? ' <span style="background:#28a745;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;">معدّل</span>' : '';
-                
-                html += `
-                    <div style="margin-bottom:15px; padding:12px; background:#fff; border:1.5px solid var(--gold); border-radius:8px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-                            <div>
-                                <strong style="color:var(--wine); font-size:15px;">📁 ${mainDisplay}${isRenamed}</strong>
-                                ${mainDisplay !== main ? `<div style="font-size:11px; color:#777; margin-top:2px;">الأصلي: ${main}</div>` : ''}
-                            </div>
-                            <button onclick="renameCategory('main', '${main.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" 
-                                style="background:var(--wine); color:var(--gold); border:none; padding:6px 14px; border-radius:50px; cursor:pointer; font-weight:700; font-size:12px; font-family:'Cairo';">
-                                ✏️ تعديل
-                            </button>
-                        </div>
-                `;
-                
+                html += `<div style="margin-bottom:15px; padding:12px; background:#fff; border:1.5px solid var(--gold); border-radius:8px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;"><div><strong style="color:var(--wine); font-size:15px;">📁 ${mainDisplay}${isRenamed}</strong>${mainDisplay !== main ? `<div style="font-size:11px; color:#777; margin-top:2px;">الأصلي: ${main}</div>` : ''}</div><button onclick="renameCategory('main', '${main.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" style="background:var(--wine); color:var(--gold); border:none; padding:6px 14px; border-radius:50px; cursor:pointer; font-weight:700; font-size:12px; font-family:'Cairo';">✏️ تعديل</button></div>`;
                 const subs = subCats.get(main);
                 if (subs && subs.size > 0) {
                     Array.from(subs).sort().forEach(sub => {
                         const subKey = 'sub__' + encodeURIComponent(sub);
                         const subDisplay = renames[subKey]?.displayName || sub;
                         const subIsRenamed = renames[subKey]?.displayName ? ' <span style="background:#28a745;color:#fff;padding:1px 6px;border-radius:20px;font-size:9px;">معدّل</span>' : '';
-                        
-                        html += `
-                            <div style="padding:6px 10px; margin-right:15px; border-right:2px dashed var(--gold); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                                <div>
-                                    <span style="color:#555; font-size:13px;">↳ ${subDisplay}${subIsRenamed}</span>
-                                    ${subDisplay !== sub ? `<div style="font-size:10px; color:#999;">الأصلي: ${sub}</div>` : ''}
-                                </div>
-                                <button onclick="renameCategory('sub', '${sub.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" 
-                                    style="background:transparent; color:var(--wine); border:1.5px solid var(--wine); padding:4px 10px; border-radius:50px; cursor:pointer; font-weight:700; font-size:11px; font-family:'Cairo';">
-                                    ✏️
-                                </button>
-                            </div>
-                        `;
+                        html += `<div style="padding:6px 10px; margin-right:15px; border-right:2px dashed var(--gold); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><span style="color:#555; font-size:13px;">↳ ${subDisplay}${subIsRenamed}</span>${subDisplay !== sub ? `<div style="font-size:10px; color:#999;">الأصلي: ${sub}</div>` : ''}</div><button onclick="renameCategory('sub', '${sub.replace(/'/g, "\\'").replace(/\\/g, '\\\\')}')" style="background:transparent; color:var(--wine); border:1.5px solid var(--wine); padding:4px 10px; border-radius:50px; cursor:pointer; font-weight:700; font-size:11px; font-family:'Cairo';">✏️</button></div>`;
                     });
                 }
-                
                 html += '</div>';
             });
-            
             container.innerHTML = html;
-        } catch(e) {
-            console.error('خطأ في loadCategoryRenames:', e);
-            container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>';
-        }
+        } catch(e) { container.innerHTML = '<p style="color:red;">خطأ: ' + e.message + '</p>'; }
     }
 
     window.renameCategory = async function(type, originalName) {
@@ -1579,94 +1233,170 @@
             const docId = type + '__' + encodeURIComponent(originalName);
             const docSnap = await getDoc(doc(db, "category_renames", docId));
             const currentDisplay = docSnap.exists() ? docSnap.data().displayName : originalName;
-            
             const typeLabel = type === 'main' ? 'المجموعة الرئيسية' : 'المجموعة الفرعية';
             const newName = prompt(`✏️ تعديل اسم ${typeLabel}:\n\nالاسم الأصلي: ${originalName}\nالاسم الحالي: ${currentDisplay}\n\nاكتب الاسم الجديد (أو اتركه فاضي لإرجاع الاسم الأصلي):`, currentDisplay);
-            
             if (newName === null) return;
-            
-            if (newName.trim() === '' || newName.trim() === originalName) {
-                await deleteDoc(doc(db, "category_renames", docId));
-                alert('✅ تم إرجاع الاسم الأصلي');
-            } else {
-                await setDoc(doc(db, "category_renames", docId), {
-                    type: type,
-                    originalName: originalName,
-                    displayName: newName.trim(),
-                    updatedAt: serverTimestamp()
-                });
-                alert('✅ تم حفظ الاسم الجديد:\n' + newName.trim());
-            }
-            
+            if (newName.trim() === '' || newName.trim() === originalName) { await deleteDoc(doc(db, "category_renames", docId)); alert('✅ تم إرجاع الاسم الأصلي'); }
+            else { await setDoc(doc(db, "category_renames", docId), { type: type, originalName: originalName, displayName: newName.trim(), updatedAt: serverTimestamp() }); alert('✅ تم حفظ الاسم الجديد:\n' + newName.trim()); }
             loadCategoryRenames();
-        } catch(e) {
-            alert('خطأ: ' + e.message);
+        } catch(e) { alert('خطأ: ' + e.message); }
+    };
+
+    // ============ إدارة الحسابات الإدارية ============
+    window.updateMyAdminCredentials = async function(event) {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const newEmail = document.getElementById('myNewEmail').value.trim().toLowerCase();
+        const newPassword = document.getElementById('myNewPassword').value;
+        const currentPassword = document.getElementById('myCurrentPassword').value;
+
+        if (!currentPassword) { alert('⚠️ أدخل كلمة المرور الحالية للتأكيد'); return; }
+        if (!newEmail && !newPassword) { alert('⚠️ أدخل إيميل جديد أو كلمة مرور جديدة'); return; }
+        if (newPassword && newPassword.length < 6) { alert('⚠️ كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل'); return; }
+        if (newEmail && newEmail === user.email && !newPassword) { alert('⚠️ الإيميل الجديد مطابق للحالي'); return; }
+
+        const btn = event.target;
+        const orig = btn.innerText;
+        btn.innerText = 'جاري التحقق...'; btn.disabled = true;
+
+        try {
+            const cred = EmailAuthProvider.credential(user.email, currentPassword);
+            await reauthenticateWithCredential(user, cred);
+
+            const oldEmail = user.email;
+
+            // 1) إذا تغيير إيميل → إنشاء وثيقة الإيميل الجديد أولاً
+            if (newEmail && newEmail !== oldEmail) {
+                let oldData = {};
+                try { const oldDoc = await getDoc(doc(db, "admins", oldEmail)); if (oldDoc.exists()) oldData = oldDoc.data(); } catch(e) {}
+
+                btn.innerText = 'جاري إنشاء وثيقة الإيميل الجديد...';
+                await setDoc(doc(db, "admins", newEmail), {
+                    ...oldData, email: newEmail,
+                    name: oldData.name || document.getElementById('adminNameDisplay').innerText || 'مدير',
+                    role: 'superAdmin',
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                btn.innerText = 'جاري تغيير الإيميل...';
+                try { await updateEmail(user, newEmail); }
+                catch (emailErr) {
+                    try { await deleteDoc(doc(db, "admins", newEmail)); } catch(e) {}
+                    throw emailErr;
+                }
+
+                try { await deleteDoc(doc(db, "admins", oldEmail)); } catch(e) {}
+                try { await deleteDoc(doc(db, "removed_admins", newEmail)); } catch(e) {}
+            }
+
+            // 2) تغيير كلمة المرور
+            if (newPassword) {
+                btn.innerText = 'جاري تغيير كلمة المرور...';
+                await updatePassword(user, newPassword);
+            }
+
+            alert('✅ تم تحديث بيانات حسابك بنجاح!\n' +
+                  (newEmail ? `📧 الإيميل الجديد: ${newEmail}\n` : '') +
+                  (newPassword ? '🔑 تم تغيير كلمة المرور\n' : '') +
+                  '\nسيتم إعادة تحميل الصفحة...');
+            setTimeout(() => location.reload(), 2000);
+        } catch(err) {
+            let msg = err.message;
+            if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'كلمة المرور الحالية غير صحيحة';
+            else if (err.code === 'auth/email-already-in-use') msg = 'الإيميل الجديد مستخدم بالفعل في Firebase Auth';
+            else if (err.code === 'auth/requires-recent-login') msg = 'يرجى تسجيل الخروج والدخول مجدداً ثم المحاولة';
+            else if (err.code === 'auth/invalid-email') msg = 'الإيميل الجديد غير صحيح';
+            alert('❌ خطأ: ' + msg);
+            btn.innerText = orig; btn.disabled = false;
         }
     };
 
-    // ═══════════ 👑 إدارة الحسابات الإدارية ═══════════
     window.addAdminAccount = async function(event) {
-        if (!auth.currentUser || auth.currentUser.email !== SUPER_ADMIN_EMAIL) {
-            alert('⛔ هذه الصلاحية لـ admin@dheeb.com فقط');
-            return;
-        }
+        const user = auth.currentUser;
+        if (!user) return;
+        const isSuper = await isSuperAdminUser(user);
+        if (!isSuper) { alert('⛔ هذه الصلاحية للـ Super Admin فقط'); return; }
+
         const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+        const password = document.getElementById('newAdminPassword').value;
         const name = document.getElementById('newAdminName').value.trim();
+
         if (!email) { alert('⚠️ أدخل الإيميل'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('⚠️ الإيميل غير صحيح'); return; }
-        if (email === SUPER_ADMIN_EMAIL) { alert('⚠️ هذا إيميلك أنت (Super Admin)'); return; }
+        if (!password || password.length < 6) { alert('⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+        if (email === user.email) { alert('⚠️ هذا إيميلك الحالي'); return; }
 
         const btn = event.target;
         const original = btn.innerText;
-        btn.innerText = 'جاري الإضافة...';
-        btn.disabled = true;
+        btn.innerText = 'جاري الإنشاء...'; btn.disabled = true;
 
         try {
-            const existing = await getDoc(doc(db, "admins", email));
-            if (existing.exists()) {
-                alert('⚠️ هذا الإيميل موجود مسبقاً في قائمة الإداريين');
-                return;
-            }
+            await createUserWithEmailAndPassword(adminCreatorAuth, email, password);
+            await signOut(adminCreatorAuth);
+
+            try { await deleteDoc(doc(db, "removed_admins", email)); } catch(e) {}
+
             await setDoc(doc(db, "admins", email), {
                 email: email,
                 name: name || email,
                 role: 'admin',
-                addedBy: auth.currentUser.email,
+                addedBy: user.email,
                 createdAt: serverTimestamp()
             });
-            alert('✅ تمت الإضافة بنجاح!\n\n📧 ' + email + '\n\n⚠️ تأكد أن هذا الإيميل عنده حساب دخول (Firebase Auth).');
+
+            alert('✅ تم إنشاء الحساب الإداري بنجاح!\n📧 ' + email + '\n🔑 كلمة المرور: (اللي حددتها)');
             document.getElementById('newAdminEmail').value = '';
+            document.getElementById('newAdminPassword').value = '';
             document.getElementById('newAdminName').value = '';
             loadAdminsList();
         } catch (err) {
-            alert('❌ خطأ: ' + err.message);
-        } finally {
-            btn.innerText = original;
-            btn.disabled = false;
-        }
+            let msg = err.message;
+            if (err.code === 'auth/email-already-in-use') msg = 'هذا الإيميل مستخدم بالفعل في Firebase Auth';
+            else if (err.code === 'auth/invalid-email') msg = 'الإيميل غير صحيح';
+            else if (err.code === 'auth/weak-password') msg = 'كلمة المرور ضعيفة جداً';
+            alert('❌ خطأ: ' + msg);
+        } finally { btn.innerText = original; btn.disabled = false; }
     };
 
     window.removeAdminAccount = async function(email) {
-        if (!auth.currentUser || auth.currentUser.email !== SUPER_ADMIN_EMAIL) {
-            alert('⛔ هذه الصلاحية لـ admin@dheeb.com فقط');
-            return;
-        }
-        if (email === SUPER_ADMIN_EMAIL) {
-            alert('⚠️ ما فيك تحذف Super Admin');
-            return;
-        }
-        if (LEGACY_ADMIN_EMAILS.includes(email)) {
-            alert('⚠️ هذا إداري دائم (legacy) — لحذفه نهائياً لازم تعدّل قواعد Firestore.');
-            return;
-        }
-        if (!confirm(`⚠️ حذف الحساب الإداري ${email}?\n\nلن يستطيع الدخول على لوحة التحكم بعدها.`)) return;
+        const user = auth.currentUser;
+        if (!user) return;
+        const isSuper = await isSuperAdminUser(user);
+        if (!isSuper) { alert('⛔ هذه الصلاحية للـ Super Admin فقط'); return; }
+        if (email === user.email) { alert('⚠️ ما فيك تحذف حسابك الحالي'); return; }
+        if (!confirm(`⚠️ حذف الحساب الإداري ${email}؟\nلن يستطيع الدخول للوحة التحكم بعدها.`)) return;
         try {
-            await deleteDoc(doc(db, "admins", email));
-            alert('✅ تم الحذف');
+            if (LEGACY_ADMIN_EMAILS.includes(email)) {
+                await setDoc(doc(db, "removed_admins", email), { email: email, removedBy: user.email, removedAt: serverTimestamp() });
+            }
+            try { await deleteDoc(doc(db, "admins", email)); } catch(e) {}
+            alert('✅ تم حذف الحساب الإداري');
             loadAdminsList();
-        } catch (err) {
-            alert('❌ خطأ: ' + err.message);
+        } catch (err) { alert('❌ خطأ: ' + err.message); }
+    };
+
+    window.resetAdminPassword = async function(email) {
+        if (!confirm(`إرسال رابط إعادة تعيين كلمة المرور إلى ${email}؟`)) return;
+        try {
+            await sendPasswordResetEmail(auth, email);
+            alert('✅ تم إرسال رابط إعادة تعيين كلمة المرور إلى:\n' + email);
+        } catch(err) {
+            let msg = err.message;
+            if (err.code === 'auth/user-not-found') msg = 'هذا الإيميل غير مسجل في Firebase Auth';
+            else if (err.code === 'auth/invalid-email') msg = 'الإيميل غير صحيح';
+            alert('❌ خطأ: ' + msg);
         }
+    };
+
+    window.renameAdminAccount = async function(email, currentName) {
+        const newName = prompt('اكتب الاسم الجديد للإداري:', currentName || '');
+        if (newName === null) return;
+        try {
+            await setDoc(doc(db, "admins", email), { name: newName.trim() || email }, { merge: true });
+            alert('✅ تم تعديل الاسم');
+            loadAdminsList();
+        } catch(err) { alert('❌ خطأ: ' + err.message); }
     };
 
     async function loadAdminsList() {
@@ -1674,25 +1404,33 @@
         if (!container) return;
         try {
             const snap = await getDocs(collection(db, "admins"));
+            const removedSnap = await getDocs(collection(db, "removed_admins"));
+            const removedSet = new Set();
+            removedSnap.forEach(d => removedSet.add(d.id));
+
             const admins = [];
             const seen = new Set();
 
-            admins.push({ email: SUPER_ADMIN_EMAIL, name: 'شهاب الحمدان', role: 'superAdmin', permanent: true });
-            seen.add(SUPER_ADMIN_EMAIL);
+            snap.forEach(docSnap => {
+                if (!seen.has(docSnap.id) && !removedSet.has(docSnap.id)) {
+                    const d = docSnap.data();
+                    admins.push({ email: docSnap.id, name: d.name || docSnap.id, role: d.role || 'admin', isSuper: d.role === 'superAdmin', legacy: false });
+                    seen.add(docSnap.id);
+                }
+            });
 
             for (const email of LEGACY_ADMIN_EMAILS) {
-                if (!seen.has(email)) {
-                    admins.push({ email, name: LEGACY_ADMIN_NAMES[email] || email, role: 'admin', permanent: true, legacy: true });
+                if (!seen.has(email) && !removedSet.has(email)) {
+                    admins.push({ email, name: LEGACY_ADMIN_NAMES[email] || email, role: 'admin', isSuper: false, legacy: true });
                     seen.add(email);
                 }
             }
 
-            snap.forEach(docSnap => {
-                if (!seen.has(docSnap.id)) {
-                    const d = docSnap.data();
-                    admins.push({ email: docSnap.id, name: d.name || docSnap.id, role: d.role || 'admin', permanent: false });
-                    seen.add(docSnap.id);
-                }
+            admins.sort((a, b) => {
+                const aS = a.isSuper ? 0 : 1;
+                const bS = b.isSuper ? 0 : 1;
+                if (aS !== bS) return aS - bS;
+                return (a.name || '').localeCompare(b.name || '');
             });
 
             container.innerHTML = '';
@@ -1700,20 +1438,28 @@
                 const div = document.createElement('div');
                 div.className = 'driver-item';
                 let badge = '';
-                if (admin.role === 'superAdmin') badge = '<span class="driver-active-badge" style="background:#ff9800;">👑 Super Admin</span>';
-                else if (admin.legacy) badge = '<span class="driver-active-badge" style="background:#6c757d;">🔒 دائم</span>';
+                if (admin.isSuper) badge = '<span class="driver-active-badge" style="background:#ff9800;">👑 Super Admin</span>';
+                else if (admin.legacy) badge = '<span class="driver-active-badge" style="background:#6c757d;">🛡️ إداري</span>';
                 else badge = '<span class="driver-active-badge" style="background:#17a2b8;">🛡️ Admin</span>';
 
-                const deleteBtn = admin.permanent
-                    ? '<span style="color:#ff9800; font-weight:700; font-size:12px;">🔒 محمي</span>'
-                    : `<button onclick="removeAdminAccount('${admin.email.replace(/'/g, "\\'")}')" class="btn-delete" style="padding:8px 15px; font-size:12px;">حذف 🗑️</button>`;
+                const isSelf = auth.currentUser && admin.email === auth.currentUser.email;
+                let actionsHtml = '';
+                if (isSelf && admin.isSuper) {
+                    actionsHtml = `<span style="color:#ff9800; font-weight:700; font-size:12px;">👑 حسابك الحالي</span>`;
+                } else {
+                    actionsHtml = `
+                        <button onclick="renameAdminAccount('${admin.email.replace(/'/g, "\\'")}', '${(admin.name || '').replace(/'/g, "\\'")}')" style="background:#17a2b8; color:#fff; border:none; padding:8px 12px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:12px; font-family:'Cairo';">✏️ اسم</button>
+                        <button onclick="resetAdminPassword('${admin.email.replace(/'/g, "\\'")}')" style="background:#ff9800; color:#fff; border:none; padding:8px 12px; border-radius:50px; cursor:pointer; font-weight:bold; font-size:12px; font-family:'Cairo';">🔑 باسورد</button>
+                        <button onclick="removeAdminAccount('${admin.email.replace(/'/g, "\\'")}')" class="btn-delete" style="padding:8px 12px; font-size:12px;">حذف 🗑️</button>
+                    `;
+                }
 
                 div.innerHTML = `
                     <div class="driver-info-block">
-                        <div class="driver-name-display">${admin.role === 'superAdmin' ? '👑' : '🛡️'} ${admin.name || admin.email} ${badge}</div>
+                        <div class="driver-name-display">${admin.isSuper ? '👑' : '🛡️'} ${admin.name || admin.email} ${badge}</div>
                         <div class="driver-email-display">📧 ${admin.email}</div>
                     </div>
-                    ${deleteBtn}
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">${actionsHtml}</div>
                 `;
                 container.appendChild(div);
             });
