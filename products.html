@@ -16,8 +16,11 @@ body { background-color: var(--bg-cream); font-family: 'Cairo', sans-serif; marg
 .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
 @media(min-width: 1024px) { .products-grid { grid-template-columns: repeat(8, 1fr); gap: 10px; } }
+
 .product-card { position: relative; background: var(--card-cream); border-radius: 8px; box-shadow: 0 3px 10px rgba(61,12,19,0.1); padding: 6px 4px; text-align: center; border: 1px solid var(--gold); border-top: 2px solid var(--bg-wine); }
-.product-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; margin-bottom: 4px; border-radius: 5px; background: #fff; border: 1px solid rgba(201,164,92,0.35); }
+.product-img-wrap { width: 100%; aspect-ratio: 1/1; background: #fff; border-radius: 5px; overflow: hidden; border: 1px solid rgba(201,164,92,0.35); display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box; margin-bottom: 4px; }
+.product-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+
 .edit-btn, .delete-product-btn { position: absolute; top: 4px; border: 1px solid var(--bg-wine); border-radius: 50%; width: 20px; height: 20px; display: none; justify-content: center; align-items: center; cursor: pointer; z-index: 10; font-size: 9px; }
 .edit-btn { left: 4px; background: rgba(252,249,242,0.95); }
 .delete-product-btn { right: 4px; background: #f8d7da; color: #a00000; }
@@ -47,38 +50,133 @@ body { background-color: var(--bg-cream); font-family: 'Cairo', sans-serif; marg
 #imagePreviewLabel { text-align: center; font-size: 11px; font-weight: bold; margin-top: 5px; }
 #removeImageBtn { position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%; background: #dc3545; color: #fff; border: 2px solid #fff; cursor: pointer; }
 
-/* ═══════ الشريط الثابت ═══════ */
-.category-tree { 
+/* ═══════ قوس التصنيفات (Sticky) ═══════ */
+.arc-zone {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--card-cream); 
-    border: 2px solid var(--gold); 
-    border-radius: 12px; 
-    padding: 12px; 
+    background: linear-gradient(180deg, var(--card-cream) 0%, #f5efdf 100%);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 12px 10px 10px;
     margin-bottom: 15px;
-    box-shadow: 0 4px 12px rgba(61,12,19,0.15);
+    box-shadow: 0 6px 25px rgba(61,12,19,0.2), 0 0 0 1px rgba(201,164,92,0.3);
 }
-.all-btn { display: block; width: 100%; padding: 10px; background: var(--bg-wine); color: var(--gold); border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo'; font-weight: 900; font-size: 15px; cursor: pointer; margin-bottom: 10px; }
-.all-btn.active { background: var(--gold); color: var(--bg-wine); }
-.strip-bar { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; scrollbar-width: none; border-bottom: 2px dashed var(--gold); }
-.strip-bar::-webkit-scrollbar { display: none; }
-.sub-strip { border-bottom: none; padding-top: 12px; }
-.cat-pill { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #fdfaf3; color: var(--bg-wine); border: 2px solid var(--gold); border-radius: 20px; font-family: 'Cairo'; font-weight: 900; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
-.cat-pill.active { background: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
-.pill-name { cursor: pointer; }
-.pill-name:hover { text-decoration: underline; }
-.pencil, .move-icon, .del-icon { display: none; cursor: pointer; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
-.admin-visible .pencil, .admin-visible .move-icon, .admin-visible .del-icon { display: inline-flex; }
-.pencil { background: rgba(201,164,92,0.4); }
-.pencil:hover { background: rgba(201,164,92,0.9); }
-.move-icon { background: rgba(66,133,244,0.3); color: #4285f4; font-weight: 900; }
-.move-icon:hover { background: #4285f4; color: white; }
-.del-icon { background: rgba(220,53,69,0.3); color: #a00000; font-weight: 900; }
-.del-icon:hover { background: #dc3545; color: white; }
-.add-cat-btn { display: none; padding: 6px 12px; background: transparent; color: var(--bg-wine); border: 1.5px dashed var(--gold); border-radius: 20px; font-family: 'Cairo'; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-.admin-visible .add-cat-btn { display: inline-flex; align-items: center; }
-.add-cat-btn:hover { background: var(--gold); }
+.all-cat-btn {
+    display: block;
+    margin: 0 auto 8px;
+    padding: 9px 30px;
+    background: linear-gradient(145deg, var(--bg-wine), #5a121d);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    font-family: 'Cairo';
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(61,12,19,0.3);
+}
+.all-cat-btn:hover { transform: scale(1.05); }
+.all-cat-btn.active {
+    background: linear-gradient(145deg, var(--gold), #d4b470);
+    color: var(--bg-wine);
+    box-shadow: 0 4px 14px rgba(201,164,92,0.7);
+}
+.arc-strip {
+    display: flex;
+    overflow-x: auto;
+    padding: 35px 15px 12px;
+    gap: 10px;
+    align-items: flex-start;
+    scrollbar-width: none;
+    min-height: 125px;
+}
+.arc-strip::-webkit-scrollbar { display: none; }
+.arc-btn {
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fdfaf3, #f0e8d8);
+    border: 2.5px solid var(--gold);
+    color: var(--bg-wine);
+    font-family: 'Cairo';
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(61,12,19,0.15), inset 0 1px 2px rgba(255,255,255,0.7);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    line-height: 1.15;
+    word-break: break-word;
+    position: relative;
+    transform: translateY(var(--arc-y, 0));
+}
+.arc-btn::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,164,92,0.45);
+    pointer-events: none;
+}
+.arc-btn:hover {
+    transform: translateY(var(--arc-y, 0)) scale(1.08);
+    box-shadow: 0 6px 20px rgba(61,12,19,0.3);
+}
+.arc-btn.active {
+    background: linear-gradient(145deg, #5a121d, var(--bg-wine));
+    color: var(--gold);
+    box-shadow: 0 6px 20px rgba(61,12,19,0.4), 0 0 22px rgba(201,164,92,0.5);
+    transform: translateY(var(--arc-y, 0)) scale(1.05);
+}
+.arc-btn.active::before { border-color: rgba(201,164,92,0.7); }
+.arc-btn .btn-name { pointer-events: none; z-index: 1; }
+.arc-btn .btn-tools { position: absolute; top: -8px; left: -8px; display: none; gap: 2px; z-index: 10; }
+.admin-visible .arc-btn .btn-tools { display: flex; }
+.btn-tool {
+    width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid white;
+    background: var(--gold); color: white; font-size: 10px; font-weight: bold;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3); padding: 0;
+}
+.btn-tool:hover { background: var(--bg-wine); }
+.btn-tool.del { background: #dc3545; }
+.btn-tool.del:hover { background: #a00000; }
+.btn-tool.move { background: #4285f4; }
+.btn-tool.move:hover { background: #2a5fc9; }
+.add-arc-btn {
+    flex-shrink: 0; width: 82px; height: 82px; border-radius: 50%;
+    background: transparent; border: 2.5px dashed var(--gold); color: var(--bg-wine);
+    font-family: 'Cairo'; font-weight: 900; font-size: 13px; cursor: pointer;
+    display: none; align-items: center; justify-content: center; text-align: center;
+    padding: 8px; transform: translateY(var(--arc-y, 0)); transition: 0.3s;
+}
+.admin-visible .add-arc-btn { display: flex; }
+.add-arc-btn:hover { background: var(--gold); color: white; }
+.sub-zone {
+    margin-top: 8px; padding-top: 10px;
+    border-top: 2px dashed var(--gold);
+    animation: slideDown 0.35s ease-out;
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.sub-zone .arc-strip { padding: 30px 12px 8px; min-height: 105px; gap: 8px; }
+.sub-zone .arc-btn,
+.sub-zone .add-arc-btn { width: 68px; height: 68px; font-size: 11px; padding: 6px; }
+@media (max-width: 500px) {
+    .arc-btn, .add-arc-btn { width: 70px; height: 70px; font-size: 11px; }
+    .arc-strip { padding: 32px 10px 10px; gap: 8px; min-height: 110px; }
+    .sub-zone .arc-btn, .sub-zone .add-arc-btn { width: 60px; height: 60px; font-size: 10px; }
+    .all-cat-btn { font-size: 14px; padding: 8px 24px; }
+}
 </style>
 </head>
 <body>
@@ -88,7 +186,15 @@ body { background-color: var(--bg-cream); font-family: 'Cairo', sans-serif; marg
 </div>
 
 <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتجك المفضل...">
-<div class="category-tree" id="categoryTree"></div>
+
+<div class="arc-zone">
+    <button class="all-cat-btn" id="allCatBtn">🌐 كل المنتجات</button>
+    <div class="arc-strip" id="mainArc"></div>
+    <div class="sub-zone hidden" id="subZone">
+        <div class="arc-strip" id="subArc"></div>
+    </div>
+</div>
+
 <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
 <div class="products-grid" id="productsGrid"></div>
 
@@ -242,95 +348,136 @@ async function cleanupDuplicateOverrides() {
             }
         }
         if (deleted > 0) console.log(`✅ تم حذف ${deleted} مستند مكرر`);
-    } catch(e) { console.warn('Cleanup error:', e); }
+    } catch(e) {}
 }
 
-// ═══════ الشريط الثابت ═══════
-function renderCategoryTree() {
-    const c = document.getElementById('categoryTree');
-    if (!c) return;
-    c.innerHTML = '';
-
-    const allBtn = document.createElement('button');
-    allBtn.className = 'all-btn' + (currentMainCategory === 'الكل' ? ' active' : '');
-    allBtn.textContent = '🌐 كل المنتجات';
-    allBtn.onclick = () => { currentMainCategory = 'الكل'; currentSubCategory = null; renderCategoryTree(); applyFilters(); };
-    c.appendChild(allBtn);
-
-    const mainBar = document.createElement('div');
-    mainBar.className = 'strip-bar';
-    const sortedMains = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
-
-    sortedMains.forEach(main => {
-        const pill = document.createElement('div');
-        pill.className = 'cat-pill' + (currentMainCategory === main.name ? ' active' : '');
-        const name = document.createElement('span');
-        name.className = 'pill-name';
-        name.textContent = main.name;
-        name.onclick = () => { currentMainCategory = main.name; currentSubCategory = null; renderCategoryTree(); applyFilters(); };
-        pill.appendChild(name);
-        const pencil = document.createElement('span');
-        pencil.className = 'pencil'; pencil.textContent = '✏️';
-        pencil.title = 'تعديل الاسم';
-        pencil.onclick = (e) => { e.stopPropagation(); renameMain(main.name); };
-        pill.appendChild(pencil);
-        const del = document.createElement('span');
-        del.className = 'del-icon'; del.textContent = '×';
-        del.title = 'حذف المجموعة';
-        del.onclick = (e) => { e.stopPropagation(); deleteMain(main); };
-        pill.appendChild(del);
-        mainBar.appendChild(pill);
+// ═══════ رسم قوس التصنيفات ═══════
+function applyArcOffsets(container) {
+    const buttons = [...container.querySelectorAll('.arc-btn, .add-arc-btn')];
+    const n = buttons.length;
+    if (n < 3) {
+        buttons.forEach(el => el.style.setProperty('--arc-y', '0px'));
+        return;
+    }
+    const mid = (n - 1) / 2;
+    const maxDist = mid;
+    buttons.forEach((el, i) => {
+        const dist = Math.abs(i - mid);
+        const offset = (dist / maxDist) * 35;
+        el.style.setProperty('--arc-y', offset + 'px');
     });
-    const addMain = document.createElement('button');
-    addMain.className = 'add-cat-btn';
-    addMain.textContent = '+ إضافة';
-    addMain.onclick = addMainFn;
-    mainBar.appendChild(addMain);
-    c.appendChild(mainBar);
+}
 
+function createArcBtn({ name, isActive, onClick, onRename, onMove, onDelete, showMove, showDelete }) {
+    const btn = document.createElement('div');
+    btn.className = 'arc-btn' + (isActive ? ' active' : '');
+    
+    const nameEl = document.createElement('span');
+    nameEl.className = 'btn-name';
+    nameEl.textContent = name;
+    btn.appendChild(nameEl);
+    
+    const tools = document.createElement('div');
+    tools.className = 'btn-tools';
+    
+    if (onRename) {
+        const t = document.createElement('button');
+        t.className = 'btn-tool'; t.textContent = '✏️'; t.title = 'تعديل الاسم';
+        t.onclick = (e) => { e.stopPropagation(); onRename(); };
+        tools.appendChild(t);
+    }
+    if (showMove && onMove) {
+        const t = document.createElement('button');
+        t.className = 'btn-tool move'; t.textContent = '↔'; t.title = 'نقل';
+        t.onclick = (e) => { e.stopPropagation(); onMove(); };
+        tools.appendChild(t);
+    }
+    if (showDelete && onDelete) {
+        const t = document.createElement('button');
+        t.className = 'btn-tool del'; t.textContent = '×'; t.title = 'حذف';
+        t.onclick = (e) => { e.stopPropagation(); onDelete(); };
+        tools.appendChild(t);
+    }
+    btn.appendChild(tools);
+    
+    btn.addEventListener('click', (e) => {
+        if (e.target === btn || e.target === nameEl) onClick();
+    });
+    return btn;
+}
+
+function renderCategoryTree() {
+    const allBtn = document.getElementById('allCatBtn');
+    const mainArc = document.getElementById('mainArc');
+    const subArc = document.getElementById('subArc');
+    const subZone = document.getElementById('subZone');
+    
+    allBtn.classList.toggle('active', currentMainCategory === 'الكل');
+    allBtn.onclick = () => { currentMainCategory = 'الكل'; currentSubCategory = null; renderCategoryTree(); applyFilters(); };
+    
+    mainArc.innerHTML = '';
+    const sortedMains = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
+    
+    sortedMains.forEach(main => {
+        const btn = createArcBtn({
+            name: main.name,
+            isActive: currentMainCategory === main.name,
+            onClick: () => { currentMainCategory = main.name; currentSubCategory = null; renderCategoryTree(); applyFilters(); },
+            onRename: () => renameMain(main.name),
+            onDelete: () => deleteMain(main),
+            showMove: false,
+            showDelete: true
+        });
+        mainArc.appendChild(btn);
+    });
+    
+    const addMainBtn = document.createElement('button');
+    addMainBtn.className = 'add-arc-btn';
+    addMainBtn.textContent = '+ إضافة';
+    addMainBtn.onclick = addMainFn;
+    mainArc.appendChild(addMainBtn);
+    
+    requestAnimationFrame(() => applyArcOffsets(mainArc));
+    
     if (currentMainCategory !== 'الكل') {
         const main = categoryTree.mains.find(m => m.name === currentMainCategory);
         if (main) {
-            const subBar = document.createElement('div');
-            subBar.className = 'strip-bar sub-strip';
+            subZone.classList.remove('hidden');
+            subArc.innerHTML = '';
             const sortedSubs = [...(main.subs || [])].filter(s => !deletedCategories.has(s.name)).sort((a, b) => (a.order || 0) - (b.order || 0));
+            
             sortedSubs.forEach(sub => {
-                const pill = document.createElement('div');
-                pill.className = 'cat-pill' + (currentSubCategory === sub.name ? ' active' : '');
-                const name = document.createElement('span');
-                name.className = 'pill-name';
-                name.textContent = sub.name;
-                name.onclick = () => { currentSubCategory = sub.name; renderCategoryTree(); applyFilters(); };
-                pill.appendChild(name);
-                const pencil = document.createElement('span');
-                pencil.className = 'pencil'; pencil.textContent = '✏️';
-                pencil.onclick = (e) => { e.stopPropagation(); renameSub(sub.name); };
-                pill.appendChild(pencil);
-                const move = document.createElement('span');
-                move.className = 'move-icon'; move.textContent = '↔';
-                move.title = 'نقل لمجموعة أخرى';
-                move.onclick = (e) => { e.stopPropagation(); moveSubDialog(sub.name, currentMainCategory); };
-                pill.appendChild(move);
-                const del = document.createElement('span');
-                del.className = 'del-icon'; del.textContent = '×';
-                del.title = 'حذف الفرعي';
-                del.onclick = (e) => { e.stopPropagation(); deleteSub(main, sub); };
-                pill.appendChild(del);
-                subBar.appendChild(pill);
+                const btn = createArcBtn({
+                    name: sub.name,
+                    isActive: currentSubCategory === sub.name,
+                    onClick: () => { currentSubCategory = sub.name; renderCategoryTree(); applyFilters(); },
+                    onRename: () => renameSub(sub.name),
+                    onMove: () => moveSubDialog(sub.name, currentMainCategory),
+                    onDelete: () => deleteSub(main, sub),
+                    showMove: true,
+                    showDelete: true
+                });
+                subArc.appendChild(btn);
             });
-            const addSub = document.createElement('button');
-            addSub.className = 'add-cat-btn';
-            addSub.textContent = '+ إضافة';
-            addSub.onclick = () => addSubFn(main);
-            subBar.appendChild(addSub);
-            c.appendChild(subBar);
+            
+            const addSubBtn = document.createElement('button');
+            addSubBtn.className = 'add-arc-btn';
+            addSubBtn.textContent = '+ إضافة';
+            addSubBtn.onclick = () => addSubFn(main);
+            subArc.appendChild(addSubBtn);
+            
+            requestAnimationFrame(() => applyArcOffsets(subArc));
+        } else {
+            subZone.classList.add('hidden');
         }
+    } else {
+        subZone.classList.add('hidden');
     }
 }
 function renderMainCategories() { renderCategoryTree(); }
 function renderSubCategories() { renderCategoryTree(); }
 
-// ═══════ CRUD ═══════
+// ═══════ CRUD التصنيفات ═══════
 async function renameMain(oldName) {
     if (!isAdminUser) return;
     const newName = prompt(`الاسم الجديد للمجموعة "${oldName}":`, oldName);
@@ -454,11 +601,12 @@ function buildTreeFromProducts() {
 }
 async function saveCategoryTree() { await setDoc(doc(db, 'settings', 'category_tree'), categoryTree); }
 
+// ═══════ الفلترة (AND: بحث + مجموعة) ═══════
 function applyFilters() {
     const term = document.getElementById('searchInput').value.trim().toLowerCase();
     displayedProducts = allProducts.filter(p => {
         const dName = p.displayName || p.name;
-        const ms = p.name.toLowerCase().includes(term) || dName.toLowerCase().includes(term);
+        const ms = term === '' || p.name.toLowerCase().includes(term) || dName.toLowerCase().includes(term);
         let mc = false;
         if (currentMainCategory === 'الكل') mc = true;
         else if (currentSubCategory) mc = p.category === currentSubCategory;
@@ -470,6 +618,7 @@ function applyFilters() {
     renderNextBatch();
 }
 
+// ═══════ السلة ═══════
 function updateCartCount() {
     const t = cart.reduce((s, i) => s + Number(i.quantity || 0), 0);
     document.getElementById('cartCount').innerText = t;
@@ -529,6 +678,7 @@ window.addToCart = function(uniqueId, product, btn) {
     }
 };
 
+// ═══════ بطاقة المنتج (صورة مربعة كاملة) ═══════
 function createProductCard(product) {
     const uid = encodeURIComponent(product.name).replace(/%/g, '_').replace(/[^\w-]/g, '');
     const card = document.createElement('div');
@@ -544,7 +694,12 @@ function createProductCard(product) {
     const unit = product.unit || 'قطعة';
     const admBtns = isAdminUser ? `<button class="edit-btn">✏️</button><button class="delete-product-btn">🗑️</button>` : '';
     card.innerHTML = `
-        <div style="position:relative;">${admBtns}<img src="${imgSrc}" data-raw-src="${String(rawImg).replace(/"/g, '&quot;')}" class="product-img" alt="${dName}" loading="lazy"></div>
+        <div style="position:relative;">
+            ${admBtns}
+            <div class="product-img-wrap">
+                <img src="${imgSrc}" data-raw-src="${String(rawImg).replace(/"/g, '&quot;')}" class="product-img" alt="${dName}" loading="lazy">
+            </div>
+        </div>
         <div class="product-name">${dName}</div>
         ${priceHTML}
         <div class="cart-controls">
@@ -942,6 +1097,10 @@ document.addEventListener('visibilitychange', async () => {
             window.openImageUrlModal();
         }, 400);
     } catch(e) {}
+});
+
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.arc-strip').forEach(el => applyArcOffsets(el));
 });
 
 document.getElementById('searchInput').addEventListener('input', applyFilters);
