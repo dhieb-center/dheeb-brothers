@@ -3,118 +3,489 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دخول المندوب - سنتر الذيب</title>
+    <title>بوابة المندوب - سنتر الذيب</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
-        :root { --wine: #4a1118; --gold: #c9a45c; --card-cream: #fcf9f2; }
-        html { background-color: var(--wine); }
-        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; min-height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #2c2c2c; }
-        .login-box { background: var(--card-cream); border: 2px solid var(--gold); border-top: 6px solid var(--wine); border-radius: 18px; padding: 30px 25px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
-        .login-header { text-align: center; margin-bottom: 25px; }
-        .login-header .icon { width: 70px; height: 70px; background: linear-gradient(135deg, #17a2b8, #0e7c8c); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 12px; box-shadow: 0 6px 15px rgba(23, 162, 184, 0.4); border: 3px solid var(--gold); }
-        .login-header h1 { font-family: 'Reem Kufi', sans-serif; color: var(--wine); font-size: 24px; font-weight: 900; margin: 0 0 6px 0; }
-        .login-header p { color: #777; font-size: 14px; margin: 0; font-weight: 600; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; color: var(--wine); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
-        .form-group input { width: 100%; padding: 14px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 600; background: #fff; box-sizing: border-box; transition: 0.2s; color: #2c2c2c; }
-        .form-group input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(74, 17, 24, 0.15); }
-        .btn-login { width: 100%; background: linear-gradient(135deg, var(--wine), #6b1a24); color: var(--gold); border: 2px solid var(--gold); padding: 14px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 8px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.4); }
-        .btn-login:hover:not(:disabled) { background: linear-gradient(135deg, var(--gold), #d4b470); color: var(--wine); }
-        .btn-login:disabled { opacity: 0.6; cursor: wait; }
-        .msg-box { padding: 12px 16px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 16px; display: none; }
-        .msg-box.error { background: #f8d7da; color: #a00000; border: 1.5px solid #dc3545; display: block; }
-        .msg-box.success { background: #d4edda; color: #155724; border: 1.5px solid #28a745; display: block; }
-        .back-link { text-align: center; margin-top: 20px; }
-        .back-link a { color: var(--wine); text-decoration: none; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px; border-radius: 50px; border: 1.5px solid var(--gold); transition: 0.2s; }
-        .back-link a:hover { background: var(--gold); color: var(--wine); }
-        .info-note { background: rgba(201, 164, 92, 0.15); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 12px; font-size: 12px; color: var(--wine); text-align: center; line-height: 1.7; margin-top: 20px; font-weight: 600; }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-        .shake { animation: shake 0.4s ease; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { font-family: 'Cairo', sans-serif; margin: 0; padding: 0; background: #4a1118; color: #2c2c2c; }
+        
+        #loginScreen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 15px; }
+        .login-box { background: #fcf9f2; border: 2px solid #c9a45c; border-top: 5px solid #4a1118; border-radius: 12px; padding: 25px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .login-box h1 { color: #4a1118; font-family: 'Reem Kufi', sans-serif; text-align: center; margin: 0 0 20px; font-size: 24px; }
+        .login-box input { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; font-size: 14px; }
+        .login-box button { width: 100%; padding: 12px; background: #4a1118; color: #c9a45c; border: 1.5px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; }
+        .login-box button:hover { background: #c9a45c; color: #4a1118; }
+        .login-error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; text-align: center; font-weight: 700; display: none; }
+        .login-hint { text-align: center; font-size: 12px; color: #777; margin-top: 12px; }
+        
+        #driverScreen { display: none; flex-direction: column; height: 100vh; overflow: hidden; }
+        .driver-topbar { background: linear-gradient(135deg, #fcf9f2, #f5efdf); border-bottom: 3px solid #c9a45c; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+        .driver-welcome { font-weight: 900; color: #4a1118; font-size: 15px; }
+        .driver-status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #6c757d; color: #fff; margin-right: 8px; margin-top: 4px; }
+        .driver-status.online { background: #28a745; }
+        .driver-status.error { background: #dc3545; }
+        .topbar-btn { background: #4a1118; color: #c9a45c; border: 1.5px solid #c9a45c; padding: 8px 15px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; }
+        
+        .driver-tabs { display: flex; background: #4a1118; border-bottom: 2px solid #c9a45c; flex-shrink: 0; }
+        .driver-tab { flex: 1; padding: 12px; background: transparent; color: #c9a45c; border: none; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; border-bottom: 3px solid transparent; }
+        .driver-tab.active { background: #fcf9f2; color: #4a1118; border-bottom-color: #c9a45c; }
+        
+        .driver-content { flex: 1; position: relative; overflow: hidden; }
+        .driver-panel { display: none; width: 100%; height: 100%; overflow-y: auto; background: #fcf9f2; }
+        .driver-panel.active { display: block; }
+        #panel-orders { padding: 12px; }
+        #driverMap { width: 100%; height: 100%; min-height: 400px; }
+        
+        .order-item { background: #fff; border: 1.5px solid #c9a45c; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .order-item.delivered { background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%); border-color: #28a745; border-right: 4px solid #28a745; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+        .order-name { font-weight: 900; color: #4a1118; font-size: 15px; }
+        .order-status { padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .order-status.delivered { background: #28a745; color: #fff; }
+        .order-status.pending { background: #ffc107; color: #4a1118; }
+        .order-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .order-btn { flex: 1; min-width: 90px; padding: 8px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; text-align: center; display: inline-block; border: none; }
+        .order-btn.nav { background: #4a1118; color: #c9a45c; }
+        .order-btn.wa { background: #25D366; color: #fff; }
+        .order-btn.deliver { background: #28a745; color: #fff; }
+        .deliver-popup-btn { display: inline-block; background: #28a745; color: #fff; padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: 700; font-size: 12px; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; margin-top: 8px; width: 100%; }
+        .empty-msg { text-align: center; color: #999; font-weight: 700; padding: 40px 15px; }
     </style>
 </head>
 <body>
-    <div class="login-box" id="loginBox">
-        <div class="login-header">
-            <div class="icon">🚚</div>
-            <h1>لوحة المندوب</h1>
-            <p>سنتر الذيب - خدمة التوصيل</p>
-        </div>
-        <div id="msgBox" class="msg-box"></div>
-        <form id="loginForm" onsubmit="loginDriver(event)">
-            <div class="form-group">
-                <label>📧 الإيميل:</label>
-                <input type="email" id="email" placeholder="driver@dheeb.com" autocomplete="email" required>
-            </div>
-            <div class="form-group">
-                <label>🔒 كلمة المرور:</label>
-                <input type="password" id="password" placeholder="••••••" autocomplete="current-password" required>
-            </div>
-            <button type="submit" id="loginBtn" class="btn-login">🚚 تسجيل الدخول</button>
-        </form>
-        <div class="info-note">💡 حساب المندوب يُنشأ من لوحة تحكم الأدمن<br>(dashboard.html → إدارة المندوبين)</div>
-        <div class="back-link"><a href="index.html">🏠 العودة للموقع</a></div>
+
+<div id="loginScreen">
+    <div class="login-box">
+        <h1>🚚 بوابة المندوب</h1>
+        <div class="login-error" id="loginError"></div>
+        <input type="email" id="loginEmail" placeholder="الإيميل" autocomplete="email">
+        <input type="password" id="loginPassword" placeholder="كلمة المرور" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleLogin()">
+        <button onclick="handleLogin()">دخول</button>
+        <p class="login-hint">هذه الصفحة للمندوبين فقط</p>
     </div>
+</div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+<div id="driverScreen">
+    <div class="driver-topbar">
+        <div class="driver-welcome">
+            🚚 <span id="driverNameSpan">المندوب</span>
+            <span class="driver-status" id="driverStatus">⚫ جاري التتبع...</span>
+        </div>
+        <button class="topbar-btn" onclick="handleLogout()">🚪 خروج</button>
+    </div>
+    
+    <div class="driver-tabs">
+        <button class="driver-tab active" onclick="switchTab('map')">🗺️ الخريطة</button>
+        <button class="driver-tab" onclick="switchTab('orders')">📦 الطلبات</button>
+    </div>
+    
+    <div class="driver-content">
+        <div class="driver-panel active" id="panel-map"><div id="driverMap"></div></div>
+        <div class="driver-panel" id="panel-orders"><div id="ordersList"><p class="empty-msg">جاري التحميل... ⏳</p></div></div>
+    </div>
+</div>
 
-        const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        function showMsg(text, type) {
-            const box = document.getElementById('msgBox');
-            box.textContent = text;
-            box.className = 'msg-box ' + type;
-            if (type === 'error') {
-                const loginBox = document.getElementById('loginBox');
-                loginBox.classList.add('shake');
-                setTimeout(() => loginBox.classList.remove('shake'), 500);
-            }
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    
+    const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    
+    let currentDriver = null;
+    let driverMap = null;
+    let driverMarker = null;
+    let customerMarkers = [];
+    let watchId = null;
+    let currentLat = null, currentLng = null;
+    let locationUpdateInterval = null;
+    let lastSaveTime = 0;
+    let ordersList = [];
+    let invoicesMap = {};
+    
+    // ═══ LOGIN ═══
+    window.handleLogin = async function() {
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+        const errEl = document.getElementById('loginError');
+        errEl.style.display = 'none';
+        if (!email || !password) { errEl.textContent = '⚠️ أدخل الإيميل وكلمة المرور'; errEl.style.display = 'block'; return; }
+        try { await signInWithEmailAndPassword(auth, email, password); }
+        catch (err) {
+            let msg = '⚠️ الإيميل أو كلمة المرور غلط';
+            if (err.code === 'auth/user-not-found') msg = '⚠️ هذا الإيميل غير مسجل';
+            if (err.code === 'auth/too-many-requests') msg = '⚠️ حاول مرة ثانية بعد شوي';
+            errEl.textContent = msg; errEl.style.display = 'block';
         }
-
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                try {
-                    const driverDoc = await getDoc(doc(db, "delivery_drivers", user.email));
-                    if (driverDoc.exists() && driverDoc.data().active !== false) {
-                        window.location.href = 'delivery.html';
-                    } else {
-                        await signOut(auth);
-                    }
-                } catch(e) {}
+    };
+    
+    window.handleLogout = async function() {
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+        if (locationUpdateInterval) clearInterval(locationUpdateInterval);
+        await signOut(auth);
+        window.location.reload();
+    };
+    
+    window.switchTab = function(tab) {
+        document.querySelectorAll('.driver-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.driver-panel').forEach(p => p.classList.remove('active'));
+        if (tab === 'map') {
+            document.querySelectorAll('.driver-tab')[0].classList.add('active');
+            document.getElementById('panel-map').classList.add('active');
+            if (driverMap) setTimeout(() => driverMap.invalidateSize(), 150);
+        } else {
+            document.querySelectorAll('.driver-tab')[1].classList.add('active');
+            document.getElementById('panel-orders').classList.add('active');
+        }
+    };
+    
+    // ═══ AUTH ═══
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('driverScreen').style.display = 'none';
+            return;
+        }
+        try {
+            const driverDoc = await getDoc(doc(db, "delivery_drivers", user.email));
+            if (!driverDoc.exists()) {
+                await signOut(auth);
+                const errEl = document.getElementById('loginError');
+                errEl.textContent = '⚠️ هذا الحساب ليس حساب مندوب';
+                errEl.style.display = 'block';
+                return;
             }
+            const driverData = driverDoc.data();
+            if (driverData.active === false) {
+                await signOut(auth);
+                const errEl = document.getElementById('loginError');
+                errEl.textContent = '⚠️ حسابك موقوف. راجع الإدارة';
+                errEl.style.display = 'block';
+                return;
+            }
+            currentDriver = { email: user.email, ...driverData };
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('driverScreen').style.display = 'flex';
+            document.getElementById('driverNameSpan').textContent = driverData.name || user.email;
+            startGPSTracking();
+            initDriverMap();
+            await loadInvoices();
+            loadCustomerLocations();
+        } catch (err) {
+            console.error('Auth error:', err);
+            await signOut(auth);
+            const errEl = document.getElementById('loginError');
+            errEl.textContent = '⚠️ خطأ: ' + err.message;
+            errEl.style.display = 'block';
+        }
+    });
+    
+    // ═══ GPS ═══
+    function startGPSTracking() {
+        const statusEl = document.getElementById('driverStatus');
+        if (!navigator.geolocation) {
+            statusEl.textContent = '⚠️ GPS غير مدعوم';
+            statusEl.className = 'driver-status error';
+            return;
+        }
+        watchId = navigator.geolocation.watchPosition(
+            (pos) => {
+                currentLat = pos.coords.latitude;
+                currentLng = pos.coords.longitude;
+                statusEl.textContent = '🟢 GPS شغال';
+                statusEl.className = 'driver-status online';
+                updateDriverMarker();
+                saveLocationToFirestore();
+            },
+            (err) => {
+                statusEl.textContent = '⚠️ GPS: ' + err.message;
+                statusEl.className = 'driver-status error';
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+        );
+        locationUpdateInterval = setInterval(() => {
+            if (currentLat && currentLng) saveLocationToFirestore();
+        }, 30000);
+    }
+    
+    async function saveLocationToFirestore() {
+        if (!currentDriver || !currentLat || !currentLng) return;
+        const now = Date.now();
+        if (now - lastSaveTime < 8000) return;
+        lastSaveTime = now;
+        try {
+            await updateDoc(doc(db, "delivery_drivers", currentDriver.email), {
+                lastLat: currentLat, lastLng: currentLng, lastLocationUpdate: serverTimestamp()
+            });
+        } catch (err) { console.error('Save GPS error:', err); }
+    }
+    
+    // ═══ MAP ═══
+    function initDriverMap() {
+        if (driverMap) return;
+        driverMap = L.map('driverMap').setView([32.7089, 36.5695], 14);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
+        setTimeout(() => driverMap.invalidateSize(), 300);
+    }
+    
+    function updateDriverMarker() {
+        if (!driverMap || !currentLat || !currentLng) return;
+        if (driverMarker) {
+            driverMarker.setLatLng([currentLat, currentLng]);
+        } else {
+            const icon = L.divIcon({
+                html: `<div style="background:#17a2b8;color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:4px solid #fff;box-shadow:0 0 0 6px rgba(23,162,184,0.35);">🚚</div>`,
+                className: 'driver-marker', iconSize: [44, 44], iconAnchor: [22, 22]
+            });
+            driverMarker = L.marker([currentLat, currentLng], { icon, zIndexOffset: 1000 }).addTo(driverMap);
+            driverMarker.bindTooltip('🚚 موقعك', { permanent: true, direction: 'top', offset: [0, -26] });
+            driverMap.setView([currentLat, currentLng], 15);
+        }
+    }
+    
+    // ═══ INVOICES ═══
+    async function loadInvoices() {
+        try {
+            const snap = await getDocs(collection(db, "invoices"));
+            invoicesMap = {};
+            snap.forEach(d => {
+                const data = d.data();
+                if (data.invoiceNumber) invoicesMap[data.invoiceNumber] = data;
+            });
+            console.log('✅ Loaded invoices:', Object.keys(invoicesMap).length);
+        } catch (err) {
+            console.error('⚠️ Load invoices error:', err);
+        }
+    }
+    
+    // ═══ CUSTOMER LOCATIONS ═══
+    function loadCustomerLocations() {
+        onSnapshot(collection(db, "customer_locations"), (snapshot) => {
+            customerMarkers.forEach(m => { try { driverMap.removeLayer(m); } catch(e) {} });
+            customerMarkers = [];
+            ordersList = [];
+            
+            snapshot.forEach(docSnap => {
+                const loc = docSnap.data();
+                const id = docSnap.id;
+                if (!loc.lat || !loc.lng) return;
+                
+                ordersList.push({ id, ...loc });
+                
+                const isDelivered = loc.delivered === true;
+                const customerName = loc.customerName || 'زبون';
+                const customerPhone = loc.customerPhone || '';
+                
+                let icon;
+                if (isDelivered) {
+                    icon = L.divIcon({
+                        html: `<div style="background:#28a745;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 4px 12px rgba(40,167,69,0.7);">✅</div>`,
+                        className: 'customer-marker', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20]
+                    });
+                } else {
+                    icon = L.divIcon({
+                        html: `<div style="background:#c9a45c;color:#4a1118;width:40px;height:40px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`,
+                        className: 'customer-marker', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
+                    });
+                }
+                
+                const marker = L.marker([loc.lat, loc.lng], { icon, zIndexOffset: isDelivered ? 200 : 300 }).addTo(driverMap);
+                marker.bindTooltip((isDelivered ? '✅ ' : '') + customerName, {
+                    permanent: true, direction: 'top',
+                    offset: [0, isDelivered ? -24 : -42]
+                });
+                
+                let waPhone = customerPhone;
+                if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
+                
+                const navOrigin = currentLat && currentLng ? `${currentLat},${currentLng}` : '';
+                const navUrl = navOrigin
+                    ? `https://www.google.com/maps/dir/?api=1&origin=${navOrigin}&destination=${loc.lat},${loc.lng}&travelmode=driving`
+                    : `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}&travelmode=driving`;
+                
+                const invoice = loc.invoiceNumber ? invoicesMap[loc.invoiceNumber] : null;
+                const itemsHtml = buildItemsHtml(invoice);
+                
+                const deliveredInfo = isDelivered
+                    ? `<div style="background:#28a745;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-top:8px;">✅ تم التوصيل</div>`
+                    : '';
+                
+                const deliverBtn = !isDelivered
+                    ? `<button onclick="markDelivered('${id}')" class="deliver-popup-btn">✅ تأكيد التوصيل</button>`
+                    : '';
+                
+                const popupHtml = `
+                    <div style="text-align:center;min-width:250px;font-family:'Cairo',sans-serif;direction:rtl;">
+                        <strong style="color:#4a1118;font-size:15px;">${isDelivered ? '✅' : '👤'} ${customerName}</strong><br>
+                        <span style="font-size:12px;color:#555;">📱 ${customerPhone}</span><br>
+                        ${loc.address ? `<span style="font-size:11px;color:#555;">📍 ${loc.address}</span><br>` : ''}
+                        ${loc.invoiceNumber ? `<span style="font-size:11px;color:#777;">🧾 ${loc.invoiceNumber}</span><br>` : ''}
+                        ${itemsHtml}
+                        ${deliveredInfo}
+                        <div style="margin-top:10px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+                            <a href="https://wa.me/${waPhone}" target="_blank" style="background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">💬 واتساب</a>
+                            <a href="${navUrl}" target="_blank" style="background:#4a1118;color:#c9a45c;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">🗺️ الملاحة</a>
+                        </div>
+                        ${deliverBtn}
+                    </div>
+                `;
+                marker.bindPopup(popupHtml, { maxWidth: 340 });
+                customerMarkers.push(marker);
+            });
+            
+            renderOrdersList();
+        }, (err) => {
+            console.error('Load locations error:', err);
+            const statusEl = document.getElementById('driverStatus');
+            statusEl.textContent = '⚠️ ' + err.message;
+            statusEl.className = 'driver-status error';
         });
-
-        window.loginDriver = async function(event) {
-            event.preventDefault();
-            const email = document.getElementById('email').value.trim().toLowerCase();
-            const password = document.getElementById('password').value;
-            const btn = document.getElementById('loginBtn');
-            if (!email || !password) { showMsg('⚠️ أدخل الإيميل وكلمة المرور', 'error'); return; }
-            btn.disabled = true;
-            btn.innerHTML = '⏳ جاري التحقق...';
-            try {
-                const cred = await signInWithEmailAndPassword(auth, email, password);
-                const driverDoc = await getDoc(doc(db, "delivery_drivers", cred.user.email));
-                if (!driverDoc.exists()) { await signOut(auth); throw new Error('هذا الحساب ليس حساب مندوب. تواصل مع الإدارة.'); }
-                const driverData = driverDoc.data();
-                if (driverData.active === false) { await signOut(auth); throw new Error('حسابك موقوف حالياً. تواصل مع الإدارة.'); }
-                showMsg('✅ تم الدخول بنجاح! جاري التوجيه...', 'success');
-                setTimeout(() => { window.location.href = 'delivery.html'; }, 600);
-            } catch (err) {
-                let msg = 'فشل تسجيل الدخول';
-                if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' || err.code === 'auth/invalid-email') msg = 'الإيميل أو كلمة المرور غير صحيحة';
-                else if (err.code === 'auth/too-many-requests') msg = 'محاولات كثيرة. حاول بعد دقيقة';
-                else if (err.message) msg = err.message;
-                showMsg('❌ ' + msg, 'error');
-                btn.disabled = false;
-                btn.innerHTML = '🚚 تسجيل الدخول';
+    }
+    
+    // ✅ جدول المنتجات في البوب أب
+    function buildItemsHtml(invoice) {
+        if (!invoice || !invoice.items || !Array.isArray(invoice.items) || invoice.items.length === 0) return '';
+        let rows = '';
+        let total = 0;
+        invoice.items.forEach(item => {
+            const price = item.priceSYP || 0;
+            const qty = item.quantity || 0;
+            const itemTotal = price * qty;
+            total += itemTotal;
+            const displayName = item.displayName || item.name || 'منتج';
+            rows += `<tr>
+                <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:right;">${displayName}</td>
+                <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:center;white-space:nowrap;">${qty} ${item.unit || ''}</td>
+                <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:left;white-space:nowrap;">${Math.round(itemTotal).toLocaleString('en-US')}</td>
+            </tr>`;
+        });
+        return `
+            <div style="margin-top:8px;border-top:1px dashed #c9a45c;padding-top:8px;">
+                <div style="font-size:12px;color:#4a1118;font-weight:900;margin-bottom:5px;text-align:right;">📦 تفاصيل الطلب:</div>
+                <table style="width:100%;border-collapse:collapse;direction:rtl;background:#fff;">
+                    <thead>
+                        <tr style="background:#4a1118;color:#c9a45c;">
+                            <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">المنتج</th>
+                            <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">الكمية</th>
+                            <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+                <div style="font-size:12px;color:#4a1118;font-weight:900;margin-top:6px;background:#fdfaf3;padding:5px;border-radius:5px;text-align:left;">
+                    💰 المجموع: ${Math.round(total).toLocaleString('en-US')} ل.س
+                </div>
+            </div>
+        `;
+    }
+    
+    // ═══ MARK DELIVERED ═══
+    window.markDelivered = async function(locationId) {
+        if (!currentDriver) return;
+        if (!confirm('تأكيد توصيل هذا الطلب؟')) return;
+        const driverName = currentDriver.name || currentDriver.email;
+        try {
+            await updateDoc(doc(db, "customer_locations", locationId), {
+                delivered: true,
+                deliveredByName: driverName,
+                deliveredAt: serverTimestamp()
+            });
+            alert('✅ تم تأكيد التوصيل!');
+        } catch (err) {
+            alert('❌ خطأ: ' + err.message);
+        }
+    };
+    
+    // ═══ ORDERS LIST ═══
+    function renderOrdersList() {
+        const container = document.getElementById('ordersList');
+        if (ordersList.length === 0) {
+            container.innerHTML = '<p class="empty-msg">📭 لا يوجد طلبات حالياً</p>';
+            return;
+        }
+        
+        const sorted = [...ordersList].sort((a, b) => {
+            if (a.delivered && !b.delivered) return 1;
+            if (!a.delivered && b.delivered) return -1;
+            return String(b.invoiceNumber || '').localeCompare(String(a.invoiceNumber || ''));
+        });
+        
+        container.innerHTML = '';
+        sorted.forEach(order => {
+            const isDelivered = order.delivered === true;
+            let waPhone = order.customerPhone || '';
+            if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
+            
+            const navOrigin = currentLat && currentLng ? `${currentLat},${currentLng}` : '';
+            const navUrl = navOrigin
+                ? `https://www.google.com/maps/dir/?api=1&origin=${navOrigin}&destination=${order.lat},${order.lng}&travelmode=driving`
+                : `https://www.google.com/maps/dir/?api=1&destination=${order.lat},${order.lng}&travelmode=driving`;
+            
+            // ✅ تفاصيل الفاتورة
+            const invoice = order.invoiceNumber ? invoicesMap[order.invoiceNumber] : null;
+            let itemsTableHtml = '';
+            let totalSum = 0;
+            if (invoice && invoice.items && Array.isArray(invoice.items) && invoice.items.length > 0) {
+                let rows = '';
+                invoice.items.forEach(item => {
+                    const price = item.priceSYP || 0;
+                    const qty = item.quantity || 0;
+                    const itemTotal = price * qty;
+                    totalSum += itemTotal;
+                    const displayName = item.displayName || item.name || 'منتج';
+                    rows += `<tr>
+                        <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:right;">${displayName}</td>
+                        <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:center;white-space:nowrap;">${qty} ${item.unit || ''}</td>
+                        <td style="padding:4px 6px;border:1px solid #ddd;font-size:11px;text-align:left;white-space:nowrap;">${Math.round(itemTotal).toLocaleString('en-US')}</td>
+                    </tr>`;
+                });
+                itemsTableHtml = `
+                    <div style="margin-top:8px;">
+                        <table style="width:100%;border-collapse:collapse;direction:rtl;background:#fff;">
+                            <thead>
+                                <tr style="background:#4a1118;color:#c9a45c;">
+                                    <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">المنتج</th>
+                                    <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">الكمية</th>
+                                    <th style="padding:4px 6px;font-size:11px;border:1px solid #4a1118;">الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                        <div style="font-size:12px;color:#4a1118;font-weight:900;margin-top:6px;background:#fdfaf3;padding:6px;border-radius:5px;text-align:left;">
+                            💰 المجموع: ${Math.round(totalSum).toLocaleString('en-US')} ل.س
+                        </div>
+                    </div>
+                `;
             }
-        };
-    </script>
+            
+            const div = document.createElement('div');
+            div.className = 'order-item' + (isDelivered ? ' delivered' : '');
+            div.innerHTML = `
+                <div class="order-header">
+                    <span class="order-name">${isDelivered ? '✅' : '👤'} ${order.customerName || 'زبون'}</span>
+                    <span class="order-status ${isDelivered ? 'delivered' : 'pending'}">${isDelivered ? 'تم التوصيل' : '⏳ قيد الانتظار'}</span>
+                </div>
+                <div style="font-size:12px;color:#555;">📱 ${order.customerPhone || '-'}</div>
+                ${order.address ? `<div style="font-size:12px;color:#555;margin-top:3px;">📍 ${order.address}</div>` : ''}
+                ${order.invoiceNumber ? `<div style="font-size:12px;color:#777;margin-top:3px;">🧾 ${order.invoiceNumber}</div>` : ''}
+                ${itemsTableHtml}
+                <div class="order-actions">
+                    <a href="${navUrl}" target="_blank" class="order-btn nav">🗺️ الملاحة</a>
+                    <a href="https://wa.me/${waPhone}" target="_blank" class="order-btn wa">💬 واتساب</a>
+                    ${!isDelivered ? `<button onclick="markDelivered('${order.id}')" class="order-btn deliver">✅ تأكيد</button>` : ''}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+</script>
 </body>
 </html>
