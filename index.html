@@ -65,7 +65,7 @@
         .exchange-rate-btn img { width: 28px; height: 28px; object-fit: contain; }
         .exchange-rate-text { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-top: 5px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); white-space: nowrap; }
 
-        .btn-admin { position: absolute; top: 20px; left: 20px; width: auto; padding: 6px 15px; font-size: 12px; border: 1px solid #a39a94; color: #a39a94; opacity: 0.8; z-index: 1000; border-radius: 20px; background: transparent; text-decoration: none; transition: 0.3s; }
+        .btn-admin { position: absolute; top: 20px; left: 20px; width: auto; padding: 6px 15px; font-size: 12px; border: 1px solid #a39a94; color: #a39a94; opacity: 0.8; z-index: 1000; border-radius: 20px; background: transparent; text-decoration: none; transition: 0.3s; cursor: pointer; }
         .btn-admin:hover { opacity: 1; background-color: #a39a94; color: white; transform: translateY(-2px); }
 
         .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; width: 100%; padding-top: 60px; }
@@ -440,6 +440,100 @@
             .brand h1 { font-size: 40px; }
             .luxury-contact-menu { width: 290px; left: -10px; }
         }
+
+        /* ✅ نافذة اختيار نوع الدخول (أدمن / دليفري) */
+        #loginChoiceModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(61,12,19,0.85) 0%, rgba(20,4,7,0.95) 100%);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .login-choice-card {
+            background: linear-gradient(145deg, #fcf9f2 0%, #f5efdf 55%, #ead8ad 100%);
+            border: 3px solid var(--gold);
+            border-radius: 24px;
+            padding: 30px 24px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.8), 0 0 40px rgba(201,164,92,0.4);
+            animation: popInVerify 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .login-choice-title {
+            font-family: 'Reem Kufi', sans-serif;
+            color: var(--wine);
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .login-choice-sub {
+            color: #777;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+        .login-choice-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 2px solid var(--gold);
+            background: #fff;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--wine);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .login-choice-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: var(--wine);
+            box-shadow: 0 10px 25px rgba(201,164,92,0.4);
+        }
+        .login-choice-btn .choice-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, #4a1118, #7a1b26);
+            color: var(--gold);
+        }
+        .login-choice-btn .choice-text { text-align: right; flex: 1; }
+        .login-choice-btn .choice-title { font-size: 16px; font-weight: 900; }
+        .login-choice-btn .choice-desc { font-size: 11px; color: #777; font-weight: 600; margin-top: 2px; }
+        .login-choice-btn.admin-choice { border-color: #ff9800; }
+        .login-choice-btn.admin-choice .choice-icon { background: linear-gradient(135deg, #ff9800, #e65100); border-color: #ff9800; }
+        .login-choice-btn.delivery-choice { border-color: #17a2b8; }
+        .login-choice-btn.delivery-choice .choice-icon { background: linear-gradient(135deg, #17a2b8, #117a8b); border-color: #17a2b8; }
+        .login-choice-cancel {
+            background: transparent;
+            border: 1.5px solid #aaa;
+            color: #777;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: 0.2s;
+        }
+        .login-choice-cancel:hover { background: #eee; color: var(--wine); }
     </style>
 </head>
 <body>
@@ -462,7 +556,6 @@
             return null;
         }
 
-        // ✅ يحوّل raw.github → jsdelivr فقط. weserv يبقى كما هو (لأنه احتياطي).
         function toStableUrl(u) {
             if (!u || typeof u !== 'string') return u;
             if (u.indexOf('weserv.nl') !== -1 || u.indexOf('wsrv.nl') !== -1) return u;
@@ -485,11 +578,8 @@
             img.addEventListener('error', function () {
                 var current = img.getAttribute('src') || '';
                 var orig = img.dataset.origSrc || img.dataset.origOnerror || current;
-
                 var curIsWeserv = current.indexOf('weserv.nl') !== -1 || current.indexOf('wsrv.nl') !== -1;
                 var curIsLogo = current.indexOf('1000119201.png') !== -1;
-
-                // 1) إذا لم نجرّب weserv → جرّبه
                 if (!curIsWeserv && !curIsLogo) {
                     var gh = extractGh(orig) || extractGh(current);
                     if (gh) {
@@ -497,10 +587,7 @@
                         return;
                     }
                 }
-                // 2) إذا فشل weserv أو لا يوجد رابط GitHub → شعار الطوارئ
-                if (!curIsLogo) {
-                    img.src = FALLBACK;
-                }
+                if (!curIsLogo) img.src = FALLBACK;
             });
         }
 
@@ -516,9 +603,7 @@
             }
         }
 
-        function scanAll() {
-            document.querySelectorAll('img').forEach(fixImg);
-        }
+        function scanAll() { document.querySelectorAll('img').forEach(fixImg); }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scanAll);
         else scanAll();
 
@@ -605,7 +690,8 @@
         <a href="#" onclick="logout()">(خروج)</a>
     </div>
 
-    <a href="login.html" id="adminBtn" class="btn-admin">دخول الإدارة</a>
+    <!-- ✅ زر دخول الإدارة (يفتح نافذة الاختيار) -->
+    <a href="#" id="adminBtn" class="btn-admin" onclick="openLoginChoice(event)">دخول الإدارة</a>
 
     <div class="hero-section">
         <div class="logo-container">
@@ -696,6 +782,32 @@
         </div>
     </div>
 
+    <!-- ✅ نافذة اختيار نوع الدخول (أدمن / دليفري) -->
+    <div id="loginChoiceModal" onclick="closeLoginChoice(event)">
+        <div class="login-choice-card" onclick="event.stopPropagation()">
+            <div class="login-choice-title">🔐 اختر نوع الدخول</div>
+            <div class="login-choice-sub">اختر البوابة التي تريد الدخول إليها</div>
+
+            <a href="login.html" class="login-choice-btn admin-choice">
+                <div class="choice-icon">👑</div>
+                <div class="choice-text">
+                    <div class="choice-title">أدمن (الإدارة)</div>
+                    <div class="choice-desc">لوحة التحكم، المنتجات، الطلبات، المندوبين</div>
+                </div>
+            </a>
+
+            <a href="delivery-login.html" class="login-choice-btn delivery-choice">
+                <div class="choice-icon">🚚</div>
+                <div class="choice-text">
+                    <div class="choice-title">دليفري (المندوب)</div>
+                    <div class="choice-desc">بوابة المندوب: الطلبات، الخريطة، التوصيل</div>
+                </div>
+            </a>
+
+            <button class="login-choice-cancel" onclick="closeLoginChoice()">إلغاء</button>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, getDocs, query, orderBy, limit, doc, updateDoc, arrayUnion, arrayRemove, getDoc, addDoc, deleteDoc, serverTimestamp, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -753,6 +865,16 @@
             document.getElementById('luxuryMenu').classList.toggle('active');
         }
 
+        window.openLoginChoice = function(event) {
+            if (event) event.preventDefault();
+            document.getElementById('loginChoiceModal').style.display = 'flex';
+        };
+
+        window.closeLoginChoice = function(event) {
+            if (event && event.target && event.target.id !== 'loginChoiceModal') return;
+            document.getElementById('loginChoiceModal').style.display = 'none';
+        };
+
         onAuthStateChanged(auth, (user) => {
             let currentId = null;
 
@@ -768,6 +890,7 @@
                 
                 adminBtn.innerText = "لوحة التحكم 👑";
                 adminBtn.href = "dashboard.html";
+                adminBtn.onclick = null;
                 adminBtn.style.color = "var(--gold)";
                 adminBtn.style.borderColor = "var(--gold)";
                 
@@ -873,7 +996,6 @@
                 const offersList = document.getElementById('offersList');
 
                 if (snapshot.empty) {
-                    console.log("لا يوجد عروض محفوظة بعد");
                     offersBox.style.display = 'none';
                     return;
                 }
@@ -1046,10 +1168,7 @@
 
         async function setupVerificationWatch(displayName) {
             const user = auth.currentUser;
-            if (!user) {
-                console.log("لا يوجد مستخدم مسجل للتحقق من التوثيق");
-                return;
-            }
+            if (!user) return;
 
             try {
                 const custDocRef = doc(db, "customers", user.uid);
