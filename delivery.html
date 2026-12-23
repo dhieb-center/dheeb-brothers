@@ -49,6 +49,7 @@
         .btn-action { padding: 14px; border-radius: 12px; border: none; font-family: 'Cairo'; font-weight: 900; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: 0.2s; }
         .btn-nav { background: linear-gradient(135deg, #4285f4, #1a73e8); color: white; }
         .btn-wa { background: linear-gradient(135deg, #25D366, #1da851); color: white; }
+        .btn-call { background: linear-gradient(135deg, #17a2b8, #117a8b); color: white; }
         .btn-delivered { background: linear-gradient(135deg, #28a745, #1e7e34); color: white; grid-column: 1 / -1; padding: 16px; font-size: 16px; }
         .btn-action:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.25); }
         .btn-delivered:disabled { opacity: 0.6; cursor: wait; }
@@ -109,7 +110,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, query, where, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
     const app = initializeApp(firebaseConfig);
@@ -125,7 +126,12 @@
     let customerMarkers = {};
     let storeLat = 32.7089, storeLng = 36.5695;
     let unsubscribeCustomers = null;
+    let unsubscribeInvoices = null;
     let currentOpenLocId = null;
+
+    let invoicesData = [];
+    let locationsByInvoice = {};
+    let locationsById = {};
 
     function showToast(msg, type = 'info') {
         const t = document.getElementById('toast');
@@ -154,7 +160,8 @@
             await loadStoreLocation();
             initMap();
             startTracking();
-            loadCustomers();
+            listenInvoices();
+            listenCustomerLocations();
             document.getElementById('loadingScreen').classList.add('hide');
         } catch(e) {
             console.error('Auth check error:', e);
@@ -229,31 +236,102 @@
         else showToast('📍 جاري تحديد موقعك...');
     };
 
-    function loadCustomers() {
+    function isDeliveryOrder(order) {
+        const method = String(order.deliveryMethod || '');
+        return method.includes('توصيل');
+    }
+
+    function getOrderDelivered(order) {
+        const invDelivered = order.status && String(order.status).includes('تم التوصيل');
+        const loc = order.invoiceNumber ? locationsByInvoice[order.invoiceNumber] : null;
+        const locDelivered = loc && loc.delivered === true;
+        return invDelivered || locDelivered;
+    }
+
+    function listenInvoices() {
+        if (unsubscribeInvoices) unsubscribeInvoices();
+        const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
+        unsubscribeInvoices = onSnapshot(q, (snapshot) => {
+            invoicesData = [];
+            snapshot.forEach(docSnap => {
+                invoicesData.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            renderAll();
+        }, (err) => {
+            console.error('Invoices listen error:', err);
+            onSnapshot(collection(db, "invoices"), (snap2) => {
+                invoicesData = [];
+                snap2.forEach(docSnap => invoicesData.push({ id: docSnap.id, ...docSnap.data() }));
+                renderAll();
+            }, (e2) => console.error('Invoices fallback error:', e2));
+        });
+    }
+
+    function listenCustomerLocations() {
         if (unsubscribeCustomers) unsubscribeCustomers();
         unsubscribeCustomers = onSnapshot(collection(db, "customer_locations"), (snap) => {
-            Object.values(customerMarkers).forEach(m => { try { map.removeLayer(m.marker); } catch(e) {} });
-            customerMarkers = {};
-            let count = 0;
+            locationsByInvoice = {};
+            locationsById = {};
             snap.forEach(docSnap => {
                 const loc = docSnap.data();
-                if (loc.delivered === true) return;
-                if (!loc.lat || !loc.lng) return;
-                count++;
-                const custIcon = L.divIcon({
-                    html: `<div class="customer-marker-inner"><span>🏠</span></div>`,
-                    className: 'marker-customer', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
-                });
-                const marker = L.marker([loc.lat, loc.lng], { icon: custIcon }).addTo(map);
-                marker.bindTooltip(loc.customerName || 'زبون', { permanent: true, direction: 'top', offset: [0, -40], className: 'customer-name-tooltip' });
-                marker.on('click', () => openOrderDetails(docSnap.id));
-                customerMarkers[docSnap.id] = { marker, data: loc };
+                const id = docSnap.id;
+                const item = { id, ...loc };
+                locationsById[id] = item;
+                if (loc.invoiceNumber) locationsByInvoice[loc.invoiceNumber] = item;
             });
-            document.getElementById('statsBar').textContent = count === 0 ? '✅ لا يوجد طلبات حالياً' : `📦 ${count} طلب قيد التوصيل`;
+            renderAll();
         }, (err) => {
-            console.error('Load customers error:', err);
-            showToast('❌ خطأ في تحميل الطلبات', 'error');
+            console.error('Locations listen error:', err);
         });
+    }
+
+    function renderAll() {
+        renderMapMarkers();
+        updateStatsBar();
+    }
+
+    function renderMapMarkers() {
+        if (!map) return;
+        Object.values(customerMarkers).forEach(m => { try { map.removeLayer(m.marker); } catch(e) {} });
+        customerMarkers = {};
+
+        const deliveryOrders = invoicesData.filter(inv => isDeliveryOrder(inv) && !getOrderDelivered(inv));
+
+        deliveryOrders.forEach(inv => {
+            const loc = inv.invoiceNumber ? locationsByInvoice[inv.invoiceNumber] : null;
+            const lat = loc ? loc.lat : inv.locationLat;
+            const lng = loc ? loc.lng : inv.locationLng;
+            if (!lat || !lng) return;
+
+            const custIcon = L.divIcon({
+                html: `<div class="customer-marker-inner"><span>🏠</span></div>`,
+                className: 'marker-customer', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
+            });
+
+            const marker = L.marker([lat, lng], { icon: custIcon }).addTo(map);
+            const customerName = inv.customerName || (loc && loc.customerName) || 'زبون';
+            marker.bindTooltip(customerName, { permanent: true, direction: 'top', offset: [0, -40], className: 'customer-name-tooltip' });
+
+            const locKey = loc ? loc.id : ('inv_' + inv.id);
+            customerMarkers[locKey] = { marker, data: loc || { lat, lng, invoiceNumber: inv.invoiceNumber }, invoice: inv, locId: loc ? loc.id : null };
+            marker.on('click', () => openOrderDetails(locKey));
+        });
+    }
+
+    function updateStatsBar() {
+        const deliveryOrders = invoicesData.filter(inv => isDeliveryOrder(inv) && !getOrderDelivered(inv));
+        const withLocation = deliveryOrders.filter(inv => {
+            const loc = inv.invoiceNumber ? locationsByInvoice[inv.invoiceNumber] : null;
+            const lat = loc ? loc.lat : inv.locationLat;
+            const lng = loc ? loc.lng : inv.locationLng;
+            return lat && lng;
+        });
+        const withoutLocation = deliveryOrders.length - withLocation.length;
+
+        let text = `📦 ${deliveryOrders.length} طلب قيد التوصيل`;
+        if (withoutLocation > 0) text += ` • ⚠️ ${withoutLocation} بدون موقع`;
+        if (deliveryOrders.length === 0) text = '✅ لا يوجد طلبات توصيل حالياً';
+        document.getElementById('statsBar').textContent = text;
     }
 
     window.closeOrderModal = function() {
@@ -261,54 +339,44 @@
         currentOpenLocId = null;
     };
 
-    window.openOrderDetails = async function(locDocId) {
-        const entry = customerMarkers[locDocId];
+    window.openOrderDetails = async function(key) {
+        const entry = customerMarkers[key];
         if (!entry) return;
-        currentOpenLocId = locDocId;
+        currentOpenLocId = key;
+        const inv = entry.invoice;
         const loc = entry.data;
+        const locId = entry.locId;
         const modal = document.getElementById('orderModal');
         const content = document.getElementById('orderModalContent');
-        content.innerHTML = '<div style="text-align:center; padding:30px;"><div class="spinner" style="margin:0 auto; border-color:rgba(74,17,24,0.3); border-top-color:var(--wine);"></div><div style="margin-top:12px; color:var(--wine); font-weight:700;">جاري تحميل تفاصيل الطلب...</div></div>';
-        modal.classList.add('show');
-
-        let invoice = null;
-        try {
-            if (loc.invoiceNumber) {
-                const q = query(collection(db, "invoices"), where("invoiceNumber", "==", loc.invoiceNumber));
-                const snap = await getDocs(q);
-                if (!snap.empty) invoice = { id: snap.docs[0].id, ...snap.docs[0].data() };
-            }
-        } catch(e) { console.error('Load invoice error:', e); }
-
-        if (!invoice) {
-            content.innerHTML = `
-                <div class="modal-header"><h3>⚠️ الطلب غير موجود</h3><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
-                <p style="text-align:center; color:#dc3545; font-weight:700; padding:20px;">لم يتم العثور على الفاتورة المرتبطة بهذا الموقع.</p>`;
-            return;
-        }
 
         let itemsHtml = '';
         let total = 0;
-        (invoice.items || []).forEach(item => {
+        (inv.items || []).forEach(item => {
             const price = item.priceSYP || 0;
             const itemTotal = price * item.quantity;
             total += itemTotal;
             itemsHtml += `<div class="item-row"><span class="name">${item.displayName || item.name}</span><span class="qty">${item.quantity} ${item.unit}</span><span class="price">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</span></div>`;
         });
 
-        const navUrl = `https://www.google.com/maps/dir/?api=1&origin=${driverLat || storeLat},${driverLng || storeLng}&destination=${loc.lat},${loc.lng}&travelmode=driving`;
-        let waPhone = loc.customerPhone || '';
+        const customerName = inv.customerName || (loc && loc.customerName) || 'زبون';
+        const customerPhone = inv.customerPhone || (loc && loc.customerPhone) || '';
+        const address = inv.address || (loc && loc.address) || '';
+        const lat = loc ? loc.lat : inv.locationLat;
+        const lng = loc ? loc.lng : inv.locationLng;
+
+        const navUrl = (lat && lng) ? `https://www.google.com/maps/dir/?api=1&origin=${driverLat || storeLat},${driverLng || storeLng}&destination=${lat},${lng}&travelmode=driving` : null;
+        let waPhone = customerPhone;
         if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
         const waUrl = `https://wa.me/${waPhone}`;
 
         content.innerHTML = `
             <div class="modal-header"><h3>📋 تفاصيل الطلب</h3><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
 
-            <div class="info-row"><span class="icon">👤</span><span class="val"><strong>الزبون:</strong> ${loc.customerName || 'زبون'}</span></div>
-            <div class="info-row"><span class="icon">📱</span><span class="val"><strong>الهاتف:</strong> ${loc.customerPhone || '-'}</span></div>
-            ${loc.address ? `<div class="info-row"><span class="icon">📍</span><span class="val"><strong>العنوان:</strong> ${loc.address}</span></div>` : ''}
-            ${invoice.notes ? `<div class="info-row"><span class="icon">📝</span><span class="val"><strong>ملاحظات:</strong> ${invoice.notes}</span></div>` : ''}
-            <div class="info-row"><span class="icon">🧾</span><span class="val"><strong>رقم الفاتورة:</strong> ${invoice.invoiceNumber || loc.invoiceNumber || '-'}</span></div>
+            <div class="info-row"><span class="icon">👤</span><span class="val"><strong>الزبون:</strong> ${customerName}</span></div>
+            <div class="info-row"><span class="icon">📱</span><span class="val"><strong>الهاتف:</strong> ${customerPhone || '-'}</span></div>
+            ${address ? `<div class="info-row"><span class="icon">📍</span><span class="val"><strong>العنوان:</strong> ${address}</span></div>` : ''}
+            ${inv.notes ? `<div class="info-row"><span class="icon">📝</span><span class="val"><strong>ملاحظات:</strong> ${inv.notes}</span></div>` : ''}
+            <div class="info-row"><span class="icon">🧾</span><span class="val"><strong>رقم الفاتورة:</strong> ${inv.invoiceNumber || '-'}</span></div>
 
             <div class="items-list">
                 <h4>📦 المنتجات المطلوبة</h4>
@@ -317,37 +385,47 @@
 
             <div class="total-row"><span>💰 المجموع الكلي</span><span>${Math.round(total).toLocaleString('en-US')} ل.س</span></div>
 
+            ${(!lat || !lng) ? '<div style="background:#fff3cd; color:#856404; padding:10px; border-radius:8px; font-weight:700; font-size:12px; text-align:center; margin-bottom:12px;">📍 الزبون ما حدد موقعه على الخريطة — تواصل معه عبر الواتساب أو الهاتف</div>' : ''}
+
             <div class="action-row">
-                <a href="${navUrl}" target="_blank" class="btn-action btn-nav">🗺️ ملاحة</a>
+                ${navUrl ? `<a href="${navUrl}" target="_blank" class="btn-action btn-nav">🗺️ ملاحة</a>` : `<button class="btn-action btn-nav" disabled style="opacity:0.5; cursor:not-allowed;">📍 لا يوجد موقع</button>`}
                 <a href="${waUrl}" target="_blank" class="btn-action btn-wa">💬 واتساب</a>
+                ${customerPhone ? `<a href="tel:${customerPhone}" class="btn-action btn-call" style="grid-column: 1 / -1;">📞 اتصال</a>` : ''}
             </div>
 
-            <button class="btn-action btn-delivered" id="deliveredBtn" onclick="markAsDelivered('${locDocId}')">
+            <button class="btn-action btn-delivered" id="deliveredBtn" onclick="markAsDelivered('${locId || ''}', '${(inv.invoiceNumber || '').replace(/'/g, "\\'")}', '${inv.id}')">
                 ✅ تم التوصيل
             </button>
         `;
+        modal.classList.add('show');
     };
 
-    window.markAsDelivered = async function(locDocId) {
+    window.markAsDelivered = async function(locId, invoiceNumber, invoiceId) {
         if (!confirm('✅ هل تأكد أنك وصّلت الطلب للزبون؟\n\nسيتم إخفاء الدبوس عن الخريطة وتحديث الحالة عند الإدارة.')) return;
 
         const btn = document.getElementById('deliveredBtn');
         if (btn) { btn.disabled = true; btn.innerHTML = '⏳ جاري التحديث...'; }
 
         try {
-            // ✅ تحديث موقع الزبون: تم التوصيل
-            await updateDoc(doc(db, "customer_locations", locDocId), {
-                delivered: true,
-                deliveredAt: serverTimestamp(),
-                deliveredBy: driverEmail,
-                deliveredByName: driverName
-            });
+            if (locId && locationsById[locId]) {
+                await updateDoc(doc(db, "customer_locations", locId), {
+                    delivered: true,
+                    deliveredAt: serverTimestamp(),
+                    deliveredBy: driverEmail,
+                    deliveredByName: driverName
+                });
+            }
 
-            // ✅ تحديث الفاتورة (لمعرفة الأدمن)
-            const entry = customerMarkers[locDocId];
-            if (entry && entry.data.invoiceNumber) {
+            if (invoiceId) {
+                await updateDoc(doc(db, "invoices", invoiceId), {
+                    status: 'تم التوصيل ✅',
+                    deliveredAt: serverTimestamp(),
+                    deliveredBy: driverEmail,
+                    deliveredByName: driverName
+                });
+            } else if (invoiceNumber) {
                 try {
-                    const q = query(collection(db, "invoices"), where("invoiceNumber", "==", entry.data.invoiceNumber));
+                    const q = query(collection(db, "invoices"), where("invoiceNumber", "==", invoiceNumber));
                     const snap = await getDocs(q);
                     if (!snap.empty) {
                         await updateDoc(doc(db, "invoices", snap.docs[0].id), {
