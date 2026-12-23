@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المندوب - سنتر الذيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        :root { --wine: #4a1118; --gold: #c9a45c; --card-cream: #fcf9f2; --bg-cream: #f0e8d8; --text-dark: #2c2c2c; --green: #28a745; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { background: var(--bg-cream); font-family: 'Cairo', sans-serif; color: var(--text-dark); display: flex; flex-direction: column; }
+        .top-bar { background: linear-gradient(135deg, var(--wine), #6b1a24); color: var(--gold); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--gold); box-shadow: 0 3px 12px rgba(0,0,0,0.3); z-index: 500; }
+        .driver-info { display: flex; align-items: center; gap: 10px; }
+        .driver-avatar { width: 40px; height: 40px; background: var(--gold); color: var(--wine); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid var(--card-cream); flex-shrink: 0; }
+        .driver-name { font-weight: 900; font-size: 15px; }
+        .gps-status { font-size: 10px; opacity: 0.85; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+        .gps-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffc107; flex-shrink: 0; }
+        .gps-dot.online { background: #28a745; box-shadow: 0 0 8px #28a745; }
+        .gps-dot.offline { background: #dc3545; }
+        .btn-logout { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); border-radius: 50px; padding: 6px 14px; font-family: 'Cairo'; font-weight: 700; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+        .btn-logout:hover { background: var(--gold); color: var(--wine); }
+        .map-container { flex: 1; position: relative; min-height: 0; }
+        #map { height: 100%; width: 100%; z-index: 1; }
+        .stats-bar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(74, 17, 24, 0.95); color: var(--gold); padding: 8px 18px; border-radius: 50px; border: 2px solid var(--gold); font-weight: 900; font-size: 13px; z-index: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.4); white-space: nowrap; }
+        .btn-locate { position: absolute; bottom: 90px; left: 15px; width: 50px; height: 50px; border-radius: 50%; background: var(--wine); color: var(--gold); border: 2px solid var(--gold); font-size: 22px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 500; display: flex; align-items: center; justify-content: center; }
+        .btn-refresh { position: absolute; bottom: 25px; left: 15px; width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: var(--wine); border: 2px solid var(--wine); font-size: 22px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 500; display: flex; align-items: center; justify-content: center; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(74, 17, 24, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 15px; backdrop-filter: blur(5px); }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: var(--card-cream); border: 2px solid var(--gold); border-radius: 18px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px dashed var(--gold); margin-bottom: 15px; }
+        .modal-header h3 { color: var(--wine); font-family: 'Reem Kufi', sans-serif; margin: 0; font-size: 20px; }
+        .modal-close { background: var(--wine); color: var(--gold); border: 2px solid var(--gold); width: 36px; height: 36px; border-radius: 50%; font-size: 20px; font-weight: 900; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .modal-close:hover { background: var(--gold); color: var(--wine); }
+        .info-row { display: flex; gap: 10px; padding: 10px; background: #fff; border-radius: 10px; margin-bottom: 8px; border: 1px solid #eee; font-size: 14px; font-weight: 600; }
+        .info-row .icon { font-size: 18px; flex-shrink: 0; }
+        .info-row .val { flex: 1; word-break: break-word; }
+        .items-list { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+        .items-list h4 { color: var(--wine); margin: 0 0 10px; font-size: 14px; border-bottom: 1px dashed var(--gold); padding-bottom: 6px; }
+        .item-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; font-weight: 600; border-bottom: 1px dashed #eee; gap: 8px; }
+        .item-row:last-child { border-bottom: none; }
+        .item-row .name { color: var(--wine); flex: 1; }
+        .item-row .qty { color: #666; white-space: nowrap; }
+        .item-row .price { color: var(--wine); font-weight: 900; white-space: nowrap; }
+        .total-row { background: var(--wine); color: var(--gold); padding: 12px 16px; border-radius: 10px; display: flex; justify-content: space-between; font-weight: 900; font-size: 16px; margin-bottom: 15px; }
+        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .btn-action { padding: 14px; border-radius: 12px; border: none; font-family: 'Cairo'; font-weight: 900; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: 0.2s; }
+        .btn-nav { background: linear-gradient(135deg, #4285f4, #1a73e8); color: white; }
+        .btn-wa { background: linear-gradient(135deg, #25D366, #1da851); color: white; }
+        .btn-delivered { background: linear-gradient(135deg, #28a745, #1e7e34); color: white; grid-column: 1 / -1; padding: 16px; font-size: 16px; }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.25); }
+        .btn-delivered:disabled { opacity: 0.6; cursor: wait; }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--wine); color: var(--gold); padding: 14px 24px; border-radius: 12px; border: 2px solid var(--gold); font-weight: 900; z-index: 10000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 90%; text-align: center; font-size: 14px; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: #155724; color: #fff; border-color: #28a745; }
+        .toast.error { background: #7a1c24; color: #fff; border-color: #dc3545; }
+        .loading-screen { position: fixed; inset: 0; background: var(--wine); display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 100000; color: var(--gold); text-align: center; padding: 20px; }
+        .loading-screen.hide { display: none; }
+        .spinner { width: 60px; height: 60px; border: 4px solid rgba(201, 164, 92, 0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .marker-customer, .marker-driver, .marker-store { background: transparent !important; border: none !important; }
+        .customer-marker-inner { background: #c9a45c; color: #4a1118; width: 40px; height: 40px; border-radius: 50% 50% 50% 0; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 3px solid #4a1118; box-shadow: 0 4px 12px rgba(0,0,0,0.5); transform: rotate(-45deg); }
+        .customer-marker-inner span { transform: rotate(45deg); }
+        .driver-marker-inner { background: #4285f4; color: white; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 3px solid white; box-shadow: 0 4px 12px rgba(66, 133, 244, 0.6); }
+        .store-marker-inner { background: #c9a45c; color: #4a1118; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 3px solid #4a1118; }
+        .customer-name-tooltip { background: #4a1118; color: #c9a45c; border: 2px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+        .customer-name-tooltip::before { display: none !important; }
+        .leaflet-popup-content-wrapper { border-radius: 12px !important; border: 2px solid var(--wine) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.3) !important; font-family: 'Cairo', sans-serif !important; }
+        .leaflet-popup-content { margin: 12px 16px !important; font-size: 13px !important; font-weight: 700 !important; color: var(--wine) !important; }
+    </style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <div style="font-family: 'Reem Kufi'; font-size: 22px; font-weight: 900; margin-bottom: 8px;">جاري التحميل...</div>
+    <div style="font-size: 13px; opacity: 0.8;">جاري التحقق من الحساب وتشغيل GPS</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="top-bar">
+    <div class="driver-info">
+        <div class="driver-avatar">🚚</div>
+        <div>
+            <div class="driver-name" id="driverNameDisplay">جاري التحميل...</div>
+            <div class="gps-status">
+                <div class="gps-dot" id="gpsDot"></div>
+                <span id="gpsStatusText">جاري تشغيل GPS...</span>
+            </div>
+        </div>
+    </div>
+    <button class="btn-logout" onclick="logoutDriver()">🚪 خروج</button>
+</div>
+
+<div class="map-container">
+    <div id="map"></div>
+    <div class="stats-bar" id="statsBar">⏳ جاري التحميل...</div>
+    <button class="btn-locate" onclick="centerOnMe()" title="مركز على موقعي">🎯</button>
+    <button class="btn-refresh" onclick="location.reload()" title="تحديث">🔄</button>
+</div>
+
+<div class="modal-overlay" id="orderModal" onclick="if(event.target.id==='orderModal') closeOrderModal()">
+    <div class="modal-content" onclick="event.stopPropagation()" id="orderModalContent"></div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let driverEmail = null;
+    let driverName = 'مندوب';
+    let watchId = null;
+    let map = null;
+    let driverMarker = null;
+    let driverLat = null, driverLng = null;
+    let customerMarkers = {};
+    let storeLat = 32.7089, storeLng = 36.5695;
+    let unsubscribeCustomers = null;
+    let currentOpenLocId = null;
+
+    function showToast(msg, type = 'info') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'toast show ' + type;
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    window.logoutDriver = async function() {
+        if (!confirm('🚪 هل تريد تسجيل الخروج؟\n\nسيتم إيقاف تتبع موقعك.')) return;
+        stopTracking();
+        await signOut(auth);
+        window.location.href = 'delivery-login.html';
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) { window.location.href = 'delivery-login.html'; return; }
+        try {
+            const driverDoc = await getDoc(doc(db, "delivery_drivers", user.email));
+            if (!driverDoc.exists()) { await signOut(auth); window.location.href = 'delivery-login.html'; return; }
+            const data = driverDoc.data();
+            if (data.active === false) { await signOut(auth); alert('⚠️ حسابك موقوف. تواصل مع الإدارة.'); window.location.href = 'delivery-login.html'; return; }
+            driverEmail = user.email;
+            driverName = data.name || 'مندوب';
+            document.getElementById('driverNameDisplay').textContent = driverName;
+            await loadStoreLocation();
+            initMap();
+            startTracking();
+            loadCustomers();
+            document.getElementById('loadingScreen').classList.add('hide');
+        } catch(e) {
+            console.error('Auth check error:', e);
+            alert('خطأ: ' + e.message);
+            window.location.href = 'delivery-login.html';
+        }
+    });
+
+    async function loadStoreLocation() {
+        try {
+            const snap = await getDoc(doc(db, "settings", "storeLocation"));
+            if (snap.exists()) {
+                const d = snap.data();
+                if (typeof d.lat === 'number') storeLat = d.lat;
+                if (typeof d.lng === 'number') storeLng = d.lng;
+            }
+        } catch(e) {}
+    }
+
+    function startTracking() {
+        if (!navigator.geolocation) { showToast('⚠️ المتصفح لا يدعم GPS', 'error'); return; }
+        const dot = document.getElementById('gpsDot');
+        const txt = document.getElementById('gpsStatusText');
+        watchId = navigator.geolocation.watchPosition(
+            async (pos) => {
+                driverLat = pos.coords.latitude;
+                driverLng = pos.coords.longitude;
+                dot.className = 'gps-dot online';
+                txt.textContent = `✅ متصل - ${driverLat.toFixed(4)}, ${driverLng.toFixed(4)}`;
+                if (driverMarker) driverMarker.setLatLng([driverLat, driverLng]);
+                try {
+                    await updateDoc(doc(db, "delivery_drivers", driverEmail), {
+                        lastLat: driverLat, lastLng: driverLng,
+                        lastLocationUpdate: serverTimestamp()
+                    });
+                } catch(e) { console.warn('Update location failed:', e); }
+            },
+            (err) => {
+                dot.className = 'gps-dot offline';
+                if (err.code === 1) txt.textContent = '❌ لازم تسمح بالموقع';
+                else txt.textContent = '⚠️ خطأ في GPS';
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+        );
+    }
+
+    function stopTracking() {
+        if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopTracking();
+        else if (driverEmail) startTracking();
+    });
+    window.addEventListener('beforeunload', () => stopTracking());
+
+    function initMap() {
+        map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([storeLat, storeLng], 14);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+
+        const storeIcon = L.divIcon({ html: '<div class="store-marker-inner">🏪</div>', className: 'marker-store', iconSize: [36, 36], iconAnchor: [18, 18] });
+        L.marker([storeLat, storeLng], { icon: storeIcon }).addTo(map).bindPopup('<strong>🏪 سنتر الذيب</strong>');
+
+        const driverIcon = L.divIcon({ html: '<div class="driver-marker-inner">🚚</div>', className: 'marker-driver', iconSize: [44, 44], iconAnchor: [22, 22] });
+        driverMarker = L.marker([storeLat, storeLng], { icon: driverIcon, zIndexOffset: 1000 }).addTo(map);
+        driverMarker.bindPopup('<strong>🚚 موقعك الحالي</strong>');
+    }
+
+    window.centerOnMe = function() {
+        if (driverLat && driverLng && map) map.setView([driverLat, driverLng], 15);
+        else showToast('📍 جاري تحديد موقعك...');
+    };
+
+    function loadCustomers() {
+        if (unsubscribeCustomers) unsubscribeCustomers();
+        unsubscribeCustomers = onSnapshot(collection(db, "customer_locations"), (snap) => {
+            Object.values(customerMarkers).forEach(m => { try { map.removeLayer(m.marker); } catch(e) {} });
+            customerMarkers = {};
+            let count = 0;
+            snap.forEach(docSnap => {
+                const loc = docSnap.data();
+                if (loc.delivered === true) return;
+                if (!loc.lat || !loc.lng) return;
+                count++;
+                const custIcon = L.divIcon({
+                    html: `<div class="customer-marker-inner"><span>🏠</span></div>`,
+                    className: 'marker-customer', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
+                });
+                const marker = L.marker([loc.lat, loc.lng], { icon: custIcon }).addTo(map);
+                marker.bindTooltip(loc.customerName || 'زبون', { permanent: true, direction: 'top', offset: [0, -40], className: 'customer-name-tooltip' });
+                marker.on('click', () => openOrderDetails(docSnap.id));
+                customerMarkers[docSnap.id] = { marker, data: loc };
+            });
+            document.getElementById('statsBar').textContent = count === 0 ? '✅ لا يوجد طلبات حالياً' : `📦 ${count} طلب قيد التوصيل`;
+        }, (err) => {
+            console.error('Load customers error:', err);
+            showToast('❌ خطأ في تحميل الطلبات', 'error');
+        });
+    }
+
+    window.closeOrderModal = function() {
+        document.getElementById('orderModal').classList.remove('show');
+        currentOpenLocId = null;
+    };
+
+    window.openOrderDetails = async function(locDocId) {
+        const entry = customerMarkers[locDocId];
+        if (!entry) return;
+        currentOpenLocId = locDocId;
+        const loc = entry.data;
+        const modal = document.getElementById('orderModal');
+        const content = document.getElementById('orderModalContent');
+        content.innerHTML = '<div style="text-align:center; padding:30px;"><div class="spinner" style="margin:0 auto; border-color:rgba(74,17,24,0.3); border-top-color:var(--wine);"></div><div style="margin-top:12px; color:var(--wine); font-weight:700;">جاري تحميل تفاصيل الطلب...</div></div>';
+        modal.classList.add('show');
+
+        let invoice = null;
+        try {
+            if (loc.invoiceNumber) {
+                const q = query(collection(db, "invoices"), where("invoiceNumber", "==", loc.invoiceNumber));
+                const snap = await getDocs(q);
+                if (!snap.empty) invoice = { id: snap.docs[0].id, ...snap.docs[0].data() };
+            }
+        } catch(e) { console.error('Load invoice error:', e); }
+
+        if (!invoice) {
+            content.innerHTML = `
+                <div class="modal-header"><h3>⚠️ الطلب غير موجود</h3><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
+                <p style="text-align:center; color:#dc3545; font-weight:700; padding:20px;">لم يتم العثور على الفاتورة المرتبطة بهذا الموقع.</p>`;
+            return;
+        }
+
+        let itemsHtml = '';
+        let total = 0;
+        (invoice.items || []).forEach(item => {
+            const price = item.priceSYP || 0;
+            const itemTotal = price * item.quantity;
+            total += itemTotal;
+            itemsHtml += `<div class="item-row"><span class="name">${item.displayName || item.name}</span><span class="qty">${item.quantity} ${item.unit}</span><span class="price">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</span></div>`;
+        });
+
+        const navUrl = `https://www.google.com/maps/dir/?api=1&origin=${driverLat || storeLat},${driverLng || storeLng}&destination=${loc.lat},${loc.lng}&travelmode=driving`;
+        let waPhone = loc.customerPhone || '';
+        if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
+        const waUrl = `https://wa.me/${waPhone}`;
+
+        content.innerHTML = `
+            <div class="modal-header"><h3>📋 تفاصيل الطلب</h3><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
+
+            <div class="info-row"><span class="icon">👤</span><span class="val"><strong>الزبون:</strong> ${loc.customerName || 'زبون'}</span></div>
+            <div class="info-row"><span class="icon">📱</span><span class="val"><strong>الهاتف:</strong> ${loc.customerPhone || '-'}</span></div>
+            ${loc.address ? `<div class="info-row"><span class="icon">📍</span><span class="val"><strong>العنوان:</strong> ${loc.address}</span></div>` : ''}
+            ${invoice.notes ? `<div class="info-row"><span class="icon">📝</span><span class="val"><strong>ملاحظات:</strong> ${invoice.notes}</span></div>` : ''}
+            <div class="info-row"><span class="icon">🧾</span><span class="val"><strong>رقم الفاتورة:</strong> ${invoice.invoiceNumber || loc.invoiceNumber || '-'}</span></div>
+
+            <div class="items-list">
+                <h4>📦 المنتجات المطلوبة</h4>
+                ${itemsHtml || '<div style="text-align:center; color:#999; padding:10px;">لا توجد منتجات</div>'}
+            </div>
+
+            <div class="total-row"><span>💰 المجموع الكلي</span><span>${Math.round(total).toLocaleString('en-US')} ل.س</span></div>
+
+            <div class="action-row">
+                <a href="${navUrl}" target="_blank" class="btn-action btn-nav">🗺️ ملاحة</a>
+                <a href="${waUrl}" target="_blank" class="btn-action btn-wa">💬 واتساب</a>
+            </div>
+
+            <button class="btn-action btn-delivered" id="deliveredBtn" onclick="markAsDelivered('${locDocId}')">
+                ✅ تم التوصيل
+            </button>
+        `;
+    };
+
+    window.markAsDelivered = async function(locDocId) {
+        if (!confirm('✅ هل تأكد أنك وصّلت الطلب للزبون؟\n\nسيتم إخفاء الدبوس عن الخريطة وتحديث الحالة عند الإدارة.')) return;
+
+        const btn = document.getElementById('deliveredBtn');
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ جاري التحديث...'; }
+
+        try {
+            // ✅ تحديث موقع الزبون: تم التوصيل
+            await updateDoc(doc(db, "customer_locations", locDocId), {
+                delivered: true,
+                deliveredAt: serverTimestamp(),
+                deliveredBy: driverEmail,
+                deliveredByName: driverName
+            });
+
+            // ✅ تحديث الفاتورة (لمعرفة الأدمن)
+            const entry = customerMarkers[locDocId];
+            if (entry && entry.data.invoiceNumber) {
+                try {
+                    const q = query(collection(db, "invoices"), where("invoiceNumber", "==", entry.data.invoiceNumber));
+                    const snap = await getDocs(q);
+                    if (!snap.empty) {
+                        await updateDoc(doc(db, "invoices", snap.docs[0].id), {
+                            status: 'تم التوصيل ✅',
+                            deliveredAt: serverTimestamp(),
+                            deliveredBy: driverEmail,
+                            deliveredByName: driverName
+                        });
+                    }
+                } catch(e) { console.warn('Update invoice failed:', e); }
+            }
+
+            showToast('✅ تم التوصيل بنجاح! شكراً لك', 'success');
+            closeOrderModal();
+        } catch(e) {
+            console.error('Mark delivered error:', e);
+            showToast('❌ فشل التحديث: ' + e.message, 'error');
+            if (btn) { btn.disabled = false; btn.innerHTML = '✅ تم التوصيل'; }
+        }
+    };
+</script>
+</body>
+</html>
