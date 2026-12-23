@@ -42,7 +42,6 @@
         .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; }
         .verify-badge-yes { background: #28a745; color: #fff; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .verify-badge-no { background: #ffc107; color: #4a1118; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
-        
         #adminCustomersMap { height: 500px; border: 2px solid var(--wine); border-radius: 10px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.25); z-index: 1; }
         .admin-map-info { text-align: center; font-weight: 700; color: var(--wine); font-size: 14px; padding: 10px; background: rgba(201, 164, 92, 0.15); border: 1.5px dashed var(--gold); border-radius: 8px; margin-top: 10px; }
         .customer-name-tooltip { background: #4a1118; color: #c9a45c; border: 2px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -200,17 +199,6 @@
         <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ ترقية الصور إلى jsDelivr</button>
     </div>
 
-    <!-- ✅ قسم البحث الذكي الجديد -->
-    <div class="section-box" style="border-top-color: #4285f4;">
-        <h3>🤖 البحث الذكي عن الصور (OFF)</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">
-            بحث تلقائي ذكي في قواعد Open Food Facts (غذاء + تنظيف + كوزماتيك + حيوانات) لجلب صور المنتجات التي لا تملك صوراً ورفعها تلقائياً.
-        </p>
-        <a href="off-catalog.html" target="_blank" class="btn-main" style="display:block; text-align:center; text-decoration:none; background-color:#4285f4; border-color:#4285f4; color:#fff;">
-            🤖 افتح البحث الذكي عن الصور
-        </a>
-    </div>
-
     <div class="section-box">
         <h3>💵 تعديل سعر صرف الدولار</h3>
         <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
@@ -219,14 +207,12 @@
     </div>
 </div>
 
-<!-- ✅ زر عائم لفتح نافذة المحذوفات -->
 <button id="deletedCatalogFab" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة"
     style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
     ♻️
     <span id="deletedCatalogFabBadge" style="position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; padding: 0 6px; background: #dc3545; color: #fff; border: 2px solid #fff; border-radius: 50px; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center;">0</span>
 </button>
 
-<!-- ✅ نافذة منبثقة للمنتجات المحذوفة -->
 <div id="deletedCatalogModal" onclick="if(event.target.id==='deletedCatalogModal') closeDeletedCatalogModal()"
     style="display: none; position: fixed; inset: 0; background: rgba(74,17,24,0.9); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(6px); padding: 12px; box-sizing: border-box;">
     <div style="background: var(--card-cream); border: 2px solid var(--gold); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden;">
@@ -246,7 +232,6 @@
     </div>
 </div>
 
-<!-- ✅ الحماية التلقائية للصور (jsDelivr أولاً، weserv ثانياً، شعار ثالثاً) -->
 <script>
 (function(){
     function extractGh(u){
@@ -460,7 +445,6 @@
 
     document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
 
-    // ✅✅✅ استرجاع المحذوفات عبر نافذة منبثقة ✅✅✅
     let deletedCatalogItems = [];
 
     window.openDeletedCatalogModal = function() {
@@ -599,7 +583,6 @@
         }
     };
 
-    // ✅ ترقية الصور القديمة إلى jsDelivr CDN
     window.fixOldImages = async function() {
         if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة (raw أو weserv) إلى jsDelivr CDN (أسرع وأثبت). متابعة؟')) return;
         let fixed = 0;
@@ -931,7 +914,6 @@
         } catch (error) {}
     }
 
-    // ✅✅✅ خريطة الزبائن والمندوبين ✅✅✅
     let adminCustomersMap = null;
     let adminCustomerMarkers = [];
     let adminDriverMarkers = [];
@@ -1105,7 +1087,6 @@
         }, 250);
     };
 
-    // ✅✅✅ إدارة المندوبين ✅✅✅
     window.addNewDriver = async function(event) {
         const email = document.getElementById('driverEmail').value.trim().toLowerCase();
         const password = document.getElementById('driverPassword').value;
@@ -1201,7 +1182,6 @@
         } catch (e) { alert('خطأ: ' + e.message); }
     };
 
-    // ✅✅✅ إعادة تسمية المجموعات ✅✅✅
     async function loadCategoryRenames() {
         const container = document.getElementById('categoryRenamesList');
         if (!container) return;
