@@ -15,17 +15,6 @@
         .header a { color: var(--bg-wine); text-decoration: none; font-size: 13px; font-weight: bold; }
         .search-box { width: 100%; padding: 14px; margin-bottom: 15px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 15px; box-sizing: border-box; background: #fff; color: var(--text-dark); box-shadow: 0 2px 10px rgba(61, 12, 19, 0.08); }
         .search-box:focus { outline: none; border-color: var(--bg-wine); box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.3); }
-        .main-categories-bar { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); scrollbar-width: none; }
-        .main-categories-bar::-webkit-scrollbar, .sub-categories-bar::-webkit-scrollbar { display: none; }
-        .category-btn { background-color: var(--card-cream); color: var(--bg-wine); border: 1px solid var(--gold); padding: 8px 18px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.3s; }
-        .category-btn.active { background-color: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
-        .sub-categories-bar { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 20px; padding: 5px 2px 12px; border-bottom: 1px dashed var(--gold); scrollbar-width: none; min-height: 5px; }
-        .subcategory-item { display: flex; align-items: center; gap: 3px; flex-shrink: 0; background: var(--card-cream); border: 1px solid var(--gold); border-radius: 30px; padding: 2px 5px 2px 10px; }
-        .subcategory-item.active { background: var(--bg-wine); border-color: var(--bg-wine); }
-        .subcategory-item .category-btn { border: none; background: transparent; padding: 5px 9px; }
-        .subcategory-item.active .category-btn { color: var(--gold); }
-        .delete-category-btn { width: 23px; height: 23px; border-radius: 50%; border: none; background: #f8d7da; color: #a00000; font-size: 13px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; }
-        .admin-visible .delete-category-btn { display: flex; }
         .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
         @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
         @media(min-width: 1024px) { .products-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; } }
@@ -81,18 +70,60 @@
         .image-results-grid .result-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .image-results-grid .result-item .pick-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(74,17,24,0.95), rgba(74,17,24,0.7) 70%, transparent); color: var(--gold); padding: 12px 4px 4px; font-size: 10px; text-align: center; font-weight: bold; }
         .img-search-status { grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--bg-wine); font-weight: bold; font-size: 14px; }
+
+        /* ═══════════ شجرة التصنيفات ═══════════ */
+        .category-tree { background: var(--card-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(61,12,19,0.08); }
+        .tree-main-node { margin-bottom: 6px; }
+        .tree-main-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; background: var(--card-cream); border: 2px solid var(--gold); border-radius: 10px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 14px; color: var(--bg-wine); text-align: right; transition: 0.25s; }
+        .tree-main-btn:hover { background: #f5efdf; }
+        .tree-main-btn.active { background: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
+        .tree-main-btn .expand-arrow { margin-right: auto; font-size: 11px; transition: transform 0.3s; display: inline-block; }
+        .tree-main-btn.expanded .expand-arrow { transform: rotate(-90deg); }
+        .tree-subs-list { list-style: none; margin: 0; padding: 0 18px 0 0; display: none; }
+        .tree-subs-list.expanded { display: block; }
+        .tree-subs-list > li { position: relative; padding: 5px 16px 5px 0; }
+        .tree-subs-list > li::before { content: ''; position: absolute; top: 50%; right: 2px; width: 12px; height: 2px; background: var(--gold); transform: translateY(-50%); }
+        .tree-subs-list > li::after { content: ''; position: absolute; top: 0; bottom: 0; right: 2px; width: 2px; background: var(--gold); }
+        .tree-subs-list > li:last-child::after { bottom: 50%; }
+        .tree-sub-btn { display: inline-block; padding: 5px 14px; background: var(--card-cream); border: 1px solid var(--gold); border-radius: 20px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; color: var(--bg-wine); transition: 0.2s; }
+        .tree-sub-btn:hover { background: #f5efdf; }
+        .tree-sub-btn.active { background: var(--bg-wine); color: var(--gold); border-color: var(--bg-wine); }
+
+        /* ═══════════ محرر الشجرة ═══════════ */
+        #treeEditorModal { display: none; position: fixed; inset: 0; background: rgba(61,12,19,0.92); z-index: 10005; justify-content: center; align-items: center; padding: 12px; backdrop-filter: blur(6px); }
+        .tree-editor-box { background: var(--card-cream); border: 2px solid var(--gold); border-radius: 15px; padding: 16px; width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto; position: relative; }
+        .tree-editor-box h3 { color: var(--bg-wine); margin: 0 0 12px; text-align: center; }
+        .tree-editor-item { border: 2px solid var(--gold); border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #fdfaf3; }
+        .tree-editor-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .tree-editor-name { flex: 1; padding: 6px 10px; border: 1.5px solid var(--gold); border-radius: 6px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 14px; color: var(--bg-wine); background: #fff; }
+        .tree-editor-btn { padding: 5px 9px; border: 1px solid var(--gold); background: var(--card-cream); color: var(--bg-wine); border-radius: 6px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; transition: 0.2s; }
+        .tree-editor-btn:hover { background: var(--gold); }
+        .tree-editor-btn.danger { background: #f8d7da; color: #a00000; border-color: #dc3545; }
+        .tree-editor-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .tree-editor-subs { padding-right: 16px; border-right: 2px dashed var(--gold); }
+        .tree-editor-sub-row { display: flex; align-items: center; gap: 4px; padding: 5px 8px; margin-bottom: 4px; background: #fff; border: 1px solid var(--gold); border-radius: 6px; }
+        .tree-editor-sub-row input { flex: 1; padding: 4px 6px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Cairo', sans-serif; font-size: 12px; }
+        .tree-editor-add-sub { width: 100%; padding: 6px; margin-top: 4px; border: 1px dashed var(--gold); background: var(--card-cream); color: var(--bg-wine); border-radius: 6px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; }
+        .tree-editor-add-main { width: 100%; padding: 10px; margin-top: 10px; border: 2px solid var(--bg-wine); background: var(--bg-wine); color: var(--gold); border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 900; }
     </style>
 </head>
 
 <body>
     <div class="header">
         <h1>تصفح المنتجات</h1>
-        <a href="index.html">الرئيسية 🏠</a>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <a href="index.html">الرئيسية 🏠</a>
+            <button id="treeAdminBtn" onclick="openTreeEditor()"
+                style="display:none; padding:6px 12px; border:1px solid var(--gold);
+                       background:var(--bg-wine); color:var(--gold); border-radius:20px;
+                       font-family:'Cairo'; font-weight:bold; cursor:pointer; font-size:12px;">
+                🌳 إدارة التصنيفات
+            </button>
+        </div>
     </div>
 
     <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتجك المفضل...">
-    <div class="main-categories-bar" id="mainCategoriesBar"></div>
-    <div class="sub-categories-bar" id="subCategoriesBar"></div>
+    <div class="category-tree" id="categoryTree"></div>
     <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
     <div class="products-grid" id="productsGrid"></div>
 
@@ -104,6 +135,7 @@
         🛒 <span class="cart-count-badge" id="cartCount">0</span>
     </div>
 
+    <!-- نافذة تعديل المنتج -->
     <div id="editModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(61,12,19,0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(5px); padding: 12px; box-sizing: border-box;">
         <div style="background:var(--card-cream); padding:22px; border-radius:15px; width:100%; max-width:450px; max-height: 92vh; overflow-y: auto; border:2px solid var(--gold); position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
             <button onclick="closeEditModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:26px; color:var(--bg-wine); cursor:pointer; line-height: 1;">&times;</button>
@@ -144,7 +176,7 @@
         </div>
     </div>
 
-    <!-- ✅ نافذة صورة من رابط -->
+    <!-- نافذة صورة من رابط -->
     <div id="imageUrlModal" onclick="if(event.target.id==='imageUrlModal') closeImageUrlModal()" style="display:none; position:fixed; inset:0; background:rgba(61,12,19,0.92); z-index:10002; justify-content:center; align-items:center; padding:15px; backdrop-filter:blur(6px);">
         <div onclick="event.stopPropagation()" style="background:var(--card-cream); border:2px solid var(--gold); border-radius:15px; padding:20px; width:100%; max-width:450px;">
             <h3 style="margin:0 0 10px; color:var(--bg-wine); text-align:center;">🔗 صورة من رابط</h3>
@@ -155,6 +187,20 @@
                 <button onclick="closeImageUrlModal()" style="flex:1; background:#ddd; color:#333; border:none; padding:10px; border-radius:50px; font-family:'Cairo'; font-weight:900; cursor:pointer;">إلغاء</button>
                 <button onclick="saveImageFromUrl()" style="flex:2; background:var(--bg-wine); color:var(--gold); border:2px solid var(--gold); padding:10px; border-radius:50px; font-family:'Cairo'; font-weight:900; cursor:pointer;">💾 حفظ الصورة</button>
             </div>
+        </div>
+    </div>
+
+    <!-- نافذة محرر الشجرة -->
+    <div id="treeEditorModal" onclick="if(event.target.id==='treeEditorModal') closeTreeEditor()">
+        <div class="tree-editor-box" onclick="event.stopPropagation()">
+            <button onclick="closeTreeEditor()"
+                style="position:absolute; top:10px; left:14px; background:none; border:none;
+                       font-size:26px; color:var(--bg-wine); cursor:pointer; line-height:1;">&times;</button>
+            <h3>🌳 إدارة شجرة التصنيفات</h3>
+            <p style="text-align:center; font-size:12px; color:#777; margin-bottom:14px;">
+                ✅ التصنيف الفرعي الواحد لا يمكن أن يظهر في مكانين — إن أردت نقله استخدم زر <b>↔</b>
+            </p>
+            <div id="treeEditorList"></div>
         </div>
     </div>
 
@@ -172,7 +218,7 @@
         const FALLBACK_LOGO = "https://i.ibb.co/S44qNbT8/1000119201.png";
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ دوال تحليل روابط الصور (jsDelivr / weserv / raw) ✅✅✅
+        // دوال تحليل روابط الصور
         // ═══════════════════════════════════════════════════════════════
         function extractGitHubImagePath(url) {
             if (!url || typeof url !== 'string') return null;
@@ -202,7 +248,7 @@
         function getProxyOfJsDelivrUrl(gh) { return 'https://images.weserv.nl/?url=cdn.jsdelivr.net/gh/dhieb-center/dheeb-brothers@' + gh.ref + '/' + gh.path; }
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ سلسلة البدائل عند فشل الصورة ✅✅✅
+        // سلسلة البدائل عند فشل الصورة
         // ═══════════════════════════════════════════════════════════════
         document.addEventListener('error', function (e) {
             const img = e.target;
@@ -237,7 +283,7 @@
         }, true);
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ متغيرات الحالة ✅✅✅
+        // متغيرات الحالة
         // ═══════════════════════════════════════════════════════════════
         let isAdminUser = false;
         const allowedAdmins = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
@@ -249,13 +295,13 @@
         let deletedProducts = new Set(), deletedCategories = new Set(), categoryRenames = {};
         let currentMainCategory = 'الكل', currentSubCategory = null, editingProductName = "";
         let mainCategoriesObj = {}, allSubCategories = [];
+        let categoryTree = { mains: [] };
         let pendingImageFile = null, pendingImageUrl = null, pendingImageRemove = false;
         let rawCsvProducts = [], rawCustomProducts = [];
         let duplicateCleanupDone = false;
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ تحميل product_overrides — مع أولوية الصيغة الجديدة ✅✅✅
-        // (السبب الرئيسي لمشكلة "الصورة القديمة ترجع بعد التحديث")
+        // تحميل product_overrides
         // ═══════════════════════════════════════════════════════════════
         function loadOverridesFromSnapshot(snapshot) {
             const oldFormat = {};
@@ -263,22 +309,16 @@
             snapshot.forEach(docSnap => {
                 const data = docSnap.data() || {};
                 if (data.productName) {
-                    // ✅ صيغة جديدة — فيها حقل productName
                     newFormat[data.productName] = data;
                 } else {
-                    // ⚠️ صيغة قديمة — doc ID خام
                     let key;
                     try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; }
                     oldFormat[key] = data;
                 }
             });
-            // ✅ الجديد يغلب القديم
             productOverrides = { ...oldFormat, ...newFormat };
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ تنظيف المستندات المكررة (يشتغل مرة وحدة للأدمن) ✅✅✅
-        // ═══════════════════════════════════════════════════════════════
         async function cleanupDuplicateOverrides() {
             if (!isAdminUser || duplicateCleanupDone) return;
             duplicateCleanupDone = true;
@@ -322,88 +362,176 @@
             const wasAdmin = isAdminUser;
             isAdminUser = !!(user && allowedAdmins.includes(user.email));
             document.body.classList.toggle('admin-visible', isAdminUser);
-            if (wasAdmin !== isAdminUser && allProducts.length > 0) { renderMainCategories(); applyFilters(); }
-            // ✅ تنظيف تلقائي مرة وحدة للأدمن
+            const treeBtn = document.getElementById('treeAdminBtn');
+            if (treeBtn) treeBtn.style.display = isAdminUser ? 'inline-block' : 'none';
+            if (wasAdmin !== isAdminUser && allProducts.length > 0) { renderCategoryTree(); applyFilters(); }
             if (isAdminUser) {
                 setTimeout(() => cleanupDuplicateOverrides(), 4000);
             }
         });
 
-        function renderMainCategories() {
-            const mainBar = document.getElementById('mainCategoriesBar');
-            mainBar.innerHTML = '';
-            const mainCats = ['الكل', ...Object.keys(mainCategoriesObj)];
-            mainCats.forEach(cat => {
-                const btn = document.createElement('button');
-                btn.className = (cat === currentMainCategory) ? 'category-btn active' : 'category-btn';
-                btn.innerText = cat === 'الكل' ? 'الكل' : getCategoryDisplayName('main', cat);
-                btn.onclick = () => {
-                    currentMainCategory = cat;
-                    currentSubCategory = cat === 'الكل' ? 'الكل' : null;
-                    renderMainCategories(); renderSubCategories(); applyFilters();
-                };
-                mainBar.appendChild(btn);
-            });
-        }
+        // ═══════════════════════════════════════════════════════════════
+        // شجرة التصنيفات — عرض
+        // ═══════════════════════════════════════════════════════════════
+        function renderCategoryTree() {
+            const container = document.getElementById('categoryTree');
+            if (!container) return;
+            container.innerHTML = '';
 
-        function renderSubCategories() {
-            const subBar = document.getElementById('subCategoriesBar');
-            subBar.innerHTML = '';
-            if (currentMainCategory === 'الكل' || !mainCategoriesObj[currentMainCategory]) return;
-            const subCategories = mainCategoriesObj[currentMainCategory].filter(cat => !deletedCategories.has(cat));
-            subCategories.forEach(cat => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'subcategory-item' + (currentSubCategory === cat ? ' active' : '');
-                const btn = document.createElement('button');
-                btn.className = 'category-btn';
-                btn.innerText = getCategoryDisplayName('sub', cat);
-                btn.onclick = () => { currentSubCategory = cat; renderSubCategories(); applyFilters(); };
-                wrapper.appendChild(btn);
-                if (isAdminUser) {
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.className = 'delete-category-btn';
-                    deleteBtn.innerHTML = '✕';
-                    deleteBtn.onclick = (e) => { e.stopPropagation(); deleteCategory(cat); };
-                    wrapper.appendChild(deleteBtn);
-                }
-                subBar.appendChild(wrapper);
-            });
-        }
-
-        async function deleteCategory(categoryName) {
-            if (!isAdminUser) return;
-            const productsCount = allProducts.filter(p => p.category === categoryName).length;
-            const displayCat = getCategoryDisplayName('sub', categoryName);
-            if (!confirm(`⚠️ هل أنت متأكد من حذف المجموعة:\n\n${displayCat}\n\nسيتم إخفاء جميع المنتجات الموجودة داخلها.\nعدد المنتجات: ${productsCount}`)) return;
-            try {
-                await saveDeletion('category', categoryName);
-                deletedCategories.add(categoryName);
-                allProducts = allProducts.filter(p => p.category !== categoryName);
+            // زر "الكل"
+            const allNode = document.createElement('div');
+            allNode.className = 'tree-main-node';
+            const allBtn = document.createElement('button');
+            allBtn.className = 'tree-main-btn' + (currentMainCategory === 'الكل' ? ' active' : '');
+            allBtn.innerHTML = `<span>🌐 كل المنتجات</span>`;
+            allBtn.onclick = () => {
+                currentMainCategory = 'الكل';
                 currentSubCategory = null;
-                renderMainCategories(); renderSubCategories(); applyFilters();
-                alert('✅ تم حذف المجموعة ومنتجاتها بنجاح.');
-            } catch (error) { alert('حدث خطأ أثناء حذف المجموعة: ' + error.message); }
+                renderCategoryTree();
+                applyFilters();
+            };
+            allNode.appendChild(allBtn);
+            container.appendChild(allNode);
+
+            // المجموعات الرئيسية
+            const sortedMains = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+            sortedMains.forEach(main => {
+                const isExpanded = currentMainCategory === main.name;
+                const node = document.createElement('div');
+                node.className = 'tree-main-node';
+
+                const btn = document.createElement('button');
+                btn.className = 'tree-main-btn' +
+                    (isExpanded ? ' expanded' : '') +
+                    (isExpanded && !currentSubCategory ? ' active' : '');
+                btn.innerHTML = `<span>📂 ${getCategoryDisplayName('main', main.name)}</span><span class="expand-arrow">◀</span>`;
+                btn.onclick = () => {
+                    if (currentMainCategory === main.name && !currentSubCategory) {
+                        currentMainCategory = 'الكل';
+                        currentSubCategory = null;
+                    } else {
+                        currentMainCategory = main.name;
+                        currentSubCategory = null;
+                    }
+                    renderCategoryTree();
+                    applyFilters();
+                };
+                node.appendChild(btn);
+
+                // قائمة الفرعيات
+                const ul = document.createElement('ul');
+                ul.className = 'tree-subs-list' + (isExpanded ? ' expanded' : '');
+
+                const sortedSubs = [...(main.subs || [])]
+                    .filter(s => !deletedCategories.has(s.name))
+                    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+                sortedSubs.forEach(sub => {
+                    const li = document.createElement('li');
+                    const subBtn = document.createElement('button');
+                    subBtn.className = 'tree-sub-btn' + (currentSubCategory === sub.name ? ' active' : '');
+                    subBtn.innerText = getCategoryDisplayName('sub', sub.name);
+                    subBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        currentMainCategory = main.name;
+                        currentSubCategory = sub.name;
+                        renderCategoryTree();
+                        applyFilters();
+                    };
+                    li.appendChild(subBtn);
+                    ul.appendChild(li);
+                });
+
+                if (sortedSubs.length === 0) {
+                    const li = document.createElement('li');
+                    li.style.cssText = 'color:#999; font-size:12px; font-style:italic;';
+                    li.textContent = 'لا توجد تصنيفات فرعية';
+                    ul.appendChild(li);
+                }
+
+                node.appendChild(ul);
+                container.appendChild(node);
+            });
         }
 
+        // اسماء بديلة للتوافق مع بقية الكود
+        function renderMainCategories() { renderCategoryTree(); }
+        function renderSubCategories() { renderCategoryTree(); }
+
+        // ═══════════════════════════════════════════════════════════════
+        // شجرة التصنيفات — تحميل / بناء / حفظ
+        // ═══════════════════════════════════════════════════════════════
+        async function loadCategoryTree() {
+            try {
+                const snap = await getDoc(doc(db, 'settings', 'category_tree'));
+                if (snap.exists() && snap.data().mains && snap.data().mains.length > 0) {
+                    categoryTree = snap.data();
+                } else {
+                    categoryTree = buildTreeFromProducts();
+                    await saveCategoryTree();
+                    console.log('✅ تم بناء شجرة التصنيفات من المنتجات');
+                }
+            } catch (e) {
+                console.warn('Tree load error:', e);
+                categoryTree = buildTreeFromProducts();
+            }
+        }
+
+        function buildTreeFromProducts() {
+            const map = {};
+            const seen = {};
+            const addPair = (mainName, subName) => {
+                if (!mainName || !subName) return;
+                if (seen[subName]) return;
+                seen[subName] = mainName;
+                if (!map[mainName]) map[mainName] = [];
+                map[mainName].push(subName);
+            };
+            rawCsvProducts.forEach(r => addPair(r.mainCat, r.subCat));
+            rawCustomProducts.forEach(p => addPair(p.mainCategory, p.subCategory));
+
+            const mains = Object.keys(map).map((name, i) => ({
+                name, order: i,
+                subs: map[name].map((s, j) => ({ name: s, order: j }))
+            }));
+            return { mains };
+        }
+
+        async function saveCategoryTree() {
+            await setDoc(doc(db, 'settings', 'category_tree'), categoryTree);
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // الفلترة
+        // ═══════════════════════════════════════════════════════════════
         function applyFilters() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(product => {
                 const displayName = product.displayName || product.name;
-                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || displayName.toLowerCase().includes(searchTerm);
+                const matchesSearch =
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    displayName.toLowerCase().includes(searchTerm);
+
                 let matchesCategory = false;
-                if (currentMainCategory === 'الكل') matchesCategory = true;
-                else {
-                    const subCategories = mainCategoriesObj[currentMainCategory] || [];
-                    if (currentSubCategory) matchesCategory = product.category === currentSubCategory;
-                    else matchesCategory = searchTerm !== '' && subCategories.includes(product.category);
+                if (currentMainCategory === 'الكل') {
+                    matchesCategory = true;
+                } else if (currentSubCategory) {
+                    matchesCategory = product.category === currentSubCategory;
+                } else {
+                    matchesCategory = product.mainCategory === currentMainCategory;
                 }
                 return matchesSearch && matchesCategory;
             });
+
             document.getElementById('productsGrid').innerHTML = '';
             currentIndex = 0;
             renderNextBatch();
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // السلة
+        // ═══════════════════════════════════════════════════════════════
         function updateCartCount() { let total = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0); document.getElementById('cartCount').innerText = total; }
         updateCartCount();
 
@@ -443,6 +571,9 @@
             setTimeout(() => { flyer.remove(); cartIcon.style.transform = 'scale(1.2)'; setTimeout(() => { cartIcon.style.transform = 'scale(1)'; }, 400); }, 1200);
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // بطاقة المنتج
+        // ═══════════════════════════════════════════════════════════════
         function createProductCard(product) {
             const uniqueId = product.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '');
             const card = document.createElement('div');
@@ -523,42 +654,89 @@
             }).filter(row => row.length > 1 && row[0] !== '');
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // إعادة بناء المنتجات (بالاعتماد على الشجرة)
+        // ═══════════════════════════════════════════════════════════════
         function rebuildAllProducts() {
-            let parsedProducts = [];
+            const subToMain = {};
             mainCategoriesObj = {};
-            let uniqueSubcats = new Set();
+            categoryTree.mains.forEach(m => {
+                (m.subs || []).forEach(s => {
+                    if (!deletedCategories.has(s.name) && !subToMain[s.name]) {
+                        subToMain[s.name] = m.name;
+                    }
+                });
+                mainCategoriesObj[m.name] = (m.subs || [])
+                    .filter(s => !deletedCategories.has(s.name))
+                    .map(s => s.name);
+            });
+
+            let parsedProducts = [];
+
             rawCsvProducts.forEach(row => {
-                let { name, unit, priceUSD, mainCat, subCat } = row;
-                if (!name || name === 'اسم المادة') return;
-                if (deletedProducts.has(name) || deletedCategories.has(subCat)) return;
-                let pData = productOverrides[name] || {};
-                let finalSubCat = pData.category || subCat;
-                let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : priceUSD;
-                parsedProducts.push({ name: name, displayName: pData.displayName || name, unit: unit, priceUSD: finalPrice, mainCategory: mainCat, category: finalSubCat, imageUrl: pData.imageUrl || null });
-                if (!mainCategoriesObj[mainCat]) mainCategoriesObj[mainCat] = new Set();
-                mainCategoriesObj[mainCat].add(finalSubCat);
-                uniqueSubcats.add(finalSubCat);
+                if (!row.name || row.name === 'اسم المادة') return;
+                if (deletedProducts.has(row.name)) return;
+
+                const pData = productOverrides[row.name] || {};
+                const finalSubCat = pData.category || row.subCat;
+                const finalMainCat = subToMain[finalSubCat];
+                if (!finalMainCat) return;
+
+                const finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : row.priceUSD;
+
+                parsedProducts.push({
+                    name: row.name,
+                    displayName: pData.displayName || row.name,
+                    unit: row.unit || 'قطعة',
+                    priceUSD: finalPrice,
+                    mainCategory: finalMainCat,
+                    category: finalSubCat,
+                    imageUrl: pData.imageUrl || null
+                });
             });
-            for (let key in mainCategoriesObj) mainCategoriesObj[key] = Array.from(mainCategoriesObj[key]);
-            allSubCategories = Array.from(uniqueSubcats);
+
             rawCustomProducts.forEach(cd => {
-                if (!cd.name || !cd.mainCategory || !cd.subCategory) return;
-                if (deletedProducts.has(cd.name) || deletedCategories.has(cd.subCategory)) return;
-                let pData = productOverrides[cd.name] || {};
-                let finalSubCat = pData.category || cd.subCategory;
-                let finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
-                parsedProducts.push({ name: cd.name, displayName: pData.displayName || cd.name, unit: cd.unit || 'قطعة', priceUSD: finalPrice, mainCategory: cd.mainCategory, category: finalSubCat, imageUrl: pData.imageUrl || cd.imageUrl || null });
-                if (!mainCategoriesObj[cd.mainCategory]) mainCategoriesObj[cd.mainCategory] = [];
-                if (!mainCategoriesObj[cd.mainCategory].includes(finalSubCat)) mainCategoriesObj[cd.mainCategory].push(finalSubCat);
-                if (!allSubCategories.includes(finalSubCat)) allSubCategories.push(finalSubCat);
+                if (!cd.name || deletedProducts.has(cd.name)) return;
+
+                const pData = productOverrides[cd.name] || {};
+                const finalSubCat = pData.category || cd.subCategory;
+                const finalMainCat = subToMain[finalSubCat];
+                if (!finalMainCat) return;
+
+                const finalPrice = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
+
+                parsedProducts.push({
+                    name: cd.name,
+                    displayName: pData.displayName || cd.name,
+                    unit: cd.unit || 'قطعة',
+                    priceUSD: finalPrice,
+                    mainCategory: finalMainCat,
+                    category: finalSubCat,
+                    imageUrl: pData.imageUrl || cd.imageUrl || null
+                });
             });
+
             allProducts = parsedProducts;
+            allSubCategories = categoryTree.mains
+                .flatMap(m => (m.subs || []).map(s => s.name))
+                .filter(s => !deletedCategories.has(s));
+
+            // تصحيح حالة التصنيف الحالي إذا اختفى
+            if (currentMainCategory !== 'الكل' && !categoryTree.mains.some(m => m.name === currentMainCategory)) {
+                currentMainCategory = 'الكل';
+                currentSubCategory = null;
+            }
+            if (currentSubCategory && !allSubCategories.includes(currentSubCategory)) {
+                currentSubCategory = null;
+            }
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // تحميل كل شي
+        // ═══════════════════════════════════════════════════════════════
         async function loadProducts() {
             try {
                 try { const rateDoc = await getDoc(doc(db, "settings", "exchangeRate")); if (rateDoc.exists()) currentExchangeRate = parseFloat(rateDoc.data().rate) || 1; } catch (e) {}
-                // ✅ تحميل product_overrides بالصيغة الجديدة (الجديد يغلب القديم)
                 try {
                     const overridesSnapshot = await getDocs(collection(db, "product_overrides"));
                     loadOverridesFromSnapshot(overridesSnapshot);
@@ -590,25 +768,37 @@
                     rawCustomProducts = [];
                     customSnap.forEach(docSnap => { rawCustomProducts.push(docSnap.data()); });
                 } catch (e) { rawCustomProducts = []; }
+
+                // ✅ تحميل الشجرة قبل rebuild
+                await loadCategoryTree();
+
                 rebuildAllProducts();
-                renderMainCategories(); renderSubCategories();
+                renderCategoryTree();
                 document.getElementById('loading').style.display = 'none';
                 applyFilters();
 
-                // ✅ onSnapshot — نفس منطق الأولوية (الجديد يغلب)
                 onSnapshot(collection(db, "product_overrides"), (snapshot) => {
                     loadOverridesFromSnapshot(snapshot);
-                    rebuildAllProducts(); renderMainCategories(); renderSubCategories(); applyFilters();
+                    rebuildAllProducts(); renderCategoryTree(); applyFilters();
                 });
                 onSnapshot(collection(db, "custom_products"), (snapshot) => {
                     rawCustomProducts = [];
                     snapshot.forEach(docSnap => { rawCustomProducts.push(docSnap.data()); });
-                    rebuildAllProducts(); renderMainCategories(); renderSubCategories(); applyFilters();
+                    rebuildAllProducts(); renderCategoryTree(); applyFilters();
                 });
                 onSnapshot(collection(db, "category_renames"), (snapshot) => {
                     categoryRenames = {};
                     snapshot.forEach(docSnap => { categoryRenames[docSnap.id] = docSnap.data(); });
-                    renderMainCategories(); renderSubCategories(); applyFilters();
+                    renderCategoryTree(); applyFilters();
+                });
+                // ✅ real-time للشجرة
+                onSnapshot(doc(db, 'settings', 'category_tree'), (snap) => {
+                    if (snap.exists() && snap.data().mains) {
+                        categoryTree = snap.data();
+                        rebuildAllProducts();
+                        renderCategoryTree();
+                        applyFilters();
+                    }
                 });
             } catch (error) {
                 document.getElementById('loading').innerText = "حدث خطأ في تحميل المنتجات.";
@@ -616,6 +806,9 @@
             }
         }
 
+        // ═══════════════════════════════════════════════════════════════
+        // نافذة تعديل المنتج
+        // ═══════════════════════════════════════════════════════════════
         window.openEditModal = function(productName) {
             if (!isAdminUser) return;
             const product = allProducts.find(p => p.name === productName);
@@ -751,13 +944,12 @@
                 if (!imageUrl || typeof imageUrl !== 'string' || !imageUrl.startsWith('http')) {
                     throw new Error('الـ Worker رجع رابط غير صالح');
                 }
-                // ✅ حفظ + حذف المستند القديم
                 await saveOverrideToFirestore(productName, { imageUrl: toStableImageUrl(imageUrl) || imageUrl });
                 const product = allProducts.find(p => p.name === productName);
                 if (product) product.imageUrl = imageUrl;
                 alert('✅ تم حفظ الصورة تلقائياً!\nالمنتج: ' + productName);
                 closeEditModal();
-                renderSubCategories();
+                renderCategoryTree();
                 applyFilters();
             } catch (err) {
                 alert('❌ فشل الحفظ:\n' + (err.message || err) + '\n\n💡 جرّب 🖼️ المعرض');
@@ -794,7 +986,7 @@
                                         if (product) product.imageUrl = imageUrl;
                                         alert('✅ تم حفظ الصورة تلقائياً!\n' + editingProductName);
                                         closeEditModal();
-                                        renderSubCategories();
+                                        renderCategoryTree();
                                         applyFilters();
                                         return;
                                     } catch(err) {
@@ -822,37 +1014,27 @@
         });
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ دالة الحفظ الموحدة في Firestore ✅✅✅
-        //  - تحفظ في الصيغة الجديدة (encodeURIComponent)
-        //  - تحذف المستند القديم (id خام) إذا موجود
-        //  - تتحقق إن الرابط انحفظ فعلاً
+        // حفظ override في Firestore
         // ═══════════════════════════════════════════════════════════════
         async function saveOverrideToFirestore(productName, dataToSave) {
             const encodedId = encodeURIComponent(productName);
             const docRef = doc(db, "product_overrides", encodedId);
-            
-            // ✅ 1) اقرأ المستند القديم (إذا موجود) لدمج الحقول
+
             let existingData = {};
             try {
-                // جرّب الـ ID المُرمّز أولاً
                 const cur = await getDoc(docRef);
                 if (cur.exists()) existingData = cur.data() || {};
                 else {
-                    // جرّب الـ ID الخام (الصيغة القديمة)
                     if (productName !== encodedId) {
                         const old = await getDoc(doc(db, "product_overrides", productName));
                         if (old.exists()) existingData = old.data() || {};
                     }
                 }
             } catch(e) { console.warn('Existing fetch:', e); }
-            
-            // ✅ 2) ادمج — الحقول الجديدة تغلب
+
             const mergedData = { ...existingData, ...dataToSave, productName: productName };
-            
-            // ✅ 3) احفظ
             await setDoc(docRef, mergedData, { merge: true });
-            
-            // ✅ 4) احذف المستند القديم إذا مختلف عن المُرمّز
+
             if (productName !== encodedId) {
                 try {
                     const oldRef = doc(db, "product_overrides", productName);
@@ -863,8 +1045,7 @@
                     }
                 } catch(e) { console.warn('Delete old:', e); }
             }
-            
-            // ✅ 5) تحقق
+
             const verify = await getDoc(docRef);
             if (!verify.exists()) throw new Error('المستند ما انحفظ!');
             return verify.data();
@@ -948,7 +1129,7 @@
         }
 
         // ═══════════════════════════════════════════════════════════════
-        // ✅✅✅ حفظ التعديلات — مع التحقق الكامل ✅✅✅
+        // حفظ تعديلات المنتج
         // ═══════════════════════════════════════════════════════════════
         window.saveProductEdit = async function() {
             if (!isAdminUser) return;
@@ -959,14 +1140,13 @@
             btn.innerText = "جاري الحفظ..."; btn.disabled = true;
             try {
                 const productName = editingProductName;
-                let updateData = { 
-                    priceUSD: price ? parseFloat(price) : null, 
-                    category: category 
+                let updateData = {
+                    priceUSD: price ? parseFloat(price) : null,
+                    category: category
                 };
-                
+
                 let imageWasChanged = false;
-                
-                // ✅ الصورة الجديدة (من كاميرا/معرض)
+
                 if (pendingImageFile) {
                     btn.innerText = '⏳ رفع الصورة...';
                     const imageUrl = await uploadToGitHub(pendingImageFile, (msg) => { btn.innerText = '⏳ ' + msg; });
@@ -975,43 +1155,39 @@
                     }
                     updateData.imageUrl = toStableImageUrl(imageUrl) || imageUrl;
                     imageWasChanged = true;
-                } 
-                // ✅ صورة من رابط (preview)
+                }
                 else if (pendingImageUrl) {
                     updateData.imageUrl = toStableImageUrl(pendingImageUrl) || pendingImageUrl;
                     imageWasChanged = true;
-                } 
-                // ✅ حذف الصورة
+                }
                 else if (pendingImageRemove) {
                     updateData.imageUrl = '';
                     imageWasChanged = true;
                 }
-                
-                // ✅ الحفظ مع حذف القديم والتحقق
+
                 btn.innerText = '⏳ حفظ في قاعدة البيانات...';
                 const saved = await saveOverrideToFirestore(productName, updateData);
-                
+
                 if (imageWasChanged && !saved.imageUrl) {
                     throw new Error('الصورة ما انحفظت! تحقق من الاتصال');
                 }
-                
-                // ✅ رسالة تأكيد فيها الرابط المحفوظ (تشوفه بعينك)
+
                 if (imageWasChanged && saved.imageUrl) {
                     alert(`✅ تم الحفظ!\n\nالرابط المحفوظ:\n${saved.imageUrl.substring(0, 80)}${saved.imageUrl.length > 80 ? '...' : ''}`);
                 } else {
                     alert('✅ تم حفظ التعديلات');
                 }
-                
-                // ✅ تحديث فوري للـ state
+
                 const product = allProducts.find(p => p.name === productName);
                 if (product) {
                     product.priceUSD = updateData.priceUSD;
                     product.category = updateData.category;
                     if (updateData.imageUrl !== undefined) product.imageUrl = updateData.imageUrl || null;
                 }
-                
+
                 closeEditModal();
-                renderSubCategories();
+                rebuildAllProducts();
+                renderCategoryTree();
                 applyFilters();
             } catch (err) {
                 console.error('❌ Save error:', err);
@@ -1021,6 +1197,347 @@
             }
         };
 
+        // ═══════════════════════════════════════════════════════════════
+        // محرر الشجرة — نافذة
+        // ═══════════════════════════════════════════════════════════════
+        window.openTreeEditor = function () {
+            if (!isAdminUser) return;
+            renderTreeEditor();
+            document.getElementById('treeEditorModal').style.display = 'flex';
+        };
+        window.closeTreeEditor = function () {
+            document.getElementById('treeEditorModal').style.display = 'none';
+        };
+
+        function renderTreeEditor() {
+            const list = document.getElementById('treeEditorList');
+            if (!list) return;
+            list.innerHTML = '';
+            const sortedMains = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+            sortedMains.forEach((main, mi) => {
+                const mainDiv = document.createElement('div');
+                mainDiv.className = 'tree-editor-item';
+
+                const header = document.createElement('div');
+                header.className = 'tree-editor-header';
+
+                const upBtn = document.createElement('button');
+                upBtn.className = 'tree-editor-btn';
+                upBtn.innerText = '▲';
+                upBtn.title = 'تقديم';
+                upBtn.disabled = mi === 0;
+                upBtn.onclick = () => moveMain(main, -1);
+                header.appendChild(upBtn);
+
+                const downBtn = document.createElement('button');
+                downBtn.className = 'tree-editor-btn';
+                downBtn.innerText = '▼';
+                downBtn.title = 'تأخير';
+                downBtn.disabled = mi === sortedMains.length - 1;
+                downBtn.onclick = () => moveMain(main, 1);
+                header.appendChild(downBtn);
+
+                const nameInp = document.createElement('input');
+                nameInp.className = 'tree-editor-name';
+                nameInp.value = main.name;
+                nameInp.readOnly = true;
+                header.appendChild(nameInp);
+
+                const renameBtn = document.createElement('button');
+                renameBtn.className = 'tree-editor-btn';
+                renameBtn.innerText = '✏️';
+                renameBtn.title = 'إعادة تسمية الرئيسية';
+                renameBtn.onclick = () => inlineRename(nameInp, async () => {
+                    const newName = nameInp.value.trim();
+                    const oldName = main.name;
+                    if (!newName || newName === oldName) { nameInp.readOnly = true; nameInp.value = oldName; return; }
+                    if (categoryTree.mains.some(m => m.name === newName && m !== main)) {
+                        alert('⚠️ يوجد مجموعة رئيسية بهذا الاسم');
+                        nameInp.value = oldName; nameInp.readOnly = true; return;
+                    }
+                    main.name = newName;
+                    await saveCategoryTree();
+                    rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+                    alert(`✅ تم تغيير الرئيسية إلى "${newName}"`);
+                });
+                header.appendChild(renameBtn);
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'tree-editor-btn danger';
+                delBtn.innerText = '🗑️';
+                delBtn.title = 'حذف الرئيسية';
+                delBtn.onclick = () => deleteMain(main);
+                header.appendChild(delBtn);
+
+                mainDiv.appendChild(header);
+
+                const subsDiv = document.createElement('div');
+                subsDiv.className = 'tree-editor-subs';
+
+                const sortedSubs = [...(main.subs || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+                sortedSubs.forEach((sub, si) => {
+                    const row = document.createElement('div');
+                    row.className = 'tree-editor-sub-row';
+
+                    const upS = document.createElement('button');
+                    upS.className = 'tree-editor-btn';
+                    upS.innerText = '▲';
+                    upS.style.fontSize = '10px';
+                    upS.disabled = si === 0;
+                    upS.onclick = () => moveSub(main, sub, -1);
+                    row.appendChild(upS);
+
+                    const downS = document.createElement('button');
+                    downS.className = 'tree-editor-btn';
+                    downS.innerText = '▼';
+                    downS.style.fontSize = '10px';
+                    downS.disabled = si === sortedSubs.length - 1;
+                    downS.onclick = () => moveSub(main, sub, 1);
+                    row.appendChild(downS);
+
+                    const subInp = document.createElement('input');
+                    subInp.value = sub.name;
+                    subInp.readOnly = true;
+                    row.appendChild(subInp);
+
+                    const subRename = document.createElement('button');
+                    subRename.className = 'tree-editor-btn';
+                    subRename.innerText = '✏️';
+                    subRename.title = 'إعادة تسمية الفرعي';
+                    subRename.onclick = () => inlineRename(subInp, async () => {
+                        const newName = subInp.value.trim();
+                        const oldName = sub.name;
+                        if (!newName || newName === oldName) { subInp.readOnly = true; subInp.value = oldName; return; }
+                        const dup = categoryTree.mains.some(m => (m.subs || []).some(s => s.name === newName));
+                        if (dup) { alert('⚠️ يوجد فرعي بهذا الاسم في مكان آخر'); subInp.value = oldName; subInp.readOnly = true; return; }
+                        await renameSub(oldName, newName);
+                        sub.name = newName;
+                        await saveCategoryTree();
+                        rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+                        alert(`✅ تم تغيير الفرعي إلى "${newName}"`);
+                    });
+                    row.appendChild(subRename);
+
+                    const moveSel = document.createElement('select');
+                    moveSel.title = 'نقل إلى مجموعة';
+                    moveSel.style.cssText = 'padding:4px; border:1px solid #ddd; border-radius:4px; font-family:Cairo; font-size:11px; cursor:pointer;';
+                    moveSel.innerHTML = '<option value="">↔ نقل</option>' +
+                        sortedMains.filter(m => m.name !== main.name)
+                            .map(m => `<option value="${m.name}">${getCategoryDisplayName('main', m.name)}</option>`).join('');
+                    moveSel.onchange = async () => {
+                        const targetName = moveSel.value;
+                        if (!targetName) return;
+                        const targetMain = categoryTree.mains.find(m => m.name === targetName);
+                        if (!targetMain) return;
+                        targetMain.subs = targetMain.subs || [];
+                        if (targetMain.subs.some(s => s.name === sub.name)) {
+                            alert('⚠️ التصنيف موجود مسبقاً في المجموعة الهدف');
+                            moveSel.value = ''; return;
+                        }
+                        if (!confirm(`نقل "${sub.name}" من "${main.name}" إلى "${targetName}"؟`)) { moveSel.value = ''; return; }
+                        main.subs = main.subs.filter(s => s.name !== sub.name);
+                        targetMain.subs.push({ name: sub.name, order: targetMain.subs.length });
+                        await saveCategoryTree();
+                        rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+                    };
+                    row.appendChild(moveSel);
+
+                    const mergeBtn = document.createElement('button');
+                    mergeBtn.className = 'tree-editor-btn';
+                    mergeBtn.innerText = '🔀';
+                    mergeBtn.title = 'دمج في تصنيف فرعي آخر';
+                    mergeBtn.onclick = () => openMergeDialog(sub.name);
+                    row.appendChild(mergeBtn);
+
+                    const delS = document.createElement('button');
+                    delS.className = 'tree-editor-btn danger';
+                    delS.innerText = '✖';
+                    delS.title = 'حذف الفرعي';
+                    delS.onclick = () => deleteSub(main, sub);
+                    row.appendChild(delS);
+
+                    subsDiv.appendChild(row);
+                });
+
+                const addSubBtn = document.createElement('button');
+                addSubBtn.className = 'tree-editor-add-sub';
+                addSubBtn.innerText = '+ إضافة تصنيف فرعي';
+                addSubBtn.onclick = () => addSub(main);
+                subsDiv.appendChild(addSubBtn);
+
+                mainDiv.appendChild(subsDiv);
+                list.appendChild(mainDiv);
+            });
+
+            const addMainBtn = document.createElement('button');
+            addMainBtn.className = 'tree-editor-add-main';
+            addMainBtn.innerText = '➕ إضافة مجموعة رئيسية جديدة';
+            addMainBtn.onclick = () => addMain();
+            list.appendChild(addMainBtn);
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // دوال مساعدة للمحرر
+        // ═══════════════════════════════════════════════════════════════
+        function inlineRename(input, onSave) {
+            if (input.readOnly) {
+                input.readOnly = false;
+                input.focus();
+                input.select();
+                input.onblur = () => onSave();
+                input.onkeydown = (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); onSave(); }
+                    if (e.key === 'Escape') { input.readOnly = true; }
+                };
+            } else {
+                onSave();
+            }
+        }
+
+        async function moveMain(main, delta) {
+            const sorted = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
+            const idx = sorted.findIndex(m => m.name === main.name);
+            const swap = idx + delta;
+            if (idx < 0 || swap < 0 || swap >= sorted.length) return;
+            const tmp = sorted[idx].order;
+            sorted[idx].order = sorted[swap].order;
+            sorted[swap].order = tmp;
+            await saveCategoryTree();
+            renderCategoryTree(); renderTreeEditor();
+        }
+
+        async function moveSub(main, sub, delta) {
+            const sorted = [...main.subs].sort((a, b) => (a.order || 0) - (b.order || 0));
+            const idx = sorted.findIndex(s => s.name === sub.name);
+            const swap = idx + delta;
+            if (idx < 0 || swap < 0 || swap >= sorted.length) return;
+            const tmp = sorted[idx].order;
+            sorted[idx].order = sorted[swap].order;
+            sorted[swap].order = tmp;
+            await saveCategoryTree();
+            renderCategoryTree(); renderTreeEditor();
+        }
+
+        async function deleteMain(main) {
+            const count = allProducts.filter(p => p.mainCategory === main.name).length;
+            if (!confirm(`⚠️ حذف المجموعة "${main.name}"؟\n\nعدد المنتجات: ${count}\nسيتم إخفاء جميع منتجاتها من العرض.\n\n(المنتجات تبقى في CSV لكن لا تظهر)`)) return;
+            categoryTree.mains = categoryTree.mains.filter(m => m.name !== main.name);
+            await saveCategoryTree();
+            rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+        }
+
+        async function deleteSub(main, sub) {
+            const count = allProducts.filter(p => p.category === sub.name).length;
+            if (!confirm(`⚠️ حذف "${sub.name}" من "${main.name}"؟\n\nعدد المنتجات: ${count}\nسيتم إخفاؤها من العرض.`)) return;
+            main.subs = main.subs.filter(s => s.name !== sub.name);
+            await saveCategoryTree();
+            rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+        }
+
+        async function addMain() {
+            const name = prompt('اسم المجموعة الرئيسية الجديدة:');
+            if (!name || !name.trim()) return;
+            const clean = name.trim();
+            if (categoryTree.mains.some(m => m.name === clean)) { alert('⚠️ توجد مجموعة بهذا الاسم'); return; }
+            categoryTree.mains.push({ name: clean, order: categoryTree.mains.length, subs: [] });
+            await saveCategoryTree();
+            renderTreeEditor();
+        }
+
+        async function addSub(main) {
+            const name = prompt(`اسم التصنيف الفرعي الجديد تحت "${main.name}":`);
+            if (!name || !name.trim()) return;
+            const clean = name.trim();
+            const dup = categoryTree.mains.some(m => (m.subs || []).some(s => s.name === clean));
+            if (dup) { alert('⚠️ يوجد تصنيف فرعي بهذا الاسم في مكان آخر (غير مسموح بالتكرار)'); return; }
+            main.subs = main.subs || [];
+            main.subs.push({ name: clean, order: main.subs.length });
+            await saveCategoryTree();
+            renderCategoryTree(); renderTreeEditor();
+        }
+
+        async function renameSub(oldName, newName) {
+            const toUpdate = [];
+            rawCsvProducts.forEach(row => {
+                if (!row.name) return;
+                const pData = productOverrides[row.name] || {};
+                if ((pData.category || row.subCat) === oldName) toUpdate.push(row.name);
+            });
+            rawCustomProducts.forEach(cd => {
+                if (!cd.name) return;
+                const pData = productOverrides[cd.name] || {};
+                if ((pData.category || cd.subCategory) === oldName) toUpdate.push(cd.name);
+            });
+            for (const name of toUpdate) {
+                try { await saveOverrideToFirestore(name, { category: newName }); }
+                catch (e) { console.warn('Rename fail:', name, e); }
+            }
+        }
+
+        function openMergeDialog(sourceSub) {
+            const targets = [];
+            categoryTree.mains.forEach(m => {
+                (m.subs || []).forEach(s => {
+                    if (s.name !== sourceSub) targets.push({ main: m.name, sub: s.name });
+                });
+            });
+            if (targets.length === 0) { alert('⚠️ لا يوجد تصنيف فرعي آخر للدمج فيه'); return; }
+
+            const list = targets.map((t, i) => `${i + 1}. ${getCategoryDisplayName('main', t.main)} › ${getCategoryDisplayName('sub', t.sub)}`).join('\n');
+            const count = allProducts.filter(p => p.category === sourceSub).length;
+
+            const choice = prompt(`🔀 دمج "${sourceSub}" (${count} منتج) في أي تصنيف؟\n\nاكتب الرقم:\n\n${list}`);
+            if (!choice) return;
+            const idx = parseInt(choice, 10) - 1;
+            if (isNaN(idx) || idx < 0 || idx >= targets.length) { alert('⚠️ رقم غير صحيح'); return; }
+
+            const target = targets[idx];
+            if (!confirm(`⚠️ تأكيد الدمج:\n\n"${sourceSub}" (${count} منتج)\n  ➜  "${target.sub}"\n\nسيتم حذف "${sourceSub}" من الشجرة نهائياً.`)) return;
+
+            (async () => {
+                const toUpdate = [];
+                rawCsvProducts.forEach(row => {
+                    if (!row.name) return;
+                    const pData = productOverrides[row.name] || {};
+                    if ((pData.category || row.subCat) === sourceSub) toUpdate.push(row.name);
+                });
+                rawCustomProducts.forEach(cd => {
+                    if (!cd.name) return;
+                    const pData = productOverrides[cd.name] || {};
+                    if ((pData.category || cd.subCategory) === sourceSub) toUpdate.push(cd.name);
+                });
+                for (const name of toUpdate) {
+                    try { await saveOverrideToFirestore(name, { category: target.sub }); }
+                    catch (e) { console.warn('Merge fail:', name, e); }
+                }
+
+                categoryTree.mains.forEach(m => {
+                    m.subs = (m.subs || []).filter(s => s.name !== sourceSub);
+                });
+                await saveCategoryTree();
+
+                rebuildAllProducts(); renderCategoryTree(); applyFilters(); renderTreeEditor();
+                alert(`✅ تم الدمج بنجاح!\n\n"${sourceSub}" ➜ "${target.sub}"\nعدد المنتجات المنقولة: ${toUpdate.length}`);
+            })();
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // دالة قديمة (للاحتياط) — لم تعد مستخدمة في الواجهة
+        // ═══════════════════════════════════════════════════════════════
+        async function deleteCategory(categoryName) {
+            if (!isAdminUser) return;
+            await saveDeletion('category', categoryName);
+            deletedCategories.add(categoryName);
+            allProducts = allProducts.filter(p => p.category !== categoryName);
+            currentSubCategory = null;
+            renderCategoryTree(); applyFilters();
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // بدء التشغيل
+        // ═══════════════════════════════════════════════════════════════
         document.getElementById('searchInput').addEventListener('input', function() { applyFilters(); });
         loadProducts();
     </script>
