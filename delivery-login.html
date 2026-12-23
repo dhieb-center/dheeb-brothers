@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول المندوب - سنتر الذيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --wine: #4a1118; --gold: #c9a45c; --card-cream: #fcf9f2; }
+        html { background-color: var(--wine); }
+        body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; min-height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #2c2c2c; }
+        .login-box { background: var(--card-cream); border: 2px solid var(--gold); border-top: 6px solid var(--wine); border-radius: 18px; padding: 30px 25px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+        .login-header { text-align: center; margin-bottom: 25px; }
+        .login-header .icon { width: 70px; height: 70px; background: linear-gradient(135deg, #17a2b8, #0e7c8c); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 12px; box-shadow: 0 6px 15px rgba(23, 162, 184, 0.4); border: 3px solid var(--gold); }
+        .login-header h1 { font-family: 'Reem Kufi', sans-serif; color: var(--wine); font-size: 24px; font-weight: 900; margin: 0 0 6px 0; }
+        .login-header p { color: #777; font-size: 14px; margin: 0; font-weight: 600; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: var(--wine); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 14px; border: 2px solid var(--gold); border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 600; background: #fff; box-sizing: border-box; transition: 0.2s; color: #2c2c2c; }
+        .form-group input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(74, 17, 24, 0.15); }
+        .btn-login { width: 100%; background: linear-gradient(135deg, var(--wine), #6b1a24); color: var(--gold); border: 2px solid var(--gold); padding: 14px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 8px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.4); }
+        .btn-login:hover:not(:disabled) { background: linear-gradient(135deg, var(--gold), #d4b470); color: var(--wine); }
+        .btn-login:disabled { opacity: 0.6; cursor: wait; }
+        .msg-box { padding: 12px 16px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 16px; display: none; }
+        .msg-box.error { background: #f8d7da; color: #a00000; border: 1.5px solid #dc3545; display: block; }
+        .msg-box.success { background: #d4edda; color: #155724; border: 1.5px solid #28a745; display: block; }
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: var(--wine); text-decoration: none; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px; border-radius: 50px; border: 1.5px solid var(--gold); transition: 0.2s; }
+        .back-link a:hover { background: var(--gold); color: var(--wine); }
+        .info-note { background: rgba(201, 164, 92, 0.15); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 12px; font-size: 12px; color: var(--wine); text-align: center; line-height: 1.7; margin-top: 20px; font-weight: 600; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        .shake { animation: shake 0.4s ease; }
+    </style>
+</head>
+<body>
+    <div class="login-box" id="loginBox">
+        <div class="login-header">
+            <div class="icon">🚚</div>
+            <h1>لوحة المندوب</h1>
+            <p>سنتر الذيب - خدمة التوصيل</p>
+        </div>
+        <div id="msgBox" class="msg-box"></div>
+        <form id="loginForm" onsubmit="loginDriver(event)">
+            <div class="form-group">
+                <label>📧 الإيميل:</label>
+                <input type="email" id="email" placeholder="driver@dheeb.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label>🔒 كلمة المرور:</label>
+                <input type="password" id="password" placeholder="••••••" autocomplete="current-password" required>
+            </div>
+            <button type="submit" id="loginBtn" class="btn-login">🚚 تسجيل الدخول</button>
+        </form>
+        <div class="info-note">💡 حساب المندوب يُنشأ من لوحة تحكم الأدمن<br>(dashboard.html → إدارة المندوبين)</div>
+        <div class="back-link"><a href="index.html">🏠 العودة للموقع</a></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        function showMsg(text, type) {
+            const box = document.getElementById('msgBox');
+            box.textContent = text;
+            box.className = 'msg-box ' + type;
+            if (type === 'error') {
+                const loginBox = document.getElementById('loginBox');
+                loginBox.classList.add('shake');
+                setTimeout(() => loginBox.classList.remove('shake'), 500);
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                try {
+                    const driverDoc = await getDoc(doc(db, "delivery_drivers", user.email));
+                    if (driverDoc.exists() && driverDoc.data().active !== false) {
+                        window.location.href = 'delivery.html';
+                    } else {
+                        await signOut(auth);
+                    }
+                } catch(e) {}
+            }
+        });
+
+        window.loginDriver = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('loginBtn');
+            if (!email || !password) { showMsg('⚠️ أدخل الإيميل وكلمة المرور', 'error'); return; }
+            btn.disabled = true;
+            btn.innerHTML = '⏳ جاري التحقق...';
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                const driverDoc = await getDoc(doc(db, "delivery_drivers", cred.user.email));
+                if (!driverDoc.exists()) { await signOut(auth); throw new Error('هذا الحساب ليس حساب مندوب. تواصل مع الإدارة.'); }
+                const driverData = driverDoc.data();
+                if (driverData.active === false) { await signOut(auth); throw new Error('حسابك موقوف حالياً. تواصل مع الإدارة.'); }
+                showMsg('✅ تم الدخول بنجاح! جاري التوجيه...', 'success');
+                setTimeout(() => { window.location.href = 'delivery.html'; }, 600);
+            } catch (err) {
+                let msg = 'فشل تسجيل الدخول';
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' || err.code === 'auth/invalid-email') msg = 'الإيميل أو كلمة المرور غير صحيحة';
+                else if (err.code === 'auth/too-many-requests') msg = 'محاولات كثيرة. حاول بعد دقيقة';
+                else if (err.message) msg = err.message;
+                showMsg('❌ ' + msg, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '🚚 تسجيل الدخول';
+            }
+        };
+    </script>
+</body>
+</html>
