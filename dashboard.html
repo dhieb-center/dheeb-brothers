@@ -65,7 +65,6 @@
         .driver-online-badge { background: #17a2b8; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .deleted-item { background: #fff; border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-        /* ✅ الفاتورة الخضراء */
         .order-card.delivered {
             background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%);
             border-color: #28a745;
@@ -95,7 +94,6 @@
         }
         .route-tooltip::before { display: none !important; }
 
-        /* ✅ مُبدّل طبقات الخريطة */
         .leaflet-control-layers {
             background: var(--card-cream) !important;
             border: 2px solid var(--gold) !important;
@@ -154,6 +152,19 @@
             <a href="index.html" class="btn-header">🏠 زيارة الموقع</a>
             <button class="btn-header" id="logoutBtn">🚪 خروج</button>
         </div>
+    </div>
+
+    <!-- 👑 إدارة الحسابات الإدارية (لك فقط) -->
+    <div class="section-box" id="adminsSection" style="border-top-color: #ff9800; display: none;">
+        <h3>👑 إدارة الحسابات الإدارية</h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">
+            ⚠️ هذه الصلاحية لـ <b>admin@dheeb.com</b> فقط. الإداري الذي تضيفه هنا رح يقدر يدخل لوحة التحكم — بس لازم يكون عنده حساب دخول في Firebase Auth.
+        </p>
+        <input type="email" id="newAdminEmail" placeholder="إيميل الحساب الإداري *" autocomplete="off">
+        <input type="text" id="newAdminName" placeholder="اسم الإداري (اختياري)" autocomplete="off">
+        <button class="btn-main" onclick="addAdminAccount(event)" style="background-color:#ff9800; border-color:#ff9800;">➕ إضافة حساب إداري</button>
+        <h4 style="color:var(--wine); margin-top:20px; margin-bottom:10px; font-size:16px;">📋 قائمة الإداريين:</h4>
+        <div id="adminsList" style="margin-top:10px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
 
     <div class="section-box" style="border-top-color: #25D366;">
@@ -382,12 +393,35 @@
     const driverCreatorAuth = getAuth(driverCreatorApp);
 
     const UPLOAD_WORKER_URL = "https://dheeb-upload.shihabalhamdan584.workers.dev";
-    const allowedEmails = ['admin@dheeb.com', 'wesam@dheeb.com', 'hatem@dheeb.com'];
+
+    // ═══ ثوابت الإداريين الجديدة ═══
+    const SUPER_ADMIN_EMAIL = 'admin@dheeb.com';
+    const LEGACY_ADMIN_EMAILS = ['hatem@dheeb.com', 'wesam@dheeb.com', 'dy@dheeb.com'];
+    const LEGACY_ADMIN_NAMES = {
+        'hatem@dheeb.com': 'حاتم ذيب',
+        'wesam@dheeb.com': 'وسام ذيب',
+        'dy@dheeb.com': 'إداري'
+    };
+
     let allProducts = [];
     let selectedProductName = "";
     let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
 
     if ("Notification" in window) Notification.requestPermission();
+
+    // ═══ فحص إذا المستخدم إداري (Super / Legacy / موجود في admins) ═══
+    async function isUserAdmin(user) {
+        if (!user) return false;
+        if (user.email === SUPER_ADMIN_EMAIL) return true;
+        if (LEGACY_ADMIN_EMAILS.includes(user.email)) return true;
+        try {
+            const adminDoc = await getDoc(doc(db, "admins", user.email));
+            return adminDoc.exists();
+        } catch (e) {
+            console.warn('Admin check error:', e);
+            return false;
+        }
+    }
 
     async function compressImage(file, maxSize = 1200, quality = 0.85) {
         return new Promise((resolve, reject) => {
@@ -499,24 +533,58 @@
     }
     loadProductsForAdmin();
 
+    // ═══ onAuthStateChanged الجديد — يدعم الإداريين من admins collection ═══
     onAuthStateChanged(auth, async (user) => {
-        if (user && allowedEmails.includes(user.email)) {
-            if (user.email === 'admin@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "شهاب الحمدان"; document.getElementById('adminRoleDisplay').innerText = "مهندس الموقع"; }
-            else if (user.email === 'wesam@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "وسام ذيب"; document.getElementById('adminRoleDisplay').innerText = "مدير السنتر"; }
-            else if (user.email === 'hatem@dheeb.com') { document.getElementById('adminNameDisplay').innerText = "حاتم ذيب"; document.getElementById('adminRoleDisplay').innerText = "صاحب السنتر"; }
+        if (!user) { window.location.href = 'login.html'; return; }
+
+        const isAdminUser = await isUserAdmin(user);
+        if (!isAdminUser) { window.location.href = 'login.html'; return; }
+
+        // ✅ اسم الإداري
+        let adminDisplayName = user.email;
+        let adminRole = 'إداري';
+        if (user.email === SUPER_ADMIN_EMAIL) { adminDisplayName = 'شهاب الحمدان'; adminRole = 'مهندس الموقع'; }
+        else if (user.email === 'wesam@dheeb.com') { adminDisplayName = 'وسام ذيب'; adminRole = 'مدير السنتر'; }
+        else if (user.email === 'hatem@dheeb.com') { adminDisplayName = 'حاتم ذيب'; adminRole = 'صاحب السنتر'; }
+        else if (user.email === 'dy@dheeb.com') { adminDisplayName = 'إداري'; adminRole = 'إداري'; }
+        else {
             try {
-                const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
-                if(adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
-            } catch(e) {}
-            loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
-            initAdminCustomersMap();
-            loadDriversList();
-            loadCategoryRenames();
-            loadDeletedCatalog();
-            listenForNewMessages(user.email);
-        } else {
-            window.location.href = 'login.html';
+                const d = await getDoc(doc(db, "admins", user.email));
+                if (d.exists()) { adminDisplayName = d.data().name || user.email; adminRole = 'إداري'; }
+            } catch (e) {}
         }
+        document.getElementById('adminNameDisplay').innerText = adminDisplayName;
+        document.getElementById('adminRoleDisplay').innerText = adminRole;
+
+        // ✅ التسجيل التلقائي لـ Super Admin + إظهار قسم الإدارة
+        if (user.email === SUPER_ADMIN_EMAIL) {
+            try {
+                await setDoc(doc(db, "admins", user.email), {
+                    email: user.email,
+                    name: 'شهاب الحمدان',
+                    role: 'superAdmin',
+                    createdAt: serverTimestamp()
+                }, { merge: true });
+            } catch (e) { console.warn('Auto-register super admin:', e); }
+
+            const section = document.getElementById('adminsSection');
+            if (section) {
+                section.style.display = 'block';
+                loadAdminsList();
+            }
+        }
+
+        try {
+            const adminDoc = await getDoc(doc(db, "settings", "adminProfile"));
+            if (adminDoc.exists() && adminDoc.data().avatar) currentAdminAvatar = adminDoc.data().avatar;
+        } catch (e) {}
+
+        loadOrders(); loadTweets(); loadCustomers(); loadCurrentRate();
+        initAdminCustomersMap();
+        loadDriversList();
+        loadCategoryRenames();
+        loadDeletedCatalog();
+        listenForNewMessages(user.email);
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => { signOut(auth).then(() => window.location.href = 'login.html'); });
@@ -754,7 +822,6 @@
         });
     }
 
-    // ✅ loadOrders — محدّثة مع onSnapshot والفاتورة الخضراء
     async function loadOrders() {
         const container = document.getElementById('ordersContainer');
         try {
@@ -806,7 +873,6 @@
             }, (error) => { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; });
         } catch (error) { container.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`; }
     }
-    // ✅ deleteOrder — onSnapshot يتكفّل بالتحديث
     window.deleteOrder = async function(id) {
         if (confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "invoices", id)); }
     }
@@ -841,7 +907,8 @@
         if(confirm('حذف هذا الزبون نهائياً؟')) { await deleteDoc(doc(db, "customers", id)); loadCustomers(); }
     }
     window.toggleVerifyCustomer = async function(id, currentlyVerified) {
-        if (!auth.currentUser || !allowedEmails.includes(auth.currentUser.email)) { alert('⛔ للإدارة فقط.'); return; }
+        // ✅ فحص الإداري الجديد (async)
+        if (!auth.currentUser || !(await isUserAdmin(auth.currentUser))) { alert('⛔ للإدارة فقط.'); return; }
         const newStatus = !currentlyVerified;
         const action = newStatus ? 'توثيق' : 'إلغاء توثيق';
         if (!confirm(`هل أنت متأكد من ${action} حساب هذا الزبون؟`)) return;
@@ -1004,12 +1071,11 @@
     let adminStoreLng = 36.5695;
     let adminStoreName = 'سنتر الذيب';
     let adminMapInitialized = false;
-    let adminCustomersData = {};  // ✅ {id: {lat, lng, delivered, ...}}
-    let adminDriversData = {};    // ✅ {email: {lat, lng, name, online, ...}}
-    let adminRouteLines = [];     // ✅ خطوط اتجاه الديليفري
+    let adminCustomersData = {};
+    let adminDriversData = {};
+    let adminRouteLines = [];
     const ADMIN_STORE_LOGO = 'https://images.weserv.nl/?url=i.ibb.co/S44qNbT8/1000119201.png';
 
-    // ✅ initAdminCustomersMap — مع 4 طبقات (قمر صناعي / هايبرد / تضاريس / شوارع)
     async function initAdminCustomersMap() {
         if (adminMapInitialized) return;
         const mapEl = document.getElementById('adminCustomersMap');
@@ -1017,19 +1083,16 @@
         adminMapInitialized = true;
         adminCustomersMap = L.map('adminCustomersMap').setView([adminStoreLat, adminStoreLng], 13);
 
-        // ═══ 1) طبقة الشوارع (OpenStreetMap) ═══
         const streetsLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; OpenStreetMap'
         });
 
-        // ═══ 2) طبقة قمر صناعي فقط (بدون أسماء) ═══
         const satelliteLayer = L.tileLayer(
             'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' }
         );
 
-        // ═══ 3) طبقة هايبرد: قمر صناعي + أسماء شوارع + أسماء أماكن ═══
         const hybridSatelliteBase = L.tileLayer(
             'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Imagery' }
@@ -1044,13 +1107,11 @@
         );
         const hybridLayer = L.layerGroup([hybridSatelliteBase, hybridRoadLabels, hybridPlaceLabels]);
 
-        // ═══ 4) طبقة تضاريس ═══
         const topoLayer = L.tileLayer(
             'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
             { maxZoom: 19, attribution: 'Tiles &copy; Esri — World Topo' }
         );
 
-        // ✅ الطبقات المتاحة
         const baseLayers = {
             '🛰️ قمر صناعي (بدون أسماء)': satelliteLayer,
             '🌍 هايبرد (قمر صناعي + أسماء شوارع)': hybridLayer,
@@ -1058,14 +1119,12 @@
             '🛣️ شوارع': streetsLayer
         };
 
-        // ✅ استرجاع آخر طبقة اختارها المستخدم (افتراضي: هايبرد)
         const savedLayer = localStorage.getItem('adminMapLayer') || 'hybrid';
         if (savedLayer === 'satellite') satelliteLayer.addTo(adminCustomersMap);
         else if (savedLayer === 'topo') topoLayer.addTo(adminCustomersMap);
         else if (savedLayer === 'streets') streetsLayer.addTo(adminCustomersMap);
-        else hybridLayer.addTo(adminCustomersMap); // افتراضي: هايبرد
+        else hybridLayer.addTo(adminCustomersMap);
 
-        // ✅ حفظ الاختيار تلقائياً
         adminCustomersMap.on('baselayerchange', (e) => {
             const name = e.name || '';
             if (name.includes('هايبرد')) localStorage.setItem('adminMapLayer', 'hybrid');
@@ -1074,7 +1133,6 @@
             else localStorage.setItem('adminMapLayer', 'streets');
         });
 
-        // ✅ زر التبديل (أعلى يسار، مطوي افتراضياً)
         L.control.layers(baseLayers, null, {
             position: 'topleft',
             collapsed: true
@@ -1105,7 +1163,6 @@
         adminCustomersMap.setView([adminStoreLat, adminStoreLng], 13);
     }
 
-    // ✅ loadAdminCustomerMarkers — مع دبوس أخضر للمُوصَّل + ملاحة صحيحة
     function loadAdminCustomerMarkers() {
         if (!adminCustomersMap) return;
         onSnapshot(collection(db, "customer_locations"), (snapshot) => {
@@ -1144,7 +1201,6 @@
 
                 let waPhone = phone; if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
 
-                // ✅ الملاحة الصحيحة: من المندوب الأقرب (أو السنتر) إلى الزبون
                 let navOrigin = `${adminStoreLat},${adminStoreLng}`;
                 const activeDrivers = Object.values(adminDriversData).filter(d => d.online);
                 if (activeDrivers.length > 0 && !isDelivered) {
@@ -1194,7 +1250,6 @@
         });
     }
 
-    // ✅ loadAdminDriverMarkers — محدّثة مع adminDriversData
     function loadAdminDriverMarkers() {
         if (!adminCustomersMap) return;
         onSnapshot(collection(db, "delivery_drivers"), (snapshot) => {
@@ -1239,7 +1294,6 @@
         });
     }
 
-    // ✅ خطوط اتجاه الديليفري
     function redrawRouteLines() {
         if (!adminCustomersMap) return;
         adminRouteLines.forEach(line => { try { adminCustomersMap.removeLayer(line); } catch(e) {} });
@@ -1279,7 +1333,6 @@
         });
     }
 
-    // ✅ updateAdminMapInfo — مع عدّادات
     function updateAdminMapInfo() {
         const info = document.getElementById('adminMapInfo');
         if (!info) return;
@@ -1550,6 +1603,124 @@
             alert('خطأ: ' + e.message);
         }
     };
+
+    // ═══════════ 👑 إدارة الحسابات الإدارية ═══════════
+    window.addAdminAccount = async function(event) {
+        if (!auth.currentUser || auth.currentUser.email !== SUPER_ADMIN_EMAIL) {
+            alert('⛔ هذه الصلاحية لـ admin@dheeb.com فقط');
+            return;
+        }
+        const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+        const name = document.getElementById('newAdminName').value.trim();
+        if (!email) { alert('⚠️ أدخل الإيميل'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('⚠️ الإيميل غير صحيح'); return; }
+        if (email === SUPER_ADMIN_EMAIL) { alert('⚠️ هذا إيميلك أنت (Super Admin)'); return; }
+
+        const btn = event.target;
+        const original = btn.innerText;
+        btn.innerText = 'جاري الإضافة...';
+        btn.disabled = true;
+
+        try {
+            const existing = await getDoc(doc(db, "admins", email));
+            if (existing.exists()) {
+                alert('⚠️ هذا الإيميل موجود مسبقاً في قائمة الإداريين');
+                return;
+            }
+            await setDoc(doc(db, "admins", email), {
+                email: email,
+                name: name || email,
+                role: 'admin',
+                addedBy: auth.currentUser.email,
+                createdAt: serverTimestamp()
+            });
+            alert('✅ تمت الإضافة بنجاح!\n\n📧 ' + email + '\n\n⚠️ تأكد أن هذا الإيميل عنده حساب دخول (Firebase Auth).');
+            document.getElementById('newAdminEmail').value = '';
+            document.getElementById('newAdminName').value = '';
+            loadAdminsList();
+        } catch (err) {
+            alert('❌ خطأ: ' + err.message);
+        } finally {
+            btn.innerText = original;
+            btn.disabled = false;
+        }
+    };
+
+    window.removeAdminAccount = async function(email) {
+        if (!auth.currentUser || auth.currentUser.email !== SUPER_ADMIN_EMAIL) {
+            alert('⛔ هذه الصلاحية لـ admin@dheeb.com فقط');
+            return;
+        }
+        if (email === SUPER_ADMIN_EMAIL) {
+            alert('⚠️ ما فيك تحذف Super Admin');
+            return;
+        }
+        if (LEGACY_ADMIN_EMAILS.includes(email)) {
+            alert('⚠️ هذا إداري دائم (legacy) — لحذفه نهائياً لازم تعدّل قواعد Firestore.');
+            return;
+        }
+        if (!confirm(`⚠️ حذف الحساب الإداري ${email}?\n\nلن يستطيع الدخول على لوحة التحكم بعدها.`)) return;
+        try {
+            await deleteDoc(doc(db, "admins", email));
+            alert('✅ تم الحذف');
+            loadAdminsList();
+        } catch (err) {
+            alert('❌ خطأ: ' + err.message);
+        }
+    };
+
+    async function loadAdminsList() {
+        const container = document.getElementById('adminsList');
+        if (!container) return;
+        try {
+            const snap = await getDocs(collection(db, "admins"));
+            const admins = [];
+            const seen = new Set();
+
+            admins.push({ email: SUPER_ADMIN_EMAIL, name: 'شهاب الحمدان', role: 'superAdmin', permanent: true });
+            seen.add(SUPER_ADMIN_EMAIL);
+
+            for (const email of LEGACY_ADMIN_EMAILS) {
+                if (!seen.has(email)) {
+                    admins.push({ email, name: LEGACY_ADMIN_NAMES[email] || email, role: 'admin', permanent: true, legacy: true });
+                    seen.add(email);
+                }
+            }
+
+            snap.forEach(docSnap => {
+                if (!seen.has(docSnap.id)) {
+                    const d = docSnap.data();
+                    admins.push({ email: docSnap.id, name: d.name || docSnap.id, role: d.role || 'admin', permanent: false });
+                    seen.add(docSnap.id);
+                }
+            });
+
+            container.innerHTML = '';
+            admins.forEach(admin => {
+                const div = document.createElement('div');
+                div.className = 'driver-item';
+                let badge = '';
+                if (admin.role === 'superAdmin') badge = '<span class="driver-active-badge" style="background:#ff9800;">👑 Super Admin</span>';
+                else if (admin.legacy) badge = '<span class="driver-active-badge" style="background:#6c757d;">🔒 دائم</span>';
+                else badge = '<span class="driver-active-badge" style="background:#17a2b8;">🛡️ Admin</span>';
+
+                const deleteBtn = admin.permanent
+                    ? '<span style="color:#ff9800; font-weight:700; font-size:12px;">🔒 محمي</span>'
+                    : `<button onclick="removeAdminAccount('${admin.email.replace(/'/g, "\\'")}')" class="btn-delete" style="padding:8px 15px; font-size:12px;">حذف 🗑️</button>`;
+
+                div.innerHTML = `
+                    <div class="driver-info-block">
+                        <div class="driver-name-display">${admin.role === 'superAdmin' ? '👑' : '🛡️'} ${admin.name || admin.email} ${badge}</div>
+                        <div class="driver-email-display">📧 ${admin.email}</div>
+                    </div>
+                    ${deleteBtn}
+                `;
+                container.appendChild(div);
+            });
+        } catch (err) {
+            container.innerHTML = '<p style="color:red;">خطأ: ' + err.message + '</p>';
+        }
+    }
 </script>
 </body>
 </html>
