@@ -12,61 +12,25 @@
         html, body { height: 100%; margin: 0; padding: 0; }
         body { font-family: 'Cairo', sans-serif; background: #4a1118; color: #2c2c2c; }
 
-        /* ===== شاشة الدخول ===== */
-        #loginScreen {
-            display: flex; align-items: center; justify-content: center;
-            min-height: 100vh; padding: 15px;
-        }
-        .login-box {
-            background: #fcf9f2; border: 2px solid #c9a45c; border-top: 5px solid #4a1118;
-            border-radius: 12px; padding: 25px; width: 100%; max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
+        #loginScreen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 15px; }
+        .login-box { background: #fcf9f2; border: 2px solid #c9a45c; border-top: 5px solid #4a1118; border-radius: 12px; padding: 25px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
         .login-box h1 { color: #4a1118; font-family: 'Reem Kufi', sans-serif; text-align: center; margin: 0 0 20px; font-size: 24px; }
-        .login-box input {
-            width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px;
-            font-family: 'Cairo', sans-serif; margin-bottom: 10px; font-size: 14px;
-        }
-        .login-box button {
-            width: 100%; padding: 12px; background: #4a1118; color: #c9a45c;
-            border: 1.5px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif;
-            font-weight: 700; font-size: 16px; cursor: pointer;
-        }
+        .login-box input { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; margin-bottom: 10px; font-size: 14px; }
+        .login-box button { width: 100%; padding: 12px; background: #4a1118; color: #c9a45c; border: 1.5px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; }
         .login-box button:hover { background: #c9a45c; color: #4a1118; }
-        .login-error {
-            background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px;
-            margin-bottom: 10px; font-size: 13px; text-align: center; font-weight: 700; display: none;
-        }
+        .login-error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; text-align: center; font-weight: 700; display: none; }
         .login-hint { text-align: center; font-size: 12px; color: #777; margin-top: 12px; }
 
-        /* ===== شاشة المندوب ===== */
         #driverScreen { display: none; flex-direction: column; height: 100vh; overflow: hidden; }
-        .driver-topbar {
-            background: linear-gradient(135deg, #fcf9f2, #f5efdf);
-            border-bottom: 3px solid #c9a45c; padding: 10px 15px;
-            display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 10px; flex-shrink: 0;
-        }
+        .driver-topbar { background: linear-gradient(135deg, #fcf9f2, #f5efdf); border-bottom: 3px solid #c9a45c; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
         .driver-welcome { font-weight: 900; color: #4a1118; font-size: 15px; }
-        .driver-status {
-            display: inline-block; padding: 3px 10px; border-radius: 20px;
-            font-size: 11px; font-weight: 700; background: #6c757d; color: #fff;
-            margin-right: 8px; margin-top: 4px;
-        }
+        .driver-status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #6c757d; color: #fff; margin-right: 8px; margin-top: 4px; }
         .driver-status.online { background: #28a745; }
         .driver-status.error { background: #dc3545; }
-        .topbar-btn {
-            background: #4a1118; color: #c9a45c; border: 1.5px solid #c9a45c;
-            padding: 8px 15px; border-radius: 50px; font-family: 'Cairo', sans-serif;
-            font-weight: 700; font-size: 13px; cursor: pointer;
-        }
+        .topbar-btn { background: #4a1118; color: #c9a45c; border: 1.5px solid #c9a45c; padding: 8px 15px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; }
 
         .driver-tabs { display: flex; background: #4a1118; border-bottom: 2px solid #c9a45c; flex-shrink: 0; }
-        .driver-tab {
-            flex: 1; padding: 12px; background: transparent; color: #c9a45c;
-            border: none; font-family: 'Cairo', sans-serif; font-weight: 700;
-            font-size: 14px; cursor: pointer; border-bottom: 3px solid transparent;
-        }
+        .driver-tab { flex: 1; padding: 12px; background: transparent; color: #c9a45c; border: none; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; border-bottom: 3px solid transparent; }
         .driver-tab.active { background: #fcf9f2; color: #4a1118; border-bottom-color: #c9a45c; }
 
         .driver-content { flex: 1; position: relative; overflow: hidden; }
@@ -75,50 +39,27 @@
         #panel-orders { padding: 12px; }
         #driverMap { width: 100%; height: 100%; min-height: 400px; }
 
-        /* ===== بطاقات الطلبات ===== */
-        .order-card {
-            background: #fff; border: 1.5px solid #c9a45c; border-radius: 10px;
-            padding: 12px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.06);
-        }
-        .order-card.delivered {
-            background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%);
-            border-color: #28a745; border-right: 5px solid #28a745;
-        }
-        .order-header {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            border-bottom: 1px dashed #c9a45c; padding-bottom: 8px; margin-bottom: 8px;
-            flex-wrap: wrap; gap: 8px;
-        }
+        .order-card { background: #fff; border: 1.5px solid #c9a45c; border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+        .order-card.delivered { background: linear-gradient(135deg, #e6f7ea 0%, #d4edda 100%); border-color: #28a745; border-right: 5px solid #28a745; }
+        .order-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed #c9a45c; padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
         .order-customer { font-weight: 900; color: #4a1118; font-size: 15px; }
-        .delivered-badge {
-            background: #28a745; color: #fff; padding: 2px 10px; border-radius: 20px;
-            font-size: 11px; font-weight: 900; margin-right: 6px;
-        }
+        .delivered-badge { background: #28a745; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-right: 6px; }
         .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 12px; }
         .invoice-table th { background: #4a1118; color: #c9a45c; padding: 6px; border: 1px solid #4a1118; }
         .invoice-table td { padding: 6px; border: 1px solid #ddd; font-weight: 600; }
         .order-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-        .order-btn {
-            flex: 1; min-width: 90px; padding: 8px; border-radius: 50px;
-            font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px;
-            cursor: pointer; text-decoration: none; text-align: center;
-            display: inline-block; border: none;
-        }
+        .order-btn { flex: 1; min-width: 90px; padding: 8px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; text-align: center; display: inline-block; border: none; }
         .order-btn.nav { background: #4a1118; color: #c9a45c; }
         .order-btn.wa { background: #25D366; color: #fff; }
+        .order-btn.call { background: #17a2b8; color: #fff; }
         .order-btn.deliver { background: #28a745; color: #fff; }
-        .deliver-popup-btn {
-            display: inline-block; background: #28a745; color: #fff;
-            padding: 8px 15px; border-radius: 20px; text-decoration: none;
-            font-weight: 700; font-size: 12px; border: none; cursor: pointer;
-            font-family: 'Cairo', sans-serif; margin-top: 8px; width: 100%;
-        }
+        .deliver-popup-btn { display: inline-block; background: #28a745; color: #fff; padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: 700; font-size: 12px; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; margin-top: 8px; width: 100%; }
         .empty-msg { text-align: center; color: #999; font-weight: 700; padding: 40px 15px; }
+        .no-location-note { background: #fff3cd; color: #856404; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-top: 6px; text-align: center; }
     </style>
 </head>
 <body>
 
-<!-- ===== شاشة الدخول ===== -->
 <div id="loginScreen">
     <div class="login-box">
         <h1>🚚 بوابة المندوب</h1>
@@ -130,7 +71,6 @@
     </div>
 </div>
 
-<!-- ===== شاشة المندوب ===== -->
 <div id="driverScreen">
     <div class="driver-topbar">
         <div class="driver-welcome">
@@ -179,13 +119,11 @@ let currentLat = null, currentLng = null;
 let locationUpdateInterval = null;
 let lastSaveTime = 0;
 
-// ✅ بيانات الطلبات مثل الأدمن تماماً
-let invoicesData = [];         // من مجموعة invoices
-let customerLocations = [];    // من مجموعة customer_locations
-let locationsByInvoice = {};   // خريطة: رقم الفاتورة -> وثيقة الموقع
+let invoicesData = [];
+let customerLocations = [];
+let locationsByInvoice = {};
 let locationsById = {};
 
-// ===== LOGIN =====
 window.handleLogin = async function() {
     const email = document.getElementById('loginEmail').value.trim().toLowerCase();
     const password = document.getElementById('loginPassword').value;
@@ -227,7 +165,6 @@ window.switchTab = function(tab) {
     }
 };
 
-// ===== AUTH =====
 onAuthStateChanged(auth, async (user) => {
     if (!user) {
         document.getElementById('loginScreen').style.display = 'flex';
@@ -235,7 +172,6 @@ onAuthStateChanged(auth, async (user) => {
         return;
     }
     try {
-        // التحقق أن المستخدم مندوب نشط
         const driverDoc = await getDoc(doc(db, "delivery_drivers", user.email));
         if (!driverDoc.exists()) {
             await signOut(auth);
@@ -262,7 +198,6 @@ onAuthStateChanged(auth, async (user) => {
         startGPSTracking();
         initDriverMap();
 
-        // ✅ نفس قراءة الأدمن: الفواتير + مواقع الزبائن realtime
         listenInvoices();
         listenCustomerLocations();
 
@@ -275,7 +210,6 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-// ===== GPS =====
 function startGPSTracking() {
     const statusEl = document.getElementById('driverStatus');
     if (!navigator.geolocation) {
@@ -291,7 +225,7 @@ function startGPSTracking() {
             statusEl.className = 'driver-status online';
             updateDriverMarker();
             saveLocationToFirestore();
-            renderAll(); // تحديث أزرار الملاحة
+            renderAll();
         },
         (err) => {
             statusEl.textContent = '⚠️ GPS: ' + err.message;
@@ -320,11 +254,9 @@ async function saveLocationToFirestore() {
     }
 }
 
-// ===== MAP =====
 function initDriverMap() {
     if (driverMap) return;
     driverMap = L.map('driverMap').setView([32.7089, 36.5695], 14);
-    // قمر صناعي + أسماء شوارع وأماكن
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(driverMap);
@@ -346,7 +278,6 @@ function updateDriverMarker() {
     }
 }
 
-// ===== LISTEN INVOICES (مثل الأدمن) =====
 function listenInvoices() {
     const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
     onSnapshot(q, (snapshot) => {
@@ -357,7 +288,6 @@ function listenInvoices() {
         renderAll();
     }, (err) => {
         console.error('Invoices listen error:', err);
-        // fallback بدون ترتيب إذا createdAt ناقص
         onSnapshot(collection(db, "invoices"), (snap2) => {
             invoicesData = [];
             snap2.forEach(docSnap => invoicesData.push({ id: docSnap.id, ...docSnap.data() }));
@@ -368,7 +298,6 @@ function listenInvoices() {
     });
 }
 
-// ===== LISTEN CUSTOMER LOCATIONS =====
 function listenCustomerLocations() {
     onSnapshot(collection(db, "customer_locations"), (snapshot) => {
         customerLocations = [];
@@ -377,7 +306,6 @@ function listenCustomerLocations() {
         snapshot.forEach(docSnap => {
             const loc = docSnap.data();
             const id = docSnap.id;
-            if (!loc.lat || !loc.lng) return;
             const item = { id, ...loc };
             customerLocations.push(item);
             locationsById[id] = item;
@@ -386,20 +314,20 @@ function listenCustomerLocations() {
         renderAll();
     }, (err) => {
         console.error('Locations listen error:', err);
-        const statusEl = document.getElementById('driverStatus');
-        statusEl.textContent = '⚠️ ' + err.message;
-        statusEl.className = 'driver-status error';
     });
 }
 
-// ===== RENDER ALL =====
 function renderAll() {
     renderMapMarkers();
     renderOrdersList();
 }
 
+function isDeliveryOrder(order) {
+    const method = String(order.deliveryMethod || '');
+    return method.includes('توصيل');
+}
+
 function getOrderDelivered(order) {
-    // ✅ فحص الفاتورة + فحص موقع الزبون
     const invDelivered = order.status && String(order.status).includes('تم التوصيل');
     const loc = order.invoiceNumber ? locationsByInvoice[order.invoiceNumber] : null;
     const locDelivered = loc && loc.delivered === true;
@@ -411,70 +339,47 @@ function getOrderDriverName(order) {
     return order.deliveredByName || (loc && loc.deliveredByName) || '';
 }
 
-// ===== MAP MARKERS =====
 function renderMapMarkers() {
     if (!driverMap) return;
     customerMarkers.forEach(m => { try { driverMap.removeLayer(m); } catch(e) {} });
     customerMarkers = [];
 
-    // نعرض مواقع الزبائن (من customer_locations)، ونربطها بالفاتورة
-    customerLocations.forEach(loc => {
-        const isDelivered = loc.delivered === true;
-        const customerName = loc.customerName || 'زبون';
-        const customerPhone = loc.customerPhone || '';
+    const deliveryOrders = invoicesData.filter(inv => isDeliveryOrder(inv) && !getOrderDelivered(inv));
 
-        let icon;
-        if (isDelivered) {
-            icon = L.divIcon({
-                html: `<div style="background:#28a745;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 4px 12px rgba(40,167,69,0.7);">✅</div>`,
-                className: 'customer-marker', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20]
-            });
-        } else {
-            icon = L.divIcon({
-                html: `<div style="background:#c9a45c;color:#4a1118;width:40px;height:40px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`,
-                className: 'customer-marker', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
-            });
-        }
+    deliveryOrders.forEach(inv => {
+        const loc = inv.invoiceNumber ? locationsByInvoice[inv.invoiceNumber] : null;
+        if (!loc || !loc.lat || !loc.lng) return;
 
-        const marker = L.marker([loc.lat, loc.lng], { icon, zIndexOffset: isDelivered ? 200 : 300 }).addTo(driverMap);
-        marker.bindTooltip((isDelivered ? '✅ ' : '') + customerName, {
-            permanent: true, direction: 'top',
-            offset: [0, isDelivered ? -24 : -42]
+        const customerName = inv.customerName || loc.customerName || 'زبون';
+        const customerPhone = inv.customerPhone || loc.customerPhone || '';
+        const address = inv.address || loc.address || '';
+
+        const icon = L.divIcon({
+            html: `<div style="background:#c9a45c;color:#4a1118;width:40px;height:40px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #4a1118;box-shadow:0 4px 10px rgba(0,0,0,0.45);transform:rotate(-45deg);"><span style="transform:rotate(45deg);">🏠</span></div>`,
+            className: 'customer-marker', iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
         });
+
+        const marker = L.marker([loc.lat, loc.lng], { icon, zIndexOffset: 300 }).addTo(driverMap);
+        marker.bindTooltip(customerName, { permanent: true, direction: 'top', offset: [0, -42] });
 
         let waPhone = customerPhone;
         if (waPhone.startsWith('0')) waPhone = '963' + waPhone.substring(1);
 
         const navUrl = buildNavUrl(loc.lat, loc.lng);
-
-        // إيجاد الفاتورة المرتبطة
-        const invoice = loc.invoiceNumber
-            ? invoicesData.find(inv => inv.invoiceNumber === loc.invoiceNumber)
-            : null;
-
-        const itemsHtml = buildInvoiceItemsHtml(invoice);
-
-        const deliveredInfo = isDelivered
-            ? `<div style="background:#28a745;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-top:8px;">✅ تم التوصيل${loc.deliveredByName ? ' - ' + loc.deliveredByName : ''}</div>`
-            : '';
-
-        const deliverBtn = !isDelivered
-            ? `<button onclick="markDelivered('${loc.id}', '${(loc.invoiceNumber || '').replace(/'/g, "\\'")}')" class="deliver-popup-btn">✅ تأكيد التوصيل</button>`
-            : '';
+        const itemsHtml = buildInvoiceItemsHtml(inv);
 
         const popupHtml = `
             <div style="text-align:center;min-width:250px;font-family:'Cairo',sans-serif;direction:rtl;">
-                <strong style="color:#4a1118;font-size:15px;">${isDelivered ? '✅' : '👤'} ${customerName}</strong><br>
+                <strong style="color:#4a1118;font-size:15px;">👤 ${customerName}</strong><br>
                 <span style="font-size:12px;color:#555;">📱 ${customerPhone}</span><br>
-                ${loc.address ? `<span style="font-size:11px;color:#555;">📍 ${loc.address}</span><br>` : ''}
-                ${loc.invoiceNumber ? `<span style="font-size:11px;color:#777;">🧾 ${loc.invoiceNumber}</span><br>` : ''}
+                ${address ? `<span style="font-size:11px;color:#555;">📍 ${address}</span><br>` : ''}
+                ${inv.invoiceNumber ? `<span style="font-size:11px;color:#777;">🧾 ${inv.invoiceNumber}</span><br>` : ''}
                 ${itemsHtml}
-                ${deliveredInfo}
                 <div style="margin-top:10px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
                     <a href="https://wa.me/${waPhone}" target="_blank" style="background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">💬 واتساب</a>
                     <a href="${navUrl}" target="_blank" style="background:#4a1118;color:#c9a45c;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700;">🗺️ الملاحة</a>
                 </div>
-                ${deliverBtn}
+                <button onclick="markDelivered('${loc.id}', '${(inv.invoiceNumber || '').replace(/'/g, "\\'")}')" class="deliver-popup-btn">✅ تأكيد التوصيل</button>
             </div>
         `;
         marker.bindPopup(popupHtml, { maxWidth: 340 });
@@ -525,37 +430,19 @@ function buildNavUrl(lat, lng) {
     return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
 }
 
-// ===== ORDERS LIST (الفواتير + المواقع) =====
 function renderOrdersList() {
     const container = document.getElementById('ordersList');
 
-    // نجمع الفواتير، وإذا في مواقع بدون فواتير نضيفها أيضاً
-    const combined = [];
-    const seenInvoiceNumbers = new Set();
+    const deliveryOrders = invoicesData.filter(inv => isDeliveryOrder(inv));
 
-    invoicesData.forEach(inv => {
-        const loc = inv.invoiceNumber ? locationsByInvoice[inv.invoiceNumber] : null;
-        combined.push({ type: 'invoice', invoice: inv, location: loc });
-        if (inv.invoiceNumber) seenInvoiceNumbers.add(inv.invoiceNumber);
-    });
-
-    // مواقع بدون فاتورة مطابقة
-    customerLocations.forEach(loc => {
-        if (!loc.invoiceNumber || !seenInvoiceNumbers.has(loc.invoiceNumber)) {
-            combined.push({ type: 'location', invoice: null, location: loc });
-        }
-    });
-
-    if (combined.length === 0) {
-        container.innerHTML = '<p class="empty-msg">📭 لا يوجد طلبات حالياً</p>';
+    if (deliveryOrders.length === 0) {
+        container.innerHTML = '<p class="empty-msg">📭 لا يوجد طلبات توصيل حالياً</p>';
         return;
     }
 
-    // ترتيب: قيد الانتظار أولاً ثم المُوصَّل
-    combined.sort((a, b) => {
-        const invA = a.invoice, invB = b.invoice;
-        const delA = invA ? getOrderDelivered(invA) : (a.location && a.location.delivered === true);
-        const delB = invB ? getOrderDelivered(invB) : (b.location && b.location.delivered === true);
+    deliveryOrders.sort((a, b) => {
+        const delA = getOrderDelivered(a);
+        const delB = getOrderDelivered(b);
         if (delA && !delB) return 1;
         if (!delA && delB) return -1;
         return 0;
@@ -563,18 +450,17 @@ function renderOrdersList() {
 
     container.innerHTML = '';
 
-    combined.forEach(entry => {
-        const inv = entry.invoice;
-        const loc = entry.location;
-        const isDelivered = inv ? getOrderDelivered(inv) : (loc && loc.delivered === true);
-        const driverName = inv ? getOrderDriverName(inv) : (loc && loc.deliveredByName) || '';
+    deliveryOrders.forEach(inv => {
+        const loc = inv.invoiceNumber ? locationsByInvoice[inv.invoiceNumber] : null;
+        const isDelivered = getOrderDelivered(inv);
+        const driverName = getOrderDriverName(inv);
 
-        const customerName = (inv && inv.customerName) || (loc && loc.customerName) || 'زبون';
-        const customerPhone = (inv && inv.customerPhone) || (loc && loc.customerPhone) || '';
-        const address = (inv && inv.address) || (loc && loc.address) || '';
-        const invoiceNumber = (inv && inv.invoiceNumber) || (loc && loc.invoiceNumber) || '';
-        const lat = loc ? loc.lat : null;
-        const lng = loc ? loc.lng : null;
+        const customerName = inv.customerName || (loc && loc.customerName) || 'زبون';
+        const customerPhone = inv.customerPhone || (loc && loc.customerPhone) || '';
+        const address = inv.address || (loc && loc.address) || '';
+        const invoiceNumber = inv.invoiceNumber || '';
+        const lat = loc ? loc.lat : inv.locationLat;
+        const lng = loc ? loc.lng : inv.locationLng;
         const locId = loc ? loc.id : null;
 
         let waPhone = customerPhone;
@@ -582,10 +468,9 @@ function renderOrdersList() {
 
         const navUrl = (lat && lng) ? buildNavUrl(lat, lng) : null;
 
-        // تفاصيل الفاتورة
         let itemsHtml = '';
         let total = 0;
-        if (inv && inv.items && Array.isArray(inv.items) && inv.items.length > 0) {
+        if (inv.items && Array.isArray(inv.items) && inv.items.length > 0) {
             let rows = '';
             inv.items.forEach(item => {
                 const price = item.priceSYP || 0;
@@ -622,21 +507,22 @@ function renderOrdersList() {
                     <div style="font-size:12px;color:#555;">📱 ${customerPhone || '-'}</div>
                 </div>
                 <div style="text-align:left;font-size:11px;color:#777;">
-                    ${inv && inv.date ? `📅 ${inv.date}<br>` : ''}
+                    ${inv.date ? `📅 ${inv.date}<br>` : ''}
                     ${invoiceNumber ? `🧾 ${invoiceNumber}` : ''}
                 </div>
             </div>
             ${itemsHtml}
             <div style="font-size:12px;background:#f9f9f9;padding:7px;border-radius:5px;margin-bottom:8px;">
-                ${inv && inv.deliveryMethod ? `<b>الاستلام:</b> ${inv.deliveryMethod}<br>` : ''}
                 ${address ? `<b>📍 العنوان:</b> ${address}<br>` : ''}
-                ${inv && inv.notes ? `<b>📝 ملاحظات:</b> ${inv.notes}<br>` : ''}
-                ${inv && inv.status ? `<b>الحالة:</b> ${inv.status}` : ''}
+                ${inv.notes ? `<b>📝 ملاحظات:</b> ${inv.notes}<br>` : ''}
+                ${inv.status ? `<b>الحالة:</b> ${inv.status}` : ''}
                 ${isDelivered && driverName ? `<br><b>✅ وصّل بواسطة:</b> ${driverName}` : ''}
             </div>
+            ${!lat || !lng ? '<div class="no-location-note">📍 الزبون ما حدد موقعه على الخريطة — تواصل معه عبر الواتساب أو الهاتف</div>' : ''}
             <div class="order-actions">
                 ${navUrl ? `<a href="${navUrl}" target="_blank" class="order-btn nav">🗺️ الملاحة</a>` : `<button class="order-btn nav" disabled style="opacity:.5;">📍 لا يوجد موقع</button>`}
                 ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="order-btn wa">💬 واتساب</a>` : ''}
+                ${waPhone ? `<a href="tel:${customerPhone}" class="order-btn call">📞 اتصال</a>` : ''}
                 ${!isDelivered ? `<button onclick="markDelivered('${locId || ''}', '${(invoiceNumber || '').replace(/'/g, "\\'")}')" class="order-btn deliver">✅ تم التوصيل</button>` : ''}
             </div>
         `;
@@ -644,14 +530,12 @@ function renderOrdersList() {
     });
 }
 
-// ===== MARK DELIVERED =====
 window.markDelivered = async function(locationId, invoiceNumber) {
     if (!currentDriver) return;
     if (!confirm('تأكيد توصيل هذا الطلب؟')) return;
 
     const driverName = currentDriver.name || currentDriver.email;
 
-    // 1) تحديث موقع الزبون إذا موجود
     if (locationId && locationsById[locationId]) {
         try {
             await updateDoc(doc(db, "customer_locations", locationId), {
@@ -666,7 +550,6 @@ window.markDelivered = async function(locationId, invoiceNumber) {
         }
     }
 
-    // 2) تحديث الفاتورة لتخضر عند الأدمن
     if (invoiceNumber) {
         const inv = invoicesData.find(i => i.invoiceNumber === invoiceNumber);
         if (inv) {
