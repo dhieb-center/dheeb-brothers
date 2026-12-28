@@ -79,6 +79,154 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .color-swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .swatch-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; padding: 0; }
 .swatch-btn.selected { border: 3px solid var(--bg-wine); transform: scale(1.12); }
+
+/* ===== 🌟 Rope / Hanging 3D View ===== */
+#ropesStage { display: none; margin-bottom: 25px; position: relative; }
+.ropes-stage { position: relative; perspective: 1500px; perspective-origin: 50% 0%; padding-top: 4px; }
+.ropes-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, rgba(201,164,92,0.35), transparent 62%); z-index: 0; }
+.rope-beam {
+    position: relative;
+    height: 30px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 12px 50%, rgba(74,17,24,0.95) 0 2.4px, transparent 3.4px) 0 0 / 38px 100% repeat-x,
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 2px, transparent 2px 16px),
+        linear-gradient(180deg, #f7e3ae 0%, #d4b06a 26%, #8a6428 62%, #4a1118 100%);
+    border: 2px solid #f1d79a;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6), inset 0 2px 2px rgba(255,255,255,0.55), inset 0 -7px 14px rgba(0,0,0,0.45);
+    margin-bottom: 0;
+    z-index: 5;
+}
+.rope-beam::before, .rope-beam::after {
+    content: ''; position: absolute; top: 50%; width: 26px; height: 46px; transform: translateY(-50%);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f7e3ae, #c9a45c 40%, #6b1a24 100%);
+    border: 2px solid #3d0c13;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.45);
+    z-index: 6;
+}
+.rope-beam::before { right: -10px; }
+.rope-beam::after { left: -10px; }
+.rope-beam-plaque {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #4a1118, #7a1b26);
+    color: #f3d99a; border: 2px solid #c9a45c; border-radius: 30px;
+    padding: 4px 22px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 13px;
+    white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.25);
+    z-index: 8; letter-spacing: 0.4px;
+}
+.ropes-track {
+    display: flex; align-items: flex-start; gap: 18px;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 32px 24px 26px;
+    transform-style: preserve-3d;
+    position: relative; z-index: 1;
+    scrollbar-width: thin; scrollbar-color: #c9a45c rgba(74,17,24,0.35);
+    overscroll-behavior-x: contain;
+}
+.ropes-track::-webkit-scrollbar { height: 8px; }
+.ropes-track::-webkit-scrollbar-track { background: rgba(74,17,24,0.35); border-radius: 10px; }
+.ropes-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#c9a45c,#f1d79a); border-radius: 10px; }
+
+.rope-column {
+    position: relative; flex: 0 0 200px; width: 200px;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 6px 10px;
+    transform-origin: 50% 0%;
+    transform-style: preserve-3d;
+    animation: ropeSway var(--sway-duration, 6.5s) ease-in-out var(--sway-delay, 0s) infinite;
+    will-change: transform;
+}
+@keyframes ropeSway {
+    0%, 100% { transform: rotateZ(-1.6deg) rotateX(4deg) rotateY(-2deg); }
+    25% { transform: rotateZ(1.2deg) rotateX(-2deg) rotateY(1.5deg); }
+    50% { transform: rotateZ(1.8deg) rotateX(3deg) rotateY(2deg); }
+    75% { transform: rotateZ(-1.1deg) rotateX(-3deg) rotateY(-1deg); }
+}
+.rope-column::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 12px; border-radius: 8px;
+    background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.28) 0 3px, transparent 3px 9px),
+        repeating-linear-gradient(135deg, #b8914b 0 5px, #6b4a1d 5px 10px);
+    box-shadow: 0 0 10px rgba(0,0,0,0.6), inset 2px 0 2px rgba(255,255,255,0.28), inset -2px 0 3px rgba(0,0,0,0.5);
+    z-index: 0;
+}
+.rope-column::after {
+    content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 5px solid #c9a45c;
+    background: radial-gradient(circle at 35% 30%, #fff3c4, #c9a45c 55%, #6b1a24 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.55);
+    z-index: 4;
+}
+.rope-label {
+    position: relative; z-index: 3;
+    background: linear-gradient(135deg, #fcf9f2, #ead8ad);
+    color: #4a1118; border: 2px solid #c9a45c; border-radius: 14px;
+    padding: 5px 10px; font-weight: 900; font-size: 10px; text-align: center;
+    margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.9);
+    max-width: 100%; line-height: 1.3; word-break: break-word;
+}
+.rope-label small { display: block; font-size: 8px; color: #7a1b26; opacity: 0.95; margin-top: 1px; font-weight: 700; }
+.rope-products-slot { width: 100%; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 3; }
+.hanging-item {
+    position: relative; width: 100%; margin-bottom: 16px; z-index: 3;
+    transform: rotateY(var(--card-tilt, 4deg)) translateZ(4px);
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+.hanging-item:nth-child(even) { --card-tilt: -4deg; }
+.hanging-item:nth-child(3n) { --card-tilt: 6deg; }
+.hanging-item:hover { transform: rotateY(0deg) translateZ(28px) scale(1.04); z-index: 12; }
+.hanging-item::before {
+    content: ''; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 3px solid #f1d79a;
+    background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.6); z-index: 5;
+}
+.hanging-item .product-card {
+    margin: 0; padding: 8px 6px 7px;
+    background: linear-gradient(160deg, #fffdf8 0%, #f7eed8 100%);
+    border: 1.5px solid #c9a45c; border-top: 4px solid #4a1118; border-radius: 12px;
+    box-shadow: 0 14px 24px rgba(0,0,0,0.42), 0 2px 0 rgba(255,255,255,0.65) inset, 0 0 0 2px rgba(201,164,92,0.25);
+    transform-style: preserve-3d;
+}
+.hanging-item .product-card::after {
+    content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(201,164,92,0.6); border-radius: 9px; pointer-events: none;
+}
+.hanging-item .product-name { font-size: 10px; }
+.hanging-item .product-price { font-size: 11px; }
+.hanging-item .flavor-chip { font-size: 8px; }
+.hanging-item .bulk-q-btn { font-size: 8px; }
+.rope-tassel {
+    position: relative; z-index: 2; width: 18px; height: 28px; margin-top: 2px;
+    background: repeating-linear-gradient(180deg, #f1d79a 0 2px, #8a6428 2px 5px);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.55), inset 2px 0 2px rgba(255,255,255,0.35), inset -2px 0 2px rgba(0,0,0,0.45);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 70% 78%, 55% 100%, 40% 78%, 25% 100%, 10% 78%, 0 100%);
+}
+.rope-more-btn {
+    position: relative; z-index: 4; margin: 2px 0 12px;
+    background: linear-gradient(135deg, #4a1118, #7a1b26);
+    color: #f3d99a; border: 1.5px solid #c9a45c; border-radius: 50px;
+    padding: 7px 16px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 11px; cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+}
+.rope-more-btn:hover { background: linear-gradient(135deg, #c9a45c, #f1d79a); color: #4a1118; }
+.rope-empty {
+    text-align: center; color: #4a1118; font-weight: 900; padding: 30px 14px;
+    background: linear-gradient(135deg, rgba(252,249,242,0.95), rgba(234,216,173,0.92));
+    border: 2px dashed #c9a45c; border-radius: 16px; width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+@media (max-width: 600px) {
+    .rope-column { flex: 0 0 168px; width: 168px; }
+    .rope-beam-plaque { font-size: 11px; padding: 3px 14px; }
+    .ropes-track { gap: 10px; padding: 30px 12px 24px; }
+    .rope-column::before { width: 10px; }
+}
 </style>
 </head>
 <body>
@@ -93,6 +241,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     <div class="sub-categories-bar" id="subCategoriesBar"></div>
     <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
     <div class="products-grid" id="productsGrid"></div>
+    <div id="ropesStage"></div>
 
     <div class="load-more-container hidden" id="loadMoreContainer">
         <button class="load-more-btn" onclick="loadMoreProducts()">عرض المزيد ↓</button>
@@ -240,6 +389,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         let pendingImageFile = null, pendingImageUrl = null, pendingImageRemove = false;
         let rawCsvProducts = [], rawCustomProducts = [];
         let duplicateCleanupDone = false;
+        let ropeLimits = {};
+        const ROPE_INITIAL = 6;
 
         const selectedFlavorsMap = {};
         const selectedBulkQtyMap = {};
@@ -321,7 +472,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         function findMain(name) { return categoryTree.mains.find(m => m.name === name); }
         function findCompany(mainName, companyName) { const m = findMain(mainName); return m ? (m.companies || []).find(c => c.name === companyName) : null; }
 
-        // ═══════════════ الأصناف الأساسية ═══════════════
         function renderMainCategories() {
             const bar = document.getElementById('mainCategoriesBar');
             bar.innerHTML = '';
@@ -347,7 +497,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             const addBtn = document.createElement('button'); addBtn.className = 'add-cat-pill'; addBtn.innerText = '+ إضافة'; addBtn.onclick = addMainFn; bar.appendChild(addBtn);
         }
 
-        // ═══════════════ الشركات تحت الصنف الأساسي ═══════════════
         function renderCompanyBar() {
             const bar = document.getElementById('companyCategoriesBar');
             bar.innerHTML = '';
@@ -378,7 +527,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             const addBtn = document.createElement('button'); addBtn.className = 'add-cat-pill'; addBtn.innerText = '+ شركة'; addBtn.onclick = () => addCompanyFn(main); bar.appendChild(addBtn);
         }
 
-        // ═══════════════ الأنواع (الفرعيات) تحت الشركة ═══════════════
         function renderSubCategories() {
             const bar = document.getElementById('subCategoriesBar');
             bar.innerHTML = '';
@@ -409,7 +557,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             const addBtn = document.createElement('button'); addBtn.className = 'add-cat-pill'; addBtn.innerText = '+ نوع'; addBtn.onclick = () => addTypeFn(main); bar.appendChild(addBtn);
         }
 
-        // CRUD Basic (Mains / Companies / Types)
         async function renameMain(oldName) { if (!isAdminUser) return; const n = prompt(`الاسم الجديد لـ "${oldName}":`, oldName); if (!n || !n.trim() || n.trim()===oldName) return; const c = n.trim(); if (categoryTree.mains.some(m=>m.name===c)) return alert('موجود'); categoryTree.mains.find(m=>m.name===oldName).name = c; await saveCategoryTree(); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); }
         async function deleteMain(main) { if (!isAdminUser || !confirm(`حذف "${main.name}"؟`)) return; categoryTree.mains = categoryTree.mains.filter(m=>m.name!==main.name); await saveCategoryTree(); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); }
         async function addMainFn() { if (!isAdminUser) return; const n = prompt('اسم الصنف الأساسي الجديد (مثال: غذائيات):'); if (!n || !n.trim()) return; if (categoryTree.mains.some(m=>m.name===n.trim())) return alert('موجود'); categoryTree.mains.push({ name: n.trim(), order: categoryTree.mains.length, companies: [] }); await saveCategoryTree(); renderMainCategories(); }
@@ -424,7 +571,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         async function deleteType(typeName) { if (!isAdminUser || !confirm(`حذف النوع "${typeName}"؟`)) return; const owner = findTypeOwner(typeName); if (!owner) return; owner.company.types = owner.company.types.filter(t=>t.name!==typeName); await saveCategoryTree(); rebuildAllProducts(); renderSubCategories(); applyFilters(); }
         async function addTypeFn(main) { if (!isAdminUser) return; if (currentCompany === 'الكل') return alert('اختر شركة محددة أولاً من شريط الشركات لإضافة نوع تحتها.'); const comp = findCompany(main.name, currentCompany); if (!comp) return alert('الشركة غير موجودة'); const n = prompt(`اسم النوع الجديد تحت "${comp.name}":`); if (!n || !n.trim()) return; if ((comp.types||[]).some(t=>t.name===n.trim())) return alert('موجود'); comp.types = comp.types || []; comp.types.push({ name: n.trim(), order: comp.types.length }); await saveCategoryTree(); renderSubCategories(); }
 
-        // ═══════════════ شجرة الفئات: تحميل ومزامنة ═══════════════
         function migrateTree(tree) {
             if (!tree || !Array.isArray(tree.mains)) return { mains: [] };
             tree.mains.forEach(m => {
@@ -453,7 +599,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         }
         async function saveCategoryTree() { await setDoc(doc(db, 'settings', 'category_tree'), categoryTree); }
 
-        // ═══════════════ الفلترة والبحث ═══════════════
+        // ====== 🆕 Apply Filters + Rope View ======
         function applyFilters() {
             const term = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(p => {
@@ -465,10 +611,115 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 if (currentSubCategory !== 'الكل') ok = ok && p.category === currentSubCategory;
                 return ms && ok;
             });
-            document.getElementById('productsGrid').innerHTML = '';
+            if (currentMainCategory !== 'الكل' && term === '') renderRopesView();
+            else showGridView();
+        }
+
+        function showGridView() {
+            const grid = document.getElementById('productsGrid');
+            const stage = document.getElementById('ropesStage');
+            if (stage) stage.style.display = 'none';
+            grid.style.display = '';
+            grid.innerHTML = '';
             currentIndex = 0;
             renderNextBatch();
         }
+
+        function getCompanyOrder(mainName, companyName) {
+            const main = findMain(mainName); if (!main) return 9999;
+            if (!companyName) return 9998;
+            const idx = (main.companies || []).findIndex(c => c.name === companyName);
+            return idx === -1 ? 9999 : idx;
+        }
+        function getTypeOrder(mainName, companyName, typeName) {
+            const comp = findCompany(mainName, companyName); if (!comp) return 9999;
+            const idx = (comp.types || []).findIndex(t => t.name === typeName);
+            return idx === -1 ? 9999 : idx;
+        }
+
+        function buildRopeGroups(products) {
+            const map = new Map();
+            products.forEach(p => {
+                const compKey = p.company || '';
+                const typeKey = p.category || 'عام';
+                const key = compKey + '||' + typeKey;
+                if (!map.has(key)) map.set(key, { key, company: compKey, type: p.category || '', products: [] });
+                map.get(key).products.push(p);
+            });
+            const arr = [...map.values()];
+            arr.forEach(g => {
+                g.companyOrder = getCompanyOrder(currentMainCategory, g.company);
+                g.typeOrder = getTypeOrder(currentMainCategory, g.company, g.type);
+            });
+            arr.sort((a,b) => (a.companyOrder - b.companyOrder) || a.company.localeCompare(b.company) || (a.typeOrder - b.typeOrder) || a.type.localeCompare(b.type));
+            return arr;
+        }
+
+        function renderRopesView() {
+            const stage = document.getElementById('ropesStage');
+            const grid = document.getElementById('productsGrid');
+            grid.style.display = 'none';
+            document.getElementById('loadMoreContainer').classList.add('hidden');
+            stage.style.display = 'block';
+
+            const mainDisplay = getCategoryDisplayName('main', currentMainCategory);
+            const groups = buildRopeGroups(displayedProducts);
+            const oldTrack = stage.querySelector('.ropes-track');
+            const oldScrollLeft = oldTrack ? oldTrack.scrollLeft : 0;
+
+            if (!groups.length) {
+                stage.innerHTML = `<div class="ropes-stage"><div class="rope-beam"><div class="rope-beam-plaque">⚓ ${mainDisplay}</div></div><div style="padding:18px 0;"><div class="rope-empty">لا توجد منتجات في هذا التصنيف حالياً.</div></div></div>`;
+                return;
+            }
+
+            let html = `<div class="ropes-stage"><div class="rope-beam"><div class="rope-beam-plaque">⚓ ${mainDisplay} • ${displayedProducts.length} منتج</div></div><div class="ropes-track">`;
+            groups.forEach((g, idx) => {
+                const limit = ropeLimits[g.key] || ROPE_INITIAL;
+                const remaining = g.products.length - Math.min(limit, g.products.length);
+                const companyDisp = g.company || '';
+                const typeDisp = g.type || 'عام';
+                const label = companyDisp ? `${companyDisp}<small>${typeDisp}</small>` : `<small>${typeDisp}</small>`;
+                const dur = (6.2 + (idx % 5) * 0.55).toFixed(2) + 's';
+                const delay = (-(idx * 0.55)).toFixed(2) + 's';
+                html += `<div class="rope-column" style="--sway-duration:${dur};--sway-delay:${delay};">`;
+                html += `<div class="rope-label">${label}</div>`;
+                html += `<div class="rope-products-slot"></div>`;
+                html += `<button class="rope-more-btn" data-more-idx="${idx}" style="display:${remaining > 0 ? 'inline-flex' : 'none'};">⬇ المزيد (${remaining})</button>`;
+                html += `<div class="rope-tassel"></div>`;
+                html += `</div>`;
+            });
+            html += `</div></div>`;
+            stage.innerHTML = html;
+
+            const slots = stage.querySelectorAll('.rope-products-slot');
+            groups.forEach((g, idx) => {
+                const slot = slots[idx]; if (!slot) return;
+                const limit = ropeLimits[g.key] || ROPE_INITIAL;
+                g.products.slice(0, limit).forEach(product => {
+                    const item = document.createElement('div');
+                    item.className = 'hanging-item';
+                    item.appendChild(createProductCard(product));
+                    slot.appendChild(item);
+                });
+            });
+
+            stage.querySelectorAll('.rope-more-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const gIdx = parseInt(btn.dataset.moreIdx, 10);
+                    const g = groups[gIdx]; if (!g) return;
+                    const track = stage.querySelector('.ropes-track');
+                    const sl = track ? track.scrollLeft : 0;
+                    ropeLimits[g.key] = (ropeLimits[g.key] || ROPE_INITIAL) + ROPE_INITIAL;
+                    renderRopesView();
+                    const nt = stage.querySelector('.ropes-track');
+                    if (nt) nt.scrollLeft = sl;
+                });
+            });
+
+            const newTrack = stage.querySelector('.ropes-track');
+            if (newTrack) newTrack.scrollLeft = oldScrollLeft;
+        }
+
         function updateCartCount() { const t = cart.reduce((s, i) => s + Number(i.quantity || 0), 0); document.getElementById('cartCount').innerText = t; }
         updateCartCount();
 
@@ -694,7 +945,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             } catch (err) { document.getElementById('loading').innerText = 'حدث خطأ في تحميل المنتجات.'; console.error(err); }
         }
 
-        // ═══════════════ محرر النكهات ═══════════════
         function renderEditFlavors() {
             const box = document.getElementById('editFlavorsList'); if (!box) return;
             box.innerHTML = '';
@@ -727,7 +977,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         };
         window.removeEditFlavor = function(i) { editingFlavors.splice(i, 1); renderEditFlavors(); };
 
-        // ═══════════════ نافذة التعديل ═══════════════
         window.onEditMainChange = function() {
             const mainName = document.getElementById('editMainInput').value;
             populateCompanySelect(mainName, '');
