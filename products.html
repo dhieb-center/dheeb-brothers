@@ -46,7 +46,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .floating-cart { position: fixed; bottom: 20px; left: 20px; background-color: var(--bg-wine); color: var(--gold); border: 2px solid var(--gold); border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; z-index: 1000; }
 .cart-count-badge { position: absolute; top: -5px; right: -5px; background-color: var(--gold); color: var(--bg-wine); font-size: 14px; font-weight: 900; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid var(--bg-wine); }
 .loading { text-align: center; font-size: 16px; color: var(--bg-wine); font-weight: bold; margin-top: 30px; }
-.flyer-btn { position: fixed; width: 30px; height: 30px; background-color: #28a745; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 16px; z-index: 10000; pointer-events: none; }
 .btn-added { background-color: #28a745 !important; color: white !important; border-color: #28a745 !important; }
 .empty-message { grid-column: 1 / -1; text-align: center; color: var(--bg-wine); font-weight: bold; padding: 30px 10px; background: var(--card-cream); border: 1px dashed var(--gold); border-radius: 10px; }
 .image-options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
@@ -80,151 +79,43 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .swatch-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; padding: 0; }
 .swatch-btn.selected { border: 3px solid var(--bg-wine); transform: scale(1.12); }
 
-/* ===== 🌟 Rope Grouped View (mobile-friendly) ===== */
+/* ===== 🌟 Rope View - Light Motion ===== */
 #ropesStage { display: none; margin-bottom: 25px; }
-.ropes-wrap {
-    position: relative;
-    padding: 14px 10px 20px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(201,164,92,0.28), rgba(240,232,216,0) 65%);
-    border-radius: 16px;
-}
-.ropes-beam {
-    position: relative; height: 22px; border-radius: 12px;
-    background:
-        radial-gradient(circle at 10px 50%, rgba(74,17,24,0.95) 0 2px, transparent 3px) 0 0 / 30px 100% repeat-x,
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 2px, transparent 2px 14px),
-        linear-gradient(180deg, #f7e3ae 0%, #d4b06a 26%, #8a6428 62%, #4a1118 100%);
-    border: 2px solid #f1d79a;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -5px 10px rgba(0,0,0,0.4);
-    z-index: 4;
-}
-.ropes-beam::before, .ropes-beam::after {
-    content: ''; position: absolute; top: 50%; width: 18px; height: 32px; transform: translateY(-50%);
-    border-radius: 6px;
-    background: linear-gradient(135deg, #f7e3ae, #c9a45c 40%, #6b1a24 100%);
-    border: 2px solid #3d0c13;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4);
-}
-.ropes-beam::before { right: -8px; }
-.ropes-beam::after { left: -8px; }
-.ropes-beam-plaque {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    background: linear-gradient(135deg, #4a1118, #7a1b26);
-    color: #f3d99a; border: 1.5px solid #c9a45c; border-radius: 30px;
-    padding: 3px 14px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 11px;
-    white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.2);
-    z-index: 8; letter-spacing: 0.3px;
-}
-.ropes-scroller {
-    display: flex; gap: 10px; overflow-x: auto;
-    padding: 20px 4px 12px;
-    scrollbar-width: thin; scrollbar-color: #c9a45c rgba(74,17,24,0.35);
-}
-.ropes-scroller::-webkit-scrollbar { height: 6px; }
-.ropes-scroller::-webkit-scrollbar-track { background: rgba(74,17,24,0.3); border-radius: 10px; }
-.ropes-scroller::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#c9a45c,#f1d79a); border-radius: 10px; }
+.ropes-wrap { position: relative; padding: 14px 8px 18px; background: radial-gradient(ellipse at 50% 0%, rgba(201,164,92,0.28), rgba(240,232,216,0) 65%); border-radius: 16px; }
+.ropes-beam { position: relative; height: 22px; border-radius: 12px; background: radial-gradient(circle at 10px 50%, rgba(74,17,24,0.95) 0 2px, transparent 3px) 0 0 / 30px 100% repeat-x, repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 2px, transparent 2px 14px), linear-gradient(180deg, #f7e3ae 0%, #d4b06a 26%, #8a6428 62%, #4a1118 100%); border: 2px solid #f1d79a; box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -5px 10px rgba(0,0,0,0.4); z-index: 4; }
+.ropes-beam::before, .ropes-beam::after { content: ''; position: absolute; top: 50%; width: 18px; height: 32px; transform: translateY(-50%); border-radius: 6px; background: linear-gradient(135deg, #f7e3ae, #c9a45c 40%, #6b1a24 100%); border: 2px solid #3d0c13; box-shadow: 0 5px 12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4); }
+.ropes-beam::before { right: -8px; } .ropes-beam::after { left: -8px; }
+.ropes-beam-plaque { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #4a1118, #7a1b26); color: #f3d99a; border: 1.5px solid #c9a45c; border-radius: 30px; padding: 3px 14px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 11px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.55); z-index: 8; }
+.ropes-scroller { display: flex; gap: 10px; overflow-x: auto; padding: 20px 4px 12px; scrollbar-width: thin; scrollbar-color: #c9a45c rgba(74,17,24,0.35); }
+.ropes-scroller::-webkit-scrollbar { height: 6px; } .ropes-scroller::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#c9a45c,#f1d79a); border-radius: 10px; }
 
-.rope-group-col {
-    flex: 0 0 152px; width: 152px;
-    display: flex; flex-direction: column; align-items: center;
-    position: relative;
-}
-/* rope hanging column (moves gently) */
-.rope-hang {
-    position: relative; width: 100%;
-    transform-origin: 50% 0%;
-    animation: ropeSwing 6s ease-in-out infinite;
-    display: flex; flex-direction: column; align-items: center;
-}
-@keyframes ropeSwing {
-    0%, 100% { transform: rotate(-1.3deg); }
-    50% { transform: rotate(1.3deg); }
-}
-.rope-hang::before {
-    content: ''; position: absolute; top: -20px; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 9px; border-radius: 6px;
-    background:
-        repeating-linear-gradient(180deg, rgba(255,255,255,0.28) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(135deg, #b8914b 0 4px, #6b4a1d 4px 8px);
-    box-shadow: 0 0 8px rgba(0,0,0,0.55), inset 1.5px 0 1.5px rgba(255,255,255,0.25), inset -1.5px 0 2px rgba(0,0,0,0.45);
-    z-index: 0;
-}
-.rope-hang::after {
-    content: ''; position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
-    width: 20px; height: 20px; border-radius: 50%;
-    border: 4px solid #c9a45c;
-    background: radial-gradient(circle at 35% 30%, #fff3c4, #c9a45c 55%, #6b1a24 100%);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.55);
-    z-index: 3;
-}
-.rope-label {
-    position: relative; z-index: 3;
-    background: linear-gradient(135deg, #fcf9f2, #ead8ad);
-    color: #4a1118; border: 1.5px solid #c9a45c; border-radius: 12px;
-    padding: 4px 8px; font-weight: 900; font-size: 10px; text-align: center;
-    margin: 0 0 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.85);
-    max-width: 100%; line-height: 1.3; word-break: break-word;
-}
+.rope-group-col { flex: 0 0 148px; width: 148px; display: flex; flex-direction: column; align-items: center; position: relative; }
+.rope-hang { position: relative; width: 100%; transform-origin: 50% 0%; animation: ropeSwing 7.5s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
+@keyframes ropeSwing { 0%, 100% { transform: rotate(-0.9deg); } 50% { transform: rotate(0.9deg); } }
+.rope-hang::before { content: ''; position: absolute; top: -20px; bottom: 0; left: 50%; transform: translateX(-50%); width: 8px; border-radius: 6px; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.26) 0 2px, transparent 2px 7px), repeating-linear-gradient(135deg, #b8914b 0 4px, #6b4a1d 4px 8px); box-shadow: 0 0 8px rgba(0,0,0,0.55), inset 1.5px 0 1.5px rgba(255,255,255,0.25), inset -1.5px 0 2px rgba(0,0,0,0.45); z-index: 0; }
+.rope-hang::after { content: ''; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; border: 3.5px solid #c9a45c; background: radial-gradient(circle at 35% 30%, #fff3c4, #c9a45c 55%, #6b1a24 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.55); z-index: 3; }
+.rope-label { position: relative; z-index: 3; background: linear-gradient(135deg, #fcf9f2, #ead8ad); color: #4a1118; border: 1.5px solid #c9a45c; border-radius: 12px; padding: 4px 8px; font-weight: 900; font-size: 10px; text-align: center; margin: 0 0 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.85); max-width: 100%; line-height: 1.3; word-break: break-word; }
 .rope-label small { display: block; font-size: 8px; color: #7a1b26; font-weight: 700; }
-.rope-tassel {
-    width: 14px; height: 20px; margin-top: 6px;
-    background: repeating-linear-gradient(180deg, #f1d79a 0 2px, #8a6428 2px 4px);
-    border-radius: 0 0 6px 6px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 1.5px 0 1.5px rgba(255,255,255,0.3), inset -1.5px 0 1.5px rgba(0,0,0,0.4);
-    clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 70% 78%, 55% 100%, 40% 78%, 25% 100%, 10% 78%, 0 100%);
-    z-index: 2; position: relative;
-}
+.rope-tassel { width: 14px; height: 20px; margin-top: 6px; background: repeating-linear-gradient(180deg, #f1d79a 0 2px, #8a6428 2px 4px); border-radius: 0 0 6px 6px; box-shadow: 0 3px 6px rgba(0,0,0,0.5); clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 70% 78%, 55% 100%, 40% 78%, 25% 100%, 10% 78%, 0 100%); z-index: 2; position: relative; }
 
-/* products area: fixed grid aligned to columns */
-.ropes-products-area {
-    position: relative;
-    margin-top: 18px;
-    padding-top: 10px;
-}
-.ropes-products-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-}
+.ropes-products-area { position: relative; margin-top: 10px; padding-top: 10px; }
+.ropes-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 @media (min-width: 768px) { .ropes-products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
 @media (min-width: 1024px) { .ropes-products-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+.hanging-prod { position: relative; padding-top: 14px; }
+.hanging-prod::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 2px; height: 14px; background: repeating-linear-gradient(180deg, #b8914b 0 2px, #6b4a1d 2px 4px); border-radius: 2px; }
+.hanging-prod::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid #f1d79a; background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.5); z-index: 1; }
+.hanging-prod .product-card { background: linear-gradient(160deg, #fffdf8 0%, #f7eed8 100%); border: 1.5px solid #c9a45c; border-top: 3px solid #4a1118; border-radius: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.25), 0 0 0 2px rgba(201,164,92,0.18); position: relative; z-index: 2; }
 
-.hanging-prod {
-    position: relative;
-    padding-top: 16px;
-    animation: fadeInUpHang 0.55s ease both;
-}
-@keyframes fadeInUpHang {
-    from { opacity: 0; transform: translateY(10px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-.hanging-prod::before {
-    content: '';
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 2px; height: 16px;
-    background: repeating-linear-gradient(180deg, #b8914b 0 2px, #6b4a1d 2px 4px);
-    border-radius: 2px;
-    z-index: 0;
-}
-.hanging-prod::after {
-    content: '';
-    position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
-    width: 10px; height: 10px; border-radius: 50%;
-    border: 2.5px solid #f1d79a;
-    background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    z-index: 1;
-}
-.hanging-prod .product-card {
-    background: linear-gradient(160deg, #fffdf8 0%, #f7eed8 100%);
-    border: 1.5px solid #c9a45c; border-top: 3px solid #4a1118; border-radius: 10px;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.25), 0 0 0 2px rgba(201,164,92,0.18);
-    position: relative;
-    z-index: 2;
-}
+/* ===== 🪄 Flying Product with rope ===== */
+.flying-product { position: fixed; z-index: 99999; pointer-events: none; display: flex; flex-direction: column; align-items: center; transition: transform 1.15s cubic-bezier(0.34, 1.08, 0.45, 1), opacity 0.45s ease 0.75s; will-change: transform, opacity; }
+.flying-product .fp-img-wrap { width: 52px; height: 52px; background: #fff; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.35); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.flying-product .fp-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.flying-product .fp-rope { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: 3px; height: 70px; background: repeating-linear-gradient(180deg, #b8914b 0 3px, #6b4a1d 3px 6px); border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,0.4); }
+.flying-product .fp-rope::before { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid #f1d79a; background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%); }
 
 @media (max-width: 600px) {
-    .rope-group-col { flex: 0 0 132px; width: 132px; }
+    .rope-group-col { flex: 0 0 130px; width: 130px; }
     .rope-label { font-size: 9px; padding: 3px 6px; }
     .rope-label small { font-size: 7.5px; }
     .ropes-beam-plaque { font-size: 10px; padding: 2px 10px; }
@@ -359,24 +250,10 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             const currentSrc = img.getAttribute('src') || '';
             const raw = img.dataset.rawSrc || currentSrc;
             const gh = extractGitHubImagePath(raw) || extractGitHubImagePath(currentSrc);
-            if (!gh) {
-                if (currentSrc.indexOf('1000119201.png') === -1 && img.dataset.fallbackDone !== '1') {
-                    img.dataset.fallbackDone = '1';
-                    img.src = FALLBACK_LOGO;
-                }
-                return;
-            }
+            if (!gh) { if (currentSrc.indexOf('1000119201.png') === -1 && img.dataset.fallbackDone !== '1') { img.dataset.fallbackDone = '1'; img.src = FALLBACK_LOGO; } return; }
             const tried = img.dataset.triedUrls ? img.dataset.triedUrls.split('|') : [];
             const candidates = [getJsDelivrUrl(gh), getJsDelivrMainUrl(gh), getProxyUrl(gh), getProxyOfJsDelivrUrl(gh), FALLBACK_LOGO];
-            for (const c of candidates) {
-                if (!tried.includes(c) && currentSrc !== c) {
-                    tried.push(c);
-                    img.dataset.triedUrls = tried.join('|');
-                    img.dataset.fallbackDone = '0';
-                    img.src = c;
-                    return;
-                }
-            }
+            for (const c of candidates) { if (!tried.includes(c) && currentSrc !== c) { tried.push(c); img.dataset.triedUrls = tried.join('|'); img.dataset.fallbackDone = '0'; img.src = c; return; } }
         }, true);
 
         let isAdminUser = false;
@@ -414,47 +291,24 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         }
         function formatBulkQtyText(qty, unit) {
             const u = String(unit || '');
-            if (u.includes('كغ') || u.includes('كيلو')) {
-                const grams = Math.round(qty * 1000);
-                if (grams < 1000) return `${grams} غرام (${qty} كغ)`;
-                return `${qty} كغ`;
-            }
-            if (u.includes('ليتر') || u.includes('لتر')) {
-                const ml = Math.round(qty * 1000);
-                if (ml < 1000) return `${ml} مل (${qty} ليتر)`;
-                return `${qty} ليتر`;
-            }
+            if (u.includes('كغ') || u.includes('كيلو')) { const grams = Math.round(qty * 1000); if (grams < 1000) return `${grams} غرام (${qty} كغ)`; return `${qty} كغ`; }
+            if (u.includes('ليتر') || u.includes('لتر')) { const ml = Math.round(qty * 1000); if (ml < 1000) return `${ml} مل (${qty} ليتر)`; return `${qty} ليتر`; }
             return `${qty} ${u}`;
         }
 
         function loadOverridesFromSnapshot(snapshot) {
             const oldFormat = {}, newFormat = {};
-            snapshot.forEach(docSnap => {
-                const data = docSnap.data() || {};
-                if (data.productName) newFormat[data.productName] = data;
-                else { let key; try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; } oldFormat[key] = data; }
-            });
+            snapshot.forEach(docSnap => { const data = docSnap.data() || {}; if (data.productName) newFormat[data.productName] = data; else { let key; try { key = decodeURIComponent(docSnap.id); } catch(e) { key = docSnap.id; } oldFormat[key] = data; } });
             productOverrides = { ...oldFormat, ...newFormat };
         }
 
         async function cleanupDuplicateOverrides() {
-            if (!isAdminUser || duplicateCleanupDone) return;
-            duplicateCleanupDone = true;
+            if (!isAdminUser || duplicateCleanupDone) return; duplicateCleanupDone = true;
             try {
                 const snap = await getDocs(collection(db, "product_overrides"));
                 const byName = new Map();
-                snap.forEach(docSnap => {
-                    const data = docSnap.data() || {};
-                    let key = data.productName || (() => { try { return decodeURIComponent(docSnap.id); } catch(e) { return docSnap.id; } })();
-                    if (!byName.has(key)) byName.set(key, []);
-                    byName.get(key).push({ docId: docSnap.id, data });
-                });
-                for (const [name, docs] of byName) {
-                    if (docs.length > 1) {
-                        const toKeep = docs.find(d => d.data.productName) || docs[0];
-                        for (const d of docs) if (d.docId !== toKeep.docId) try { await deleteDoc(doc(db, "product_overrides", d.docId)); } catch(e) {}
-                    }
-                }
+                snap.forEach(docSnap => { const data = docSnap.data() || {}; let key = data.productName || (() => { try { return decodeURIComponent(docSnap.id); } catch(e) { return docSnap.id; } })(); if (!byName.has(key)) byName.set(key, []); byName.get(key).push({ docId: docSnap.id, data }); });
+                for (const [name, docs] of byName) { if (docs.length > 1) { const toKeep = docs.find(d => d.data.productName) || docs[0]; for (const d of docs) if (d.docId !== toKeep.docId) try { await deleteDoc(doc(db, "product_overrides", d.docId)); } catch(e) {} } }
             } catch(e) {}
         }
 
@@ -463,8 +317,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         async function saveDeletion(type, name) { await setDoc(doc(db, "catalog_deletions", deletionId(type, name)), { type, name, deletedAt: new Date().toISOString() }); }
 
         onAuthStateChanged(auth, (user) => {
-            const wasAdmin = isAdminUser;
-            isAdminUser = !!(user && allowedAdmins.includes(user.email));
+            const wasAdmin = isAdminUser; isAdminUser = !!(user && allowedAdmins.includes(user.email));
             document.body.classList.toggle('admin-visible', isAdminUser);
             if (wasAdmin !== isAdminUser && allProducts.length > 0) { renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); }
             if (isAdminUser) setTimeout(() => cleanupDuplicateOverrides(), 4000);
@@ -474,20 +327,14 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         function findCompany(mainName, companyName) { const m = findMain(mainName); return m ? (m.companies || []).find(c => c.name === companyName) : null; }
 
         function renderMainCategories() {
-            const bar = document.getElementById('mainCategoriesBar');
-            bar.innerHTML = '';
+            const bar = document.getElementById('mainCategoriesBar'); bar.innerHTML = '';
             const sorted = [...categoryTree.mains].sort((a,b) => (a.order||0)-(b.order||0));
-            const allBtn = document.createElement('button');
-            allBtn.className = (currentMainCategory === 'الكل') ? 'category-btn active' : 'category-btn';
-            allBtn.innerText = 'الكل';
+            const allBtn = document.createElement('button'); allBtn.className = (currentMainCategory === 'الكل') ? 'category-btn active' : 'category-btn'; allBtn.innerText = 'الكل';
             allBtn.onclick = () => { currentMainCategory = 'الكل'; currentCompany = 'الكل'; currentSubCategory = 'الكل'; renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); };
             bar.appendChild(allBtn);
             sorted.forEach(main => {
-                const wrapper = document.createElement('div');
-                wrapper.style.cssText = 'display:flex; align-items:center; gap:3px; flex-shrink:0;';
-                const btn = document.createElement('button');
-                btn.className = (currentMainCategory === main.name) ? 'category-btn active' : 'category-btn';
-                btn.innerText = getCategoryDisplayName('main', main.name);
+                const wrapper = document.createElement('div'); wrapper.style.cssText = 'display:flex; align-items:center; gap:3px; flex-shrink:0;';
+                const btn = document.createElement('button'); btn.className = (currentMainCategory === main.name) ? 'category-btn active' : 'category-btn'; btn.innerText = getCategoryDisplayName('main', main.name);
                 btn.onclick = () => { currentMainCategory = main.name; currentCompany = 'الكل'; currentSubCategory = 'الكل'; renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); };
                 wrapper.appendChild(btn);
                 const tools = document.createElement('span'); tools.className = 'cat-tools';
@@ -499,26 +346,15 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         }
 
         function renderCompanyBar() {
-            const bar = document.getElementById('companyCategoriesBar');
-            bar.innerHTML = '';
-            if (currentMainCategory === 'الكل') return;
-            const main = findMain(currentMainCategory);
-            if (!main) return;
-            const allBtn = document.createElement('button');
-            allBtn.className = (currentCompany === 'الكل') ? 'category-btn active' : 'category-btn';
-            allBtn.innerText = 'كل الشركات';
-            allBtn.onclick = () => { currentCompany = 'الكل'; currentSubCategory = 'الكل'; renderCompanyBar(); renderSubCategories(); applyFilters(); };
-            bar.appendChild(allBtn);
+            const bar = document.getElementById('companyCategoriesBar'); bar.innerHTML = '';
+            if (currentMainCategory === 'الكل') return; const main = findMain(currentMainCategory); if (!main) return;
+            const allBtn = document.createElement('button'); allBtn.className = (currentCompany === 'الكل') ? 'category-btn active' : 'category-btn'; allBtn.innerText = 'كل الشركات';
+            allBtn.onclick = () => { currentCompany = 'الكل'; currentSubCategory = 'الكل'; renderCompanyBar(); renderSubCategories(); applyFilters(); }; bar.appendChild(allBtn);
             const companies = [...(main.companies || [])].sort((a,b) => (a.order||0)-(b.order||0));
             companies.forEach(c => {
-                const wrapper = document.createElement('div');
-                wrapper.style.cssText = 'display:flex; align-items:center; gap:3px; flex-shrink:0;';
-                const btn = document.createElement('button');
-                btn.className = (currentCompany === c.name) ? 'category-btn active' : 'category-btn';
-                btn.innerText = c.name + (c.keyword ? ' 🔑' : '');
-                btn.title = c.keyword ? ('كلمة مفتاحية: ' + c.keyword) : '';
-                btn.onclick = () => { currentCompany = c.name; currentSubCategory = 'الكل'; renderCompanyBar(); renderSubCategories(); applyFilters(); };
-                wrapper.appendChild(btn);
+                const wrapper = document.createElement('div'); wrapper.style.cssText = 'display:flex; align-items:center; gap:3px; flex-shrink:0;';
+                const btn = document.createElement('button'); btn.className = (currentCompany === c.name) ? 'category-btn active' : 'category-btn'; btn.innerText = c.name + (c.keyword ? ' 🔑' : ''); btn.title = c.keyword ? ('كلمة مفتاحية: ' + c.keyword) : '';
+                btn.onclick = () => { currentCompany = c.name; currentSubCategory = 'الكل'; renderCompanyBar(); renderSubCategories(); applyFilters(); }; wrapper.appendChild(btn);
                 const tools = document.createElement('span'); tools.className = 'cat-tools';
                 const keyB = document.createElement('button'); keyB.className = 'tool-btn key'; keyB.innerText = '🔑'; keyB.title = 'الكلمة المفتاحية'; keyB.onclick = (e) => { e.stopPropagation(); setCompanyKeyword(currentMainCategory, c.name); }; tools.appendChild(keyB);
                 const editB = document.createElement('button'); editB.className = 'tool-btn edit'; editB.innerText = '✏️'; editB.onclick = (e) => { e.stopPropagation(); renameCompany(currentMainCategory, c.name); }; tools.appendChild(editB);
@@ -529,28 +365,17 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         }
 
         function renderSubCategories() {
-            const bar = document.getElementById('subCategoriesBar');
-            bar.innerHTML = '';
-            if (currentMainCategory === 'الكل') return;
-            const main = findMain(currentMainCategory);
-            if (!main) return;
+            const bar = document.getElementById('subCategoriesBar'); bar.innerHTML = '';
+            if (currentMainCategory === 'الكل') return; const main = findMain(currentMainCategory); if (!main) return;
             let typeNames = new Set();
-            (main.companies || []).forEach(c => {
-                if (currentCompany !== 'الكل' && c.name !== currentCompany) return;
-                (c.types || []).forEach(t => { if (!deletedCategories.has(t.name)) typeNames.add(t.name); });
-            });
+            (main.companies || []).forEach(c => { if (currentCompany !== 'الكل' && c.name !== currentCompany) return; (c.types || []).forEach(t => { if (!deletedCategories.has(t.name)) typeNames.add(t.name); }); });
             allProducts.filter(p => p.mainCategory === main.name && p.category && (currentCompany === 'الكل' || p.company === currentCompany)).forEach(p => { if (!deletedCategories.has(p.category)) typeNames.add(p.category); });
             const sorted = [...typeNames].sort();
-            const allBtn = document.createElement('button');
-            allBtn.className = (currentSubCategory === 'الكل') ? 'category-btn active' : 'category-btn';
-            allBtn.innerText = 'كل الأنواع';
-            allBtn.onclick = () => { currentSubCategory = 'الكل'; renderSubCategories(); applyFilters(); };
-            bar.appendChild(allBtn);
+            const allBtn = document.createElement('button'); allBtn.className = (currentSubCategory === 'الكل') ? 'category-btn active' : 'category-btn'; allBtn.innerText = 'كل الأنواع';
+            allBtn.onclick = () => { currentSubCategory = 'الكل'; renderSubCategories(); applyFilters(); }; bar.appendChild(allBtn);
             sorted.forEach(t => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'subcategory-item' + (currentSubCategory === t ? ' active' : '');
-                const btn = document.createElement('button'); btn.className = 'category-btn'; btn.innerText = getCategoryDisplayName('sub', t);
-                btn.onclick = () => { currentSubCategory = t; renderSubCategories(); applyFilters(); }; wrapper.appendChild(btn);
+                const wrapper = document.createElement('div'); wrapper.className = 'subcategory-item' + (currentSubCategory === t ? ' active' : '');
+                const btn = document.createElement('button'); btn.className = 'category-btn'; btn.innerText = getCategoryDisplayName('sub', t); btn.onclick = () => { currentSubCategory = t; renderSubCategories(); applyFilters(); }; wrapper.appendChild(btn);
                 const editB = document.createElement('button'); editB.className = 'tool-btn edit'; editB.innerText = '✏️'; editB.onclick = (e) => { e.stopPropagation(); renameType(t); }; wrapper.appendChild(editB);
                 const delB = document.createElement('button'); delB.className = 'delete-category-btn'; delB.innerText = '✕'; delB.onclick = (e) => { e.stopPropagation(); deleteType(t); }; wrapper.appendChild(delB);
                 bar.appendChild(wrapper);
@@ -574,33 +399,19 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 
         function migrateTree(tree) {
             if (!tree || !Array.isArray(tree.mains)) return { mains: [] };
-            tree.mains.forEach(m => {
-                if (!Array.isArray(m.companies)) {
-                    m.companies = [];
-                    if (Array.isArray(m.subs) && m.subs.length) m.companies.push({ name: 'عام', keyword: '', order: 0, types: m.subs.map(s => ({ name: s.name, order: s.order||0 })) });
-                    delete m.subs;
-                }
-                m.companies.forEach(c => { if (!Array.isArray(c.types)) c.types = []; });
-            });
+            tree.mains.forEach(m => { if (!Array.isArray(m.companies)) { m.companies = []; if (Array.isArray(m.subs) && m.subs.length) m.companies.push({ name: 'عام', keyword: '', order: 0, types: m.subs.map(s => ({ name: s.name, order: s.order||0 })) }); delete m.subs; } m.companies.forEach(c => { if (!Array.isArray(c.types)) c.types = []; }); });
             return tree;
         }
         async function loadCategoryTree() {
-            try {
-                const snap = await getDoc(doc(db, 'settings', 'category_tree'));
-                if (snap.exists() && snap.data().mains && snap.data().mains.length > 0) categoryTree = migrateTree(snap.data());
-                else { categoryTree = buildTreeFromProducts(); await saveCategoryTree(); }
-            } catch(e) { categoryTree = buildTreeFromProducts(); }
+            try { const snap = await getDoc(doc(db, 'settings', 'category_tree')); if (snap.exists() && snap.data().mains && snap.data().mains.length > 0) categoryTree = migrateTree(snap.data()); else { categoryTree = buildTreeFromProducts(); await saveCategoryTree(); } } catch(e) { categoryTree = buildTreeFromProducts(); }
         }
         function buildTreeFromProducts() {
-            const map = {};
-            const add = (m, s) => { if (!m || !s) return; if (!map[m]) map[m] = new Set(); map[m].add(s); };
-            rawCsvProducts.forEach(r => add(r.mainCat, r.subCat));
-            rawCustomProducts.forEach(p => add(p.mainCategory, p.subCategory));
+            const map = {}; const add = (m, s) => { if (!m || !s) return; if (!map[m]) map[m] = new Set(); map[m].add(s); };
+            rawCsvProducts.forEach(r => add(r.mainCat, r.subCat)); rawCustomProducts.forEach(p => add(p.mainCategory, p.subCategory));
             return { mains: Object.keys(map).map((name, i) => ({ name, order: i, companies: [{ name: 'عام', keyword: '', order: 0, types: [...map[name]].map((s, j) => ({ name: s, order: j })) }] })) };
         }
         async function saveCategoryTree() { await setDoc(doc(db, 'settings', 'category_tree'), categoryTree); }
 
-        // ====== 🔥 Filtring + Rope View (mobile-friendly) ======
         function applyFilters() {
             const term = document.getElementById('searchInput').value.trim().toLowerCase();
             displayedProducts = allProducts.filter(p => {
@@ -612,296 +423,141 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 if (currentSubCategory !== 'الكل') ok = ok && p.category === currentSubCategory;
                 return ms && ok;
             });
-            if (currentMainCategory !== 'الكل' && term === '') renderRopesView();
-            else showGridView();
+            if (currentMainCategory !== 'الكل' && term === '') renderRopesView(); else showGridView();
         }
 
         function showGridView() {
-            const grid = document.getElementById('productsGrid');
-            const stage = document.getElementById('ropesStage');
-            if (stage) stage.style.display = 'none';
-            grid.style.display = '';
-            grid.innerHTML = '';
-            currentIndex = 0;
-            renderNextBatch();
+            const grid = document.getElementById('productsGrid'); const stage = document.getElementById('ropesStage');
+            if (stage) stage.style.display = 'none'; grid.style.display = ''; grid.innerHTML = ''; currentIndex = 0; renderNextBatch();
         }
 
-        function getCompanyOrder(mainName, companyName) {
-            const main = findMain(mainName); if (!main) return 9999;
-            if (!companyName) return 9998;
-            const idx = (main.companies || []).findIndex(c => c.name === companyName);
-            return idx === -1 ? 9999 : idx;
-        }
-        function getTypeOrder(mainName, companyName, typeName) {
-            const comp = findCompany(mainName, companyName); if (!comp) return 9999;
-            const idx = (comp.types || []).findIndex(t => t.name === typeName);
-            return idx === -1 ? 9999 : idx;
-        }
+        function getCompanyOrder(mainName, companyName) { const main = findMain(mainName); if (!main) return 9999; if (!companyName) return 9998; const idx = (main.companies || []).findIndex(c => c.name === companyName); return idx === -1 ? 9999 : idx; }
+        function getTypeOrder(mainName, companyName, typeName) { const comp = findCompany(mainName, companyName); if (!comp) return 9999; const idx = (comp.types || []).findIndex(t => t.name === typeName); return idx === -1 ? 9999 : idx; }
 
         function buildRopeGroups(products) {
             const map = new Map();
-            products.forEach(p => {
-                const compKey = p.company || '';
-                const typeKey = p.category || 'عام';
-                const key = compKey + '||' + typeKey;
-                if (!map.has(key)) map.set(key, { key, company: compKey, type: p.category || '', products: [] });
-                map.get(key).products.push(p);
-            });
+            products.forEach(p => { const compKey = p.company || ''; const typeKey = p.category || 'عام'; const key = compKey + '||' + typeKey; if (!map.has(key)) map.set(key, { key, company: compKey, type: p.category || '', products: [] }); map.get(key).products.push(p); });
             const arr = [...map.values()];
-            arr.forEach(g => {
-                g.companyOrder = getCompanyOrder(currentMainCategory, g.company);
-                g.typeOrder = getTypeOrder(currentMainCategory, g.company, g.type);
-            });
+            arr.forEach(g => { g.companyOrder = getCompanyOrder(currentMainCategory, g.company); g.typeOrder = getTypeOrder(currentMainCategory, g.company, g.type); });
             arr.sort((a,b) => (a.companyOrder - b.companyOrder) || a.company.localeCompare(b.company) || (a.typeOrder - b.typeOrder) || a.type.localeCompare(b.type));
             return arr;
         }
 
         function renderRopesView() {
-            const stage = document.getElementById('ropesStage');
-            const grid = document.getElementById('productsGrid');
-            grid.style.display = 'none';
-            document.getElementById('loadMoreContainer').classList.add('hidden');
-            stage.style.display = 'block';
-
+            const stage = document.getElementById('ropesStage'); const grid = document.getElementById('productsGrid');
+            grid.style.display = 'none'; document.getElementById('loadMoreContainer').classList.add('hidden'); stage.style.display = 'block';
             const mainDisplay = getCategoryDisplayName('main', currentMainCategory);
             const groups = buildRopeGroups(displayedProducts);
+            if (!groups.length) { stage.innerHTML = `<div class="ropes-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay}</div></div><div style="padding:18px 0;"><div class="empty-message">لا توجد منتجات في هذا التصنيف حالياً.</div></div></div>`; return; }
 
-            if (!groups.length) {
-                stage.innerHTML = `<div class="ropes-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay}</div></div><div style="padding:18px 0;"><div class="rope-empty">لا توجد منتجات في هذا التصنيف حالياً.</div></div></div>`;
-                return;
-            }
-
-            // العارضة + الحبال (المجموعات فقط تتحرك)
             let html = `<div class="ropes-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay} • ${displayedProducts.length} منتج</div></div><div class="ropes-scroller">`;
             groups.forEach((g, idx) => {
-                const companyDisp = g.company || '';
-                const typeDisp = g.type || 'عام';
+                const companyDisp = g.company || ''; const typeDisp = g.type || 'عام';
                 const label = companyDisp ? `${companyDisp}<small>${typeDisp}</small>` : `<small>${typeDisp}</small>`;
-                const dur = (5.8 + (idx % 5) * 0.5).toFixed(2) + 's';
-                const delay = (-(idx * 0.5)).toFixed(2) + 's';
-                html += `<div class="rope-group-col">`;
-                html += `<div class="rope-hang" style="animation-duration:${dur};animation-delay:${delay};">`;
-                html += `<div class="rope-label">${label}</div>`;
-                html += `<div class="rope-tassel"></div>`;
-                html += `</div>`;
-                html += `</div>`;
+                const dur = (6.5 + (idx % 5) * 0.6).toFixed(2) + 's'; const delay = (-(idx * 0.6)).toFixed(2) + 's';
+                html += `<div class="rope-group-col"><div class="rope-hang" style="animation-duration:${dur};animation-delay:${delay};"><div class="rope-label">${label}</div><div class="rope-tassel"></div></div></div>`;
             });
-            html += `</div>`;
-
-            // المنتجات تحت (ثابتة) + مربوطة بخطوط من العمود فوق
-            html += `<div class="ropes-products-area"><div class="ropes-products-grid" id="ropesProductsGrid"></div></div>`;
-            html += `</div>`;
+            html += `</div><div class="ropes-products-area"><div class="ropes-products-grid" id="ropesProductsGrid"></div></div></div>`;
             stage.innerHTML = html;
 
             const prodGrid = document.getElementById('ropesProductsGrid');
-            displayedProducts.forEach(product => {
-                const wrap = document.createElement('div');
-                wrap.className = 'hanging-prod';
-                wrap.appendChild(createProductCard(product));
-                prodGrid.appendChild(wrap);
-            });
+            displayedProducts.forEach(product => { const wrap = document.createElement('div'); wrap.className = 'hanging-prod'; wrap.appendChild(createProductCard(product)); prodGrid.appendChild(wrap); });
         }
 
         function updateCartCount() { const t = cart.reduce((s, i) => s + Number(i.quantity || 0), 0); document.getElementById('cartCount').innerText = t; }
         updateCartCount();
 
-        window.selectFlavor = function(uniqueId, flavorIdx, btnEl) {
-            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
-            if (!product || !product.flavors || !product.flavors[flavorIdx]) return;
-            const f = product.flavors[flavorIdx];
-            selectedFlavorsMap[uniqueId] = { name: f.name, color: f.color };
-            const c = document.getElementById('flavors-' + uniqueId);
-            if (c) { c.querySelectorAll('.flavor-chip').forEach(el => el.classList.remove('selected')); btnEl.classList.add('selected'); }
-        };
-        window.selectBulkQty = function(uniqueId, qtyVal, btnEl) {
-            selectedBulkQtyMap[uniqueId] = qtyVal;
-            const amountInput = document.getElementById('amount-' + uniqueId);
-            const preview = document.getElementById('bulk-preview-' + uniqueId);
-            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
-            const unit = product ? product.unit : 'كغ';
-            const priceSYP = product ? (parseFloat(product.priceUSD) || 0) * currentExchangeRate : 0;
-            if (amountInput) amountInput.value = '';
-            delete bulkAmountMap[uniqueId];
-            const box = document.getElementById('bulk-' + uniqueId);
-            if (box) { box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected')); btnEl.classList.add('selected'); }
-            if (preview) preview.textContent = `الكمية: ${formatBulkQtyText(qtyVal, unit)} • السعر: ${Math.round(qtyVal * priceSYP).toLocaleString('en-US')} ل.س`;
-        };
-        window.onBulkAmountInput = function(uniqueId, priceSYP) {
-            const amountInput = document.getElementById('amount-' + uniqueId);
-            const preview = document.getElementById('bulk-preview-' + uniqueId);
-            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
-            const unit = product ? product.unit : 'كغ';
-            const val = parseFloat(amountInput ? amountInput.value : 0);
-            const box = document.getElementById('bulk-' + uniqueId);
-            if (box) box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected'));
-            delete selectedBulkQtyMap[uniqueId];
-            if (!val || val <= 0) { delete bulkAmountMap[uniqueId]; if (preview) preview.textContent = ''; return; }
-            if (!priceSYP || priceSYP <= 0) { if (preview) preview.textContent = '⚠️ السعر غير محدد'; return; }
-            bulkAmountMap[uniqueId] = val;
-            let q = Math.round((val / priceSYP) * 100) / 100; if (q <= 0) q = 0.01;
-            if (preview) preview.textContent = `الكمية المستحقة: ${formatBulkQtyText(q, unit)}`;
-        };
+        window.selectFlavor = function(uniqueId, flavorIdx, btnEl) { const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId); if (!product || !product.flavors || !product.flavors[flavorIdx]) return; const f = product.flavors[flavorIdx]; selectedFlavorsMap[uniqueId] = { name: f.name, color: f.color }; const c = document.getElementById('flavors-' + uniqueId); if (c) { c.querySelectorAll('.flavor-chip').forEach(el => el.classList.remove('selected')); btnEl.classList.add('selected'); } };
+        window.selectBulkQty = function(uniqueId, qtyVal, btnEl) { selectedBulkQtyMap[uniqueId] = qtyVal; const amountInput = document.getElementById('amount-' + uniqueId); const preview = document.getElementById('bulk-preview-' + uniqueId); const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId); const unit = product ? product.unit : 'كغ'; const priceSYP = product ? (parseFloat(product.priceUSD) || 0) * currentExchangeRate : 0; if (amountInput) amountInput.value = ''; delete bulkAmountMap[uniqueId]; const box = document.getElementById('bulk-' + uniqueId); if (box) { box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected')); btnEl.classList.add('selected'); } if (preview) preview.textContent = `الكمية: ${formatBulkQtyText(qtyVal, unit)} • السعر: ${Math.round(qtyVal * priceSYP).toLocaleString('en-US')} ل.س`; };
+        window.onBulkAmountInput = function(uniqueId, priceSYP) { const amountInput = document.getElementById('amount-' + uniqueId); const preview = document.getElementById('bulk-preview-' + uniqueId); const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId); const unit = product ? product.unit : 'كغ'; const val = parseFloat(amountInput ? amountInput.value : 0); const box = document.getElementById('bulk-' + uniqueId); if (box) box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected')); delete selectedBulkQtyMap[uniqueId]; if (!val || val <= 0) { delete bulkAmountMap[uniqueId]; if (preview) preview.textContent = ''; return; } if (!priceSYP || priceSYP <= 0) { if (preview) preview.textContent = '⚠️ السعر غير محدد'; return; } bulkAmountMap[uniqueId] = val; let q = Math.round((val / priceSYP) * 100) / 100; if (q <= 0) q = 0.01; if (preview) preview.textContent = `الكمية المستحقة: ${formatBulkQtyText(q, unit)}`; };
 
         window.addToCart = function(uniqueId, product, btnElement) {
-            const unitSelect = document.getElementById('unit-' + uniqueId);
-            const quantityInput = document.getElementById('qty-' + uniqueId);
+            const unitSelect = document.getElementById('unit-' + uniqueId); const quantityInput = document.getElementById('qty-' + uniqueId);
             const selectedUnit = unitSelect ? unitSelect.value : (product.unit || 'قطعة');
             const bulkMode = isBulkHalProduct(product);
             let quantity = 1, enteredAmountSYP = null;
             if (bulkMode) {
-                if (bulkAmountMap[uniqueId] > 0) {
-                    enteredAmountSYP = bulkAmountMap[uniqueId];
-                    const priceSYP = (parseFloat(product.priceUSD) || 0) * currentExchangeRate;
-                    if (!priceSYP) { alert('⚠️ سعر المنتج غير محدد'); return; }
-                    quantity = Math.round((enteredAmountSYP / priceSYP) * 100) / 100; if (quantity <= 0) quantity = 0.01;
-                } else if (selectedBulkQtyMap[uniqueId]) quantity = selectedBulkQtyMap[uniqueId];
+                if (bulkAmountMap[uniqueId] > 0) { enteredAmountSYP = bulkAmountMap[uniqueId]; const priceSYP = (parseFloat(product.priceUSD) || 0) * currentExchangeRate; if (!priceSYP) { alert('⚠️ سعر المنتج غير محدد'); return; } quantity = Math.round((enteredAmountSYP / priceSYP) * 100) / 100; if (quantity <= 0) quantity = 0.01; }
+                else if (selectedBulkQtyMap[uniqueId]) quantity = selectedBulkQtyMap[uniqueId];
                 else { alert("⚠️ اختر الكمية أو أدخل المبلغ."); return; }
-            } else {
-                quantity = quantityInput ? parseFloat(quantityInput.value) : 1;
-                if (isNaN(quantity) || quantity <= 0) { alert("⚠️ كمية غير صحيحة"); return; }
-            }
+            } else { quantity = quantityInput ? parseFloat(quantityInput.value) : 1; if (isNaN(quantity) || quantity <= 0) { alert("⚠️ كمية غير صحيحة"); return; } }
             let flavorName = '', flavorColor = '';
-            if (product.flavors && product.flavors.length > 0) {
-                const chosen = selectedFlavorsMap[uniqueId];
-                if (!chosen) { alert("⚠️ اختر الصنف/النكهة أولاً"); return; }
-                flavorName = chosen.name; flavorColor = chosen.color;
-            }
-            const priceUSD = parseFloat(product.priceUSD) || 0;
-            const priceSYP = priceUSD * currentExchangeRate;
+            if (product.flavors && product.flavors.length > 0) { const chosen = selectedFlavorsMap[uniqueId]; if (!chosen) { alert("⚠️ اختر الصنف/النكهة أولاً"); return; } flavorName = chosen.name; flavorColor = chosen.color; }
+            const priceUSD = parseFloat(product.priceUSD) || 0; const priceSYP = priceUSD * currentExchangeRate;
             const idx = cart.findIndex(i => i.name === product.name && i.unit === selectedUnit && (i.flavor||'') === flavorName);
             if (idx !== -1) { cart[idx].quantity += quantity; if (enteredAmountSYP) cart[idx].enteredAmountSYP = (cart[idx].enteredAmountSYP||0) + enteredAmountSYP; }
             else cart.push({ name: product.name, displayName: product.displayName || product.name, unit: selectedUnit, quantity, priceUSD, priceSYP, image: toStableImageUrl(product.imageUrl) || product.imageUrl, flavor: flavorName, flavorColor, enteredAmountSYP });
             localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartCount(); animateFlyToCart(btnElement);
-            btnElement.classList.add('btn-added');
-            const orig = btnElement.innerText; btnElement.innerText = "تمت الإضافة ✓";
+            updateCartCount(); flyProductOnRope(btnElement, product.imageUrl);
+            btnElement.classList.add('btn-added'); const orig = btnElement.innerText; btnElement.innerText = "تمت الإضافة ✓";
             setTimeout(() => { btnElement.classList.remove('btn-added'); btnElement.innerText = orig; }, 2000);
         };
 
-        function animateFlyToCart(startElement) {
+        function flyProductOnRope(startElement, imageUrl) {
             const cartIcon = document.getElementById('floatingCart');
             const s = startElement.getBoundingClientRect(), e = cartIcon.getBoundingClientRect();
-            const f = document.createElement('div'); f.innerHTML = '✓'; f.className = 'flyer-btn';
-            f.style.left = `${s.left + s.width/2 - 15}px`; f.style.top = `${s.top + s.height/2 - 15}px`;
-            document.body.appendChild(f);
-            setTimeout(() => { f.style.transform = `translate(${e.left + e.width/2 - (s.left + s.width/2)}px, ${e.top + e.height/2 - (s.top + s.height/2)}px) scale(0.4)`; f.style.opacity = '0.3'; }, 50);
-            setTimeout(() => { f.remove(); cartIcon.style.transform = 'scale(1.2)'; setTimeout(() => cartIcon.style.transform = 'scale(1)', 400); }, 1200);
+            const flyer = document.createElement('div');
+            flyer.className = 'flying-product';
+            const imgSrc = toStableImageUrl(imageUrl) || FALLBACK_LOGO;
+            flyer.innerHTML = `<div class="fp-rope"></div><div class="fp-img-wrap"><img src="${imgSrc}" alt=""></div>`;
+            const fw = 52, fh = 52;
+            const startX = s.left + s.width/2 - fw/2;
+            const startY = s.top + s.height/2 - fh/2;
+            flyer.style.left = startX + 'px';
+            flyer.style.top = startY + 'px';
+            document.body.appendChild(flyer);
+            const dx = (e.left + e.width/2 - fw/2) - startX;
+            const dy = (e.top + e.height/2 - fh/2) - startY;
+            const arc = -Math.min(120, Math.abs(dx) * 0.35 + Math.abs(dy) * 0.15);
+            requestAnimationFrame(() => {
+                flyer.style.transform = `translate(${dx * 0.45}px, ${dy * 0.45 + arc}px) rotate(-12deg) scale(1.05)`;
+            });
+            setTimeout(() => {
+                flyer.style.transform = `translate(${dx}px, ${dy}px) rotate(8deg) scale(0.55)`;
+                flyer.style.opacity = '0.6';
+            }, 480);
+            setTimeout(() => {
+                flyer.remove();
+                cartIcon.style.transform = 'scale(1.18)';
+                setTimeout(() => cartIcon.style.transform = 'scale(1)', 350);
+            }, 1350);
         }
 
         function createProductCard(product) {
             const uniqueId = product.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '');
             const card = document.createElement('div'); card.className = 'product-card';
-            const rawImageSrc = product.imageUrl || '';
-            const imageSrc = toStableImageUrl(rawImageSrc) || FALLBACK_LOGO;
-            const displayName = product.displayName || product.name;
-            const bulkMode = isBulkHalProduct(product);
-            const unit = product.unit || 'قطعة';
-            let priceHTML = '';
-            if (product.priceUSD > 0) {
-                const p = Math.round(product.priceUSD * currentExchangeRate).toLocaleString('en-US');
-                priceHTML = `<div class="product-price">${p} <span>ل.س${bulkMode ? (unit.includes('ليتر')||unit.includes('لتر') ? ' / ليتر' : ' / كغ') : ''}</span></div>`;
-            }
+            const rawImageSrc = product.imageUrl || ''; const imageSrc = toStableImageUrl(rawImageSrc) || FALLBACK_LOGO;
+            const displayName = product.displayName || product.name; const bulkMode = isBulkHalProduct(product); const unit = product.unit || 'قطعة';
+            let priceHTML = ''; if (product.priceUSD > 0) { const p = Math.round(product.priceUSD * currentExchangeRate).toLocaleString('en-US'); priceHTML = `<div class="product-price">${p} <span>ل.س${bulkMode ? (unit.includes('ليتر')||unit.includes('لتر') ? ' / ليتر' : ' / كغ') : ''}</span></div>`; }
             let editBtnHTML = isAdminUser ? `<button class="edit-btn" title="تعديل">✏️</button><button class="delete-product-btn" title="حذف">🗑️</button>` : '';
-            let flavorsHTML = '';
-            if (product.flavors && product.flavors.length) {
-                flavorsHTML = `<div class="flavors-row" id="flavors-${uniqueId}">` + product.flavors.map((f, i) => `<button type="button" class="flavor-chip" onclick="selectFlavor('${uniqueId}', ${i}, this)"><span class="flavor-dot" style="background:${f.color||'#FFD700'}"></span><span>${f.name}</span></button>`).join('') + `</div>`;
-            }
+            let flavorsHTML = ''; if (product.flavors && product.flavors.length) { flavorsHTML = `<div class="flavors-row" id="flavors-${uniqueId}">` + product.flavors.map((f, i) => `<button type="button" class="flavor-chip" onclick="selectFlavor('${uniqueId}', ${i}, this)"><span class="flavor-dot" style="background:${f.color||'#FFD700'}"></span><span>${f.name}</span></button>`).join('') + `</div>`; }
             let controlsHTML = '';
             if (bulkMode) {
-                const isLiter = unit.includes('ليتر') || unit.includes('لتر');
-                const sm = isLiter ? 'مل' : 'غ';
-                const priceSYP = (parseFloat(product.priceUSD)||0) * currentExchangeRate;
+                const isLiter = unit.includes('ليتر') || unit.includes('لتر'); const sm = isLiter ? 'مل' : 'غ'; const priceSYP = (parseFloat(product.priceUSD)||0) * currentExchangeRate;
                 controlsHTML = `<div class="cart-controls"><select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select><div class="bulk-box" id="bulk-${uniqueId}"><div class="bulk-quick-row"><button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}',0.1,this)">100${sm}</button><button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}',0.2,this)">200${sm}</button><button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}',0.5,this)">500${sm}</button></div><input type="number" id="amount-${uniqueId}" class="bulk-amount-input" placeholder="أو المبلغ (ل.س)" oninput="onBulkAmountInput('${uniqueId}',${priceSYP})"><div id="bulk-preview-${uniqueId}" class="bulk-preview"></div></div><button class="add-btn">أضف</button></div>`;
-            } else {
-                controlsHTML = `<div class="cart-controls"><select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select><input type="number" id="qty-${uniqueId}" value="1" min="0.1" step="0.1" class="qty-input"><button class="add-btn">أضف</button></div>`;
-            }
+            } else { controlsHTML = `<div class="cart-controls"><select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select><input type="number" id="qty-${uniqueId}" value="1" min="0.1" step="0.1" class="qty-input"><button class="add-btn">أضف</button></div>`; }
             card.innerHTML = `<div style="position:relative;">${editBtnHTML}<img src="${imageSrc}" data-raw-src="${String(rawImageSrc).replace(/"/g,'&quot;')}" data-tried-urls="${String(imageSrc).replace(/"/g,'&quot;')}" class="product-img" alt="${displayName}" loading="lazy"></div><div class="product-name">${displayName}</div>${priceHTML}${flavorsHTML}${controlsHTML}`;
             card.querySelector('.add-btn').addEventListener('click', e => addToCart(uniqueId, product, e.target));
-            if (isAdminUser) {
-                card.querySelector('.edit-btn').addEventListener('click', () => openEditModal(product.name));
-                card.querySelector('.delete-product-btn').addEventListener('click', () => deleteProduct(product.name));
-            }
+            if (isAdminUser) { card.querySelector('.edit-btn').addEventListener('click', () => openEditModal(product.name)); card.querySelector('.delete-product-btn').addEventListener('click', () => deleteProduct(product.name)); }
             return card;
         }
 
-        async function deleteProduct(name) {
-            if (!isAdminUser || !confirm(`حذف "${name}"؟`)) return;
-            await saveDeletion('product', name);
-            deletedProducts.add(name);
-            allProducts = allProducts.filter(p => p.name !== name);
-            applyFilters();
-        }
-
+        async function deleteProduct(name) { if (!isAdminUser || !confirm(`حذف "${name}"؟`)) return; await saveDeletion('product', name); deletedProducts.add(name); allProducts = allProducts.filter(p => p.name !== name); applyFilters(); }
         function renderNextBatch() {
-            const grid = document.getElementById('productsGrid');
-            displayedProducts.slice(currentIndex, currentIndex + PRODUCTS_PER_PAGE).forEach(p => grid.appendChild(createProductCard(p)));
-            currentIndex += PRODUCTS_PER_PAGE;
+            const grid = document.getElementById('productsGrid'); displayedProducts.slice(currentIndex, currentIndex + PRODUCTS_PER_PAGE).forEach(p => grid.appendChild(createProductCard(p))); currentIndex += PRODUCTS_PER_PAGE;
             document.getElementById('loadMoreContainer').classList.toggle('hidden', currentIndex >= displayedProducts.length);
-            if (!displayedProducts.length) {
-                const m = document.createElement('div'); m.className = 'empty-message';
-                m.innerText = currentMainCategory !== 'الكل' && currentCompany !== 'الكل' && currentSubCategory === 'الكل' ? 'اختر نوعاً لعرض المنتجات.' : 'لا توجد منتجات.';
-                grid.appendChild(m);
-            }
+            if (!displayedProducts.length) { const m = document.createElement('div'); m.className = 'empty-message'; m.innerText = currentMainCategory !== 'الكل' && currentCompany !== 'الكل' && currentSubCategory === 'الكل' ? 'اختر نوعاً لعرض المنتجات.' : 'لا توجد منتجات.'; grid.appendChild(m); }
         }
         window.loadMoreProducts = () => renderNextBatch();
 
-        function parseCSV(text) {
-            return text.split(/\r?\n/).map(line => {
-                let out = [], cur = '', q = false;
-                for (let ch of line) {
-                    if (ch === '"') q = !q;
-                    else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; }
-                    else cur += ch;
-                }
-                out.push(cur.trim()); return out;
-            }).filter(r => r.length > 1 && r[0] !== '');
-        }
-
-        function findTypeInTree(typeName) {
-            for (const m of categoryTree.mains) for (const c of (m.companies||[])) if ((c.types||[]).some(t => t.name === typeName)) return { main: m.name, company: c.name };
-            return null;
-        }
-        function findAutoCompany(productName, displayName, mainName) {
-            const main = findMain(mainName); if (!main) return '';
-            const full = ((productName||'') + ' ' + (displayName||'')).toLowerCase();
-            for (const c of (main.companies||[])) {
-                if (!c.keyword) continue;
-                const kws = c.keyword.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-                if (kws.some(k => full.includes(k))) return c.name;
-            }
-            return '';
-        }
+        function parseCSV(text) { return text.split(/\r?\n/).map(line => { let out = [], cur = '', q = false; for (let ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out; }).filter(r => r.length > 1 && r[0] !== ''); }
+        function findTypeInTree(typeName) { for (const m of categoryTree.mains) for (const c of (m.companies||[])) if ((c.types||[]).some(t => t.name === typeName)) return { main: m.name, company: c.name }; return null; }
+        function findAutoCompany(productName, displayName, mainName) { const main = findMain(mainName); if (!main) return ''; const full = ((productName||'') + ' ' + (displayName||'')).toLowerCase(); for (const c of (main.companies||[])) { if (!c.keyword) continue; const kws = c.keyword.split(',').map(s => s.trim().toLowerCase()).filter(Boolean); if (kws.some(k => full.includes(k))) return c.name; } return ''; }
 
         function rebuildAllProducts() {
             const parsed = [];
-            rawCsvProducts.forEach(row => {
-                if (!row.name || row.name === 'اسم المادة' || deletedProducts.has(row.name)) return;
-                const pData = productOverrides[row.name] || {};
-                const displayName = pData.displayName || row.name;
-                const typeName = pData.category || row.subCat || '';
-                let mainName = pData.mainOverride || '';
-                if (!mainName) { const found = findTypeInTree(typeName); if (found) mainName = found.main; }
-                if (!mainName) mainName = row.mainCat || 'غير مصنف';
-                if (!categoryTree.mains.some(m => m.name === mainName)) return;
-                let companyName = pData.companyOverride || '';
-                if (!companyName) companyName = findAutoCompany(row.name, displayName, mainName);
-                const price = pData.priceUSD !== undefined ? pData.priceUSD : row.priceUSD;
-                parsed.push({ name: row.name, displayName, unit: row.unit || 'قطعة', priceUSD: price, mainCategory: mainName, company: companyName, category: typeName, imageUrl: pData.imageUrl || null, flavors: Array.isArray(pData.flavors) ? pData.flavors : [] });
-            });
-            rawCustomProducts.forEach(cd => {
-                if (!cd.name || deletedProducts.has(cd.name)) return;
-                const pData = productOverrides[cd.name] || {};
-                const displayName = pData.displayName || cd.name;
-                const typeName = pData.category || cd.subCategory || '';
-                let mainName = pData.mainOverride || '';
-                if (!mainName) { const found = findTypeInTree(typeName); if (found) mainName = found.main; }
-                if (!mainName) mainName = cd.mainCategory || 'غير مصنف';
-                if (!categoryTree.mains.some(m => m.name === mainName)) return;
-                let companyName = pData.companyOverride || '';
-                if (!companyName) companyName = findAutoCompany(cd.name, displayName, mainName);
-                const price = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD;
-                parsed.push({ name: cd.name, displayName, unit: cd.unit || 'قطعة', priceUSD: price, mainCategory: mainName, company: companyName, category: typeName, imageUrl: pData.imageUrl || cd.imageUrl || null, flavors: Array.isArray(pData.flavors) ? pData.flavors : (Array.isArray(cd.flavors) ? cd.flavors : []) });
-            });
+            rawCsvProducts.forEach(row => { if (!row.name || row.name === 'اسم المادة' || deletedProducts.has(row.name)) return; const pData = productOverrides[row.name] || {}; const displayName = pData.displayName || row.name; const typeName = pData.category || row.subCat || ''; let mainName = pData.mainOverride || ''; if (!mainName) { const found = findTypeInTree(typeName); if (found) mainName = found.main; } if (!mainName) mainName = row.mainCat || 'غير مصنف'; if (!categoryTree.mains.some(m => m.name === mainName)) return; let companyName = pData.companyOverride || ''; if (!companyName) companyName = findAutoCompany(row.name, displayName, mainName); const price = pData.priceUSD !== undefined ? pData.priceUSD : row.priceUSD; parsed.push({ name: row.name, displayName, unit: row.unit || 'قطعة', priceUSD: price, mainCategory: mainName, company: companyName, category: typeName, imageUrl: pData.imageUrl || null, flavors: Array.isArray(pData.flavors) ? pData.flavors : [] }); });
+            rawCustomProducts.forEach(cd => { if (!cd.name || deletedProducts.has(cd.name)) return; const pData = productOverrides[cd.name] || {}; const displayName = pData.displayName || cd.name; const typeName = pData.category || cd.subCategory || ''; let mainName = pData.mainOverride || ''; if (!mainName) { const found = findTypeInTree(typeName); if (found) mainName = found.main; } if (!mainName) mainName = cd.mainCategory || 'غير مصنف'; if (!categoryTree.mains.some(m => m.name === mainName)) return; let companyName = pData.companyOverride || ''; if (!companyName) companyName = findAutoCompany(cd.name, displayName, mainName); const price = pData.priceUSD !== undefined ? pData.priceUSD : cd.priceUSD; parsed.push({ name: cd.name, displayName, unit: cd.unit || 'قطعة', priceUSD: price, mainCategory: mainName, company: companyName, category: typeName, imageUrl: pData.imageUrl || cd.imageUrl || null, flavors: Array.isArray(pData.flavors) ? pData.flavors : (Array.isArray(cd.flavors) ? cd.flavors : []) }); });
             allProducts = parsed;
         }
 
@@ -915,11 +571,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 const txt = new TextDecoder('utf-8').decode(await res.arrayBuffer());
                 rawCsvProducts = parseCSV(txt).slice(1).map(c => c.length < 5 ? null : ({ name: c[0], unit: c[1]||'قطعة', priceUSD: parseFloat(c[2])||null, mainCat: c[3]||'غير مصنف', subCat: c[4]||'غير مصنف' })).filter(Boolean);
                 try { const cs = await getDocs(collection(db, 'custom_products')); rawCustomProducts = []; cs.forEach(d => rawCustomProducts.push(d.data())); } catch(e) { rawCustomProducts = []; }
-                await loadCategoryTree();
-                rebuildAllProducts();
-                renderMainCategories(); renderCompanyBar(); renderSubCategories();
-                document.getElementById('loading').style.display = 'none';
-                applyFilters();
+                await loadCategoryTree(); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories();
+                document.getElementById('loading').style.display = 'none'; applyFilters();
                 onSnapshot(collection(db, 'product_overrides'), s => { loadOverridesFromSnapshot(s); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); });
                 onSnapshot(collection(db, 'custom_products'), s => { rawCustomProducts = []; s.forEach(d => rawCustomProducts.push(d.data())); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); });
                 onSnapshot(collection(db, 'category_renames'), s => { categoryRenames = {}; s.forEach(d => categoryRenames[d.id] = d.data()); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters(); });
@@ -927,111 +580,27 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             } catch (err) { document.getElementById('loading').innerText = 'حدث خطأ في تحميل المنتجات.'; console.error(err); }
         }
 
-        function renderEditFlavors() {
-            const box = document.getElementById('editFlavorsList'); if (!box) return;
-            box.innerHTML = '';
-            if (!editingFlavors.length) { box.innerHTML = '<div style="font-size:12px; color:#999; text-align:center; padding:4px;">لا توجد نكهات/أصناف حالياً</div>'; return; }
-            editingFlavors.forEach((f, i) => {
-                const d = document.createElement('div'); d.className = 'flavor-edit-row';
-                d.innerHTML = `<div class="flavor-edit-info"><span class="flavor-edit-dot" style="background:${f.color}"></span><span>${f.name}</span></div><button type="button" onclick="removeEditFlavor(${i})" style="background:#dc3545; color:#fff; border:none; border-radius:50%; width:24px; height:24px; font-weight:bold; cursor:pointer;">✕</button>`;
-                box.appendChild(d);
-            });
-        }
-        function renderFlavorSwatches() {
-            const box = document.getElementById('flavorColorSwatches'); if (!box) return;
-            box.innerHTML = '';
-            FLAVOR_COLORS.forEach(c => {
-                const b = document.createElement('button'); b.type = 'button';
-                b.className = 'swatch-btn' + (selectedFlavorColor.toLowerCase() === c.color.toLowerCase() ? ' selected' : '');
-                b.style.background = c.color; b.title = c.name; b.onclick = () => { selectedFlavorColor = c.color; renderFlavorSwatches(); };
-                box.appendChild(b);
-            });
-            const picker = document.createElement('input'); picker.type = 'color'; picker.value = selectedFlavorColor; picker.title = 'لون مخصص';
-            picker.style.cssText = 'width:32px; height:28px; border:none; background:none; cursor:pointer; padding:0;';
-            picker.oninput = () => { selectedFlavorColor = picker.value; renderFlavorSwatches(); };
-            box.appendChild(picker);
-        }
-        window.addFlavorToEdit = function() {
-            const input = document.getElementById('newFlavorName'); const name = (input?.value || '').trim();
-            if (!name) return alert('⚠️ اكتب الاسم أولاً');
-            if (editingFlavors.some(f => f.name === name)) return alert('⚠️ موجود مسبقاً');
-            editingFlavors.push({ name, color: selectedFlavorColor }); input.value = ''; renderEditFlavors();
-        };
+        function renderEditFlavors() { const box = document.getElementById('editFlavorsList'); if (!box) return; box.innerHTML = ''; if (!editingFlavors.length) { box.innerHTML = '<div style="font-size:12px; color:#999; text-align:center; padding:4px;">لا توجد نكهات/أصناف حالياً</div>'; return; } editingFlavors.forEach((f, i) => { const d = document.createElement('div'); d.className = 'flavor-edit-row'; d.innerHTML = `<div class="flavor-edit-info"><span class="flavor-edit-dot" style="background:${f.color}"></span><span>${f.name}</span></div><button type="button" onclick="removeEditFlavor(${i})" style="background:#dc3545; color:#fff; border:none; border-radius:50%; width:24px; height:24px; font-weight:bold; cursor:pointer;">✕</button>`; box.appendChild(d); }); }
+        function renderFlavorSwatches() { const box = document.getElementById('flavorColorSwatches'); if (!box) return; box.innerHTML = ''; FLAVOR_COLORS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch-btn' + (selectedFlavorColor.toLowerCase() === c.color.toLowerCase() ? ' selected' : ''); b.style.background = c.color; b.title = c.name; b.onclick = () => { selectedFlavorColor = c.color; renderFlavorSwatches(); }; box.appendChild(b); }); const picker = document.createElement('input'); picker.type = 'color'; picker.value = selectedFlavorColor; picker.title = 'لون مخصص'; picker.style.cssText = 'width:32px; height:28px; border:none; background:none; cursor:pointer; padding:0;'; picker.oninput = () => { selectedFlavorColor = picker.value; renderFlavorSwatches(); }; box.appendChild(picker); }
+        window.addFlavorToEdit = function() { const input = document.getElementById('newFlavorName'); const name = (input?.value || '').trim(); if (!name) return alert('⚠️ اكتب الاسم أولاً'); if (editingFlavors.some(f => f.name === name)) return alert('⚠️ موجود مسبقاً'); editingFlavors.push({ name, color: selectedFlavorColor }); input.value = ''; renderEditFlavors(); };
         window.removeEditFlavor = function(i) { editingFlavors.splice(i, 1); renderEditFlavors(); };
 
-        window.onEditMainChange = function() {
-            const mainName = document.getElementById('editMainInput').value;
-            populateCompanySelect(mainName, '');
-            populateTypeDatalist(mainName, '');
-        };
-        window.onEditCompanyChange = function() {
-            const mainName = document.getElementById('editMainInput').value;
-            const compName = document.getElementById('editCompanyInput').value;
-            populateTypeDatalist(mainName, compName);
-        };
-        function populateMainSelect(selected) {
-            const sel = document.getElementById('editMainInput'); sel.innerHTML = '<option value="">— بدون (تلقائي) —</option>';
-            categoryTree.mains.forEach(m => { const o = document.createElement('option'); o.value = m.name; o.innerText = getCategoryDisplayName('main', m.name); if (m.name === selected) o.selected = true; sel.appendChild(o); });
-        }
-        function populateCompanySelect(mainName, selected) {
-            const sel = document.getElementById('editCompanyInput'); sel.innerHTML = '<option value="">— بدون (حسب الكلمة المفتاحية) —</option>';
-            const main = findMain(mainName); if (!main) return;
-            (main.companies || []).forEach(c => { const o = document.createElement('option'); o.value = c.name; o.innerText = c.name + (c.keyword ? ` 🔑(${c.keyword})` : ''); if (c.name === selected) o.selected = true; sel.appendChild(o); });
-        }
-        function populateTypeDatalist(mainName, companyName, selected) {
-            const dl = document.getElementById('editTypeList'); dl.innerHTML = '';
-            const input = document.getElementById('editCategoryInput'); if (selected !== undefined) input.value = selected;
-            const set = new Set();
-            const main = findMain(mainName);
-            if (main) {
-                (main.companies || []).forEach(c => {
-                    if (companyName && c.name !== companyName) return;
-                    (c.types || []).forEach(t => { if (!deletedCategories.has(t.name)) set.add(t.name); });
-                });
-            }
-            allProducts.filter(p => p.mainCategory === mainName && p.category && (!companyName || p.company === companyName)).forEach(p => { if (!deletedCategories.has(p.category)) set.add(p.category); });
-            [...set].sort().forEach(t => { const o = document.createElement('option'); o.value = t; dl.appendChild(o); });
-        }
+        window.onEditMainChange = function() { const mainName = document.getElementById('editMainInput').value; populateCompanySelect(mainName, ''); populateTypeDatalist(mainName, ''); };
+        window.onEditCompanyChange = function() { const mainName = document.getElementById('editMainInput').value; const compName = document.getElementById('editCompanyInput').value; populateTypeDatalist(mainName, compName); };
+        function populateMainSelect(selected) { const sel = document.getElementById('editMainInput'); sel.innerHTML = '<option value="">— بدون (تلقائي) —</option>'; categoryTree.mains.forEach(m => { const o = document.createElement('option'); o.value = m.name; o.innerText = getCategoryDisplayName('main', m.name); if (m.name === selected) o.selected = true; sel.appendChild(o); }); }
+        function populateCompanySelect(mainName, selected) { const sel = document.getElementById('editCompanyInput'); sel.innerHTML = '<option value="">— بدون (حسب الكلمة المفتاحية) —</option>'; const main = findMain(mainName); if (!main) return; (main.companies || []).forEach(c => { const o = document.createElement('option'); o.value = c.name; o.innerText = c.name + (c.keyword ? ` 🔑(${c.keyword})` : ''); if (c.name === selected) o.selected = true; sel.appendChild(o); }); }
+        function populateTypeDatalist(mainName, companyName, selected) { const dl = document.getElementById('editTypeList'); dl.innerHTML = ''; const input = document.getElementById('editCategoryInput'); if (selected !== undefined) input.value = selected; const set = new Set(); const main = findMain(mainName); if (main) { (main.companies || []).forEach(c => { if (companyName && c.name !== companyName) return; (c.types || []).forEach(t => { if (!deletedCategories.has(t.name)) set.add(t.name); }); }); } allProducts.filter(p => p.mainCategory === mainName && p.category && (!companyName || p.company === companyName)).forEach(p => { if (!deletedCategories.has(p.category)) set.add(p.category); }); [...set].sort().forEach(t => { const o = document.createElement('option'); o.value = t; dl.appendChild(o); }); }
 
-        window.openEditModal = function(productName) {
-            if (!isAdminUser) return;
-            const product = allProducts.find(p => p.name === productName); if (!product) return;
-            editingProductName = productName;
-            document.getElementById('editProductNameDisplay').innerText = product.displayName || productName;
-            document.getElementById('editNameInput').value = product.displayName || productName;
-            document.getElementById('editPriceInput').value = product.priceUSD || '';
-            populateMainSelect(product.mainCategory || '');
-            populateCompanySelect(product.mainCategory || '', product.company || '');
-            populateTypeDatalist(product.mainCategory || '', product.company || '', product.category || '');
-            editingFlavors = Array.isArray(product.flavors) ? product.flavors.map(f => ({ name: f.name, color: f.color || '#FFD700' })) : [];
-            selectedFlavorColor = '#FFD700';
-            renderEditFlavors(); renderFlavorSwatches();
-            document.getElementById('newFlavorName').value = '';
-            pendingImageFile = null; pendingImageUrl = null; pendingImageRemove = false;
-            document.getElementById('editImageCamera').value = ''; document.getElementById('editImageInput').value = '';
-            if (product.imageUrl) showPreview(product.imageUrl, false); else hidePreview();
-            document.getElementById('editModal').style.display = 'flex';
-        };
+        window.openEditModal = function(productName) { if (!isAdminUser) return; const product = allProducts.find(p => p.name === productName); if (!product) return; editingProductName = productName; document.getElementById('editProductNameDisplay').innerText = product.displayName || productName; document.getElementById('editNameInput').value = product.displayName || productName; document.getElementById('editPriceInput').value = product.priceUSD || ''; populateMainSelect(product.mainCategory || ''); populateCompanySelect(product.mainCategory || '', product.company || ''); populateTypeDatalist(product.mainCategory || '', product.company || '', product.category || ''); editingFlavors = Array.isArray(product.flavors) ? product.flavors.map(f => ({ name: f.name, color: f.color || '#FFD700' })) : []; selectedFlavorColor = '#FFD700'; renderEditFlavors(); renderFlavorSwatches(); document.getElementById('newFlavorName').value = ''; pendingImageFile = null; pendingImageUrl = null; pendingImageRemove = false; document.getElementById('editImageCamera').value = ''; document.getElementById('editImageInput').value = ''; if (product.imageUrl) showPreview(product.imageUrl, false); else hidePreview(); document.getElementById('editModal').style.display = 'flex'; };
 
         window.closeEditModal = () => document.getElementById('editModal').style.display = 'none';
         window.openCamera = () => { const i = document.getElementById('editImageCamera'); i.value = ''; i.click(); };
         window.openGallery = () => { const i = document.getElementById('editImageInput'); i.value = ''; i.click(); };
-        function handleFileSelected(file) {
-            if (!file) return;
-            pendingImageFile = file; pendingImageUrl = null; pendingImageRemove = false;
-            const reader = new FileReader(); reader.onload = ev => showPreview(ev.target.result, true); reader.readAsDataURL(file);
-        }
+        function handleFileSelected(file) { if (!file) return; pendingImageFile = file; pendingImageUrl = null; pendingImageRemove = false; const reader = new FileReader(); reader.onload = ev => showPreview(ev.target.result, true); reader.readAsDataURL(file); }
         document.getElementById('editImageCamera').addEventListener('change', e => handleFileSelected(e.target.files[0]));
         document.getElementById('editImageInput').addEventListener('change', e => handleFileSelected(e.target.files[0]));
         window.removeImage = () => { pendingImageFile = null; pendingImageUrl = null; pendingImageRemove = true; document.getElementById('editImageCamera').value = ''; document.getElementById('editImageInput').value = ''; hidePreview(); };
-        function showPreview(src, isPending) {
-            const wrap = document.getElementById('imagePreviewWrap'), img = document.getElementById('imagePreview'), label = document.getElementById('imagePreviewLabel');
-            const stable = toStableImageUrl(src) || src;
-            img.dataset.rawSrc = src; img.dataset.triedUrls = stable; img.dataset.fallbackDone = '0'; img.src = stable;
-            wrap.style.display = 'block';
-            if (isPending) { wrap.className = 'pending'; label.innerText = '✅ صورة جديدة - ستُحفظ عند الضغط على حفظ'; label.style.color = '#28a745'; }
-            else { wrap.className = 'existing'; label.innerText = 'الصورة الحالية'; label.style.color = '#777'; }
-        }
+        function showPreview(src, isPending) { const wrap = document.getElementById('imagePreviewWrap'), img = document.getElementById('imagePreview'), label = document.getElementById('imagePreviewLabel'); const stable = toStableImageUrl(src) || src; img.dataset.rawSrc = src; img.dataset.triedUrls = stable; img.dataset.fallbackDone = '0'; img.src = stable; wrap.style.display = 'block'; if (isPending) { wrap.className = 'pending'; label.innerText = '✅ صورة جديدة - ستُحفظ عند الضغط على حفظ'; label.style.color = '#28a745'; } else { wrap.className = 'existing'; label.innerText = 'الصورة الحالية'; label.style.color = '#777'; } }
         function hidePreview() { const w = document.getElementById('imagePreviewWrap'); w.style.display = 'none'; w.className = ''; document.getElementById('imagePreview').src = ''; }
 
         window.searchGoogleImages = () => { if (!editingProductName) return alert('اختر منتجاً'); try { localStorage.setItem('pendingProduct', editingProductName); localStorage.setItem('pendingTime', String(Date.now())); } catch(e) {} window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(editingProductName), '_blank'); };
@@ -1039,102 +608,37 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         window.closeImageUrlModal = () => document.getElementById('imageUrlModal').style.display = 'none';
         window.previewImageUrl = () => { const u = document.getElementById('imageUrlModalInput').value.trim(); const p = document.getElementById('imageUrlModalPreview'); if (!u || !/^https?:\/\//i.test(u)) { p.style.display = 'none'; return; } p.src = u; p.style.display = 'block'; };
         window.saveImageFromUrl = async () => { const u = document.getElementById('imageUrlModalInput').value.trim(); if (!u || !/^https?:\/\//i.test(u)) return alert('رابط غير صحيح'); if (!editingProductName) return; const pn = editingProductName; closeImageUrlModal(); await autoSaveFromUrl(pn, u); };
-        async function autoSaveFromUrl(productName, url) {
-            const btn = document.getElementById('saveEditBtn'); const orig = btn ? btn.innerText : '';
-            if (btn) { btn.innerText = '⏳ جاري تحميل الصورة...'; btn.disabled = true; }
-            try {
-                let blob = null;
-                try { const r = await fetch(url, { mode: 'cors' }); if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) blob = b; } } catch(e) {}
-                if (!blob) {
-                    const proxies = ['https://api.allorigins.win/raw?url=' + encodeURIComponent(url), 'https://corsproxy.io/?' + encodeURIComponent(url)];
-                    for (const px of proxies) { try { const r = await fetch(px); if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) { blob = b; break; } } } catch(e) {} }
-                }
-                if (!blob) throw new Error('حمّل الصورة يدوياً واستخدم 🖼️ المعرض');
-                const ext = blob.type === 'image/png' ? '.png' : '.jpg';
-                const file = new File([blob], 'image' + ext, { type: blob.type });
-                const imageUrl = await uploadToGitHub(file, msg => { if (btn) btn.innerText = '⏳ ' + msg; });
-                await saveOverrideToFirestore(productName, { imageUrl: toStableImageUrl(imageUrl) || imageUrl });
-                const p = allProducts.find(x => x.name === productName); if (p) p.imageUrl = imageUrl;
-                alert('✅ تم حفظ الصورة'); closeEditModal(); renderSubCategories(); applyFilters();
-            } catch (e) { alert('❌ فشل: ' + (e.message||e)); if (btn) { btn.innerText = orig; btn.disabled = false; } }
-        }
+        async function autoSaveFromUrl(productName, url) { const btn = document.getElementById('saveEditBtn'); const orig = btn ? btn.innerText : ''; if (btn) { btn.innerText = '⏳ جاري تحميل الصورة...'; btn.disabled = true; } try { let blob = null; try { const r = await fetch(url, { mode: 'cors' }); if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) blob = b; } } catch(e) {} if (!blob) { const proxies = ['https://api.allorigins.win/raw?url=' + encodeURIComponent(url), 'https://corsproxy.io/?' + encodeURIComponent(url)]; for (const px of proxies) { try { const r = await fetch(px); if (r.ok) { const b = await r.blob(); if (b.type.startsWith('image/')) { blob = b; break; } } } catch(e) {} } } if (!blob) throw new Error('حمّل الصورة يدوياً واستخدم 🖼️ المعرض'); const ext = blob.type === 'image/png' ? '.png' : '.jpg'; const file = new File([blob], 'image' + ext, { type: blob.type }); const imageUrl = await uploadToGitHub(file, msg => { if (btn) btn.innerText = '⏳ ' + msg; }); await saveOverrideToFirestore(productName, { imageUrl: toStableImageUrl(imageUrl) || imageUrl }); const p = allProducts.find(x => x.name === productName); if (p) p.imageUrl = imageUrl; alert('✅ تم حفظ الصورة'); closeEditModal(); renderSubCategories(); applyFilters(); } catch (e) { alert('❌ فشل: ' + (e.message||e)); if (btn) { btn.innerText = orig; btn.disabled = false; } } }
 
         async function saveOverrideToFirestore(productName, dataToSave) {
-            const encodedId = encodeURIComponent(productName);
-            const docRef = doc(db, 'product_overrides', encodedId);
-            let existing = {};
+            const encodedId = encodeURIComponent(productName); const docRef = doc(db, 'product_overrides', encodedId); let existing = {};
             try { const cur = await getDoc(docRef); if (cur.exists()) existing = cur.data() || {}; else if (productName !== encodedId) { const old = await getDoc(doc(db, 'product_overrides', productName)); if (old.exists()) existing = old.data() || {}; } } catch(e) {}
             await setDoc(docRef, { ...existing, ...dataToSave, productName }, { merge: true });
             if (productName !== encodedId) try { const oldRef = doc(db, 'product_overrides', productName); const oldSnap = await getDoc(oldRef); if (oldSnap.exists()) await deleteDoc(oldRef); } catch(e) {}
         }
         async function compressImage(file, maxSize = 1200, quality = 0.85) {
-            return new Promise((resolve, reject) => {
-                const r = new FileReader();
-                r.onload = e => { const img = new Image(); img.onload = () => {
-                    try {
-                        let w = img.width, h = img.height; if (w > maxSize || h > maxSize) { if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; } else { w = Math.round(w * maxSize / h); h = maxSize; } }
-                        const c = document.createElement('canvas'); c.width = w; c.height = h;
-                        const ctx = c.getContext('2d'); const isPng = file.type === 'image/png';
-                        if (!isPng) { ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); }
-                        ctx.drawImage(img,0,0,w,h);
-                        c.toBlob(b => b && b.size > 500 ? resolve(new File([b], (file.name||'image').replace(/\.[^.]+$/, isPng?'.png':'.jpg'), { type: isPng?'image/png':'image/jpeg' })) : reject(new Error('فشل الضغط')), isPng?'image/png':'image/jpeg', isPng?0.9:quality);
-                    } catch(e) { reject(e); }
-                }; img.onerror = () => reject(new Error('صورة غير مدعومة')); img.src = e.target.result; };
-                r.onerror = () => reject(new Error('فشل قراءة الملف')); r.readAsDataURL(file);
-            });
+            return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = e => { const img = new Image(); img.onload = () => { try { let w = img.width, h = img.height; if (w > maxSize || h > maxSize) { if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; } else { w = Math.round(w * maxSize / h); h = maxSize; } } const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); const isPng = file.type === 'image/png'; if (!isPng) { ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); } ctx.drawImage(img,0,0,w,h); c.toBlob(b => b && b.size > 500 ? resolve(new File([b], (file.name||'image').replace(/\.[^.]+$/, isPng?'.png':'.jpg'), { type: isPng?'image/png':'image/jpeg' })) : reject(new Error('فشل الضغط')), isPng?'image/png':'image/jpeg', isPng?0.9:quality); } catch(e) { reject(e); } }; img.onerror = () => reject(new Error('صورة غير مدعومة')); img.src = e.target.result; }; r.onerror = () => reject(new Error('فشل قراءة الملف')); r.readAsDataURL(file); });
         }
         function fileToBase64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('فشل')); r.readAsDataURL(file); }); }
         async function uploadToGitHub(file, onProgress) {
-            if (onProgress) onProgress('جاري ضغط الصورة...');
-            let cf; try { cf = await compressImage(file); } catch(e) { throw new Error(e.message); }
-            if (onProgress) onProgress('جاري التجهيز...');
-            const b64 = await fileToBase64(cf);
-            if (onProgress) onProgress('جاري الرفع...');
+            if (onProgress) onProgress('جاري ضغط الصورة...'); let cf; try { cf = await compressImage(file); } catch(e) { throw new Error(e.message); }
+            if (onProgress) onProgress('جاري التجهيز...'); const b64 = await fileToBase64(cf); if (onProgress) onProgress('جاري الرفع...');
             const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 90000);
-            try {
-                const res = await fetch(UPLOAD_WORKER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ base64: b64, filename: cf.name||'image.jpg' }), signal: ctrl.signal });
-                clearTimeout(tid); const data = await res.json().catch(()=>({}));
-                if (!res.ok || !data.success) throw new Error(data.error || `فشل الرفع (${res.status})`);
-                return toStableImageUrl(data.url) || data.url;
-            } catch(e) { clearTimeout(tid); throw e; }
+            try { const res = await fetch(UPLOAD_WORKER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ base64: b64, filename: cf.name||'image.jpg' }), signal: ctrl.signal }); clearTimeout(tid); const data = await res.json().catch(()=>({})); if (!res.ok || !data.success) throw new Error(data.error || `فشل الرفع (${res.status})`); return toStableImageUrl(data.url) || data.url; } catch(e) { clearTimeout(tid); throw e; }
         }
 
         window.saveProductEdit = async function() {
-            if (!isAdminUser) return;
-            const newName = document.getElementById('editNameInput').value.trim();
-            const price = document.getElementById('editPriceInput').value;
-            const mainSel = document.getElementById('editMainInput').value;
-            const compSel = document.getElementById('editCompanyInput').value;
-            const typeVal = document.getElementById('editCategoryInput').value.trim();
-            const btn = document.getElementById('saveEditBtn'); const orig = btn.innerText;
-            btn.innerText = 'جاري الحفظ...'; btn.disabled = true;
+            if (!isAdminUser) return; const newName = document.getElementById('editNameInput').value.trim(); const price = document.getElementById('editPriceInput').value; const mainSel = document.getElementById('editMainInput').value; const compSel = document.getElementById('editCompanyInput').value; const typeVal = document.getElementById('editCategoryInput').value.trim(); const btn = document.getElementById('saveEditBtn'); const orig = btn.innerText; btn.innerText = 'جاري الحفظ...'; btn.disabled = true;
             try {
                 const productName = editingProductName;
-                if (typeVal && compSel) {
-                    const main = findMain(mainSel || ''); const comp = main ? (main.companies||[]).find(c=>c.name===compSel) : null;
-                    if (comp && !(comp.types||[]).some(t => t.name === typeVal)) {
-                        comp.types = comp.types || []; comp.types.push({ name: typeVal, order: comp.types.length });
-                        await saveCategoryTree();
-                    }
-                }
-                const updateData = {
-                    priceUSD: price ? parseFloat(price) : null,
-                    mainOverride: mainSel || null,
-                    companyOverride: compSel || null,
-                    category: typeVal,
-                    flavors: editingFlavors.map(f => ({ name: f.name, color: f.color }))
-                };
+                if (typeVal && compSel) { const main = findMain(mainSel || ''); const comp = main ? (main.companies||[]).find(c=>c.name===compSel) : null; if (comp && !(comp.types||[]).some(t => t.name === typeVal)) { comp.types = comp.types || []; comp.types.push({ name: typeVal, order: comp.types.length }); await saveCategoryTree(); } }
+                const updateData = { priceUSD: price ? parseFloat(price) : null, mainOverride: mainSel || null, companyOverride: compSel || null, category: typeVal, flavors: editingFlavors.map(f => ({ name: f.name, color: f.color })) };
                 if (newName && newName !== productName) updateData.displayName = newName;
-                if (pendingImageFile) {
-                    btn.innerText = '⏳ رفع الصورة...';
-                    const url = await uploadToGitHub(pendingImageFile, msg => btn.innerText = '⏳ ' + msg);
-                    updateData.imageUrl = toStableImageUrl(url) || url;
-                } else if (pendingImageUrl) updateData.imageUrl = toStableImageUrl(pendingImageUrl) || pendingImageUrl;
+                if (pendingImageFile) { btn.innerText = '⏳ رفع الصورة...'; const url = await uploadToGitHub(pendingImageFile, msg => btn.innerText = '⏳ ' + msg); updateData.imageUrl = toStableImageUrl(url) || url; }
+                else if (pendingImageUrl) updateData.imageUrl = toStableImageUrl(pendingImageUrl) || pendingImageUrl;
                 else if (pendingImageRemove) updateData.imageUrl = '';
-                btn.innerText = '⏳ حفظ...';
-                await saveOverrideToFirestore(productName, updateData);
-                alert('✅ تم حفظ التعديلات');
-                closeEditModal(); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters();
+                btn.innerText = '⏳ حفظ...'; await saveOverrideToFirestore(productName, updateData);
+                alert('✅ تم حفظ التعديلات'); closeEditModal(); rebuildAllProducts(); renderMainCategories(); renderCompanyBar(); renderSubCategories(); applyFilters();
             } catch(e) { alert('❌ فشل الحفظ: ' + (e.message || e)); }
             finally { btn.innerText = orig; btn.disabled = false; }
         };
