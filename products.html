@@ -79,6 +79,28 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .add-cat-pill { display: none; background: transparent; color: var(--bg-wine); border: 1.5px dashed var(--gold); padding: 6px 14px; border-radius: 50px; font-family: 'Cairo'; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.2s; }
 .admin-visible .add-cat-pill { display: inline-flex; align-items: center; gap: 4px; }
 .add-cat-pill:hover { background: var(--gold); color: var(--bg-wine); }
+
+/* ✅ النكهات على بطاقة المنتج */
+.flavors-row { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-bottom: 4px; }
+.flavor-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px; border-radius: 20px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 7px; font-weight: 700; color: var(--bg-wine); transition: 0.2s; }
+.flavor-chip.selected { border-color: var(--bg-wine); background: #fdf3d7; box-shadow: 0 0 0 2px rgba(201,164,92,0.4); }
+.flavor-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.25); flex-shrink: 0; }
+
+/* ✅ منتجات الحل (بالوزن / المبلغ) */
+.bulk-box { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+.bulk-quick-row { display: flex; gap: 2px; }
+.bulk-q-btn { flex: 1; padding: 2px 1px; font-size: 7px; font-weight: 700; font-family: 'Cairo', sans-serif; border: 1px solid var(--gold); background: #fdfaf3; color: var(--bg-wine); border-radius: 3px; cursor: pointer; }
+.bulk-q-btn.selected { background: var(--bg-wine); color: var(--gold); }
+.bulk-amount-input { padding: 2px; border: 1px solid var(--gold); border-radius: 3px; font-family: 'Cairo', sans-serif; font-size: 8px; text-align: center; width: 100%; box-sizing: border-box; background: #fff; }
+.bulk-preview { font-size: 7px; font-weight: 700; color: #28a745; min-height: 0; line-height: 1.2; }
+
+/* ✅ محرر النكهات داخل نافذة التعديل */
+.flavor-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--gold); border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
+.flavor-edit-info { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--bg-wine); }
+.flavor-edit-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+.color-swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.swatch-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; padding: 0; transition: 0.2s; }
+.swatch-btn.selected { border: 3px solid var(--bg-wine); transform: scale(1.12); box-shadow: 0 0 0 2px var(--gold); }
 </style>
 </head>
 <body>
@@ -101,6 +123,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         🛒 <span class="cart-count-badge" id="cartCount">0</span>
     </div>
 
+    <!-- نافذة تعديل المنتج -->
     <div id="editModal" style="display:none; position:fixed; inset:0; background:rgba(61,12,19,0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(5px); padding: 12px;">
         <div style="background:var(--card-cream); padding:22px; border-radius:15px; width:100%; max-width:450px; max-height: 92vh; overflow-y: auto; border:2px solid var(--gold); position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
             <button onclick="closeEditModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:26px; color:var(--bg-wine); cursor:pointer; line-height: 1;">&times;</button>
@@ -115,6 +138,16 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 
             <label style="display:block; margin-bottom:5px; font-weight:bold; font-size:14px;">المجموعة الفرعية:</label>
             <select id="editCategoryInput" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1.5px solid var(--gold); box-sizing:border-box; font-family:'Cairo';"></select>
+
+            <!-- ✅ قسم النكهات الجديد -->
+            <div style="margin-bottom:15px; padding:12px; background:#fff; border:1.5px solid var(--gold); border-radius:10px;">
+                <label style="display:block; margin-bottom:8px; font-weight:900; font-size:14px; color:var(--bg-wine);">🎨 النكهات / الأصناف (اختياري)</label>
+                <div id="editFlavorsList" style="margin-bottom:10px;"></div>
+                <input type="text" id="newFlavorName" placeholder="اسم النكهة (مثال: ليمون، ليلك، حليب...)" style="width:100%; padding:8px; margin-bottom:8px; border-radius:6px; border:1.5px solid #ddd; font-family:'Cairo'; box-sizing:border-box; font-size:13px;">
+                <div style="font-size:12px; font-weight:700; color:var(--bg-wine); margin-bottom:5px;">اختر لون الدائرة:</div>
+                <div id="flavorColorSwatches" class="color-swatches" style="margin-bottom:10px;"></div>
+                <button type="button" onclick="addFlavorToEdit()" style="background:var(--bg-wine); color:var(--gold); border:1px solid var(--gold); padding:8px 16px; border-radius:50px; font-family:'Cairo'; font-weight:700; font-size:12px; cursor:pointer; width:100%;">➕ إضافة نكهة للمنتج</button>
+            </div>
 
             <label style="display:block; margin-bottom:8px; font-weight:bold; font-size:14px;">صورة المنتج:</label>
             <div class="image-options-row">
@@ -225,6 +258,51 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         let rawCsvProducts = [], rawCustomProducts = [];
         let duplicateCleanupDone = false;
 
+        // ✅ حالة النكهات والكميات المحفوظة مؤقتاً بالواجهة
+        const selectedFlavorsMap = {}; // uniqueId -> { name, color }
+        const selectedBulkQtyMap = {}; // uniqueId -> 0.1 / 0.2 / 0.5
+        const bulkAmountMap = {};      // uniqueId -> enteredAmountSYP
+
+        // ✅ محرر النكهات داخل المودال
+        let editingFlavors = [];
+        let selectedFlavorColor = '#FFD700';
+        const FLAVOR_COLORS = [
+            { name: 'أصفر', color: '#FFD700' },
+            { name: 'بنفسجي', color: '#9370DB' },
+            { name: 'بني', color: '#8B4513' },
+            { name: 'أبيض', color: '#FFFFFF' },
+            { name: 'أحمر', color: '#FF4D4D' },
+            { name: 'أخضر', color: '#28a745' },
+            { name: 'أزرق', color: '#1E90FF' },
+            { name: 'برتقالي', color: '#FF8C00' },
+            { name: 'وردي', color: '#FF69B4' },
+            { name: 'أسود', color: '#222222' }
+        ];
+
+        function isBulkHalProduct(product) {
+            const name = ((product.name || '') + ' ' + (product.displayName || '')).trim();
+            const unit = (product.unit || '').trim();
+            const hasHal = name.includes('حل');
+            const isKg = unit.includes('كغ') || unit.includes('كيلو');
+            const isLiter = unit.includes('ليتر') || unit.includes('لتر');
+            return hasHal && (isKg || isLiter);
+        }
+
+        function formatBulkQtyText(qty, unit) {
+            const u = String(unit || '');
+            if (u.includes('كغ') || u.includes('كيلو')) {
+                const grams = Math.round(qty * 1000);
+                if (grams < 1000) return `${grams} غرام (${qty} كغ)`;
+                return `${qty} كغ`;
+            }
+            if (u.includes('ليتر') || u.includes('لتر')) {
+                const ml = Math.round(qty * 1000);
+                if (ml < 1000) return `${ml} مل (${qty} ليتر)`;
+                return `${qty} ليتر`;
+            }
+            return `${qty} ${u}`;
+        }
+
         function loadOverridesFromSnapshot(snapshot) {
             const oldFormat = {}, newFormat = {};
             snapshot.forEach(docSnap => {
@@ -282,7 +360,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             mainBar.innerHTML = '';
             const sorted = [...categoryTree.mains].sort((a, b) => (a.order || 0) - (b.order || 0));
 
-            // زر "الكل"
             const allBtn = document.createElement('button');
             allBtn.className = (currentMainCategory === 'الكل') ? 'category-btn active' : 'category-btn';
             allBtn.innerText = 'الكل';
@@ -293,11 +370,9 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             };
             mainBar.appendChild(allBtn);
 
-            // كل مجموعة رئيسية
             sorted.forEach(main => {
                 const wrapper = document.createElement('div');
                 wrapper.style.cssText = 'display:flex; align-items:center; gap:3px; flex-shrink:0;';
-
                 const btn = document.createElement('button');
                 btn.className = (currentMainCategory === main.name) ? 'category-btn active' : 'category-btn';
                 btn.innerText = getCategoryDisplayName('main', main.name);
@@ -310,22 +385,18 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 
                 const tools = document.createElement('span');
                 tools.className = 'cat-tools';
-
                 const editB = document.createElement('button');
                 editB.className = 'tool-btn edit'; editB.innerText = '✏️'; editB.title = 'تعديل الاسم';
                 editB.onclick = (e) => { e.stopPropagation(); renameMain(main.name); };
                 tools.appendChild(editB);
-
                 const delB = document.createElement('button');
                 delB.className = 'tool-btn del'; delB.innerText = '×'; delB.title = 'حذف';
                 delB.onclick = (e) => { e.stopPropagation(); deleteMain(main); };
                 tools.appendChild(delB);
-
                 wrapper.appendChild(tools);
                 mainBar.appendChild(wrapper);
             });
 
-            // زر إضافة
             const addBtn = document.createElement('button');
             addBtn.className = 'add-cat-pill';
             addBtn.innerText = '+ إضافة';
@@ -345,7 +416,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             sorted.forEach(sub => {
                 const wrapper = document.createElement('div');
                 wrapper.className = 'subcategory-item' + (currentSubCategory === sub.name ? ' active' : '');
-
                 const btn = document.createElement('button');
                 btn.className = 'category-btn';
                 btn.innerText = getCategoryDisplayName('sub', sub.name);
@@ -485,7 +555,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             renderSubCategories();
         }
 
-        // ═══════════════ الشجرة: تحميل/بناء/حفظ ═══════════════
+        // ═══════════════ الشجرة ═══════════════
         async function loadCategoryTree() {
             try {
                 const snap = await getDoc(doc(db, 'settings', 'category_tree'));
@@ -522,17 +592,128 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         function updateCartCount() { const t = cart.reduce((s, i) => s + Number(i.quantity || 0), 0); document.getElementById('cartCount').innerText = t; }
         updateCartCount();
 
+        // ✅ اختيار النكهة
+        window.selectFlavor = function(uniqueId, flavorIdx, btnEl) {
+            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
+            if (!product || !product.flavors || !product.flavors[flavorIdx]) return;
+            const f = product.flavors[flavorIdx];
+            selectedFlavorsMap[uniqueId] = { name: f.name, color: f.color };
+            const container = document.getElementById('flavors-' + uniqueId);
+            if (container) {
+                container.querySelectorAll('.flavor-chip').forEach(el => el.classList.remove('selected'));
+                btnEl.classList.add('selected');
+            }
+        };
+
+        // ✅ اختيار الكمية الجاهزة لمنتج حل
+        window.selectBulkQty = function(uniqueId, qtyVal, btnEl) {
+            selectedBulkQtyMap[uniqueId] = qtyVal;
+            const amountInput = document.getElementById('amount-' + uniqueId);
+            const preview = document.getElementById('bulk-preview-' + uniqueId);
+            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
+            const unit = product ? product.unit : 'كغ';
+            const priceSYP = product ? (parseFloat(product.priceUSD) || 0) * currentExchangeRate : 0;
+
+            if (amountInput) amountInput.value = '';
+            delete bulkAmountMap[uniqueId];
+            const box = document.getElementById('bulk-' + uniqueId);
+            if (box) {
+                box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected'));
+                btnEl.classList.add('selected');
+            }
+            if (preview) {
+                const cost = Math.round(qtyVal * priceSYP);
+                preview.textContent = `الكمية: ${formatBulkQtyText(qtyVal, unit)} • السعر: ${cost.toLocaleString('en-US')} ل.س`;
+            }
+        };
+
+        // ✅ إدخال المبلغ بالليرة لمنتج حل
+        window.onBulkAmountInput = function(uniqueId, priceSYP) {
+            const amountInput = document.getElementById('amount-' + uniqueId);
+            const preview = document.getElementById('bulk-preview-' + uniqueId);
+            const product = displayedProducts.find(p => p.name.replace(/\s/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') === uniqueId);
+            const unit = product ? product.unit : 'كغ';
+            const val = parseFloat(amountInput ? amountInput.value : 0);
+
+            const box = document.getElementById('bulk-' + uniqueId);
+            if (box) box.querySelectorAll('.bulk-q-btn').forEach(el => el.classList.remove('selected'));
+            delete selectedBulkQtyMap[uniqueId];
+
+            if (!val || val <= 0) {
+                delete bulkAmountMap[uniqueId];
+                if (preview) preview.textContent = '';
+                return;
+            }
+            if (!priceSYP || priceSYP <= 0) {
+                if (preview) preview.textContent = '⚠️ السعر غير محدد';
+                return;
+            }
+            bulkAmountMap[uniqueId] = val;
+            let calcQty = Math.round((val / priceSYP) * 100) / 100;
+            if (calcQty <= 0) calcQty = 0.01;
+            if (preview) preview.textContent = `الكمية المستحقة: ${formatBulkQtyText(calcQty, unit)}`;
+        };
+
         window.addToCart = function(uniqueId, product, btnElement) {
             const unitSelect = document.getElementById('unit-' + uniqueId);
             const quantityInput = document.getElementById('qty-' + uniqueId);
-            const selectedUnit = unitSelect ? unitSelect.value : 'قطعة';
-            const quantity = quantityInput ? parseFloat(quantityInput.value) : 1;
-            if (isNaN(quantity) || quantity <= 0) { alert("⚠️ الرجاء إدخال كمية صحيحة."); return; }
+            const selectedUnit = unitSelect ? unitSelect.value : (product.unit || 'قطعة');
+            const bulkMode = isBulkHalProduct(product);
+            let quantity = 1;
+            let enteredAmountSYP = null;
+
+            if (bulkMode) {
+                if (bulkAmountMap[uniqueId] && bulkAmountMap[uniqueId] > 0) {
+                    enteredAmountSYP = bulkAmountMap[uniqueId];
+                    const priceSYP = (parseFloat(product.priceUSD) || 0) * currentExchangeRate;
+                    if (!priceSYP || priceSYP <= 0) { alert('⚠️ سعر المنتج غير محدد'); return; }
+                    quantity = Math.round((enteredAmountSYP / priceSYP) * 100) / 100;
+                    if (quantity <= 0) quantity = 0.01;
+                } else if (selectedBulkQtyMap[uniqueId]) {
+                    quantity = selectedBulkQtyMap[uniqueId];
+                } else {
+                    alert("⚠️ اختر الكمية (100 / 200 / 500) أو أدخل المبلغ بالليرة.");
+                    return;
+                }
+            } else {
+                quantity = quantityInput ? parseFloat(quantityInput.value) : 1;
+                if (isNaN(quantity) || quantity <= 0) { alert("⚠️ الرجاء إدخال كمية صحيحة."); return; }
+            }
+
+            // ✅ فحص النكهة
+            let flavorName = '';
+            let flavorColor = '';
+            if (product.flavors && product.flavors.length > 0) {
+                const chosen = selectedFlavorsMap[uniqueId];
+                if (!chosen) { alert("⚠️ الرجاء اختيار النكهة أولاً."); return; }
+                flavorName = chosen.name;
+                flavorColor = chosen.color;
+            }
+
             let priceUSD = parseFloat(product.priceUSD) || 0;
             let priceSYP = priceUSD * currentExchangeRate;
-            const existingItemIndex = cart.findIndex(item => item.name === product.name && item.unit === selectedUnit);
-            if (existingItemIndex !== -1) cart[existingItemIndex].quantity += quantity;
-            else cart.push({ name: product.name, displayName: product.displayName || product.name, unit: selectedUnit, quantity: quantity, priceUSD, priceSYP, image: toStableImageUrl(product.imageUrl) || product.imageUrl });
+            const existingItemIndex = cart.findIndex(item =>
+                item.name === product.name &&
+                item.unit === selectedUnit &&
+                (item.flavor || '') === flavorName
+            );
+            if (existingItemIndex !== -1) {
+                cart[existingItemIndex].quantity += quantity;
+                if (enteredAmountSYP) cart[existingItemIndex].enteredAmountSYP = (cart[existingItemIndex].enteredAmountSYP || 0) + enteredAmountSYP;
+            } else {
+                cart.push({
+                    name: product.name,
+                    displayName: product.displayName || product.name,
+                    unit: selectedUnit,
+                    quantity: quantity,
+                    priceUSD,
+                    priceSYP,
+                    image: toStableImageUrl(product.imageUrl) || product.imageUrl,
+                    flavor: flavorName,
+                    flavorColor: flavorColor,
+                    enteredAmountSYP: enteredAmountSYP
+                });
+            }
             localStorage.setItem('cart', JSON.stringify(cart));
             updateCartCount();
             animateFlyToCart(btnElement);
@@ -566,13 +747,61 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             const imageSrc = toStableImageUrl(rawImageSrc) || FALLBACK_LOGO;
             let priceHTML = '';
             const displayName = product.displayName || product.name;
+            const bulkMode = isBulkHalProduct(product);
+            const unit = product.unit || 'قطعة';
+
             if (product.priceUSD && product.priceUSD > 0) {
                 let priceSYP = product.priceUSD * currentExchangeRate;
                 let formattedPrice = Math.round(priceSYP).toLocaleString('en-US');
-                priceHTML = `<div class="product-price" style="display:block;">${formattedPrice} <span>ل.س</span></div>`;
+                let perText = bulkMode ? (unit.includes('ليتر') || unit.includes('لتر') ? ' / ليتر' : ' / كغ') : '';
+                priceHTML = `<div class="product-price" style="display:block;">${formattedPrice} <span>ل.س${perText}</span></div>`;
             }
-            let unit = product.unit || 'قطعة';
+
             let editBtnHTML = isAdminUser ? `<button class="edit-btn" title="تعديل المنتج">✏️</button><button class="delete-product-btn" title="حذف المنتج">🗑️</button>` : '';
+
+            // ✅ النكهات
+            let flavorsHTML = '';
+            if (product.flavors && product.flavors.length > 0) {
+                flavorsHTML = `<div class="flavors-row" id="flavors-${uniqueId}">` +
+                    product.flavors.map((f, idx) => `
+                        <button type="button" class="flavor-chip" onclick="selectFlavor('${uniqueId}', ${idx}, this)">
+                            <span class="flavor-dot" style="background:${f.color || '#FFD700'};"></span>
+                            <span>${f.name}</span>
+                        </button>
+                    `).join('') + `</div>`;
+            }
+
+            // ✅ التحكم بالكمية (عادي أو حل)
+            let controlsHTML = '';
+            if (bulkMode) {
+                const isLiter = unit.includes('ليتر') || unit.includes('لتر');
+                const unitSmall = isLiter ? 'مل' : 'غ';
+                const priceSYP = (parseFloat(product.priceUSD) || 0) * currentExchangeRate;
+                controlsHTML = `
+                    <div class="cart-controls">
+                        <select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select>
+                        <div class="bulk-box" id="bulk-${uniqueId}">
+                            <div class="bulk-quick-row">
+                                <button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}', 0.1, this)">100${unitSmall}</button>
+                                <button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}', 0.2, this)">200${unitSmall}</button>
+                                <button type="button" class="bulk-q-btn" onclick="selectBulkQty('${uniqueId}', 0.5, this)">500${unitSmall}</button>
+                            </div>
+                            <input type="number" id="amount-${uniqueId}" class="bulk-amount-input" placeholder="أو المبلغ (ل.س)" min="0" step="50" oninput="onBulkAmountInput('${uniqueId}', ${priceSYP})">
+                            <div id="bulk-preview-${uniqueId}" class="bulk-preview"></div>
+                        </div>
+                        <button class="add-btn">أضف</button>
+                    </div>
+                `;
+            } else {
+                controlsHTML = `
+                    <div class="cart-controls">
+                        <select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select>
+                        <input type="number" id="qty-${uniqueId}" value="1" min="0.1" step="0.1" class="qty-input">
+                        <button class="add-btn">أضف</button>
+                    </div>
+                `;
+            }
+
             card.innerHTML = `
                 <div style="position:relative;">
                     ${editBtnHTML}
@@ -580,11 +809,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 </div>
                 <div class="product-name">${displayName}</div>
                 ${priceHTML}
-                <div class="cart-controls">
-                    <select id="unit-${uniqueId}" class="unit-selector"><option value="${unit}">${unit}</option></select>
-                    <input type="number" id="qty-${uniqueId}" value="1" min="0.1" step="0.1" class="qty-input">
-                    <button class="add-btn">أضف</button>
-                </div>
+                ${flavorsHTML}
+                ${controlsHTML}
             `;
             card.querySelector('.add-btn').addEventListener('click', (e) => { addToCart(uniqueId, product, e.target); });
             if (isAdminUser) {
@@ -660,7 +886,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                     name: row.name, displayName: pData.displayName || row.name,
                     unit: row.unit || 'قطعة', priceUSD: finalPrice,
                     mainCategory: finalMainCat, category: finalSubCat,
-                    imageUrl: pData.imageUrl || null
+                    imageUrl: pData.imageUrl || null,
+                    flavors: Array.isArray(pData.flavors) ? pData.flavors : []
                 });
             });
             rawCustomProducts.forEach(cd => {
@@ -674,7 +901,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                     name: cd.name, displayName: pData.displayName || cd.name,
                     unit: cd.unit || 'قطعة', priceUSD: finalPrice,
                     mainCategory: finalMainCat, category: finalSubCat,
-                    imageUrl: pData.imageUrl || cd.imageUrl || null
+                    imageUrl: pData.imageUrl || cd.imageUrl || null,
+                    flavors: Array.isArray(pData.flavors) ? pData.flavors : (Array.isArray(cd.flavors) ? cd.flavors : [])
                 });
             });
             allProducts = parsedProducts;
@@ -722,6 +950,66 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             }
         }
 
+        // ═══════════════ محرر النكهات ═══════════════
+        function renderEditFlavors() {
+            const box = document.getElementById('editFlavorsList');
+            if (!box) return;
+            box.innerHTML = '';
+            if (editingFlavors.length === 0) {
+                box.innerHTML = '<div style="font-size:12px; color:#999; text-align:center; padding:4px;">لا توجد نكهات لهذا المنتج حالياً</div>';
+                return;
+            }
+            editingFlavors.forEach((f, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flavor-edit-row';
+                row.innerHTML = `
+                    <div class="flavor-edit-info">
+                        <span class="flavor-edit-dot" style="background:${f.color};"></span>
+                        <span>${f.name}</span>
+                    </div>
+                    <button type="button" onclick="removeEditFlavor(${idx})" style="background:#dc3545; color:#fff; border:none; border-radius:50%; width:24px; height:24px; font-weight:bold; cursor:pointer;">✕</button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function renderFlavorSwatches() {
+            const box = document.getElementById('flavorColorSwatches');
+            if (!box) return;
+            box.innerHTML = '';
+            FLAVOR_COLORS.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'swatch-btn' + (selectedFlavorColor.toLowerCase() === c.color.toLowerCase() ? ' selected' : '');
+                btn.style.background = c.color;
+                btn.title = c.name;
+                btn.onclick = () => { selectedFlavorColor = c.color; renderFlavorSwatches(); };
+                box.appendChild(btn);
+            });
+            const picker = document.createElement('input');
+            picker.type = 'color';
+            picker.value = selectedFlavorColor;
+            picker.title = 'لون مخصص';
+            picker.style.cssText = 'width:32px; height:28px; border:none; background:none; cursor:pointer; padding:0;';
+            picker.oninput = () => { selectedFlavorColor = picker.value; renderFlavorSwatches(); };
+            box.appendChild(picker);
+        }
+
+        window.addFlavorToEdit = function() {
+            const input = document.getElementById('newFlavorName');
+            const name = (input ? input.value : '').trim();
+            if (!name) { alert('⚠️ اكتب اسم النكهة أولاً'); return; }
+            if (editingFlavors.some(f => f.name === name)) { alert('⚠️ هذه النكهة موجودة مسبقاً'); return; }
+            editingFlavors.push({ name: name, color: selectedFlavorColor });
+            input.value = '';
+            renderEditFlavors();
+        };
+
+        window.removeEditFlavor = function(idx) {
+            editingFlavors.splice(idx, 1);
+            renderEditFlavors();
+        };
+
         window.openEditModal = function(productName) {
             if (!isAdminUser) return;
             const product = allProducts.find(p => p.name === productName);
@@ -738,6 +1026,13 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 if (cat === product.category) opt.selected = true;
                 catSelect.appendChild(opt);
             });
+
+            editingFlavors = Array.isArray(product.flavors) ? product.flavors.map(f => ({ name: f.name, color: f.color || '#FFD700' })) : [];
+            selectedFlavorColor = '#FFD700';
+            renderEditFlavors();
+            renderFlavorSwatches();
+            document.getElementById('newFlavorName').value = '';
+
             pendingImageFile = null; pendingImageUrl = null; pendingImageRemove = false;
             document.getElementById('editImageCamera').value = '';
             document.getElementById('editImageInput').value = '';
@@ -1004,7 +1299,11 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             btn.innerText = "جاري الحفظ..."; btn.disabled = true;
             try {
                 const productName = editingProductName;
-                let updateData = { priceUSD: price ? parseFloat(price) : null, category: category };
+                let updateData = {
+                    priceUSD: price ? parseFloat(price) : null,
+                    category: category,
+                    flavors: editingFlavors.map(f => ({ name: f.name, color: f.color }))
+                };
                 if (newName && newName !== productName) updateData.displayName = newName;
                 let imageWasChanged = false;
                 if (pendingImageFile) {
