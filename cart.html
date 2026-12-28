@@ -246,6 +246,23 @@
         // ✅ رقم السنتر الجديد (بصيغة دولية للواتساب)
         const ownerPhone = "963937411642";
 
+        // ✅ دالتان موحدتان لطباعة الاسم مع النكهة والكمية مع المبلغ
+        function getDisplayName(item) {
+            const baseName = item.displayName || item.name || '';
+            const flavor = item.flavor ? String(item.flavor).trim() : '';
+            return flavor ? `${baseName} (${flavor})` : baseName;
+        }
+
+        function getQtyText(item) {
+            const qty = `${item.quantity} ${item.unit || ''}`.trim();
+            if (item.enteredAmountSYF) {
+                const amt = Number(item.enteredAmountSYF);
+                const amtFormatted = isNaN(amt) ? item.enteredAmountSYF : amt.toLocaleString('en-US');
+                return `${qty} (${amtFormatted} ل.س)`;
+            }
+            return qty;
+        }
+
         const customerName = localStorage.getItem('customerName') || 'زبون غير مسجل';
         const customerPhone = localStorage.getItem('customerPhone') || 'غير متوفر';
         document.getElementById('customerNameDisplay').innerText = customerName;
@@ -589,12 +606,20 @@
                 let price = item.priceSYP ? Math.round(item.priceSYP) : 0;
                 let total = price * item.quantity;
                 grandTotal += total;
-                const displayName = item.displayName || item.name;
+                
+                // ✅ اسم المنتج مع النكهة
+                const displayName = getDisplayName(item);
+                
+                // ✅ الكمية مع المبلغ المدخل إن وجد
+                const amountBadge = item.enteredAmountSYF
+                    ? `<div style="font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 3px;">(${Number(item.enteredAmountSYF).toLocaleString('en-US')} ل.س)</div>`
+                    : '';
+
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td class="item-name">${displayName}</td>
-                    <td style="text-align: center;">${item.unit}</td>
-                    <td class="item-qty">${item.quantity}</td>
+                    <td style="text-align: center;">${item.unit || ''}</td>
+                    <td class="item-qty">${item.quantity}${amountBadge}</td>
                     <td style="text-align: center;">${price.toLocaleString('en-US')}</td>
                     <td style="text-align: center; font-weight: 900; color: var(--wine);">${total.toLocaleString('en-US')}</td>
                     <td style="text-align: center;"><button onclick="removeItem(${index})" style="background:none; border:none; color:#e63946; cursor:pointer; font-weight:900; font-size: 18px;">✖</button></td>
@@ -620,7 +645,10 @@
                 const rotations = [-2, -1, 0, 1, 2];
                 const rot = rotations[Math.floor(Math.random() * rotations.length)];
                 div.style.transform = `rotate(${rot}deg)`;
-                const displayName = item.displayName || item.name;
+                
+                // ✅ اسم المنتج مع النكهة
+                const displayName = getDisplayName(item);
+                
                 div.innerHTML = `<img src="${item.image}" alt="${displayName}" crossorigin="anonymous" onerror="this.onerror=null; this.src='${STORE_LOGO_URL}';"><div class="img-name">${displayName}</div>`;
                 grid.appendChild(div);
             });
@@ -686,8 +714,12 @@
                     let price = item.priceSYP ? Math.round(item.priceSYP) : 0;
                     let total = price * item.quantity;
                     grandTotalWA += total;
-                    const displayName = item.displayName || item.name;
-                    message += `- ${displayName} | ${item.quantity} ${item.unit} | السعر: ${price.toLocaleString('en-US')} | الإجمالي: ${total.toLocaleString('en-US')}\n`;
+                    
+                    // ✅ الاسم مع النكهة والكمية مع المبلغ
+                    const displayName = getDisplayName(item);
+                    const qtyText = getQtyText(item);
+                    
+                    message += `- ${displayName} | ${qtyText} | السعر: ${price.toLocaleString('en-US')} | الإجمالي: ${total.toLocaleString('en-US')}\n`;
                 });
                 message += `\n💰 *المجموع الكلي:* ${grandTotalWA.toLocaleString('en-US')} ل.س\n\nشكراً!`;
                 window.openWhatsApp(ownerPhone, message);
