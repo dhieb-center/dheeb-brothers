@@ -11,8 +11,8 @@
         :root { --wine: #4a1118; --gold: #c9a45c; --card-cream: #fcf9f2; --text-dark: #2c2c2c; --text-muted: #777; }
         html { background-color: var(--wine); }
         body { background-color: var(--wine); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1' stroke-opacity='0.25'%3E%3Cpolygon points='80,10 97,38 130,30 122,63 150,80 122,97 130,130 97,122 80,150 63,122 30,130 38,97 10,80 38,63 30,30 63,38'/%3E%3Crect x='30' y='30' width='100' height='100'/%3E%3Crect x='30' y='30' width='100' height='100' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 15px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
-        .container { max-width: 900px; margin: 0 auto; }
-        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, var(--card-cream), #f5efdf); color: var(--wine); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--wine); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(61,12,19,0.18); position: relative; }
         .admin-name { font-family: 'Reem Kufi', sans-serif; font-size: 24px; font-weight: 900; }
         .admin-role { font-size: 14px; color: var(--wine); font-weight: 700; margin-top: 5px; }
         .header-buttons { display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
@@ -39,10 +39,17 @@
         .protected-text { color: #dc3545; font-weight: bold; background: #ffe6e6; padding: 5px 15px; border-radius: 50px; font-size: 13px; }
         .tweet-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-bottom: 10px; border-right: 3px solid var(--gold); display: flex; gap: 10px; align-items: flex-start; }
         .tweet-card img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--gold); object-fit: cover; }
-        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 9999; text-align: center; }
+        .msg-toast { display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--wine); color: var(--gold); padding: 15px 25px; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: bold; z-index: 99999; text-align: center; cursor: pointer; }
+        .order-toast { display: none; position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #b71c1c, #4a1118); color: #fff; padding: 15px 22px; border-radius: 14px; border: 2px solid #ffd54f; box-shadow: 0 12px 30px rgba(0,0,0,0.6); font-family: 'Cairo'; font-weight: 900; z-index: 100000; cursor: pointer; animation: pulseToast 1s infinite alternate; }
+        @keyframes pulseToast { from { transform: scale(1); } to { transform: scale(1.04); } }
         .verify-badge-yes { background: #28a745; color: #fff; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
         .verify-badge-no { background: #ffc107; color: #4a1118; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-right: 5px; }
-        #adminCustomersMap { height: 500px; border: 2px solid var(--wine); border-radius: 10px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.25); z-index: 1; }
+        #adminCustomersMap { height: 520px; border: 2px solid var(--wine); border-radius: 10px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(74, 17, 24, 0.25); z-index: 1; width: 100%; }
+        @media (min-width: 900px) { #adminCustomersMap { height: 620px; } }
+        .map-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .map-live-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f5e9; color: #1b5e20; border: 1.5px solid #28a745; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 800; }
+        .map-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #28a745; box-shadow: 0 0 8px #28a745; animation: liveBlink 1s infinite alternate; }
+        @keyframes liveBlink { from { opacity: 1; } to { opacity: 0.3; } }
         .admin-map-info { text-align: center; font-weight: 700; color: var(--wine); font-size: 14px; padding: 10px; background: rgba(201, 164, 92, 0.15); border: 1.5px dashed var(--gold); border-radius: 8px; margin-top: 10px; }
         .customer-name-tooltip { background: #4a1118; color: #c9a45c; border: 2px solid #c9a45c; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
         .customer-name-tooltip::before { display: none !important; }
@@ -52,8 +59,9 @@
         .driver-name-tooltip::before { display: none !important; }
         .driver-name-tooltip.offline { background: #6c757d; }
         .custom-store-logo-marker, .custom-customer-marker, .custom-driver-marker { background: transparent !important; border: none !important; }
-        #adminMapSection.fullscreen { position: fixed !important; inset: 0 !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; border: none !important; display: flex !important; flex-direction: column !important; background: var(--card-cream) !important; padding: 10px !important; overflow: auto !important; }
-        #adminMapSection.fullscreen #adminCustomersMap { flex: 1 !important; height: auto !important; min-height: 0 !important; margin-bottom: 8px !important; }
+        /* Fullscreen Map */
+        #adminMapSection.fullscreen { position: fixed !important; inset: 0 !important; z-index: 999999 !important; margin: 0 !important; border-radius: 0 !important; border: none !important; display: flex !important; flex-direction: column !important; background: var(--card-cream) !important; padding: 10px !important; overflow: hidden !important; width: 100vw !important; height: 100vh !important; }
+        #adminMapSection.fullscreen #adminCustomersMap { flex: 1 !important; height: auto !important; min-height: 0 !important; margin-bottom: 8px !important; width: 100% !important; }
         #adminMapSection.fullscreen #adminMapDesc { display: none; }
         #adminMapSection.fullscreen h3 { padding-bottom: 6px !important; margin-bottom: 8px !important; font-size: 18px !important; }
         .driver-item { background: #fff; border: 1.5px solid var(--gold); border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -73,12 +81,16 @@
         .leaflet-control-layers-list label { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; color: var(--wine) !important; font-size: 13px !important; padding: 4px 6px !important; cursor: pointer !important; border-radius: 6px !important; transition: background 0.2s !important; display: block !important; margin-bottom: 2px !important; }
         .leaflet-control-layers-list label:hover { background: rgba(201, 164, 92, 0.25) !important; }
         .leaflet-control-layers-list input[type="radio"] { accent-color: var(--wine) !important; margin-left: 6px !important; vertical-align: middle !important; }
-        #adminMapSection.fullscreen .leaflet-control-layers { z-index: 1000 !important; }
+        #adminMapSection.fullscreen .leaflet-control-layers { z-index: 1000000 !important; }
+        .photo-preview-box { background: #fff; border: 2px dashed var(--gold); border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 10px; display: none; }
+        .photo-preview-box img { max-width: 100%; max-height: 220px; border-radius: 8px; object-fit: contain; }
+        .photographer-banner { background: linear-gradient(135deg, #17a2b8, #117a8b); color: #fff; padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-weight: 800; text-align: center; border: 2px solid var(--gold); }
     </style>
 </head>
 <body>
 
 <div id="adminMsgToast" class="msg-toast">💬 رسالة جديدة!</div>
+<div id="newOrderToast" class="order-toast" onclick="stopOrderAlarm()">🔔 هناك طلبية جديدة! اضغط لإيقاف الصوت</div>
 
 <div class="container">
     <div class="header">
@@ -86,15 +98,20 @@
         <div class="admin-role" id="adminRoleDisplay">مهندس الموقع</div>
         <div class="header-buttons">
             <a href="index.html" class="btn-header">🏠 زيارة الموقع</a>
+            <button class="btn-header" id="soundToggleBtn" onclick="enableOrderSound()">🔊 تفعيل صوت الطلبات</button>
             <button class="btn-header" id="logoutBtn">🚪 خروج</button>
         </div>
+    </div>
+
+    <!-- شريط المصور -->
+    <div id="photographerBanner" class="photographer-banner" style="display:none;">
+        📷 مرحباً بك في لوحة تصوير ورفع صور المنتجات — ابحث عن المنتج ثم صوّر أو ارفع صورته
     </div>
 
     <!-- 👑 إدارة الحسابات الإدارية -->
     <div class="section-box" id="adminsSection" style="border-top-color: #ff9800; display: none;">
         <h3>👑 إدارة الحسابات الإدارية</h3>
 
-        <!-- ⚙️ تغيير إيميل وباسورد حسابي الحالي -->
         <div style="background:#fff; border:1.5px solid var(--gold); border-radius:10px; padding:15px; margin-bottom:18px;">
             <h4 style="color:var(--wine); margin:0 0 10px; font-size:16px;">⚙️ تغيير إيميل وكلمة مرور حسابي الحالي</h4>
             <p style="font-size:12px; color:#777; margin-bottom:10px;">عدّل إيميلك أو كلمة مرورك. مطلوب كلمة المرور الحالية للتأكيد.</p>
@@ -111,33 +128,69 @@
         <hr style="border:none; border-top:2px dashed var(--gold); margin:18px 0;">
 
         <p style="font-size:13px; color:#777; margin-bottom:12px;">
-            ➕ إضافة إداري جديد: يتم إنشاء حساب دخول فعلي (إيميل + باسورد) في Firebase Auth.
+            ➕ إضافة إداري / مصور جديد: يتم إنشاء حساب دخول فعلي (إيميل + باسورد) في Firebase Auth.
         </p>
-        <input type="email" id="newAdminEmail" placeholder="إيميل الحساب الإداري *" autocomplete="off">
+        <input type="email" id="newAdminEmail" placeholder="إيميل الحساب الجديد *" autocomplete="off">
         <input type="password" id="newAdminPassword" placeholder="كلمة المرور * (6 أحرف على الأقل)" autocomplete="new-password">
-        <input type="text" id="newAdminName" placeholder="اسم الإداري (اختياري)" autocomplete="off">
-        <button class="btn-main" onclick="addAdminAccount(event)" style="background-color:#ff9800; border-color:#ff9800;">➕ إنشاء حساب إداري</button>
+        <input type="text" id="newAdminName" placeholder="اسم الإداري / المصور (اختياري)" autocomplete="off">
+        <label style="font-weight:bold; color:var(--wine); font-size:14px;">نوع الحساب:</label>
+        <select id="newAdminRole">
+            <option value="admin">🛡️ إداري كامل (كل الصلاحيات)</option>
+            <option value="photographer">📷 مصور / رافع صور المنتجات (صور المنتجات فقط)</option>
+            <option value="superAdmin">👑 Super Admin (صلاحيات كاملة + إدارة الإداريين)</option>
+        </select>
+        <button class="btn-main" onclick="addAdminAccount(event)" style="background-color:#ff9800; border-color:#ff9800;">➕ إنشاء حساب جديد</button>
 
-        <h4 style="color:var(--wine); margin-top:20px; margin-bottom:10px; font-size:16px;">📋 قائمة الإداريين:</h4>
+        <h4 style="color:var(--wine); margin-top:20px; margin-bottom:10px; font-size:16px;">📋 قائمة الإداريين والمصورين:</h4>
         <div id="adminsList" style="margin-top:10px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
 
-    <div class="section-box" style="border-top-color: #25D366;">
+    <!-- 📷 شاشة المصور فقط -->
+    <div class="section-box" id="photographerSection" style="border-top-color: #17a2b8; display: none;">
+        <h3>📷 تصوير ورفع صور المنتجات</h3>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">ابحث عن المنتج بالاسم، ثم صوّر صورته بالكاميرا أو ارفعها من المعرض/الملفات.</p>
+        <input type="text" id="photoSearchProductInput" placeholder="🔎 ابحث عن اسم المنتج..." onkeyup="searchProductsForPhoto()" autocomplete="off">
+        <div id="photoSearchResults" style="max-height: 180px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px;"></div>
+        <div id="photoEditFields" style="display: none; background:#fff; border:1.5px solid var(--gold); border-radius:10px; padding:15px;">
+            <p style="font-weight:900; color:var(--wine); font-size:16px; margin-top:0;">المنتج: <span id="photoSelectedProductName"></span></p>
+            <div class="photo-preview-box" id="photoPreviewBox">
+                <div style="font-size:12px; color:#777; margin-bottom:5px;">معاينة الصورة:</div>
+                <img id="photoPreviewImg" src="" alt="معاينة">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                <button type="button" class="btn-main" style="background:#17a2b8; border-color:#17a2b8; margin:0;" onclick="openPhotoCamera()">📷 التقاط بالكاميرا</button>
+                <button type="button" class="btn-main" style="background:#4a1118; border-color:#c9a45c; margin:0;" onclick="openPhotoGallery()">🖼️ اختيار من المعرض</button>
+            </div>
+            <input type="file" id="photoCameraInput" accept="image/*" capture="environment" style="display:none;">
+            <input type="file" id="photoGalleryInput" accept="image/*" style="display:none;">
+            <button class="btn-main" onclick="uploadPhotographerImage(event)" style="background-color:#28a745; border-color:#28a745;">💾 حفظ ورفع صورة المنتج</button>
+        </div>
+    </div>
+
+    <div class="section-box full-admin-only" style="border-top-color: #25D366;">
         <h3>🛒 طلبات الزبائن (الأوردرات)</h3>
         <div id="ordersContainer"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
     </div>
 
-    <div class="section-box" style="border-top-color: #c9a45c;" id="adminMapSection">
+    <div class="section-box full-admin-only" style="border-top-color: #c9a45c;" id="adminMapSection">
         <h3 style="justify-content:space-between; flex-wrap:wrap;">
-            <span>🗺️ خريطة الزبائن والمندوبين</span>
-            <button onclick="toggleFullscreenMap()" id="fullscreenBtn" style="background:var(--wine); color:var(--gold); border:1.5px solid var(--gold); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; display:inline-flex; align-items:center; gap:5px;">⛶ ملء الشاشة</button>
+            <span>🗺️ خريطة الطلبات والزبائن والمندوبين (تحديث مباشر)</span>
+            <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
+                <span class="map-live-badge"><span class="map-live-dot"></span> تحديث مباشر</span>
+                <button onclick="resetMapView()" style="background:var(--card-cream); color:var(--wine); border:1.5px solid var(--wine); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif;">🔄 ضبط العرض</button>
+                <button onclick="toggleFullscreenMap()" id="fullscreenBtn" style="background:var(--wine); color:var(--gold); border:1.5px solid var(--gold); border-radius:50px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif; display:inline-flex; align-items:center; gap:5px;">⛶ ملء الشاشة</button>
+            </span>
         </h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;" id="adminMapDesc">🏪 السنتر • 🏠 مواقع الزبائن • 🚚 المندوبين (الأخضر نشط، الرمادي غير متصل). اضغط على زر 🗺️ أعلى اليسار لتبديل نوع الخريطة.</p>
+        <p style="font-size:13px; color:#777; margin-bottom:10px;" id="adminMapDesc">🏪 السنتر • 🏠 مواقع الزبائن • 🚚 المندوبين. الخريطة تتحدث تلقائياً عند وصول أي طلب جديد أو تحرك مندوب أو موقع زبون.</p>
+        <div class="map-toolbar">
+            <button class="btn-header" onclick="centerMapOnStore()">🏪 السنتر</button>
+            <button class="btn-header" onclick="fitAllMapMarkers()">📍 عرض كل الطلبات</button>
+        </div>
         <div id="adminCustomersMap"></div>
         <p id="adminMapInfo" class="admin-map-info">📍 جاري التحميل...</p>
     </div>
 
-    <div class="section-box" style="border-top-color: #17a2b8;">
+    <div class="section-box full-admin-only" style="border-top-color: #17a2b8;">
         <h3>🚚 إدارة المندوبين (حسابات التوصيل)</h3>
         <p style="font-size:13px; color:#777; margin-bottom:12px;">أضف حساب مندوب جديد. المندوب يسجل دخوله من: <code style="background:#f4ecd8; padding:2px 8px; border-radius:4px; color:var(--wine); font-weight:700;">delivery-login.html</code></p>
         <input type="email" id="driverEmail" placeholder="إيميل المندوب *" autocomplete="off">
@@ -149,7 +202,7 @@
         <div id="driversList" style="margin-top:10px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
 
-    <div class="section-box" style="border-top-color: #dc3545;">
+    <div class="section-box full-admin-only" style="border-top-color: #dc3545;">
         <h3>🔥 إضافة عرض جديد للواجهة</h3>
         <input type="text" id="offerTitle" placeholder="اسم العرض">
         <input type="text" id="offerDesc" placeholder="وصف قصير للعرض">
@@ -158,7 +211,7 @@
         <button class="btn-main" onclick="publishOffer(event)" style="background-color: #dc3545; border-color: #dc3545;">نشر العرض 🚀</button>
     </div>
 
-    <div class="section-box" style="border-top-color: #28a745;">
+    <div class="section-box full-admin-only" style="border-top-color: #28a745;">
         <h3>➕ إضافة منتج جديد</h3>
         <input type="text" id="newProdName" placeholder="اسم المادة *">
         <label style="font-weight:bold; color:var(--wine); font-size:14px;">الوحدة:</label>
@@ -190,51 +243,61 @@
         <button class="btn-main" onclick="addNewProduct(event)" style="background-color: #28a745; border-color: #28a745;">إضافة المنتج ✅</button>
     </div>
 
-    <div class="section-box">
+    <div class="section-box full-admin-only">
         <h3>👥 قائمة الزبائن المسجلين</h3>
         <div id="customerList"><p style="text-align:center;">جاري التحميل... ⏳</p></div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box full-admin-only">
         <h3>📢 نشر تغريدة للزبائن</h3>
         <textarea id="tweetInput" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
         <button class="btn-main" onclick="postTweet(event)">نشر التغريدة 🚀</button>
         <div id="tweetFeed" style="margin-top:15px;"></div>
     </div>
 
-    <div class="section-box">
-        <h3>📦 إدارة المنتجات والأسعار</h3>
+    <div class="section-box" id="productManagementSection">
+        <h3>📦 إدارة المنتجات والأسعار والصور</h3>
         <input type="text" id="searchProductInput" placeholder="ابحث عن اسم المنتج..." onkeyup="searchProducts()" autocomplete="off">
         <div id="searchResults" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 8px; background: #fff; display: none; margin-bottom: 10px;"></div>
         <div id="editFields" style="display: none; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px;">
             <p style="font-weight: bold; color: var(--wine);">المنتج: <span id="selectedProductName"></span></p>
-            <label>التصنيف:</label>
-            <input type="text" id="inputCategory" list="allCategories">
-            <datalist id="allCategories"><option value="غذائيات"></option><option value="منظفات"></option></datalist>
-            <label>الاسم المعروض (اختياري):</label>
-            <input type="text" id="inputDisplayName" placeholder="اتركه فاضي للاسم الأصلي">
-            <label>السعر بالدولار:</label>
-            <input type="number" id="inputPrice" step="0.01">
+            <div class="full-admin-only">
+                <label>التصنيف:</label>
+                <input type="text" id="inputCategory" list="allCategories">
+                <datalist id="allCategories"><option value="غذائيات"></option><option value="منظفات"></option></datalist>
+                <label>الاسم المعروض (اختياري):</label>
+                <input type="text" id="inputDisplayName" placeholder="اتركه فاضي للاسم الأصلي">
+                <label>السعر بالدولار:</label>
+                <input type="number" id="inputPrice" step="0.01">
+            </div>
+            <div class="photo-preview-box" id="mainProductPreviewBox">
+                <div style="font-size:12px; color:#777; margin-bottom:5px;">معاينة الصورة:</div>
+                <img id="mainProductPreviewImg" src="" alt="معاينة">
+            </div>
             <label>صورة المنتج:</label>
-            <input type="file" id="imageFileInput" accept="image/*">
-            <button class="btn-main" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
-            <button class="btn-main" onclick="saveProductData(event)" style="margin-top: 10px;">حفظ التعديلات 💾</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                <button type="button" class="btn-main" style="background:#17a2b8; border-color:#17a2b8; margin:0;" onclick="openMainPhotoCamera()">📷 كاميرا</button>
+                <button type="button" class="btn-main" style="background:#4a1118; border-color:#c9a45c; margin:0;" onclick="openMainPhotoGallery()">🖼️ المعرض</button>
+            </div>
+            <input type="file" id="imageFileCamera" accept="image/*" capture="environment" style="display:none;">
+            <input type="file" id="imageFileInput" accept="image/*" style="display:none;">
+            <button class="btn-main full-admin-only" onclick="uploadProductImage(event)">رفع الصورة 📷</button>
+            <button class="btn-main full-admin-only" onclick="saveProductData(event)" style="margin-top: 10px;">حفظ التعديلات 💾</button>
         </div>
     </div>
 
-    <div class="section-box" style="border-top-color: #9c27b0;">
+    <div class="section-box full-admin-only" style="border-top-color: #9c27b0;">
         <h3>🏷️ إعادة تسمية المجموعات</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">غيّر أسماء المجموعات الرئيسية أو الفرعية. التغيير يظهر فوراً في صفحة المنتجات.</p>
+        <p style="font-size:13px; color:#777; margin-bottom:12px;">غيّر أسماء المجموعات الرئيسية أو الفرعية.</p>
         <div id="categoryRenamesList"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
     </div>
 
-    <div class="section-box" style="border-top-color: #c9a45c;">
+    <div class="section-box full-admin-only" style="border-top-color: #c9a45c;">
         <h3>🖼️ إصلاح روابط الصور القديمة</h3>
-        <p style="font-size:13px; color:#777; margin-bottom:12px;">اضغط هنا لتحويل روابط الصور القديمة (raw.githubusercontent.com أو weserv) إلى jsDelivr CDN دائم.</p>
         <button class="btn-main" onclick="fixOldImages()" style="background-color:#c9a45c; color:var(--wine); border-color:var(--wine);">🖼️ ترقية الصور إلى jsDelivr</button>
     </div>
 
-    <div class="section-box">
+    <div class="section-box full-admin-only">
         <h3>💵 تعديل سعر صرف الدولار</h3>
         <input type="number" id="exchangeInput" placeholder="سعر الدولار...">
         <button class="btn-main" onclick="updateExchangeRate()">حفظ السعر</button>
@@ -242,7 +305,7 @@
     </div>
 </div>
 
-<button id="deletedCatalogFab" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة" style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
+<button id="deletedCatalogFab" class="full-admin-only" onclick="openDeletedCatalogModal()" title="المنتجات المحذوفة" style="position: fixed; bottom: 25px; right: 25px; z-index: 9998; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: 3px solid #c9a45c; box-shadow: 0 8px 22px rgba(230,81,0,0.55), 0 0 0 4px rgba(201,164,92,0.25); cursor: pointer; font-size: 26px; font-family: 'Cairo', sans-serif; display: flex; align-items: center; justify-content: center;">
     ♻️
     <span id="deletedCatalogFabBadge" style="position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; padding: 0 6px; background: #dc3545; color: #fff; border: 2px solid #fff; border-radius: 50px; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center;">0</span>
 </button>
@@ -254,7 +317,7 @@
             <button onclick="closeDeletedCatalogModal()" style="background: rgba(255,255,255,0.25); color: #fff; border: 2px solid #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1;">✕</button>
         </div>
         <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden;">
-            <input type="text" id="deletedCatalogSearchInput" placeholder="🔎 ابحث بالاسم (منتج أو مجموعة)..." oninput="filterDeletedCatalog()" autocomplete="off" style="margin: 0;">
+            <input type="text" id="deletedCatalogSearchInput" placeholder="🔎 ابحث بالاسم..." oninput="filterDeletedCatalog()" autocomplete="off" style="margin: 0;">
             <div id="deletedCatalogFilterInfo" style="display:none; text-align:center; font-size: 12px; color:#777;"></div>
             <button onclick="restoreAllCatalogItems()" style="background:#ff9800; color:#fff; border:1.5px solid #e65100; padding: 10px; border-radius: 10px; font-weight: 900; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px; width: 100%;">♻️ استرجاع كل المحذوفات</button>
             <div id="deletedCatalogList" style="overflow-y: auto; flex: 1; padding-right: 4px;"><p style="text-align:center; color:#999;">جاري التحميل...</p></div>
@@ -302,8 +365,95 @@
     let allProducts = [];
     let selectedProductName = "";
     let currentAdminAvatar = 'https://i.ibb.co/S44qNbT8/1000119201.png';
+    let currentAccountRole = 'admin'; // superAdmin | admin | photographer
+    let photographerSelectedProduct = "";
+    let photographerPendingFile = null;
+    let photographerPreviewUrl = "";
+    let mainPendingPhotoFile = null;
+
+    // صوت الطلبات
+    let orderAudioEnabled = true;
+    let ordersInitialized = false;
+    let knownOrderIds = new Set();
+    let alarmInterval = null;
 
     if ("Notification" in window) Notification.requestPermission();
+
+    function unlockAudioContext() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!window.__audioCtx) window.__audioCtx = new AC();
+            if (window.__audioCtx.state === 'suspended') window.__audioCtx.resume();
+        } catch(e) {}
+    }
+
+    window.enableOrderSound = function() {
+        unlockAudioContext();
+        orderAudioEnabled = true;
+        try {
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance('تم تفعيل صوت الطلبات');
+                u.lang = 'ar-SA';
+                window.speechSynthesis.speak(u);
+            }
+        } catch(e) {}
+        const btn = document.getElementById('soundToggleBtn');
+        if (btn) { btn.innerText = '🔊 الصوت مفعل ✓'; btn.style.background = '#28a745'; btn.style.color = '#fff'; }
+    };
+
+    document.addEventListener('click', function() { unlockAudioContext(); }, { once: true });
+
+    function playBeepSequence() {
+        try {
+            unlockAudioContext();
+            const ctx = window.__audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            const now = ctx.currentTime;
+            [0, 0.25, 0.5].forEach((t, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(i === 2 ? 980 : 740, now + t);
+                gain.gain.setValueAtTime(0.001, now + t);
+                gain.gain.exponentialRampToValueAtTime(0.35, now + t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + t);
+                osc.stop(now + t + 0.24);
+            });
+        } catch(e) {}
+    }
+
+    function announceNewOrder() {
+        if (!orderAudioEnabled) return;
+        playBeepSequence();
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance('هناك طلبية جديدة');
+                u.lang = 'ar-SA';
+                u.rate = 1;
+                u.pitch = 1.1;
+                u.volume = 1;
+                window.speechSynthesis.speak(u);
+            }
+        } catch(e) {}
+        const toast = document.getElementById('newOrderToast');
+        if (toast) {
+            toast.style.display = 'block';
+            if (alarmInterval) clearInterval(alarmInterval);
+            alarmInterval = setInterval(() => { if (orderAudioEnabled) playBeepSequence(); }, 4500);
+            setTimeout(() => { if (toast) toast.style.display = 'none'; }, 15000);
+        }
+    }
+
+    window.stopOrderAlarm = function() {
+        if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+        const toast = document.getElementById('newOrderToast');
+        if (toast) toast.style.display = 'none';
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e) {}
+    };
 
     async function isUserAdmin(user) {
         if (!user) return false;
@@ -434,30 +584,36 @@
         if (!isAdminUser) { window.location.href = 'login.html'; return; }
 
         let adminDisplayName = user.email;
-        let adminRole = 'إداري';
+        let adminRoleText = 'إداري';
         let admDocExists = false;
+        let accountRole = 'admin';
+
         try {
             const d = await getDoc(doc(db, "admins", user.email));
             if (d.exists()) {
                 admDocExists = true;
                 const data = d.data();
                 if (data.name) adminDisplayName = data.name;
-                if (data.role === 'superAdmin') adminRole = 'مهندس الموقع';
-                else adminRole = 'إداري';
+                if (data.role) accountRole = data.role;
+                if (data.role === 'superAdmin') adminRoleText = 'Super Admin';
+                else if (data.role === 'photographer') adminRoleText = '📷 مصور / رافع صور المنتجات';
+                else adminRoleText = 'إداري';
             }
         } catch (e) {}
+
         if (!admDocExists) {
-            if (user.email === SUPER_ADMIN_EMAIL) { adminDisplayName = 'شهاب الحمدان'; adminRole = 'مهندس الموقع'; }
-            else if (user.email === 'wesam@dheeb.com') { adminDisplayName = 'وسام ذيب'; adminRole = 'مدير السنتر'; }
-            else if (user.email === 'hatem@dheeb.com') { adminDisplayName = 'حاتم ذيب'; adminRole = 'صاحب السنتر'; }
-            else if (user.email === 'dy@dheeb.com') { adminDisplayName = 'إداري'; adminRole = 'إداري'; }
+            if (user.email === SUPER_ADMIN_EMAIL) { adminDisplayName = 'شهاب الحمدان'; adminRoleText = 'Super Admin'; accountRole = 'superAdmin'; }
+            else if (user.email === 'wesam@dheeb.com') { adminDisplayName = 'وسام ذيب'; adminRoleText = 'مدير السنتر'; accountRole = 'admin'; }
+            else if (user.email === 'hatem@dheeb.com') { adminDisplayName = 'حاتم ذيب'; adminRoleText = 'صاحب السنتر'; accountRole = 'admin'; }
+            else if (user.email === 'dy@dheeb.com') { adminDisplayName = 'إداري'; adminRoleText = 'إداري'; accountRole = 'admin'; }
         }
+
+        currentAccountRole = accountRole;
         document.getElementById('adminNameDisplay').innerText = adminDisplayName;
-        document.getElementById('adminRoleDisplay').innerText = adminRole;
+        document.getElementById('adminRoleDisplay').innerText = adminRoleText;
 
         const isSuper = await isSuperAdminUser(user);
 
-        // Auto-register super admin (initial only)
         if (user.email === SUPER_ADMIN_EMAIL && !admDocExists) {
             try {
                 await setDoc(doc(db, "admins", user.email), {
@@ -466,6 +622,7 @@
             } catch (e) {}
         }
 
+        // إظهار قسم الإداريين للـ Super فقط
         if (isSuper) {
             const section = document.getElementById('adminsSection');
             if (section) {
@@ -474,6 +631,19 @@
                 if (myEmailEl) myEmailEl.textContent = user.email;
                 loadAdminsList();
             }
+        }
+
+        // إذا الحساب "مصور" -> نخفي كل الأقسام إلا تصوير المنتجات
+        if (currentAccountRole === 'photographer') {
+            document.getElementById('photographerBanner').style.display = 'block';
+            document.getElementById('photographerSection').style.display = 'block';
+            document.getElementById('productManagementSection').style.display = 'none';
+            document.querySelectorAll('.full-admin-only').forEach(el => el.style.display = 'none');
+            const fab = document.getElementById('deletedCatalogFab');
+            if (fab) fab.style.display = 'none';
+            const sndBtn = document.getElementById('soundToggleBtn');
+            if (sndBtn) sndBtn.style.display = 'none';
+            return;
         }
 
         try {
@@ -566,7 +736,7 @@
     };
 
     window.restoreAllCatalogItems = async function() {
-        if (!confirm('♻️ هل تريد استرجاع جميع المنتجات والمجموعات المخفية دفعة واحدة؟')) return;
+        if (!confirm('♻️ استرجاع جميع المنتجات والمجموعات المخفية؟')) return;
         try {
             const snap = await getDocs(collection(db, "catalog_deletions"));
             if (snap.empty) { alert('لا يوجد شيء لاسترجاعه.'); return; }
@@ -578,7 +748,7 @@
     };
 
     window.fixOldImages = async function() {
-        if (!confirm('🖼️ سيتم تحويل روابط الصور القديمة إلى jsDelivr CDN. متابعة؟')) return;
+        if (!confirm('🖼️ تحويل روابط الصور القديمة إلى jsDelivr CDN؟')) return;
         let fixed = 0;
         const convertUrl = (url) => {
             if (!url || typeof url !== 'string') return url;
@@ -653,11 +823,26 @@
         });
     }
 
+    // ============ الطلبات + إشعار صوتي عند طلب جديد ============
     async function loadOrders() {
         const container = document.getElementById('ordersContainer');
         try {
             const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
             onSnapshot(q, (snapshot) => {
+                // كشف الطلبات الجديدة
+                snapshot.docChanges().forEach(change => {
+                    if (change.type === 'added') {
+                        const id = change.doc.id;
+                        if (ordersInitialized && !knownOrderIds.has(id)) {
+                            announceNewOrder();
+                        }
+                        knownOrderIds.add(id);
+                    } else if (change.type === 'removed') {
+                        knownOrderIds.delete(change.doc.id);
+                    }
+                });
+                ordersInitialized = true;
+
                 if (snapshot.empty) { container.innerHTML = '<p style="text-align:center; font-weight:bold;">لا يوجد طلبات حتى الآن.</p>'; return; }
                 container.innerHTML = '';
                 snapshot.forEach(docSnap => {
@@ -666,8 +851,12 @@
                     if (order.items && Array.isArray(order.items)) {
                         order.items.forEach(item => {
                             const price = item.priceSYP || 0; const itemTotal = price * item.quantity; total += itemTotal;
-                            const displayName = item.displayName || item.name;
-                            rowsHTML += `<tr><td>${displayName}</td><td style="text-align:center;">${item.quantity} ${item.unit}</td><td style="text-align:left;">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</td></tr>`;
+                            const baseName = item.displayName || item.name;
+                            const flavorTag = item.flavor ? ` (${item.flavor})` : '';
+                            const qtyText = item.enteredAmountSYP
+                                ? `${item.quantity} ${item.unit} (بمبلغ ${Math.round(item.enteredAmountSYP).toLocaleString('en-US')} ل.س)`
+                                : `${item.quantity} ${item.unit}`;
+                            rowsHTML += `<tr><td>${baseName}${flavorTag}</td><td style="text-align:center;">${qtyText}</td><td style="text-align:left;">${Math.round(itemTotal).toLocaleString('en-US')} ل.س</td></tr>`;
                         });
                     }
                     let phone = order.customerPhone; if (phone && phone.startsWith('0')) phone = '963' + phone.substring(1);
@@ -788,6 +977,7 @@
     }
     window.deleteTweet = async function(id) { if(confirm('حذف التغريدة؟')) { await deleteDoc(doc(db, "announcements", id)); loadTweets(); } }
 
+    // ============ إدارة المنتجات (إداري + مصور) ============
     window.searchProducts = function() {
         const input = document.getElementById('searchProductInput').value.trim().toLowerCase();
         const resultsBox = document.getElementById('searchResults');
@@ -811,6 +1001,10 @@
         document.getElementById('inputCategory').value = '';
         document.getElementById('inputDisplayName').value = '';
         document.getElementById('inputPrice').value = '';
+        mainPendingPhotoFile = null;
+        document.getElementById('imageFileCamera').value = '';
+        document.getElementById('imageFileInput').value = '';
+        document.getElementById('mainProductPreviewBox').style.display = 'none';
         try {
             let docSnap = null;
             try { docSnap = await getDoc(doc(db, "product_overrides", encodeURIComponent(productName))); } catch(e) {}
@@ -820,14 +1014,43 @@
                 if(d.category) document.getElementById('inputCategory').value = d.category;
                 if(d.priceUSD) document.getElementById('inputPrice').value = d.priceUSD;
                 if(d.displayName) document.getElementById('inputDisplayName').value = d.displayName;
+                if (d.imageUrl) {
+                    const box = document.getElementById('mainProductPreviewBox');
+                    const img = document.getElementById('mainProductPreviewImg');
+                    img.src = d.imageUrl; box.style.display = 'block';
+                }
             }
         } catch(e) {}
     }
 
+    window.openMainPhotoCamera = () => { const i = document.getElementById('imageFileCamera'); i.value = ''; i.click(); };
+    window.openMainPhotoGallery = () => { const i = document.getElementById('imageFileInput'); i.value = ''; i.click(); };
+
+    document.getElementById('imageFileCamera').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        mainPendingPhotoFile = file;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            document.getElementById('mainProductPreviewImg').src = ev.target.result;
+            document.getElementById('mainProductPreviewBox').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+    document.getElementById('imageFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        mainPendingPhotoFile = file;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            document.getElementById('mainProductPreviewImg').src = ev.target.result;
+            document.getElementById('mainProductPreviewBox').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+
     window.uploadProductImage = async function(event) {
         if (!selectedProductName) { alert('⚠️ اختر منتجاً أولاً'); return; }
-        const file = document.getElementById('imageFileInput').files[0];
-        if (!file) { alert("⚠️ اختر صورة أولاً."); return; }
+        const file = mainPendingPhotoFile || document.getElementById('imageFileInput').files[0] || document.getElementById('imageFileCamera').files[0];
+        if (!file) { alert("⚠️ اختر أو صوّر صورة أولاً."); return; }
         const btn = event.target; const originalText = btn.innerText;
         btn.innerText = "جاري الرفع..."; btn.disabled = true;
         try {
@@ -858,6 +1081,87 @@
         } catch (error) { alert('خطأ: ' + error.message); }
         finally { if (btn) { btn.innerHTML = "حفظ التعديلات 💾"; btn.disabled = false; } }
     }
+
+    // ============ شاشة المصور ============
+    window.searchProductsForPhoto = function() {
+        const input = document.getElementById('photoSearchProductInput').value.trim().toLowerCase();
+        const resultsBox = document.getElementById('photoSearchResults');
+        if (input.length < 2) { resultsBox.style.display = 'none'; document.getElementById('photoEditFields').style.display = 'none'; return; }
+        const matches = allProducts.filter(p => p.name.toLowerCase().includes(input)).slice(0, 20);
+        if (matches.length > 0) {
+            resultsBox.style.display = 'block'; resultsBox.innerHTML = '';
+            matches.forEach(match => {
+                const div = document.createElement('div'); div.style.cssText = 'padding:10px; border-bottom:1px solid #eee; cursor:pointer;'; div.innerText = match.name;
+                div.onclick = () => selectProductForPhotographer(match.name); resultsBox.appendChild(div);
+            });
+        } else { resultsBox.style.display = 'none'; }
+    };
+
+    async function selectProductForPhotographer(productName) {
+        photographerSelectedProduct = productName;
+        document.getElementById('photoSearchProductInput').value = productName;
+        document.getElementById('photoSelectedProductName').innerText = productName;
+        document.getElementById('photoSearchResults').style.display = 'none';
+        document.getElementById('photoEditFields').style.display = 'block';
+        photographerPendingFile = null;
+        document.getElementById('photoCameraInput').value = '';
+        document.getElementById('photoGalleryInput').value = '';
+        document.getElementById('photoPreviewBox').style.display = 'none';
+        try {
+            let docSnap = null;
+            try { docSnap = await getDoc(doc(db, "product_overrides", encodeURIComponent(productName))); } catch(e) {}
+            if (!docSnap || !docSnap.exists()) { try { docSnap = await getDoc(doc(db, "product_overrides", productName)); } catch(e) {} }
+            if (docSnap && docSnap.exists() && docSnap.data().imageUrl) {
+                document.getElementById('photoPreviewImg').src = docSnap.data().imageUrl;
+                document.getElementById('photoPreviewBox').style.display = 'block';
+            }
+        } catch(e) {}
+    }
+
+    window.openPhotoCamera = () => { const i = document.getElementById('photoCameraInput'); i.value = ''; i.click(); };
+    window.openPhotoGallery = () => { const i = document.getElementById('photoGalleryInput'); i.value = ''; i.click(); };
+
+    document.getElementById('photoCameraInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        photographerPendingFile = file;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            document.getElementById('photoPreviewImg').src = ev.target.result;
+            document.getElementById('photoPreviewBox').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+    document.getElementById('photoGalleryInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        photographerPendingFile = file;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            document.getElementById('photoPreviewImg').src = ev.target.result;
+            document.getElementById('photoPreviewBox').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    window.uploadPhotographerImage = async function(event) {
+        if (!photographerSelectedProduct) { alert('⚠️ اختر منتجاً أولاً'); return; }
+        const file = photographerPendingFile || document.getElementById('photoCameraInput').files[0] || document.getElementById('photoGalleryInput').files[0];
+        if (!file) { alert('⚠️ صوّر أو اختر صورة للمنتج أولاً'); return; }
+        const btn = event.target; const orig = btn.innerText;
+        btn.innerText = 'جاري الرفع...'; btn.disabled = true;
+        try {
+            const imageUrl = await uploadImageToImgBB(file, msg => { btn.innerText = msg; });
+            await setDoc(doc(db, "product_overrides", encodeURIComponent(photographerSelectedProduct)), {
+                imageUrl, productName: photographerSelectedProduct
+            }, { merge: true });
+            alert('✅ تم حفظ ورفع صورة المنتج بنجاح!');
+            btn.innerText = 'تم الحفظ ✓';
+            setTimeout(() => { btn.innerText = orig; }, 2000);
+        } catch (e) {
+            alert('❌ فشل رفع الصورة: ' + e.message);
+            btn.innerText = orig;
+        } finally { btn.disabled = false; }
+    };
+
     window.updateExchangeRate = async function() {
         const rateInput = document.getElementById('exchangeInput').value;
         if (!rateInput || rateInput <= 0) { alert("أدخل سعراً صحيحاً."); return; }
@@ -879,6 +1183,7 @@
         } catch (error) {}
     }
 
+    // ============ الخريطة (تحديث مستمر + ملء الشاشة) ============
     let adminCustomersMap = null;
     let adminCustomerMarkers = [];
     let adminDriverMarkers = [];
@@ -1000,10 +1305,13 @@
                 bounds.push([loc.lat, loc.lng]);
                 count++;
             });
+            window.__lastCustomerBounds = bounds;
             if (bounds.length > 0 && adminStoreMarker) {
                 const storeLL = adminStoreMarker.getLatLng();
-                bounds.push([storeLL.lat, storeLL.lng]);
-                adminCustomersMap.fitBounds(L.latLngBounds(bounds), { padding: [50, 50] });
+                const allBounds = [...bounds, [storeLL.lat, storeLL.lng]];
+                if (!adminMapInitialized || !adminCustomersMap._userInteracted) {
+                    adminCustomersMap.fitBounds(L.latLngBounds(allBounds), { padding: [50, 50] });
+                }
             }
             redrawRouteLines();
             updateAdminMapInfo();
@@ -1078,7 +1386,7 @@
         const drvCount = adminDriverMarkers.length;
         const deliveredCount = Object.values(adminCustomersData).filter(c => c.delivered === true).length;
         const pendingCount = custCount - deliveredCount;
-        info.innerHTML = `📍 <b>${custCount}</b> زبون • ✅ <b>${deliveredCount}</b> تم التوصيل • ⏳ <b>${pendingCount}</b> قيد الانتظار • 🚚 <b>${drvCount}</b> مندوب`;
+        info.innerHTML = `📍 <b>${custCount}</b> زبون • ✅ <b>${deliveredCount}</b> تم التوصيل • ⏳ <b>${pendingCount}</b> قيد الانتظار • 🚚 <b>${drvCount}</b> مندوب • 🕐 ${new Date().toLocaleTimeString('ar-EG')}`;
     }
 
     window.deleteCustomerLocation = async function(id) {
@@ -1092,22 +1400,55 @@
         const btn = document.getElementById('fullscreenBtn');
         if (!section) return;
         const isFull = section.classList.toggle('fullscreen');
-        if (isFull) { btn.innerHTML = '✕ إغلاق'; document.body.style.overflow = 'hidden'; }
-        else { btn.innerHTML = '⛶ ملء الشاشة'; document.body.style.overflow = ''; }
+        if (isFull) {
+            btn.innerHTML = '✕ إغلاق ملء الشاشة';
+            document.body.style.overflow = 'hidden';
+        } else {
+            btn.innerHTML = '⛶ ملء الشاشة';
+            document.body.style.overflow = '';
+        }
         setTimeout(() => {
             if (adminCustomersMap) {
                 adminCustomersMap.invalidateSize();
-                const allMarkers = [...adminCustomerMarkers, ...adminDriverMarkers];
-                if (allMarkers.length > 0 && adminStoreMarker) {
-                    const bounds = [];
-                    allMarkers.forEach(m => bounds.push(m.getLatLng()));
-                    const storeLL = adminStoreMarker.getLatLng();
-                    bounds.push([storeLL.lat, storeLL.lng]);
-                    adminCustomersMap.fitBounds(L.latLngBounds(bounds), { padding: [50, 50] });
-                }
+                fitAllMapMarkers();
             }
         }, 250);
     };
+
+    window.resetMapView = function() {
+        if (!adminCustomersMap) return;
+        adminCustomersMap._userInteracted = false;
+        adminCustomersMap.invalidateSize();
+        fitAllMapMarkers();
+    };
+
+    window.centerMapOnStore = function() {
+        if (!adminCustomersMap) return;
+        adminCustomersMap._userInteracted = true;
+        adminCustomersMap.setView([adminStoreLat, adminStoreLng], 15);
+    };
+
+    window.fitAllMapMarkers = function() {
+        if (!adminCustomersMap) return;
+        const bounds = [];
+        adminCustomerMarkers.forEach(m => bounds.push(m.getLatLng()));
+        adminDriverMarkers.forEach(m => bounds.push(m.getLatLng()));
+        if (adminStoreMarker) bounds.push(adminStoreMarker.getLatLng());
+        if (bounds.length > 0) {
+            adminCustomersMap.fitBounds(L.latLngBounds(bounds), { padding: [50, 50] });
+        } else {
+            adminCustomersMap.setView([adminStoreLat, adminStoreLng], 14);
+        }
+    };
+
+    if (window.innerWidth > 0) {
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapEl = document.getElementById('adminCustomersMap');
+            if (mapEl) {
+                mapEl.addEventListener('pointerdown', () => { if (adminCustomersMap) adminCustomersMap._userInteracted = true; });
+            }
+        });
+    }
 
     // ============ إدارة المندوبين ============
     window.addNewDriver = async function(event) {
@@ -1234,7 +1575,7 @@
             const docSnap = await getDoc(doc(db, "category_renames", docId));
             const currentDisplay = docSnap.exists() ? docSnap.data().displayName : originalName;
             const typeLabel = type === 'main' ? 'المجموعة الرئيسية' : 'المجموعة الفرعية';
-            const newName = prompt(`✏️ تعديل اسم ${typeLabel}:\n\nالاسم الأصلي: ${originalName}\nالاسم الحالي: ${currentDisplay}\n\nاكتب الاسم الجديد (أو اتركه فاضي لإرجاع الاسم الأصلي):`, currentDisplay);
+            const newName = prompt(`✏️ تعديل اسم ${typeLabel}:\n\nالاسم الأصلي: ${originalName}\nالاسم الحالي: ${currentDisplay}\n\nاكتب الاسم الجديد:`, currentDisplay);
             if (newName === null) return;
             if (newName.trim() === '' || newName.trim() === originalName) { await deleteDoc(doc(db, "category_renames", docId)); alert('✅ تم إرجاع الاسم الأصلي'); }
             else { await setDoc(doc(db, "category_renames", docId), { type: type, originalName: originalName, displayName: newName.trim(), updatedAt: serverTimestamp() }); alert('✅ تم حفظ الاسم الجديد:\n' + newName.trim()); }
@@ -1242,7 +1583,7 @@
         } catch(e) { alert('خطأ: ' + e.message); }
     };
 
-    // ============ إدارة الحسابات الإدارية ============
+    // ============ إدارة الحسابات الإدارية + المصورين ============
     window.updateMyAdminCredentials = async function(event) {
         const user = auth.currentUser;
         if (!user) return;
@@ -1266,7 +1607,6 @@
 
             const oldEmail = user.email;
 
-            // 1) إذا تغيير إيميل → إنشاء وثيقة الإيميل الجديد أولاً
             if (newEmail && newEmail !== oldEmail) {
                 let oldData = {};
                 try { const oldDoc = await getDoc(doc(db, "admins", oldEmail)); if (oldDoc.exists()) oldData = oldDoc.data(); } catch(e) {}
@@ -1290,7 +1630,6 @@
                 try { await deleteDoc(doc(db, "removed_admins", newEmail)); } catch(e) {}
             }
 
-            // 2) تغيير كلمة المرور
             if (newPassword) {
                 btn.innerText = 'جاري تغيير كلمة المرور...';
                 await updatePassword(user, newPassword);
@@ -1321,6 +1660,7 @@
         const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
         const password = document.getElementById('newAdminPassword').value;
         const name = document.getElementById('newAdminName').value.trim();
+        const role = document.getElementById('newAdminRole').value;
 
         if (!email) { alert('⚠️ أدخل الإيميل'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('⚠️ الإيميل غير صحيح'); return; }
@@ -1340,15 +1680,17 @@
             await setDoc(doc(db, "admins", email), {
                 email: email,
                 name: name || email,
-                role: 'admin',
+                role: role,
                 addedBy: user.email,
                 createdAt: serverTimestamp()
             });
 
-            alert('✅ تم إنشاء الحساب الإداري بنجاح!\n📧 ' + email + '\n🔑 كلمة المرور: (اللي حددتها)');
+            const roleLabel = role === 'photographer' ? 'مصور صور المنتجات' : (role === 'superAdmin' ? 'Super Admin' : 'إداري كامل');
+            alert('✅ تم إنشاء الحساب بنجاح!\n📧 ' + email + '\n👤 النوع: ' + roleLabel + '\n🔑 كلمة المرور: (اللي حددتها)');
             document.getElementById('newAdminEmail').value = '';
             document.getElementById('newAdminPassword').value = '';
             document.getElementById('newAdminName').value = '';
+            document.getElementById('newAdminRole').value = 'admin';
             loadAdminsList();
         } catch (err) {
             let msg = err.message;
@@ -1365,13 +1707,13 @@
         const isSuper = await isSuperAdminUser(user);
         if (!isSuper) { alert('⛔ هذه الصلاحية للـ Super Admin فقط'); return; }
         if (email === user.email) { alert('⚠️ ما فيك تحذف حسابك الحالي'); return; }
-        if (!confirm(`⚠️ حذف الحساب الإداري ${email}؟\nلن يستطيع الدخول للوحة التحكم بعدها.`)) return;
+        if (!confirm(`⚠️ حذف الحساب ${email}؟\nلن يستطيع الدخول للوحة التحكم بعدها.`)) return;
         try {
             if (LEGACY_ADMIN_EMAILS.includes(email)) {
                 await setDoc(doc(db, "removed_admins", email), { email: email, removedBy: user.email, removedAt: serverTimestamp() });
             }
             try { await deleteDoc(doc(db, "admins", email)); } catch(e) {}
-            alert('✅ تم حذف الحساب الإداري');
+            alert('✅ تم حذف الحساب');
             loadAdminsList();
         } catch (err) { alert('❌ خطأ: ' + err.message); }
     };
@@ -1390,7 +1732,7 @@
     };
 
     window.renameAdminAccount = async function(email, currentName) {
-        const newName = prompt('اكتب الاسم الجديد للإداري:', currentName || '');
+        const newName = prompt('اكتب الاسم الجديد:', currentName || '');
         if (newName === null) return;
         try {
             await setDoc(doc(db, "admins", email), { name: newName.trim() || email }, { merge: true });
@@ -1414,14 +1756,14 @@
             snap.forEach(docSnap => {
                 if (!seen.has(docSnap.id) && !removedSet.has(docSnap.id)) {
                     const d = docSnap.data();
-                    admins.push({ email: docSnap.id, name: d.name || docSnap.id, role: d.role || 'admin', isSuper: d.role === 'superAdmin', legacy: false });
+                    admins.push({ email: docSnap.id, name: d.name || docSnap.id, role: d.role || 'admin', isSuper: d.role === 'superAdmin', isPhotographer: d.role === 'photographer', legacy: false });
                     seen.add(docSnap.id);
                 }
             });
 
             for (const email of LEGACY_ADMIN_EMAILS) {
                 if (!seen.has(email) && !removedSet.has(email)) {
-                    admins.push({ email, name: LEGACY_ADMIN_NAMES[email] || email, role: 'admin', isSuper: false, legacy: true });
+                    admins.push({ email, name: LEGACY_ADMIN_NAMES[email] || email, role: 'admin', isSuper: false, isPhotographer: false, legacy: true });
                     seen.add(email);
                 }
             }
@@ -1439,8 +1781,9 @@
                 div.className = 'driver-item';
                 let badge = '';
                 if (admin.isSuper) badge = '<span class="driver-active-badge" style="background:#ff9800;">👑 Super Admin</span>';
+                else if (admin.isPhotographer) badge = '<span class="driver-active-badge" style="background:#17a2b8;">📷 مصور صور المنتجات</span>';
                 else if (admin.legacy) badge = '<span class="driver-active-badge" style="background:#6c757d;">🛡️ إداري</span>';
-                else badge = '<span class="driver-active-badge" style="background:#17a2b8;">🛡️ Admin</span>';
+                else badge = '<span class="driver-active-badge" style="background:#4a1118;">🛡️ إداري كامل</span>';
 
                 const isSelf = auth.currentUser && admin.email === auth.currentUser.email;
                 let actionsHtml = '';
@@ -1456,7 +1799,7 @@
 
                 div.innerHTML = `
                     <div class="driver-info-block">
-                        <div class="driver-name-display">${admin.isSuper ? '👑' : '🛡️'} ${admin.name || admin.email} ${badge}</div>
+                        <div class="driver-name-display">${admin.isSuper ? '👑' : (admin.isPhotographer ? '📷' : '🛡️')} ${admin.name || admin.email} ${badge}</div>
                         <div class="driver-email-display">📧 ${admin.email}</div>
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">${actionsHtml}</div>
