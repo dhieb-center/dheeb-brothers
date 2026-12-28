@@ -6,7 +6,7 @@
 <title>دليل المنتجات - سنتر الذيب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root { --bg-cream: #f0e8d8; --card-cream: #fcf9f2; --gold: #c9a45c; --text-dark: #2c2c2c; --bg-wine: #3d0c13; }
+:root { --bg-cream: #f0e8d8; --card-cream: #fcf9f2; --gold: #c9a45c; --gold-light: #f1d79a; --text-dark: #2c2c2c; --bg-wine: #3d0c13; }
 html { background-color: var(--bg-cream); }
 body { background-color: var(--bg-cream); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%233d0c13' stroke-width='3' opacity='0.12' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='100,10 120,40 160,30 150,70 180,100 150,130 160,170 120,160 100,190 80,160 40,170 50,130 20,100 50,70 40,30 80,40'/%3E%3Crect x='55' y='55' width='90' height='90'/%3E%3Crect x='55' y='55' width='90' height='90' transform='rotate(45 100 100)'/%3E%3Cpolygon points='100,45 130,60 145,100 130,140 100,155 70,140 55,100 70,60'/%3E%3Cpolygon points='100,70 120,100 100,130 80,100'/%3E%3Cline x1='0' y1='0' x2='200' y2='200'/%3E%3Cline x1='200' y1='0' x2='0' y2='200'/%3E%3Cline x1='100' y1='0' x2='100' y2='200'/%3E%3Cline x1='0' y1='100' x2='200' y2='100'/%3E%3C/g%3E%3C/svg%3E"); background-size: 200px 200px; background-attachment: fixed; font-family: 'Cairo', sans-serif; margin: 0; padding: 15px; padding-bottom: 120px; color: var(--text-dark); min-height: 100vh; box-sizing: border-box; }
 .header { background: linear-gradient(135deg, var(--card-cream) 0%, #f5efdf 100%); color: var(--bg-wine); padding: 15px 20px; border-radius: 12px; text-align: center; border: 1.5px solid var(--gold); border-bottom: 4px solid var(--bg-wine); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(61, 12, 19, 0.15); }
@@ -79,46 +79,272 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .swatch-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; padding: 0; }
 .swatch-btn.selected { border: 3px solid var(--bg-wine); transform: scale(1.12); }
 
-/* ===== 🌟 Rope View - Light Motion ===== */
-#ropesStage { display: none; margin-bottom: 25px; }
-.ropes-wrap { position: relative; padding: 14px 8px 18px; background: radial-gradient(ellipse at 50% 0%, rgba(201,164,92,0.28), rgba(240,232,216,0) 65%); border-radius: 16px; }
-.ropes-beam { position: relative; height: 22px; border-radius: 12px; background: radial-gradient(circle at 10px 50%, rgba(74,17,24,0.95) 0 2px, transparent 3px) 0 0 / 30px 100% repeat-x, repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 2px, transparent 2px 14px), linear-gradient(180deg, #f7e3ae 0%, #d4b06a 26%, #8a6428 62%, #4a1118 100%); border: 2px solid #f1d79a; box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -5px 10px rgba(0,0,0,0.4); z-index: 4; }
-.ropes-beam::before, .ropes-beam::after { content: ''; position: absolute; top: 50%; width: 18px; height: 32px; transform: translateY(-50%); border-radius: 6px; background: linear-gradient(135deg, #f7e3ae, #c9a45c 40%, #6b1a24 100%); border: 2px solid #3d0c13; box-shadow: 0 5px 12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4); }
-.ropes-beam::before { right: -8px; } .ropes-beam::after { left: -8px; }
-.ropes-beam-plaque { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #4a1118, #7a1b26); color: #f3d99a; border: 1.5px solid #c9a45c; border-radius: 30px; padding: 3px 14px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 11px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.55); z-index: 8; }
-.ropes-scroller { display: flex; gap: 10px; overflow-x: auto; padding: 20px 4px 12px; scrollbar-width: thin; scrollbar-color: #c9a45c rgba(74,17,24,0.35); }
-.ropes-scroller::-webkit-scrollbar { height: 6px; } .ropes-scroller::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#c9a45c,#f1d79a); border-radius: 10px; }
+/* ================= 🌟 ROPE 3D LUXURY VIEW ================= */
+#ropesStage { display: none; margin-bottom: 16px; }
 
-.rope-group-col { flex: 0 0 148px; width: 148px; display: flex; flex-direction: column; align-items: center; position: relative; }
-.rope-hang { position: relative; width: 100%; transform-origin: 50% 0%; animation: ropeSwing 7.5s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
-@keyframes ropeSwing { 0%, 100% { transform: rotate(-0.9deg); } 50% { transform: rotate(0.9deg); } }
-.rope-hang::before { content: ''; position: absolute; top: -20px; bottom: 0; left: 50%; transform: translateX(-50%); width: 8px; border-radius: 6px; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.26) 0 2px, transparent 2px 7px), repeating-linear-gradient(135deg, #b8914b 0 4px, #6b4a1d 4px 8px); box-shadow: 0 0 8px rgba(0,0,0,0.55), inset 1.5px 0 1.5px rgba(255,255,255,0.25), inset -1.5px 0 2px rgba(0,0,0,0.45); z-index: 0; }
-.rope-hang::after { content: ''; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; border: 3.5px solid #c9a45c; background: radial-gradient(circle at 35% 30%, #fff3c4, #c9a45c 55%, #6b1a24 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.55); z-index: 3; }
-.rope-label { position: relative; z-index: 3; background: linear-gradient(135deg, #fcf9f2, #ead8ad); color: #4a1118; border: 1.5px solid #c9a45c; border-radius: 12px; padding: 4px 8px; font-weight: 900; font-size: 10px; text-align: center; margin: 0 0 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.85); max-width: 100%; line-height: 1.3; word-break: break-word; }
-.rope-label small { display: block; font-size: 8px; color: #7a1b26; font-weight: 700; }
-.rope-tassel { width: 14px; height: 20px; margin-top: 6px; background: repeating-linear-gradient(180deg, #f1d79a 0 2px, #8a6428 2px 4px); border-radius: 0 0 6px 6px; box-shadow: 0 3px 6px rgba(0,0,0,0.5); clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 70% 78%, 55% 100%, 40% 78%, 25% 100%, 10% 78%, 0 100%); z-index: 2; position: relative; }
+.ropes-beam-wrap {
+    position: relative;
+    margin-top: -2px;
+    perspective: 1200px;
+}
+.ropes-beam {
+    position: relative;
+    height: 26px;
+    border-radius: 0 0 16px 16px;
+    background:
+        radial-gradient(circle at 12px 50%, rgba(74,17,24,0.95) 0 2.4px, transparent 3.4px) 0 0 / 36px 100% repeat-x,
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.24) 0 2px, transparent 2px 15px),
+        linear-gradient(180deg, #fff3c4 0%, #e8c47e 18%, #c9a45c 42%, #8a6428 72%, #4a1118 100%);
+    border: 2px solid var(--gold-light);
+    border-top: none;
+    box-shadow:
+        0 12px 26px rgba(0,0,0,0.6),
+        0 4px 10px rgba(0,0,0,0.4),
+        inset 0 3px 3px rgba(255,255,255,0.5),
+        inset 0 -7px 14px rgba(0,0,0,0.45);
+    z-index: 6;
+    transform: rotateX(6deg);
+    transform-origin: 50% 0%;
+}
+.ropes-beam::before, .ropes-beam::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 18px;
+    background: linear-gradient(135deg, #fff3c4, #c9a45c 40%, #6b1a24 100%);
+    border: 2px solid var(--bg-wine);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.55), inset 0 2px 2px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.45);
+}
+.ropes-beam::before { right: -9px; border-radius: 0 0 10px 10px; }
+.ropes-beam::after { left: -9px; border-radius: 0 0 10px 10px; }
+.ropes-beam-plaque {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, var(--bg-wine), #7a1b26);
+    color: var(--gold-light); border: 1.5px solid var(--gold); border-radius: 30px;
+    padding: 3px 14px; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 10px;
+    white-space: nowrap;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.25);
+    z-index: 8; letter-spacing: 0.3px;
+}
 
-.ropes-products-area { position: relative; margin-top: 10px; padding-top: 10px; }
-.ropes-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-@media (min-width: 768px) { .ropes-products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
-@media (min-width: 1024px) { .ropes-products-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
-.hanging-prod { position: relative; padding-top: 14px; }
-.hanging-prod::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 2px; height: 14px; background: repeating-linear-gradient(180deg, #b8914b 0 2px, #6b4a1d 2px 4px); border-radius: 2px; }
-.hanging-prod::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid #f1d79a; background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.5); z-index: 1; }
-.hanging-prod .product-card { background: linear-gradient(160deg, #fffdf8 0%, #f7eed8 100%); border: 1.5px solid #c9a45c; border-top: 3px solid #4a1118; border-radius: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.25), 0 0 0 2px rgba(201,164,92,0.18); position: relative; z-index: 2; }
+.ropes-scroller {
+    display: flex; gap: 10px;
+    overflow-x: auto;
+    padding: 18px 8px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) rgba(74,17,24,0.35);
+    perspective: 900px;
+    perspective-origin: 50% 0%;
+}
+.ropes-scroller::-webkit-scrollbar { height: 6px; }
+.ropes-scroller::-webkit-scrollbar-track { background: rgba(74,17,24,0.28); border-radius: 10px; }
+.ropes-scroller::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 10px; }
 
-/* ===== 🪄 Flying Product with rope ===== */
-.flying-product { position: fixed; z-index: 99999; pointer-events: none; display: flex; flex-direction: column; align-items: center; transition: transform 1.15s cubic-bezier(0.34, 1.08, 0.45, 1), opacity 0.45s ease 0.75s; will-change: transform, opacity; }
-.flying-product .fp-img-wrap { width: 52px; height: 52px; background: #fff; border-radius: 10px; border: 2px solid var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.35); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.rope-group-col {
+    flex: 0 0 150px; width: 150px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.rope-hang {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% 0%;
+    animation: ropeSwing 7s ease-in-out infinite;
+    display: flex; flex-direction: column; align-items: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+@keyframes ropeSwing {
+    0%, 100% { transform: rotateZ(-1deg) rotateX(4deg) rotateY(-2deg); }
+    50% { transform: rotateZ(1deg) rotateX(-2deg) rotateY(2deg); }
+}
+
+/* الحبل الذهبي ثلاثي الأبعاد */
+.rope-hang::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(-2px);
+    width: 10px;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.3) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(135deg, #d4b06a 0 4px, #6b4a1d 4px 8px);
+    box-shadow:
+        0 0 10px rgba(0,0,0,0.6),
+        inset 2px 0 2px rgba(255,255,255,0.35),
+        inset -2px 0 3px rgba(0,0,0,0.5),
+        2px 0 4px rgba(0,0,0,0.25);
+    z-index: 0;
+}
+
+/* حلقة التثبيت بالعارضة */
+.rope-hang::after {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(4px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    background: radial-gradient(circle at 35% 30%, #fff8dc, var(--gold) 55%, #6b1a24 100%);
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.6),
+        inset 0 2px 3px rgba(255,255,255,0.7),
+        inset 0 -2px 4px rgba(0,0,0,0.45);
+    z-index: 4;
+}
+
+.rope-label {
+    position: relative; z-index: 3;
+    background: linear-gradient(145deg, #fffdf6 0%, #f7eed8 45%, #ead8ad 100%);
+    color: var(--bg-wine);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-weight: 900; font-size: 10px; text-align: center;
+    margin: 0 0 6px;
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.45),
+        inset 0 1px 2px rgba(255,255,255,0.9),
+        inset 0 -2px 4px rgba(0,0,0,0.08);
+    max-width: 100%; line-height: 1.3; word-break: break-word;
+    transform: translateZ(8px) rotateX(-4deg);
+    transform-style: preserve-3d;
+}
+.rope-label small { display: block; font-size: 8px; color: #7a1b26; font-weight: 700; margin-top: 1px; }
+
+.rope-tassel {
+    width: 16px; height: 22px; margin-top: 4px;
+    background: repeating-linear-gradient(180deg, var(--gold-light) 0 2px, #8a6428 2px 4px);
+    border-radius: 0 0 7px 7px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.55), inset 2px 0 2px rgba(255,255,255,0.3), inset -2px 0 2px rgba(0,0,0,0.4);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 70% 78%, 55% 100%, 40% 78%, 25% 100%, 10% 78%, 0 100%);
+    z-index: 2; position: relative;
+    transform: translateZ(6px);
+}
+
+/* شبكة المنتجات الثابتة تحت، وكل منتج مربوط بحبل صغير */
+.products-grid.ropes-mode {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+@media (min-width: 768px) { .products-grid.ropes-mode { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+@media (min-width: 1024px) { .products-grid.ropes-mode { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+
+.hanging-prod {
+    position: relative;
+    padding-top: 16px;
+    perspective: 500px;
+}
+/* حبل صغير يربط المنتج من فوق */
+.hanging-prod::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 16px;
+    background: repeating-linear-gradient(180deg, #d4b06a 0 2px, #6b4a1d 2px 4px);
+    border-radius: 2px;
+    z-index: 0;
+    transition: opacity 0.3s ease;
+}
+/* حلقة ذهبية فوق المنتج */
+.hanging-prod::after {
+    content: '';
+    position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 3px solid var(--gold-light);
+    background: radial-gradient(circle at 35% 30%, #fff, var(--gold) 60%, var(--bg-wine) 100%);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.6);
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+.hanging-prod.lifted::before,
+.hanging-prod.lifted::after { opacity: 0; }
+
+/* البطاقة بشكل 3D فخم */
+.hanging-prod .product-card {
+    background: linear-gradient(160deg, #fffdf8 0%, #f7eed8 60%, #ead8ad 100%);
+    border: 1.5px solid var(--gold);
+    border-top: 3px solid var(--bg-wine);
+    border-radius: 12px;
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.35),
+        0 2px 0 rgba(255,255,255,0.65) inset,
+        0 0 0 2px rgba(201,164,92,0.25),
+        inset 0 -4px 8px rgba(0,0,0,0.08);
+    position: relative; z-index: 2;
+    transform: translateZ(0) rotateX(0deg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transform-style: preserve-3d;
+}
+.hanging-prod:hover .product-card {
+    transform: translateZ(10px) rotateX(-3deg) scale(1.02);
+    box-shadow:
+        0 16px 30px rgba(0,0,0,0.45),
+        0 2px 0 rgba(255,255,255,0.65) inset,
+        0 0 0 2px rgba(201,164,92,0.45);
+}
+
+/* حركة السحب للأعلى عند الإضافة */
+.hanging-prod.pull-up {
+    animation: pullUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes pullUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    55% { transform: translateY(-18px) scale(0.97); opacity: 0.9; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* المنتج الطائر وهو معلق بالحبل */
+.flying-product {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 1.1s cubic-bezier(0.34, 1.05, 0.45, 1), opacity 0.4s ease 0.75s;
+    will-change: transform, opacity;
+}
+.flying-product .fp-img-wrap {
+    width: 52px; height: 52px;
+    background: #fff;
+    border-radius: 10px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.8);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
 .flying-product .fp-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
-.flying-product .fp-rope { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: 3px; height: 70px; background: repeating-linear-gradient(180deg, #b8914b 0 3px, #6b4a1d 3px 6px); border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,0.4); }
-.flying-product .fp-rope::before { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid #f1d79a; background: radial-gradient(circle at 35% 30%, #fff, #c9a45c 60%, #4a1118 100%); }
+.flying-product .fp-rope {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 55px;
+    background: repeating-linear-gradient(180deg, #d4b06a 0 3px, #6b4a1d 3px 6px);
+    border-radius: 2px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.45);
+}
+.flying-product .fp-rope::before {
+    content: '';
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid var(--gold-light);
+    background: radial-gradient(circle at 35% 30%, #fff, var(--gold) 60%, var(--bg-wine) 100%);
+}
 
 @media (max-width: 600px) {
-    .rope-group-col { flex: 0 0 130px; width: 130px; }
+    .rope-group-col { flex: 0 0 132px; width: 132px; }
     .rope-label { font-size: 9px; padding: 3px 6px; }
     .rope-label small { font-size: 7.5px; }
-    .ropes-beam-plaque { font-size: 10px; padding: 2px 10px; }
+    .ropes-beam-plaque { font-size: 9.5px; padding: 2px 9px; }
     .ropes-scroller { gap: 8px; }
 }
 </style>
@@ -134,8 +360,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     <div class="company-categories-bar" id="companyCategoriesBar"></div>
     <div class="sub-categories-bar" id="subCategoriesBar"></div>
     <div id="loading" class="loading">جاري تحميل المنتجات... ⏳</div>
-    <div class="products-grid" id="productsGrid"></div>
     <div id="ropesStage"></div>
+    <div class="products-grid" id="productsGrid"></div>
 
     <div class="load-more-container hidden" id="loadMoreContainer">
         <button class="load-more-btn" onclick="loadMoreProducts()">عرض المزيد ↓</button>
@@ -428,7 +654,9 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 
         function showGridView() {
             const grid = document.getElementById('productsGrid'); const stage = document.getElementById('ropesStage');
-            if (stage) stage.style.display = 'none'; grid.style.display = ''; grid.innerHTML = ''; currentIndex = 0; renderNextBatch();
+            if (stage) stage.style.display = 'none';
+            grid.classList.remove('ropes-mode');
+            grid.style.display = ''; grid.innerHTML = ''; currentIndex = 0; renderNextBatch();
         }
 
         function getCompanyOrder(mainName, companyName) { const main = findMain(mainName); if (!main) return 9999; if (!companyName) return 9998; const idx = (main.companies || []).findIndex(c => c.name === companyName); return idx === -1 ? 9999 : idx; }
@@ -444,24 +672,42 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         }
 
         function renderRopesView() {
-            const stage = document.getElementById('ropesStage'); const grid = document.getElementById('productsGrid');
-            grid.style.display = 'none'; document.getElementById('loadMoreContainer').classList.add('hidden'); stage.style.display = 'block';
+            const stage = document.getElementById('ropesStage');
+            const grid = document.getElementById('productsGrid');
             const mainDisplay = getCategoryDisplayName('main', currentMainCategory);
             const groups = buildRopeGroups(displayedProducts);
-            if (!groups.length) { stage.innerHTML = `<div class="ropes-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay}</div></div><div style="padding:18px 0;"><div class="empty-message">لا توجد منتجات في هذا التصنيف حالياً.</div></div></div>`; return; }
 
-            let html = `<div class="ropes-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay} • ${displayedProducts.length} منتج</div></div><div class="ropes-scroller">`;
+            stage.style.display = 'block';
+            grid.style.display = 'none';
+            grid.classList.add('ropes-mode');
+            document.getElementById('loadMoreContainer').classList.add('hidden');
+
+            if (!groups.length) {
+                stage.innerHTML = `<div class="ropes-beam-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay}</div></div><div style="padding:18px 0;"><div class="empty-message">لا توجد منتجات في هذا التصنيف حالياً.</div></div></div>`;
+                return;
+            }
+
+            let html = `<div class="ropes-beam-wrap"><div class="ropes-beam"><div class="ropes-beam-plaque">⚓ ${mainDisplay} • ${displayedProducts.length} منتج</div></div><div class="ropes-scroller">`;
             groups.forEach((g, idx) => {
-                const companyDisp = g.company || ''; const typeDisp = g.type || 'عام';
+                const companyDisp = g.company || '';
+                const typeDisp = g.type || 'عام';
                 const label = companyDisp ? `${companyDisp}<small>${typeDisp}</small>` : `<small>${typeDisp}</small>`;
-                const dur = (6.5 + (idx % 5) * 0.6).toFixed(2) + 's'; const delay = (-(idx * 0.6)).toFixed(2) + 's';
+                const dur = (6.5 + (idx % 5) * 0.6).toFixed(2) + 's';
+                const delay = (-(idx * 0.6)).toFixed(2) + 's';
                 html += `<div class="rope-group-col"><div class="rope-hang" style="animation-duration:${dur};animation-delay:${delay};"><div class="rope-label">${label}</div><div class="rope-tassel"></div></div></div>`;
             });
-            html += `</div><div class="ropes-products-area"><div class="ropes-products-grid" id="ropesProductsGrid"></div></div></div>`;
+            html += `</div></div>`;
             stage.innerHTML = html;
 
-            const prodGrid = document.getElementById('ropesProductsGrid');
-            displayedProducts.forEach(product => { const wrap = document.createElement('div'); wrap.className = 'hanging-prod'; wrap.appendChild(createProductCard(product)); prodGrid.appendChild(wrap); });
+            grid.innerHTML = '';
+            displayedProducts.forEach(product => {
+                const wrap = document.createElement('div');
+                wrap.className = 'hanging-prod';
+                wrap.dataset.productName = product.name;
+                wrap.appendChild(createProductCard(product));
+                grid.appendChild(wrap);
+            });
+            grid.style.display = 'grid';
         }
 
         function updateCartCount() { const t = cart.reduce((s, i) => s + Number(i.quantity || 0), 0); document.getElementById('cartCount').innerText = t; }
@@ -488,12 +734,25 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             if (idx !== -1) { cart[idx].quantity += quantity; if (enteredAmountSYP) cart[idx].enteredAmountSYP = (cart[idx].enteredAmountSYP||0) + enteredAmountSYP; }
             else cart.push({ name: product.name, displayName: product.displayName || product.name, unit: selectedUnit, quantity, priceUSD, priceSYP, image: toStableImageUrl(product.imageUrl) || product.imageUrl, flavor: flavorName, flavorColor, enteredAmountSYP });
             localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartCount(); flyProductOnRope(btnElement, product.imageUrl);
+            updateCartCount();
+            flyProductOnRope(btnElement, product.imageUrl, product.name);
             btnElement.classList.add('btn-added'); const orig = btnElement.innerText; btnElement.innerText = "تمت الإضافة ✓";
             setTimeout(() => { btnElement.classList.remove('btn-added'); btnElement.innerText = orig; }, 2000);
         };
 
-        function flyProductOnRope(startElement, imageUrl) {
+        function flyProductOnRope(startElement, imageUrl, productName) {
+            let wrap = null;
+            if (productName) {
+                try { wrap = document.querySelector(`.hanging-prod[data-product-name="${CSS.escape(productName)}"]`); } catch(e) {}
+            }
+
+            // المنتج الأصلي يرتفع لفوق بهدوء (كأنه انسحب بالحبل) ثم يرجع
+            if (wrap) {
+                wrap.classList.add('lifted');
+                wrap.classList.add('pull-up');
+                setTimeout(() => wrap.classList.remove('pull-up'), 600);
+            }
+
             const cartIcon = document.getElementById('floatingCart');
             const s = startElement.getBoundingClientRect(), e = cartIcon.getBoundingClientRect();
             const flyer = document.createElement('div');
@@ -506,20 +765,27 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             flyer.style.left = startX + 'px';
             flyer.style.top = startY + 'px';
             document.body.appendChild(flyer);
-            const dx = (e.left + e.width/2 - fw/2) - startX;
-            const dy = (e.top + e.height/2 - fh/2) - startY;
-            const arc = -Math.min(120, Math.abs(dx) * 0.35 + Math.abs(dy) * 0.15);
+
+            // مرحلة 1: يرتفع لفوق (الحبل يشدّه للأعلى)
+            const liftY = -Math.min(170, Math.max(70, startY * 0.45));
             requestAnimationFrame(() => {
-                flyer.style.transform = `translate(${dx * 0.45}px, ${dy * 0.45 + arc}px) rotate(-12deg) scale(1.05)`;
+                flyer.style.transform = `translate(0px, ${liftY}px) scale(1.06) rotate(-3deg)`;
             });
+
+            // مرحلة 2: يطير نحو السلة
             setTimeout(() => {
-                flyer.style.transform = `translate(${dx}px, ${dy}px) rotate(8deg) scale(0.55)`;
-                flyer.style.opacity = '0.6';
-            }, 480);
+                const dx = (e.left + e.width/2 - fw/2) - startX;
+                const dy = (e.top + e.height/2 - fh/2) - startY;
+                flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.55) rotate(8deg)`;
+                flyer.style.opacity = '0.7';
+            }, 520);
+
+            // مرحلة 3: ينحط بالسلة
             setTimeout(() => {
                 flyer.remove();
-                cartIcon.style.transform = 'scale(1.18)';
-                setTimeout(() => cartIcon.style.transform = 'scale(1)', 350);
+                cartIcon.style.transform = 'scale(1.22)';
+                setTimeout(() => cartIcon.style.transform = 'scale(1)', 320);
+                if (wrap) setTimeout(() => wrap.classList.remove('lifted'), 350);
             }, 1350);
         }
 
