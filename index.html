@@ -441,7 +441,6 @@
             .luxury-contact-menu { width: 290px; left: -10px; }
         }
 
-        /* ✅ نافذة اختيار نوع الدخول (أدمن / دليفري) */
         #loginChoiceModal {
             display: none;
             position: fixed;
@@ -538,7 +537,6 @@
 </head>
 <body>
 
-    <!-- ✅✅✅ إصلاح وحماية الصور القديمة والجديدة تلقائياً ✅✅✅ -->
     <script>
     (function () {
         var FALLBACK = 'https://i.ibb.co/S44qNbT8/1000119201.png';
@@ -690,7 +688,6 @@
         <a href="#" onclick="logout()">(خروج)</a>
     </div>
 
-    <!-- ✅ زر دخول الإدارة (يفتح نافذة الاختيار) -->
     <a href="#" id="adminBtn" class="btn-admin" onclick="openLoginChoice(event)">دخول الإدارة</a>
 
     <div class="hero-section">
@@ -782,7 +779,6 @@
         </div>
     </div>
 
-    <!-- ✅ نافذة اختيار نوع الدخول (أدمن / دليفري) -->
     <div id="loginChoiceModal" onclick="closeLoginChoice(event)">
         <div class="login-choice-card" onclick="event.stopPropagation()">
             <div class="login-choice-title">🔐 اختر نوع الدخول</div>
@@ -1276,5 +1272,6 @@
         }
     </script>
     <script src="sounds.js"></script>
+    <script src="entertainment.js"></script>
 </body>
 </html>
