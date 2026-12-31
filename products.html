@@ -78,11 +78,11 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 .swatch-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; padding: 0; }
 .swatch-btn.selected { border: 3px solid var(--bg-wine); transform: scale(1.12); }
 
-/* ================= 🐝 COMPANY HONEYCOMB ================= */
+/* ================= 🐝 COMPANY HONEYCOMB (SMARTWATCH VIEW) ================= */
 .company-wheel-container {
     display: none;
     margin-bottom: 15px;
-    padding: 12px 8px 8px;
+    padding: 10px 8px 10px;
     background: linear-gradient(135deg, var(--card-cream) 0%, #f5efdf 100%);
     border: 2px solid var(--gold);
     border-radius: 15px;
@@ -101,41 +101,52 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     letter-spacing: 0.5px;
 }
 
-.honeycomb-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10px 0 16px;
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gold) rgba(74,17,24,0.2);
+.honeycomb-viewport {
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(201,164,92,0.18), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(201,164,92,0.14), transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(255,253,248,0.5), transparent 70%),
+        linear-gradient(145deg, rgba(61,12,19,0.10), rgba(61,12,19,0.04));
+    border: 2.5px solid var(--gold);
+    box-shadow:
+        inset 0 4px 14px rgba(61,12,19,0.20),
+        inset 0 -4px 14px rgba(201,164,92,0.15),
+        0 4px 14px rgba(61,12,19,0.28);
+    touch-action: none;
     cursor: grab;
     user-select: none;
-    -webkit-overflow-scrolling: touch;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: contain;
 }
-.honeycomb-wrap:active { cursor: grabbing; }
-.honeycomb-wrap::-webkit-scrollbar { height: 6px; }
-.honeycomb-wrap::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 10px; }
+.honeycomb-viewport:active { cursor: grabbing; }
 
-.honeycomb-row {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin-bottom: -26px;
-    flex-shrink: 0;
+.honeycomb-viewport::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 11px;
+    border: 1.5px dashed rgba(201,164,92,0.45);
+    pointer-events: none;
+    z-index: 25;
 }
-.honeycomb-row:last-child { margin-bottom: 0; }
-.honeycomb-row.even-row { transform: translateX(47px); }
+
+.honeycomb-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
 
 .hex-cell {
-    position: relative;
-    width: 90px;
-    height: 104px;
+    position: absolute;
     cursor: pointer;
-    flex-shrink: 0;
     transition: transform 0.25s ease;
-    filter: drop-shadow(0 3px 6px rgba(61, 12, 19, 0.3));
+    filter: drop-shadow(0 3px 6px rgba(61, 12, 19, 0.35));
 }
 .hex-cell:hover { transform: scale(1.05); z-index: 5; }
 .hex-cell.active { transform: scale(1.08); z-index: 6; }
@@ -163,10 +174,48 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     padding: 10px 6px 28px;
     box-sizing: border-box;
     transition: background 0.3s ease;
+    overflow: hidden;
 }
 .hex-cell.active .hex-cell-fill {
     background: linear-gradient(145deg, var(--bg-wine), #7a1b26);
 }
+
+/* 🖼️ خلية بصورة شركة */
+.hex-cell-fill.has-image {
+    padding: 0;
+}
+.hex-cell-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 1;
+}
+.hex-cell-name-overlay {
+    position: absolute;
+    bottom: 10%;
+    left: 8%;
+    right: 8%;
+    background: linear-gradient(180deg, rgba(61,12,19,0.94), rgba(61,12,19,0.80));
+    color: var(--gold-light);
+    font-family: 'Cairo', sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 6px;
+    text-align: center;
+    z-index: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 1px solid rgba(201,164,92,0.6);
+    line-height: 1.2;
+    transition: bottom 0.25s ease;
+}
+.admin-visible .hex-cell.active .hex-cell-name-overlay { bottom: 30%; }
 
 .hex-cell-name {
     font-family: 'Cairo', sans-serif;
@@ -183,6 +232,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     -webkit-box-orient: vertical;
     word-break: break-word;
     transition: color 0.3s ease;
+    pointer-events: none;
 }
 .hex-cell.active .hex-cell-name { color: var(--gold-light); }
 
@@ -195,6 +245,25 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     font-weight: 900;
     margin-top: 3px;
     border: 1px solid var(--bg-wine);
+    pointer-events: none;
+    z-index: 3;
+}
+.hex-cell-badge.badge-top {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+    font-size: 8px;
+    background: var(--gold);
+    color: var(--bg-wine);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 900;
+    border: 1px solid var(--bg-wine);
+    pointer-events: none;
+    z-index: 4;
+    white-space: nowrap;
 }
 .hex-cell.active .hex-cell-badge {
     background: var(--gold-light);
@@ -203,21 +272,24 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
 
 .hex-cell-tools {
     position: absolute;
-    bottom: 6px;
+    bottom: 4px;
     left: 50%;
     transform: translateX(-50%);
     display: none;
-    gap: 3px;
-    z-index: 15;
+    gap: 2px;
+    z-index: 25;
+    justify-content: center;
+    align-items: center;
 }
 .hex-cell.active .hex-cell-tools { display: flex; }
+.admin-visible .hex-cell:hover .hex-cell-tools { display: flex; }
 
 .hex-cell-tools .wt-btn {
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     border: none;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 900;
     cursor: pointer;
     display: flex;
@@ -225,32 +297,42 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
     justify-content: center;
     padding: 0;
     box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    flex-shrink: 0;
+    line-height: 1;
 }
 .hex-cell-tools .wt-btn.kw { background: rgba(255,152,0,0.85); color: #3d0c13; }
+.hex-cell-tools .wt-btn.im { background: rgba(66,133,244,0.85); color: #fff; }
 .hex-cell-tools .wt-btn.ed { background: rgba(201,164,92,0.9); color: var(--bg-wine); }
 .hex-cell-tools .wt-btn.dl { background: #f8d7da; color: #a00000; }
+.hex-cell-tools .wt-btn:disabled { opacity: 0.6; cursor: wait; }
 
-.hex-cell.add-cell .hex-cell-fill {
-    background: rgba(255,255,255,0.55);
-}
-.hex-cell.add-cell .hex-cell-name {
-    font-size: 26px;
+.hex-cell.add-cell .hex-cell-fill { background: rgba(255,255,255,0.55); }
+.hex-cell.add-cell .hex-cell-name { font-size: 26px; color: var(--bg-wine); line-height: 1; font-weight: 900; }
+.hex-cell.add-cell .hex-cell-shape { background: linear-gradient(135deg, var(--gold), #8a6428); opacity: 0.55; }
+
+.honeycomb-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 700;
     color: var(--bg-wine);
-    line-height: 1;
-    font-weight: 900;
-}
-.hex-cell.add-cell .hex-cell-shape {
-    background: linear-gradient(135deg, var(--gold), #8a6428);
-    opacity: 0.55;
+    background: rgba(255,253,248,0.85);
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0.85;
 }
 
 @media (max-width: 420px) {
-    .hex-cell { width: 78px; height: 90px; }
-    .honeycomb-row { margin-bottom: -22px; }
-    .honeycomb-row.even-row { transform: translateX(41px); }
     .hex-cell-name { font-size: 10px; }
     .hex-cell-fill { padding: 8px 4px 22px; }
-    .hex-cell-tools .wt-btn { width: 16px; height: 16px; font-size: 8px; }
+    .hex-cell-tools .wt-btn { width: 13px; height: 13px; font-size: 7px; }
+    .honeycomb-hint { font-size: 8px; }
+    .hex-cell-name-overlay { font-size: 8px; }
 }
 
 /* ================= ⭕ MAIN CATEGORY CIRCLES ================= */
@@ -667,7 +749,37 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             input.click();
         }
 
-        // ================= 🐝 COMPANY HONEYCOMB =================
+        // 🖼️ تغيير صورة شركة
+        async function changeCompanyImage(mainName, compName) {
+            if (!isAdminUser) return;
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    const cell = document.querySelector(`.hex-cell[data-company="${CSS.escape(compName)}"]`);
+                    const btn = cell ? cell.querySelector('.wt-btn.im') : null;
+                    if (btn) { btn.textContent = '⏳'; btn.disabled = true; }
+                    const url = await uploadToGitHub(file, () => { if (btn) btn.textContent = '⏳'; });
+                    const comp = findCompany(mainName, compName);
+                    if (comp) {
+                        comp.image = toStableImageUrl(url) || url;
+                        await saveCategoryTree();
+                        renderCompanyWheel();
+                    }
+                } catch (err) {
+                    alert('❌ فشل رفع الصورة: ' + (err.message || err));
+                    renderCompanyWheel();
+                }
+            };
+            input.click();
+        }
+
+        // ================= 🐝 COMPANY HONEYCOMB (SMARTWATCH VIEW) =================
+        let hcAbortController = null;
+
         function renderCompanyWheel() {
             const container = document.getElementById('companyWheelContainer');
             const wheel = document.getElementById('companyWheel');
@@ -679,37 +791,118 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             container.classList.add('visible');
             wheel.innerHTML = '';
 
-            // بناء العناصر
+            if (hcAbortController) hcAbortController.abort();
+            hcAbortController = new AbortController();
+            const sig = hcAbortController.signal;
+
             const items = [];
             items.push({ type: 'all', name: 'الكل' });
             const companies = [...(main.companies || [])].sort((a,b) => (a.order||0)-(b.order||0));
             companies.forEach(c => items.push({ type: 'company', name: c.name, comp: c }));
             if (isAdminUser) items.push({ type: 'add', name: '__add__' });
 
-            // عدد الأعمدة حسب العرض
-            const perRow = window.innerWidth < 380 ? 2 : 3;
+            const isSmall = window.innerWidth < 420;
+            const cellW = isSmall ? 78 : 90;
+            const cellH = isSmall ? 90 : 104;
+            const spacingY = isSmall ? 68 : 78;
+            const spacingX = cellW + 4;
+            const evenOffset = spacingX / 2;
+            const cols = 4;
 
-            // تقسيم لصفوف
-            const rows = [];
-            for (let i = 0; i < items.length; i += perRow) rows.push(items.slice(i, i + perRow));
+            const rows = Math.ceil(items.length / cols);
+            const canvasW = (cols - 1) * spacingX + evenOffset + cellW;
+            const canvasH = (rows - 1) * spacingY + cellH;
 
-            const honeycomb = document.createElement('div');
-            honeycomb.className = 'honeycomb-wrap';
+            const vpSize = Math.min(340, window.innerWidth - 40);
 
-            rows.forEach((rowItems, rowIdx) => {
-                const row = document.createElement('div');
-                row.className = 'honeycomb-row' + (rowIdx % 2 === 1 ? ' even-row' : '');
-                rowItems.forEach(item => row.appendChild(createHexCell(item, main)));
-                honeycomb.appendChild(row);
+            const viewport = document.createElement('div');
+            viewport.className = 'honeycomb-viewport';
+            viewport.style.width = vpSize + 'px';
+            viewport.style.height = vpSize + 'px';
+
+            const canvas = document.createElement('div');
+            canvas.className = 'honeycomb-canvas';
+            canvas.style.width = canvasW + 'px';
+            canvas.style.height = canvasH + 'px';
+
+            items.forEach((item, idx) => {
+                const row = Math.floor(idx / cols);
+                const col = idx % cols;
+                const x = col * spacingX + (row % 2) * evenOffset;
+                const y = row * spacingY;
+
+                const cell = createHexCell(item, main);
+                cell.style.left = x + 'px';
+                cell.style.top = y + 'px';
+                cell.style.width = cellW + 'px';
+                cell.style.height = cellH + 'px';
+                canvas.appendChild(cell);
             });
 
-            wheel.appendChild(honeycomb);
+            viewport.appendChild(canvas);
 
-            // تمرير الخلية النشطة للوسط
-            setTimeout(() => {
-                const active = honeycomb.querySelector('.hex-cell.active');
-                if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-            }, 100);
+            if (canvasW > vpSize || canvasH > vpSize) {
+                const hint = document.createElement('div');
+                hint.className = 'honeycomb-hint';
+                hint.textContent = '↔️ اسحب للتنقل';
+                viewport.appendChild(hint);
+            }
+
+            wheel.appendChild(viewport);
+
+            let panX = 0, panY = 0;
+
+            function clampAndApply() {
+                if (canvasW <= vpSize) panX = (vpSize - canvasW) / 2;
+                else panX = Math.max(vpSize - canvasW, Math.min(0, panX));
+                if (canvasH <= vpSize) panY = (vpSize - canvasH) / 2;
+                else panY = Math.max(vpSize - canvasH, Math.min(0, panY));
+                canvas.style.transform = `translate(${panX}px, ${panY}px)`;
+            }
+
+            const activeCell = canvas.querySelector('.hex-cell.active');
+            if (activeCell) {
+                const ax = parseFloat(activeCell.style.left) + cellW / 2;
+                const ay = parseFloat(activeCell.style.top) + cellH / 2;
+                panX = vpSize / 2 - ax;
+                panY = vpSize / 2 - ay;
+            }
+            clampAndApply();
+
+            let isDown = false, moved = false;
+            let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+            let isTouch = false;
+
+            viewport.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                isDown = true; moved = false;
+                isTouch = (e.pointerType === 'touch');
+                startX = e.clientX; startY = e.clientY;
+                startPanX = panX; startPanY = panY;
+            }, { signal: sig });
+
+            window.addEventListener('pointermove', e => {
+                if (!isDown) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                const threshold = isTouch ? 10 : 5;
+                if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) moved = true;
+                if (!moved) return;
+                panX = startPanX + dx;
+                panY = startPanY + dy;
+                clampAndApply();
+            }, { signal: sig });
+
+            window.addEventListener('pointerup', () => { isDown = false; }, { signal: sig });
+            window.addEventListener('pointercancel', () => { isDown = false; }, { signal: sig });
+
+            viewport.addEventListener('click', e => {
+                if (moved) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+                moved = false;
+            }, { capture: true, signal: sig });
         }
 
         function createHexCell(item, main) {
@@ -732,21 +925,36 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 cell.dataset.company = c.name;
 
                 const kws = getCompanyKeywords(c);
-                cell.innerHTML = `
-                    <div class="hex-cell-shape"></div>
-                    <div class="hex-cell-fill">
-                        <div class="hex-cell-name">${c.name}</div>
-                        ${kws.length ? `<div class="hex-cell-badge">🔑 ${kws.length}</div>` : ''}
-                    </div>
-                `;
+                const hasImage = !!c.image;
+
+                if (hasImage) {
+                    const imgSrc = toStableImageUrl(c.image) || c.image;
+                    cell.innerHTML = `
+                        <div class="hex-cell-shape"></div>
+                        <div class="hex-cell-fill has-image">
+                            <img class="hex-cell-img" src="${imgSrc}" alt="${c.name}">
+                            <div class="hex-cell-name-overlay">${c.name}</div>
+                            ${isAdminUser && kws.length ? `<div class="hex-cell-badge badge-top">🔑 ${kws.length}</div>` : ''}
+                        </div>
+                    `;
+                } else {
+                    cell.innerHTML = `
+                        <div class="hex-cell-shape"></div>
+                        <div class="hex-cell-fill">
+                            <div class="hex-cell-name">${c.name}</div>
+                            ${isAdminUser && kws.length ? `<div class="hex-cell-badge">🔑 ${kws.length}</div>` : ''}
+                        </div>
+                    `;
+                }
 
                 if (isAdminUser) {
                     const tools = document.createElement('div');
                     tools.className = 'hex-cell-tools';
-                    tools.innerHTML = `<button type="button" class="wt-btn kw" title="الكلمات المفتاحية">🔑</button><button type="button" class="wt-btn ed" title="تعديل الاسم">✏️</button><button type="button" class="wt-btn dl" title="حذف">×</button>`;
+                    tools.innerHTML = `<button type="button" class="wt-btn kw" title="الكلمات المفتاحية">🔑</button><button type="button" class="wt-btn im" title="صورة الشركة">📷</button><button type="button" class="wt-btn ed" title="تعديل الاسم">✏️</button><button type="button" class="wt-btn dl" title="حذف">×</button>`;
                     tools.children[0].onclick = e => { e.stopPropagation(); openKeywordModal(main.name, c.name); };
-                    tools.children[1].onclick = e => { e.stopPropagation(); renameCompany(main.name, c.name); };
-                    tools.children[2].onclick = e => { e.stopPropagation(); deleteCompany(main.name, c); };
+                    tools.children[1].onclick = e => { e.stopPropagation(); changeCompanyImage(main.name, c.name); };
+                    tools.children[2].onclick = e => { e.stopPropagation(); renameCompany(main.name, c.name); };
+                    tools.children[3].onclick = e => { e.stopPropagation(); deleteCompany(main.name, c); };
                     cell.appendChild(tools);
                 }
 
@@ -806,14 +1014,13 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             if (!n || !n.trim()) return;
             if ((main.companies||[]).some(c=>c.name===n.trim())) return alert('موجودة');
             main.companies = main.companies || [];
-            main.companies.push({ name: n.trim(), keywords: [], order: main.companies.length, types: [] });
+            main.companies.push({ name: n.trim(), keywords: [], order: main.companies.length, types: [], image: '' });
             await saveCategoryTree();
             renderCompanyWheel();
         }
         async function renameCompany(mainName, oldName) { if (!isAdminUser) return; const main = findMain(mainName); const comp = main.companies.find(c=>c.name===oldName); const n = prompt(`الاسم الجديد للشركة:`, oldName); if (!n || !n.trim() || n.trim()===oldName) return; if (main.companies.some(c=>c.name===n.trim())) return alert('موجودة'); comp.name = n.trim(); await saveCategoryTree(); rebuildAllProducts(); renderCompanyWheel(); renderSubCategories(); applyFilters(); }
         async function deleteCompany(mainName, comp) { if (!isAdminUser || !confirm(`حذف شركة "${comp.name}"؟`)) return; const main = findMain(mainName); main.companies = main.companies.filter(c=>c.name!==comp.name); await saveCategoryTree(); rebuildAllProducts(); renderCompanyWheel(); renderSubCategories(); applyFilters(); }
 
-        // 🔑 نافذة الكلمات المفتاحية
         let editingKwMain = null, editingKwComp = null, editingKwList = [];
         window.openKeywordModal = function(mainName, compName) {
             if (!isAdminUser) return;
@@ -879,6 +1086,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                         c.keywords = (typeof c.keyword === 'string' && c.keyword.trim()) ? c.keyword.split(',').map(k => k.trim()).filter(Boolean) : [];
                         delete c.keyword;
                     }
+                    if (c.image === undefined) c.image = '';
                 });
             });
             return tree;
@@ -889,7 +1097,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         function buildTreeFromProducts() {
             const map = {}; const add = (m, s) => { if (!m || !s) return; if (!map[m]) map[m] = new Set(); map[m].add(s); };
             rawCsvProducts.forEach(r => add(r.mainCat, r.subCat)); rawCustomProducts.forEach(p => add(p.mainCategory, p.subCategory));
-            return { mains: Object.keys(map).map((name, i) => ({ name, order: i, companies: [{ name: 'عام', keywords: [], order: 0, types: [...map[name]].map((s, j) => ({ name: s, order: j })) }] })) };
+            return { mains: Object.keys(map).map((name, i) => ({ name, order: i, companies: [{ name: 'عام', keywords: [], order: 0, types: [...map[name]].map((s, j) => ({ name: s, order: j })), image: '' }] })) };
         }
         async function saveCategoryTree() { await setDoc(doc(db, 'settings', 'category_tree'), categoryTree); }
 
@@ -1175,10 +1383,8 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
         function enableSmoothScroll(el) {
             if (!el || el._smoothScrollAttached) return;
             el._smoothScrollAttached = true;
-            const vertical = el.classList.contains('company-wheel');
 
             el.addEventListener('wheel', (e) => {
-                if (vertical) return;
                 if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
                     e.preventDefault();
                     el.scrollLeft += e.deltaY * 1.6;
@@ -1186,16 +1392,13 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             }, { passive: false });
 
             let isDown = false, startPos = 0, lastPos = 0, posStart = 0, momentum = 0, rafId = null;
-            const getPos = () => vertical ? el.scrollTop : el.scrollLeft;
-            const setPos = (v) => { if (vertical) el.scrollTop = v; else el.scrollLeft = v; };
 
             el.addEventListener('mousedown', (e) => {
                 if (e.button !== 0) return;
                 isDown = true;
                 el.style.cursor = 'grabbing';
-                startPos = vertical ? e.pageY : e.pageX;
-                lastPos = startPos;
-                posStart = getPos();
+                startPos = e.pageX; lastPos = startPos;
+                posStart = el.scrollLeft;
                 momentum = 0;
                 if (rafId) cancelAnimationFrame(rafId);
             });
@@ -1207,7 +1410,7 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 if (Math.abs(momentum) > 0.8) {
                     const decay = () => {
                         if (Math.abs(momentum) < 0.4) return;
-                        setPos(getPos() + momentum);
+                        el.scrollLeft += momentum;
                         momentum *= 0.92;
                         rafId = requestAnimationFrame(decay);
                     };
@@ -1220,21 +1423,20 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
             el.addEventListener('mousemove', (e) => {
                 if (!isDown) return;
                 e.preventDefault();
-                const curPos = vertical ? e.pageY : e.pageX;
-                const dx = curPos - lastPos;
-                setPos(posStart - (curPos - startPos) * 1.5);
+                const dx = e.pageX - lastPos;
+                el.scrollLeft = posStart - (e.pageX - startPos) * 1.5;
                 momentum = -dx * 1.5;
-                lastPos = curPos;
+                lastPos = e.pageX;
             });
 
             let tStart = 0, tPosStart = 0;
             el.addEventListener('touchstart', (e) => {
-                tStart = vertical ? e.touches[0].pageY : e.touches[0].pageX;
-                tPosStart = getPos();
+                tStart = e.touches[0].pageX;
+                tPosStart = el.scrollLeft;
             }, { passive: true });
             el.addEventListener('touchmove', (e) => {
-                const cur = vertical ? e.touches[0].pageY : e.touches[0].pageX;
-                setPos(tPosStart - (cur - tStart));
+                const cur = e.touches[0].pageX;
+                el.scrollLeft = tPosStart - (cur - tStart);
             }, { passive: true });
         }
 
@@ -1243,16 +1445,6 @@ body { background-color: var(--bg-cream); background-image: url("data:image/svg+
                 const el = document.getElementById(id);
                 if (el) enableSmoothScroll(el);
             });
-            // honeycomb-wrap: تمرير أفقي فقط عبر المتصفح (native)
-            const hc = document.querySelector('.honeycomb-wrap');
-            if (hc) {
-                hc.addEventListener('wheel', (e) => {
-                    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                        e.preventDefault();
-                        hc.scrollLeft += e.deltaY * 1.6;
-                    }
-                }, { passive: false });
-            }
         }
 
         document.getElementById('searchInput').addEventListener('input', applyFilters);
