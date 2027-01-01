@@ -1,5 +1,5 @@
 """يبحث عن صورة مقترحة لكل منتج بلا صورة. لا يغيّر قاعدة البيانات: الموافقة من review-images.html"""
-import csv, hashlib, json, os, time, urllib.parse, urllib.request
+import csv, hashlib, json, os, re, time, urllib.parse, urllib.request
 from ddgs import DDGS
 
 API = "https://firestore.googleapis.com/v1/projects/dheeb-brothers/databases/(default)/documents/"
@@ -25,6 +25,16 @@ def products_with_images():
         print("تعذرت قراءة الصور الموجودة:", e)
         return done
 
+def words(text):
+    text = re.sub("[\u064b-\u0652\u0640]", "", text.lower())
+    text = text.translate(str.maketrans("أإآةى", "اااهي"))
+    return [w[2:] if w.startswith("ال") and len(w) > 4 else w for w in re.findall(r"[^\W\d_]{3,}", text)]
+
+def relevant(name, title):
+    # النتيجة مقبولة فقط إذا عنوانها فيه كلمتين من اسم المنتج (أو كلمة إذا الاسم كلمة وحدة)
+    want, have = set(words(name)), set(words(title))
+    return bool(want) and len(want & have) >= min(2, len(want))
+
 def download(url, path):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -42,9 +52,10 @@ def main():
     todo = [r[0].strip() for r in rows if len(r) >= 5 and r[0] != "اسم المادة" and r[3] != "التصنيف الرئيسي"]
     todo = [n for n in dict.fromkeys(todo) if n and n not in have and n not in found][:LIMIT]
     errors = 0
+    misses = []  # منتجات ما إلها نتيجة مطابقة
     for i, name in enumerate(todo, 1):
         try:
-            results = list(DDGS().images(name, max_results=3))
+            results = list(DDGS().images(name, region="xa-ar", safesearch="on", max_results=15))
             errors = 0
         except Exception as e:
             errors += 1
@@ -55,6 +66,17 @@ def main():
             time.sleep(20)
             continue
         path = f"{FOLDER}/{hashlib.sha1(name.encode()).hexdigest()[:16]}.jpg"
+        results = [r for r in results if relevant(name, r.get("title", ""))]
+        if not results:
+            print(i, name, "ما في نتيجة مطابقة")
+            misses.append(name)
+            if len(misses) >= 15:
+                print("15 منتج ورا بعض بلا نتيجة، غالباً محرك البحث عم يرجّع عشوائي. شغّل لاحقاً.")
+                misses = []
+                break
+        else:
+            found.update(dict.fromkeys(misses, ""))  # لا تعيد البحث عنها كل مرة
+            misses = []
         for item in results:
             try:
                 download(item.get("thumbnail") or item["image"], path)
@@ -66,9 +88,10 @@ def main():
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(found, f, ensure_ascii=False, indent=1)
         time.sleep(3)
-    if not os.path.exists(OUT):
-        json.dump(found, open(OUT, "w", encoding="utf-8"))
-    print("مجموع الصور المقترحة:", len(found))
+    found.update(dict.fromkeys(misses, ""))
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(found, f, ensure_ascii=False, indent=1)
+    print("مجموع الصور المقترحة:", sum(1 for p in found.values() if p))
 
 if __name__ == "__main__":
     main()
