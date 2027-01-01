@@ -78,6 +78,7 @@ jobs:
               todo = [r[0].strip() for r in rows if len(r) >= 5 and r[0] != "اسم المادة" and r[3] != "التصنيف الرئيسي"]
               todo = [n for n in dict.fromkeys(todo) if n and n not in have and n not in found][:LIMIT]
               errors = 0
+              misses = []  # منتجات ما إلها نتيجة مطابقة
               for i, name in enumerate(todo, 1):
                   try:
                       results = list(DDGS().images(name, region="xa-ar", safesearch="on", max_results=15))
@@ -94,6 +95,14 @@ jobs:
                   results = [r for r in results if relevant(name, r.get("title", ""))]
                   if not results:
                       print(i, name, "ما في نتيجة مطابقة")
+                      misses.append(name)
+                      if len(misses) >= 15:
+                          print("15 منتج ورا بعض بلا نتيجة، غالباً محرك البحث عم يرجّع عشوائي. شغّل لاحقاً.")
+                          misses = []
+                          break
+                  else:
+                      found.update(dict.fromkeys(misses, ""))  # لا تعيد البحث عنها كل مرة
+                      misses = []
                   for item in results:
                       try:
                           download(item.get("thumbnail") or item["image"], path)
@@ -105,9 +114,10 @@ jobs:
                   with open(OUT, "w", encoding="utf-8") as f:
                       json.dump(found, f, ensure_ascii=False, indent=1)
                   time.sleep(3)
-              if not os.path.exists(OUT):
-                  json.dump(found, open(OUT, "w", encoding="utf-8"))
-              print("مجموع الصور المقترحة:", len(found))
+              found.update(dict.fromkeys(misses, ""))
+              with open(OUT, "w", encoding="utf-8") as f:
+                  json.dump(found, f, ensure_ascii=False, indent=1)
+              print("مجموع الصور المقترحة:", sum(1 for p in found.values() if p))
 
           if __name__ == "__main__":
               main()
