@@ -1,0 +1,171 @@
+name: جلب صور المنتجات
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "عدد المنتجات بهالمرة"
+        default: "300"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: create files
+        run: |
+          cat > auto_images.py <<'DHEEB_END'
+          """يبحث عن صورة مقترحة لكل منتج بلا صورة. لا يغيّر قاعدة البيانات: الموافقة من review-images.html"""
+          import csv, hashlib, json, os, time, urllib.parse, urllib.request
+          from ddgs import DDGS
+
+          API = "https://firestore.googleapis.com/v1/projects/dheeb-brothers/databases/(default)/documents/"
+          KEY = "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g"   # مفتاح الموقع العام نفسه
+          OUT, FOLDER = "image_suggestions.json", "images/auto"
+          LIMIT = int(os.environ.get("LIMIT") or 300)
+
+          def products_with_images():
+              done, token = set(), ""
+              try:
+                  while True:
+                      url = f"{API}product_overrides?pageSize=300&key={KEY}" + (f"&pageToken={urllib.parse.quote(token)}" if token else "")
+                      data = json.load(urllib.request.urlopen(url, timeout=30))
+                      for d in data.get("documents", []):
+                          f = d.get("fields", {})
+                          name = f.get("productName", {}).get("stringValue") or urllib.parse.unquote(d["name"].split("/")[-1])
+                          if f.get("imageUrl", {}).get("stringValue"):
+                              done.add(name)
+                      token = data.get("nextPageToken", "")
+                      if not token:
+                          return done
+              except Exception as e:
+                  print("تعذرت قراءة الصور الموجودة:", e)
+                  return done
+
+          def download(url, path):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  data = r.read(3_000_000)
+              if not (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[8:12] == b"WEBP"):
+                  raise ValueError("ليست صورة")
+              with open(path, "wb") as f:
+                  f.write(data)
+
+          def main():
+              os.makedirs(FOLDER, exist_ok=True)
+              found = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+              rows = list(csv.reader(open("products.csv", encoding="utf-8-sig")))[1:]
+              have = products_with_images()
+              todo = [r[0].strip() for r in rows if len(r) >= 5 and r[0] != "اسم المادة" and r[3] != "التصنيف الرئيسي"]
+              todo = [n for n in dict.fromkeys(todo) if n and n not in have and n not in found][:LIMIT]
+              errors = 0
+              for i, name in enumerate(todo, 1):
+                  try:
+                      results = list(DDGS().images(name, max_results=3))
+                      errors = 0
+                  except Exception as e:
+                      errors += 1
+                      print(i, name, "فشل البحث:", e)
+                      if errors >= 8:
+                          print("محرك البحث أوقفنا مؤقتاً. شغّل العملية لاحقاً.")
+                          break
+                      time.sleep(20)
+                      continue
+                  path = f"{FOLDER}/{hashlib.sha1(name.encode()).hexdigest()[:16]}.jpg"
+                  for item in results:
+                      try:
+                          download(item.get("thumbnail") or item["image"], path)
+                          found[name] = path
+                          print(i, name, "✓")
+                          break
+                      except Exception:
+                          pass
+                  with open(OUT, "w", encoding="utf-8") as f:
+                      json.dump(found, f, ensure_ascii=False, indent=1)
+                  time.sleep(3)
+              if not os.path.exists(OUT):
+                  json.dump(found, open(OUT, "w", encoding="utf-8"))
+              print("مجموع الصور المقترحة:", len(found))
+
+          if __name__ == "__main__":
+              main()
+          DHEEB_END
+          cat > review-images.html <<'DHEEB_END'
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>الموافقة على الصور - سنتر الذيب</title>
+          <style>
+          body{margin:0;padding:14px;font-family:'Cairo',sans-serif;background:#4a1118;text-align:center}
+          .card{max-width:900px;margin:auto;background:#fcf9f2;border:2px solid #c9a45c;border-radius:16px;padding:14px;color:#3d0c13}
+          h2{font-size:21px;margin:8px 0}button{font-family:inherit;font-weight:700;font-size:15px;width:100%;padding:12px;margin-top:8px;border-radius:30px;border:1px solid #c9a45c;background:#3d0c13;color:#ead8ad;cursor:pointer}
+          button.light{background:#fff;color:#3d0c13}button:disabled{opacity:.5}
+          #preview{width:100%;height:230px;object-fit:contain;background:#fff;border-radius:10px;display:none;margin-top:8px}
+          input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9a45c;border-radius:30px;margin-top:8px;font-size:14px}
+          #status{min-height:22px;font-size:13px;margin-top:8px}a{color:#3d0c13}
+          #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:10px}.it{border:3px solid #28a745;border-radius:10px;background:#fff;padding:4px;font-size:11px;cursor:pointer}.it img{width:100%;height:90px;object-fit:contain}.it.off{border-color:#dc3545;opacity:.4}
+          #ok{position:sticky;bottom:8px}</style></head><body><div class="card">
+          <a href="products.html">← المنتجات</a>
+          <div id="count">جاري التحميل...</div>
+          <p style="font-size:13px">اضغط على أي صورة غلط لتستثنيها (بتصير حمرا)</p>
+          <div id="grid"></div>
+          <button id="ok" disabled>✅ وافق على الكل</button>
+          </div>
+          <script type="module">
+          import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+          import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+          import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+          const firebaseConfig = { apiKey: "AIzaSyDlT3aXjE7Bg6a2gx4YSGH61ybW0sdQS2g", authDomain: "dheeb-brothers.firebaseapp.com", projectId: "dheeb-brothers", storageBucket: "dheeb-brothers.firebasestorage.app", messagingSenderId: "419429945832", appId: "1:419429945832:web:6cf5bc22ec496db576945d" };
+          const app = initializeApp(firebaseConfig), db = getFirestore(app), auth = getAuth(app);
+          const admins = ['admin@dheeb.com','wesam@dheeb.com','hatem@dheeb.com'];
+          const $ = id => document.getElementById(id);
+          let items = [], started = false;
+          async function saveOverrideToFirestore(productName, dataToSave) {
+                      const encodedId = encodeURIComponent(productName); const docRef = doc(db, 'product_overrides', encodedId); let existing = {};
+                      try { const cur = await getDoc(docRef); if (cur.exists()) existing = cur.data() || {}; else if (productName !== encodedId) { const old = await getDoc(doc(db, 'product_overrides', productName)); if (old.exists()) existing = old.data() || {}; } } catch(e) {}
+                      await setDoc(docRef, { ...existing, ...dataToSave, productName }, { merge: true });
+                      if (productName !== encodedId) try { const oldRef = doc(db, 'product_overrides', productName); const oldSnap = await getDoc(oldRef); if (oldSnap.exists()) await deleteDoc(oldRef); } catch(e) {}
+                  }
+                  async function load() {
+            const res = await fetch('image_suggestions.json', { cache: 'no-store' });
+            if (!res.ok) throw new Error('ما في اقتراحات بعد، شغّل عملية الجلب أولاً');
+            const found = await res.json(), have = new Set();
+            (await getDocs(collection(db,'product_overrides'))).forEach(d => { const x = d.data(); let k = x.productName; if (!k) { try { k = decodeURIComponent(d.id); } catch (e) { k = d.id; } } if (x.imageUrl) have.add(k); });
+            items = Object.entries(found).filter(([n, p]) => p && !have.has(n));
+            $('grid').innerHTML = '';
+            items.slice(0, 300).forEach(([name, path]) => {
+              const el = document.createElement('div'); el.className = 'it'; el.dataset.name = name; el.dataset.path = path;
+              const img = document.createElement('img'); img.loading = 'lazy'; img.src = path;
+              const t = document.createElement('div'); t.textContent = name;
+              el.append(img, t); el.onclick = () => el.classList.toggle('off'); $('grid').appendChild(el);
+            });
+            $('count').textContent = 'بانتظار الموافقة: ' + items.length;
+            $('ok').disabled = !items.length;
+          }
+          $('ok').onclick = async () => {
+            const list = [...document.querySelectorAll('.it:not(.off)')];
+            if (!list.length || !confirm('حفظ ' + list.length + ' صورة على الموقع؟')) return;
+            $('ok').disabled = true; let n = 0;
+            try {
+              for (const el of list) { await saveOverrideToFirestore(el.dataset.name, { imageUrl: el.dataset.path }); el.remove(); $('count').textContent = 'انحفظ ' + (++n) + ' من ' + list.length; }
+              await load();
+            } catch (e) { $('count').textContent = '❌ انحفظ ' + n + ' ثم توقف: ' + e.message; $('ok').disabled = false; }
+          };
+          onAuthStateChanged(auth, user => {
+            if (!user || !admins.includes(user.email)) { $('count').innerHTML = 'هالصفحة للإدارة. <a href="login.html">سجل دخول</a> وارجع.'; return; }
+            if (!started) { started = true; load().catch(e => $('count').textContent = '❌ ' + e.message); }
+          });
+          </script></body></html>
+          DHEEB_END
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ddgs
+      - run: python auto_images.py
+        env:
+          LIMIT: ${{ inputs.limit }}
+      - run: |
+          git config user.name "image-bot"
+          git config user.email "image-bot@users.noreply.github.com"
+          git add image_suggestions.json images/auto auto_images.py review-images.html
+          git diff --cached --quiet || (git commit -m "صور مقترحة" && git pull --rebase && git push)
