@@ -50,6 +50,10 @@ def main():
     rows = list(csv.reader(open("products.csv", encoding="utf-8-sig")))[1:]
     have = products_with_images()
     todo = [r[0].strip() for r in rows if len(r) >= 5 and r[0] != "اسم المادة" and r[3] != "التصنيف الرئيسي"]
+    cat, kind = os.environ.get("CATEGORY") or "الكل", (os.environ.get("KIND") or "").strip()
+    group = {r[0].strip() for r in rows if len(r) >= 5 and (cat == "الكل" or r[3].strip() == cat) and (not kind or r[4].strip() == kind)}
+    todo = [n for n in todo if n in group]
+    print("القسم:", cat, "| النوع:", kind or "الكل", "| منتجات المجموعة:", len(group))
     todo = [n for n in dict.fromkeys(todo) if n and n not in have and n not in found][:LIMIT]
     errors = 0
     misses = []  # منتجات ما إلها نتيجة مطابقة
