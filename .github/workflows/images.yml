@@ -5,6 +5,15 @@ on:
       limit:
         description: "عدد المنتجات بهالمرة"
         default: "300"
+      category:
+        description: "القسم"
+        type: choice
+        default: "الكل"
+        options: ["الكل","أدوات منزلية","غذائيات","العناية الشخصية","مستلزمات منزلية","منظفات","ألعاب","مستلزمات حفلات","أخرى"]
+      kind:
+        description: "النوع (اختياري، مثل: معلبات)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -76,6 +85,10 @@ jobs:
               rows = list(csv.reader(open("products.csv", encoding="utf-8-sig")))[1:]
               have = products_with_images()
               todo = [r[0].strip() for r in rows if len(r) >= 5 and r[0] != "اسم المادة" and r[3] != "التصنيف الرئيسي"]
+              cat, kind = os.environ.get("CATEGORY") or "الكل", (os.environ.get("KIND") or "").strip()
+              group = {r[0].strip() for r in rows if len(r) >= 5 and (cat == "الكل" or r[3].strip() == cat) and (not kind or r[4].strip() == kind)}
+              todo = [n for n in todo if n in group]
+              print("القسم:", cat, "| النوع:", kind or "الكل", "| منتجات المجموعة:", len(group))
               todo = [n for n in dict.fromkeys(todo) if n and n not in have and n not in found][:LIMIT]
               errors = 0
               misses = []  # منتجات ما إلها نتيجة مطابقة
@@ -195,6 +208,8 @@ jobs:
       - run: python auto_images.py
         env:
           LIMIT: ${{ inputs.limit }}
+          CATEGORY: ${{ inputs.category }}
+          KIND: ${{ inputs.kind }}
       - run: |
           git config user.name "image-bot"
           git config user.email "image-bot@users.noreply.github.com"
